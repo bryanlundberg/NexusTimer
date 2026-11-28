@@ -1,5 +1,6 @@
 import type { TurnMotion } from '../../geometry/axis-turn-system'
 import type { PuzzleState } from '../../puzzle/puzzle-definition'
+import { onContextRestored } from '../context-loss'
 import { CubeCamera, type CubeCameraOptions } from '../cube-camera'
 import type { CubeMaterial } from '../cube-material'
 import type { TurnLanding } from '../turn-landing'
@@ -49,6 +50,7 @@ export class PuzzleView<TMove, TState extends PuzzleState<TMove>> {
   #disposed = false
   readonly #scale: number
   readonly #scheduler: FrameScheduler
+  readonly #stopRestoreWatch: () => void
 
   constructor(private readonly options: PuzzleViewOptions<TMove, TState>) {
     this.camera = new CubeCamera(options.camera)
@@ -56,6 +58,7 @@ export class PuzzleView<TMove, TState extends PuzzleState<TMove>> {
     this.#state = options.model.definition.solved()
     this.#scheduler = options.scheduler ?? animationFrameScheduler
     this.#scale = TARGET_RADIUS / options.model.mesh(this.#state).radius
+    this.#stopRestoreWatch = onContextRestored(options.canvas, () => this.invalidate())
   }
 
   get state(): TState {
@@ -106,6 +109,7 @@ export class PuzzleView<TMove, TState extends PuzzleState<TMove>> {
 
   dispose(): void {
     this.#disposed = true
+    this.#stopRestoreWatch()
     if (this.#frame !== null) this.#scheduler.cancel(this.#frame)
     this.#frame = null
   }
