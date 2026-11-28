@@ -20,7 +20,7 @@ export default function PeopleDetailsPage() {
   const scrollRef = useRef<HTMLDivElement>(null)
   const { cache, mutate } = useSWRConfig()
 
-  const { data: user, isLoading: isLoadingUser } = useUser(segment)
+  const { data: user } = useUser(segment)
   const userId: string | undefined = isObjectId(segment) ? segment : user?._id
   const { stats, isLoading: isLoadingStats } = useUserStats(userId)
   const username: string | undefined = user?.username
@@ -45,7 +45,7 @@ export default function PeopleDetailsPage() {
 
   return (
     <ScrollArea ref={scrollRef} className={'max-h-dvh overflow-auto'}>
-      {isLoadingUser || !user ? (
+      {!user ? (
         <PeopleSkeleton tabSkeleton={<ProfileTabSkeleton tab={tab} />} />
       ) : (
         <>
