@@ -2,6 +2,7 @@ import type { FaceletStickering } from '../puzzle/facelet-source'
 import { cube } from '../nxn/cube-definition'
 import type { CubeState } from '../nxn/cube-state'
 import type { StickerPermutation } from '../nxn/sticker-permutation'
+import { onContextRestored } from './context-loss'
 import { CubeCamera, type CubeCameraOptions } from './cube-camera'
 import type { ActiveTurn, CubeFrameRenderer } from './cube-frame'
 import type { CubeMaterial } from './cube-material'
@@ -56,6 +57,7 @@ export class CubeView {
   #frame: number | null = null
   #disposed = false
   readonly #scheduler: FrameScheduler
+  readonly #stopRestoreWatch: () => void
 
   constructor(private readonly options: CubeViewOptions) {
     this.camera = new CubeCamera(options.camera)
@@ -64,6 +66,7 @@ export class CubeView {
     this.#palette = options.palette
     this.#stickering = options.stickering ?? null
     this.#scheduler = options.scheduler ?? animationFrameScheduler
+    this.#stopRestoreWatch = onContextRestored(options.canvas, () => this.invalidate())
   }
 
   get state(): CubeState {
@@ -133,6 +136,7 @@ export class CubeView {
 
   dispose(): void {
     this.#disposed = true
+    this.#stopRestoreWatch()
     if (this.#frame !== null) this.#scheduler.cancel(this.#frame)
     this.#frame = null
   }
