@@ -1,4 +1,5 @@
 import { ContactShadow } from './contact-shadow'
+import { allowContextRestore, isContextUsable } from './context-loss'
 import type { CubeFrame, CubeFrameRenderer } from './cube-frame'
 import { cubeMesh, type MeshPart } from './cube-mesh'
 import { ATTRIBUTE, createCubeProgram } from './cube-shader'
@@ -153,7 +154,8 @@ export class WebGlCubeRenderer implements CubeFrameRenderer {
   }
 
   render(target: HTMLCanvasElement, frame: CubeFrame): void {
-    const state = this.#ensureState()
+    const state = this.#liveState()
+    if (!state) return
     const { gl, canvas, uniforms, program } = state
     const material = frame.material ?? null
     gl.useProgram(program)
@@ -254,11 +256,25 @@ export class WebGlCubeRenderer implements CubeFrameRenderer {
     gl.drawElements(gl.TRIANGLES, scene.stickers.indexCount, gl.UNSIGNED_INT, 0)
   }
 
+  #liveState(): GlState | null {
+    if (this.#state && isContextUsable(this.#state.gl, this.#state.program)) return this.#state
+    this.#releases = []
+    this.#scenes.clear()
+    this.#state = null
+    try {
+      return this.#ensureState()
+    } catch {
+      return null
+    }
+  }
+
   #ensureState(): GlState {
     if (this.#state) return this.#state
     const canvas = this.createCanvas()
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: true, premultipliedAlpha: true })
     if (!gl) throw new Error('WebGL2 is not available')
+    if (gl.isContextLost()) throw new Error('WebGL2 context is lost')
+    allowContextRestore(canvas)
     const program = createCubeProgram(gl)
     gl.useProgram(program)
     gl.enable(gl.DEPTH_TEST)
