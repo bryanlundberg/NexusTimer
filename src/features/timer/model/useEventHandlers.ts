@@ -46,7 +46,12 @@ export default function useEventHandlers({
   }
 
   useEffect(() => {
-    if (timerMode === TimerMode.STACKMAT || timerMode === TimerMode.MANUAL || timerMode === TimerMode.KEYBOARD_STACKMAT)
+    if (
+      timerMode === TimerMode.STACKMAT ||
+      timerMode === TimerMode.STACKMAT_BLUETOOTH ||
+      timerMode === TimerMode.MANUAL ||
+      timerMode === TimerMode.KEYBOARD_STACKMAT
+    )
       return
 
     const isExcludedTouchTarget = (target: EventTarget | null): boolean => {
