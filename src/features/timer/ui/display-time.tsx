@@ -74,7 +74,10 @@ export default function DisplayTime({
   const showRecord = isRecord && timerStatus === TimerStatus.IDLE
   const font = timerFontClass(settings.features.timerFont)
   const isPreparing = timerStatus === TimerStatus.HOLDING || timerStatus === TimerStatus.READY
-  const holdMs = settings.timer.holdToStart ? Number(settings.timer.holdToStartTime ?? 0) : 0
+  const holdMs =
+    settings.timer.holdToStart && timerMode !== TimerMode.STACKMAT_BLUETOOTH
+      ? Number(settings.timer.holdToStartTime ?? 0)
+      : 0
   const keyChip = (chunks: React.ReactNode) => (
     <Kbd className="mx-1 align-middle pointer-coarse:inline-flex">{chunks}</Kbd>
   )

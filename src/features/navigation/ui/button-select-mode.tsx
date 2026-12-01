@@ -36,8 +36,7 @@ const MODES: ModeConfig[] = [
     value: TimerMode.STACKMAT_BLUETOOTH,
     tKey: 'stackmat-bluetooth',
     testId: 'mode-stackmat-bluetooth',
-    icon: Bluetooth,
-    comingSoon: true
+    icon: Bluetooth
   },
   {
     value: TimerMode.KEYBOARD_STACKMAT,

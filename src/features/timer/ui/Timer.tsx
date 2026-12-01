@@ -42,7 +42,8 @@ export default function Timer({ children }: { children?: ReactNode }) {
     touchAnywhereWhileActive: true
   })
 
-  useBackToCancel(timerMode !== TimerMode.STACKMAT && (isSolving || timerStatus !== TimerStatus.IDLE), cancelAttempt)
+  const isHardwareTimer = timerMode === TimerMode.STACKMAT || timerMode === TimerMode.STACKMAT_BLUETOOTH
+  useBackToCancel(!isHardwareTimer && (isSolving || timerStatus !== TimerStatus.IDLE), cancelAttempt)
 
   const isMobile = useIsMobile()
   const { isPersonalBest } = useSolveMoment()
@@ -64,7 +65,7 @@ export default function Timer({ children }: { children?: ReactNode }) {
           isMobile={isMobile}
           inspectionTime={inspectionTime}
           hideWhileSolving={settings.features.hideWhileSolving}
-          inspectionRequired={settings.timer.inspection}
+          inspectionRequired={settings.timer.inspection && !isHardwareTimer}
           isRecord={isPersonalBest}
         />
       )}
