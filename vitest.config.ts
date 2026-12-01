@@ -11,7 +11,7 @@ export default defineConfig({
     exclude: ['node_modules', '.next', 'e2e', '__tests__/fixtures/**'],
     server: {
       deps: {
-        inline: ['next-intl']
+        inline: ['next-intl', 'smartcube-web-bluetooth']
       }
     }
   },
