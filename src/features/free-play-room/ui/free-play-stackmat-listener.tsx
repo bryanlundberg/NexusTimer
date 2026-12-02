@@ -1,11 +1,8 @@
 'use client'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
 import { TimerStatus } from '@/features/timer/model/enums'
-import { useHardwareTimer } from '@/features/hardware/react/useHardwareTimer'
-import { StackmatAdapter } from '@/features/hardware/adapters/StackmatAdapter'
-
-const CONNECT_OPTIONS = { moyuMode: false }
+import { useStackmatTimer } from '@/features/timer/model/useStackmatTimer'
 
 interface FreePlayStackmatListenerProps {
   onFinish: (ms: number) => void
@@ -14,8 +11,7 @@ interface FreePlayStackmatListenerProps {
 
 export default function FreePlayStackmatListener({ onFinish, disabled }: FreePlayStackmatListenerProps) {
   const { setSolvingTime, setIsSolving, setTimerStatus } = useTimerStore.getState()
-  const stackmatAdapter = useMemo(() => new StackmatAdapter(), [])
-  const { state } = useHardwareTimer({ adapter: stackmatAdapter, autoConnect: true, connectOptions: CONNECT_OPTIONS })
+  const state = useStackmatTimer()
   const wasRunningRef = useRef(false)
 
   useEffect(() => {
