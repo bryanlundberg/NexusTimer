@@ -16,8 +16,10 @@ const nextConfig: NextConfig = {
   transpilePackages: [
     '@nexustimer/algorithms',
     '@nexustimer/avatars',
+    '@nexustimer/bluetooth-timer',
     '@nexustimer/contracts',
     '@nexustimer/cubelet',
+    '@nexustimer/stackmat',
     '@nexustimer/stats',
     '@nexustimer/tnoodle-lib-rs'
   ],

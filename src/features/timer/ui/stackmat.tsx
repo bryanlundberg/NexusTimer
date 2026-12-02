@@ -1,21 +1,15 @@
 'use client'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { TimerStatus } from '@/features/timer/model/enums'
-import { useHardwareTimer } from '@/features/hardware/react/useHardwareTimer'
-import { StackmatAdapter } from '@/features/hardware/adapters/StackmatAdapter'
 import useSolveData from '@/features/timer/model/useSolveData'
 import { useStackmatReset } from '@/features/timer/model/useStackmatReset'
+import { useStackmatTimer } from '@/features/timer/model/useStackmatTimer'
 
 export default function Stackmat() {
   const { setTimerStatus, setIsSolving, setSolvingTime } = useTimerStore.getState()
 
-  const stackmatAdapter = useMemo(() => new StackmatAdapter(), [])
-  const { state } = useHardwareTimer({
-    adapter: stackmatAdapter,
-    autoConnect: true,
-    connectOptions: { moyuMode: false }
-  })
+  const state = useStackmatTimer()
 
   const { saveSolveManualMode } = useSolveData()
   const wasRunningRef = useRef(false)

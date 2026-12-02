@@ -1,16 +1,16 @@
 import { useEffect, useRef } from 'react'
-import type { GanTimerConnection } from 'smartcube-web-bluetooth'
-import { ganTimerAction, type BluetoothTimerAction } from '@/features/bluetooth-timer/lib/ganTimerAction'
+import { interpretTimerEvent, type TimerAction } from '@nexustimer/bluetooth-timer'
+import { subscribeBluetoothTimerEvents } from '@/features/bluetooth-timer/model/useBluetoothTimerStore'
 import { TimerStatus } from '@/features/timer/model/enums'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
 import { withoutPlus2 } from '@/entities/solve/lib/penalty'
 
-export function useBluetoothTimerSolve(connection: GanTimerConnection | null, onFinish: (timeMs: number) => void) {
+export function useBluetoothTimerSolve(connected: boolean, onFinish: (timeMs: number) => void) {
   const latestOnFinish = useRef(onFinish)
   latestOnFinish.current = onFinish
 
   useEffect(() => {
-    if (!connection) return
+    if (!connected) return
 
     const store = () => useTimerStore.getState()
     let startedAt: number | null = null
@@ -36,16 +36,22 @@ export function useBluetoothTimerSolve(connection: GanTimerConnection | null, on
       setSolvingTime(lastSolve ? withoutPlus2(lastSolve.time, lastSolve.plus2) : 0)
     }
 
-    const apply = (action: BluetoothTimerAction) => {
+    const apply = (action: TimerAction) => {
       const { setIsSolving, setTimerStatus, setSolvingTime, setLastSolve } = store()
       switch (action.type) {
-        case 'status':
-          setTimerStatus(action.status)
+        case 'holding':
+          setTimerStatus(TimerStatus.HOLDING)
+          return
+        case 'ready':
+          setTimerStatus(TimerStatus.READY)
+          return
+        case 'idle':
+          setTimerStatus(TimerStatus.IDLE)
           return
         case 'start':
           stopClock()
-          startedAt = performance.now()
-          setSolvingTime(0)
+          startedAt = performance.now() - action.elapsedMs
+          setSolvingTime(action.elapsedMs)
           setIsSolving(true)
           setTimerStatus(TimerStatus.SOLVING)
           frame = requestAnimationFrame(tick)
@@ -68,18 +74,12 @@ export function useBluetoothTimerSolve(connection: GanTimerConnection | null, on
       }
     }
 
-    const subscription = connection.events$.subscribe({
-      next: (event) => apply(ganTimerAction(event, startedAt !== null)),
-      error: () => {
-        if (startedAt !== null) cancelSolve()
-        else store().setTimerStatus(TimerStatus.IDLE)
-      }
-    })
+    const unsubscribe = subscribeBluetoothTimerEvents((event) => apply(interpretTimerEvent(event, startedAt !== null)))
 
     return () => {
-      subscription.unsubscribe()
+      unsubscribe()
       if (startedAt !== null) cancelSolve()
       else if (store().timerStatus !== TimerStatus.IDLE) store().setTimerStatus(TimerStatus.IDLE)
     }
-  }, [connection])
+  }, [connected])
 }

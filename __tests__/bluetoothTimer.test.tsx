@@ -7,7 +7,13 @@ import BluetoothTimer from '@/features/bluetooth-timer/ui/BluetoothTimer'
 import { TimerStatus } from '@/features/timer/model/enums'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
 import type { Solve } from '@/entities/solve/model/types'
-import { ganTimerPacket, installFakeGanTimer, STATE, uninstallBluetooth } from './fixtures/ganTimer'
+import {
+  GAN_RAW,
+  installFakeGanTimer,
+  installFakeQiyiTimer,
+  QIYI_RAW,
+  uninstallBluetooth
+} from '@nexustimer/bluetooth-timer/testing'
 
 const save = vi.hoisted(() => vi.fn(async (_ms: number) => {}))
 const toastError = vi.hoisted(() => vi.fn())
@@ -18,14 +24,19 @@ vi.mock('@/features/timer/model/useSolveData', () => ({
 vi.mock('sonner', () => ({ toast: { error: toastError } }))
 
 const flush = async () => {
-  for (let i = 0; i < 5; i++) await Promise.resolve()
+  for (let i = 0; i < 10; i++) await Promise.resolve()
 }
 
 const timer = () => useTimerStore.getState()
 
-const resetStores = () => {
-  useBluetoothTimerStore.getState().disconnect()
-  useBluetoothTimerStore.setState({ status: 'idle', connection: null, lostConnection: false })
+let qiyiCount = 0
+const nextQiyiName = () => `QY-Timer-${(0xa000 + ++qiyiCount).toString(16).toUpperCase()}`
+const btStore = () => useBluetoothTimerStore.getState()
+
+const resetStores = async () => {
+  btStore().disconnect()
+  await flush()
+  useBluetoothTimerStore.setState({ status: 'idle', lostConnection: false, macRequest: null })
   useTimerStore.setState({
     isSolving: false,
     timerStatus: TimerStatus.IDLE,
@@ -34,19 +45,21 @@ const resetStores = () => {
   })
 }
 
-beforeEach(resetStores)
-afterEach(() => {
-  resetStores()
+beforeEach(async () => {
+  await resetStores()
+  localStorage.clear()
+})
+afterEach(async () => {
+  await resetStores()
   uninstallBluetooth()
 })
 
 describe('useBluetoothTimerStore', () => {
-  it('connects to the timer', async () => {
+  it('connects to a GAN timer', async () => {
     installFakeGanTimer()
 
-    await expect(useBluetoothTimerStore.getState().connect()).resolves.toBe('connected')
-    expect(useBluetoothTimerStore.getState().status).toBe('connected')
-    expect(useBluetoothTimerStore.getState().connection).not.toBeNull()
+    await expect(btStore().connect()).resolves.toBe('connected')
+    expect(btStore().status).toBe('connected')
   })
 
   it('treats a dismissed device picker as cancelled, not an error', async () => {
@@ -55,211 +68,287 @@ describe('useBluetoothTimerStore', () => {
       new DOMException('User cancelled the requestDevice() chooser.', 'NotFoundError')
     )
 
-    await expect(useBluetoothTimerStore.getState().connect()).resolves.toBe('cancelled')
-    expect(useBluetoothTimerStore.getState().status).toBe('idle')
+    await expect(btStore().connect()).resolves.toBe('cancelled')
+    expect(btStore().status).toBe('idle')
   })
 
-  it('reports an error when the chosen GAN device is not a timer', async () => {
-    installFakeGanTimer({ services: [] })
+  it('reports an error when the chosen device is not a supported timer', async () => {
+    const fake = installFakeGanTimer({ name: 'GAN12 ui', services: [] })
 
-    await expect(useBluetoothTimerStore.getState().connect()).resolves.toBe('error')
-    expect(useBluetoothTimerStore.getState().status).toBe('error')
+    await expect(btStore().connect()).resolves.toBe('error')
+    await flush()
+    expect(btStore().status).toBe('error')
+    expect(fake.server.connected).toBe(false)
+  })
+
+  it('reports Bluetooth turned off apart from other errors', async () => {
+    installFakeGanTimer({ availability: false })
+
+    await expect(btStore().connect()).resolves.toBe('unavailable')
+    expect(btStore().status).toBe('error')
   })
 
   it('ignores a second connect while the first is pending', async () => {
     const fake = installFakeGanTimer()
-    const first = useBluetoothTimerStore.getState().connect()
+    const first = btStore().connect()
 
-    await expect(useBluetoothTimerStore.getState().connect()).resolves.toBe('cancelled')
+    await expect(btStore().connect()).resolves.toBe('cancelled')
     await expect(first).resolves.toBe('connected')
     expect(fake.requestDevice).toHaveBeenCalledTimes(1)
   })
 
   it('closes a connection that finishes after the user disconnected', async () => {
     const fake = installFakeGanTimer()
-    const pending = useBluetoothTimerStore.getState().connect()
-    useBluetoothTimerStore.getState().disconnect()
+    let release: () => void = () => {}
+    fake.requestDevice.mockImplementationOnce(() => new Promise((resolve) => (release = () => resolve(fake.device))))
+    const pending = btStore().connect()
+    await vi.waitFor(() => expect(fake.requestDevice).toHaveBeenCalled())
+
+    btStore().disconnect()
+    release()
 
     await expect(pending).resolves.toBe('cancelled')
     await flush()
     expect(fake.server.connected).toBe(false)
-    expect(useBluetoothTimerStore.getState().status).toBe('idle')
+    expect(btStore().status).toBe('idle')
   })
 
-  it('keeps only the newest attempt when the user reconnects while a picker was pending', async () => {
+  it('lets a new attempt start only after a stale one is closed', async () => {
     const stale = installFakeGanTimer()
     let releaseStale: () => void = () => {}
     stale.requestDevice.mockImplementationOnce(
       () => new Promise((resolve) => (releaseStale = () => resolve(stale.device)))
     )
-    const pendingStale = useBluetoothTimerStore.getState().connect()
+    const pendingStale = btStore().connect()
     await vi.waitFor(() => expect(stale.requestDevice).toHaveBeenCalled())
-    useBluetoothTimerStore.getState().disconnect()
+    btStore().disconnect()
 
-    const fresh = installFakeGanTimer()
-    let releaseFresh: () => void = () => {}
-    fresh.requestDevice.mockImplementationOnce(
-      () => new Promise((resolve) => (releaseFresh = () => resolve(fresh.device)))
-    )
-    const pendingFresh = useBluetoothTimerStore.getState().connect()
-    await vi.waitFor(() => expect(fresh.requestDevice).toHaveBeenCalled())
+    const fresh = installFakeGanTimer({ name: 'GAN-FRESH' })
+    const pendingFresh = btStore().connect()
+    await flush()
+    expect(fresh.requestDevice).not.toHaveBeenCalled()
 
     releaseStale()
     await expect(pendingStale).resolves.toBe('cancelled')
-    expect(useBluetoothTimerStore.getState()).toMatchObject({ status: 'connecting', connection: null })
-
-    releaseFresh()
     await expect(pendingFresh).resolves.toBe('connected')
-    const freshConnection = useBluetoothTimerStore.getState().connection
-    await flush()
 
     expect(stale.server.connected).toBe(false)
     expect(fresh.server.connected).toBe(true)
-    expect(useBluetoothTimerStore.getState()).toMatchObject({ status: 'connected', connection: freshConnection })
+    expect(btStore().status).toBe('connected')
+
+    const events: unknown[] = []
+    const unsubscribe = (
+      await import('@/features/bluetooth-timer/model/useBluetoothTimerStore')
+    ).subscribeBluetoothTimerEvents((event) => events.push(event))
+    fresh.send(GAN_RAW.HANDS_ON)
+    unsubscribe()
+    expect(events).toEqual([{ state: 'handsOn' }])
   })
 
-  it('goes back to idle when the timer turns off', async () => {
+  it('marks the connection as lost when the timer turns off', async () => {
     const fake = installFakeGanTimer()
-    await useBluetoothTimerStore.getState().connect()
+    await btStore().connect()
 
     fake.powerOff()
     await flush()
 
-    expect(useBluetoothTimerStore.getState().status).toBe('idle')
-    expect(useBluetoothTimerStore.getState().connection).toBeNull()
+    expect(btStore()).toMatchObject({ status: 'idle', lostConnection: true })
   })
 
-  it('drops a connection whose stream broke on a bad packet', async () => {
+  it('does not mark a lost connection when the user disconnects', async () => {
     const fake = installFakeGanTimer()
-    await useBluetoothTimerStore.getState().connect()
+    await btStore().connect()
 
-    const bad = ganTimerPacket(STATE.HANDS_ON)
-    bad[0] = 0x00
-    fake.sendRaw(bad)
-    await flush()
-
-    expect(useBluetoothTimerStore.getState()).toMatchObject({ status: 'error', connection: null, lostConnection: true })
-    expect(fake.server.connected).toBe(false)
-  })
-
-  it('disconnects the GATT server on disconnect', async () => {
-    const fake = installFakeGanTimer()
-    await useBluetoothTimerStore.getState().connect()
-
-    useBluetoothTimerStore.getState().disconnect()
+    btStore().disconnect()
     await flush()
 
     expect(fake.server.disconnect).toHaveBeenCalled()
     expect(fake.server.connected).toBe(false)
-    expect(useBluetoothTimerStore.getState().status).toBe('idle')
+    expect(btStore()).toMatchObject({ status: 'idle', lostConnection: false })
+  })
+
+  it('asks for a QiYi MAC, suggests the one cstimer derives, and remembers the answer', async () => {
+    const fake = installFakeQiyiTimer({ name: 'QY-Timer-AB12' })
+    const pending = btStore().connect()
+    await vi.waitFor(() => expect(btStore().macRequest).not.toBeNull())
+
+    expect(btStore().macRequest).toEqual({ deviceName: 'QY-Timer-AB12', suggestedMac: 'CC:A1:00:00:AB:12' })
+    btStore().provideMac('cc-a1-11-22-ab-12')
+
+    await expect(pending).resolves.toBe('connected')
+    expect(btStore().macRequest).toBeNull()
+    expect(localStorage.getItem('nexus-bttimer-mac:QY-Timer-AB12')).toBe('CC:A1:11:22:AB:12')
+    expect(fake.messages()[0].data.slice(11)).toEqual([0x12, 0xab, 0x22, 0x11, 0xa1, 0xcc])
+  })
+
+  it('reconnects the same QiYi timer without asking again, like cstimer', async () => {
+    const name = nextQiyiName()
+    installFakeQiyiTimer({ name })
+    const first = btStore().connect()
+    await vi.waitFor(() => expect(btStore().macRequest).not.toBeNull())
+    btStore().provideMac(btStore().macRequest!.suggestedMac)
+    await first
+    btStore().disconnect()
+    await flush()
+
+    const again = installFakeQiyiTimer({ name })
+    await expect(btStore().connect()).resolves.toBe('connected')
+    expect(again.messages()[0].cmd).toBe(1)
+  })
+
+  it('suggests the remembered MAC over the derived one', async () => {
+    const name = nextQiyiName()
+    localStorage.setItem(`nexus-bttimer-mac:${name}`, 'CC:A1:99:88:AB:12')
+    installFakeQiyiTimer({ name })
+    const pending = btStore().connect()
+    await vi.waitFor(() => expect(btStore().macRequest).not.toBeNull())
+
+    expect(btStore().macRequest?.suggestedMac).toBe('CC:A1:99:88:AB:12')
+    btStore().provideMac(btStore().macRequest!.suggestedMac)
+    await expect(pending).resolves.toBe('connected')
+  })
+
+  it('treats a cancelled MAC request as cancelled and leaves the timer', async () => {
+    const fake = installFakeQiyiTimer({ name: nextQiyiName() })
+    const pending = btStore().connect()
+    await vi.waitFor(() => expect(btStore().macRequest).not.toBeNull())
+
+    btStore().provideMac(null)
+
+    await expect(pending).resolves.toBe('cancelled')
+    await flush()
+    expect(btStore()).toMatchObject({ status: 'idle', macRequest: null })
+    expect(fake.server.connected).toBe(false)
+    expect(fake.write.writes).toEqual([])
+  })
+
+  it('does not report a lost connection for a timer that turns off before it finished connecting', async () => {
+    const fake = installFakeQiyiTimer({ name: nextQiyiName() })
+    const pending = btStore().connect()
+    await vi.waitFor(() => expect(btStore().macRequest).not.toBeNull())
+
+    fake.powerOff()
+    await flush()
+    expect(btStore()).toMatchObject({ status: 'connecting', lostConnection: false })
+
+    btStore().provideMac(null)
+    await expect(pending).resolves.toBe('cancelled')
+    expect(btStore().lostConnection).toBe(false)
+  })
+
+  it('closes the MAC request when the user disconnects', async () => {
+    const fake = installFakeQiyiTimer({ name: nextQiyiName() })
+    const pending = btStore().connect()
+    await vi.waitFor(() => expect(btStore().macRequest).not.toBeNull())
+
+    btStore().disconnect()
+
+    await expect(pending).resolves.toBe('cancelled')
+    await flush()
+    expect(btStore()).toMatchObject({ status: 'idle', macRequest: null })
+    expect(fake.server.connected).toBe(false)
   })
 })
 
 describe('useBluetoothTimerSolve', () => {
-  const connectAndListen = async () => {
-    const fake = installFakeGanTimer()
-    await useBluetoothTimerStore.getState().connect()
-    const onFinish = vi.fn()
+  const listen = (onFinish = vi.fn()) => {
     const hook = renderHook(() =>
       useBluetoothTimerSolve(
-        useBluetoothTimerStore((s) => s.connection),
+        useBluetoothTimerStore((s) => s.status === 'connected'),
         onFinish
       )
     )
+    return { hook, onFinish }
+  }
+
+  const connectGan = async () => {
+    const fake = installFakeGanTimer()
+    await btStore().connect()
+    const { hook, onFinish } = listen()
     const send = (state: number, time?: { min: number; sec: number; ms: number }) => act(() => fake.send(state, time))
     return { fake, onFinish, hook, send }
   }
 
-  it('follows a full solve and records the time from the timer, not the local clock', async () => {
-    const { onFinish, send } = await connectAndListen()
+  const connectQiyi = async () => {
+    const fake = installFakeQiyiTimer({ name: nextQiyiName() })
+    const pending = btStore().connect()
+    await vi.waitFor(() => expect(btStore().macRequest).not.toBeNull())
+    btStore().provideMac(btStore().macRequest!.suggestedMac)
+    await pending
+    const { hook, onFinish } = listen()
+    return { fake, onFinish, hook }
+  }
 
-    send(STATE.HANDS_ON)
+  it('follows a full GAN solve and records the time from the timer', async () => {
+    const { onFinish, send } = await connectGan()
+
+    send(GAN_RAW.HANDS_ON)
     expect(timer().timerStatus).toBe(TimerStatus.HOLDING)
-    send(STATE.GET_SET)
+    send(GAN_RAW.GET_SET)
     expect(timer().timerStatus).toBe(TimerStatus.READY)
-    send(STATE.RUNNING)
+    send(GAN_RAW.RUNNING)
     expect(timer()).toMatchObject({ isSolving: true, timerStatus: TimerStatus.SOLVING })
 
-    send(STATE.STOPPED, { min: 0, sec: 8, ms: 765 })
+    send(GAN_RAW.STOPPED, { min: 0, sec: 8, ms: 765 })
     expect(onFinish).toHaveBeenCalledExactlyOnceWith(8765)
     expect(timer()).toMatchObject({ isSolving: false, timerStatus: TimerStatus.IDLE, solvingTime: 8765 })
 
-    send(STATE.FINISHED)
+    send(GAN_RAW.FINISHED)
+    send(GAN_RAW.STOPPED, { min: 0, sec: 8, ms: 765 })
     expect(timer().solvingTime).toBe(8765)
     expect(onFinish).toHaveBeenCalledTimes(1)
   })
 
-  it('runs a local clock while the timer is running', async () => {
-    vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'performance'] })
-    try {
-      const { send } = await connectAndListen()
-      send(STATE.RUNNING)
-      act(() => vi.advanceTimersByTime(1000))
-      expect(timer().solvingTime).toBeGreaterThan(900)
-      send(STATE.STOPPED, { min: 0, sec: 1, ms: 50 })
-      const stopped = timer().solvingTime
-      act(() => vi.advanceTimersByTime(1000))
-      expect(timer().solvingTime).toBe(stopped)
-      expect(stopped).toBe(1050)
-    } finally {
-      vi.useRealTimers()
-    }
-  })
-
-  it('goes back to idle when hands leave before the timer is ready', async () => {
-    const { send, onFinish } = await connectAndListen()
-
-    send(STATE.HANDS_ON)
-    send(STATE.HANDS_OFF)
-
-    expect(timer().timerStatus).toBe(TimerStatus.IDLE)
-    expect(onFinish).not.toHaveBeenCalled()
-  })
-
-  it('clears the shown time when the timer is reset', async () => {
-    const { send } = await connectAndListen()
-    send(STATE.RUNNING)
-    send(STATE.STOPPED, { min: 0, sec: 5, ms: 0 })
+  it('clears the shown time when the GAN timer is reset', async () => {
+    const { send } = await connectGan()
+    send(GAN_RAW.RUNNING)
+    send(GAN_RAW.STOPPED, { min: 0, sec: 5, ms: 0 })
     useTimerStore.setState({ lastSolve: { time: 5000 } as Solve })
 
-    send(STATE.IDLE)
+    send(GAN_RAW.RESET)
 
     expect(timer()).toMatchObject({ solvingTime: 0, lastSolve: null, timerStatus: TimerStatus.IDLE })
   })
 
-  it('never saves a stop that arrives without a start', async () => {
-    const { send, onFinish } = await connectAndListen()
-
-    send(STATE.STOPPED, { min: 0, sec: 9, ms: 0 })
-
-    expect(onFinish).not.toHaveBeenCalled()
-    expect(timer().solvingTime).toBe(0)
-  })
-
-  it('saves a repeated stop notification only once', async () => {
-    const { send, onFinish } = await connectAndListen()
-    send(STATE.RUNNING)
-
-    send(STATE.STOPPED, { min: 0, sec: 7, ms: 1 })
-    send(STATE.STOPPED, { min: 0, sec: 7, ms: 1 })
-
-    expect(onFinish).toHaveBeenCalledTimes(1)
-  })
-
-  it('cancels the solve without saving when the timer is reset mid solve', async () => {
-    const { send, onFinish } = await connectAndListen()
+  it('cancels without saving when the GAN timer is reset mid solve', async () => {
+    const { send, onFinish } = await connectGan()
     useTimerStore.setState({ lastSolve: { time: 11000, plus2: false } as Solve })
-    send(STATE.RUNNING)
+    send(GAN_RAW.RUNNING)
 
-    send(STATE.IDLE)
+    send(GAN_RAW.RESET)
 
     expect(onFinish).not.toHaveBeenCalled()
     expect(timer()).toMatchObject({ isSolving: false, timerStatus: TimerStatus.IDLE, solvingTime: 11000 })
   })
 
+  it('goes back to idle when hands leave before the timer is ready', async () => {
+    const { send, onFinish } = await connectGan()
+
+    send(GAN_RAW.HANDS_ON)
+    send(GAN_RAW.HANDS_OFF)
+
+    expect(timer().timerStatus).toBe(TimerStatus.IDLE)
+    expect(onFinish).not.toHaveBeenCalled()
+  })
+
+  it('runs a local clock while the timer is running and shows the device time at the end', async () => {
+    vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'performance'] })
+    try {
+      const { send } = await connectGan()
+      send(GAN_RAW.RUNNING)
+      act(() => vi.advanceTimersByTime(1000))
+      expect(timer().solvingTime).toBeGreaterThan(900)
+      send(GAN_RAW.STOPPED, { min: 0, sec: 1, ms: 50 })
+      act(() => vi.advanceTimersByTime(1000))
+      expect(timer().solvingTime).toBe(1050)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('cancels the solve when the timer turns off mid solve', async () => {
-    const { fake, send, onFinish } = await connectAndListen()
-    send(STATE.RUNNING)
+    const { fake, send, onFinish } = await connectGan()
+    send(GAN_RAW.RUNNING)
 
     await act(async () => {
       fake.powerOff()
@@ -268,38 +357,22 @@ describe('useBluetoothTimerSolve', () => {
 
     expect(onFinish).not.toHaveBeenCalled()
     expect(timer()).toMatchObject({ isSolving: false, timerStatus: TimerStatus.IDLE, solvingTime: 0 })
-    expect(useBluetoothTimerStore.getState().status).toBe('idle')
-  })
-
-  it('cancels the solve when a corrupt packet breaks the stream', async () => {
-    const { fake, send, onFinish } = await connectAndListen()
-    send(STATE.RUNNING)
-
-    const bad = ganTimerPacket(STATE.STOPPED, { min: 0, sec: 3, ms: 0 })
-    bad[4] ^= 0x01
-    await act(async () => {
-      fake.sendRaw(bad)
-      await flush()
-    })
-
-    expect(onFinish).not.toHaveBeenCalled()
-    expect(timer()).toMatchObject({ isSolving: false, timerStatus: TimerStatus.IDLE })
-    expect(useBluetoothTimerStore.getState().status).toBe('error')
+    expect(btStore().status).toBe('idle')
   })
 
   it('cancels the solve when the user disconnects mid solve', async () => {
-    const { send, onFinish } = await connectAndListen()
-    send(STATE.RUNNING)
+    const { send, onFinish } = await connectGan()
+    send(GAN_RAW.RUNNING)
 
-    act(() => useBluetoothTimerStore.getState().disconnect())
+    act(() => btStore().disconnect())
 
     expect(onFinish).not.toHaveBeenCalled()
     expect(timer()).toMatchObject({ isSolving: false, timerStatus: TimerStatus.IDLE })
   })
 
   it('cancels the solve when the timer view unmounts mid solve', async () => {
-    const { send, hook, onFinish } = await connectAndListen()
-    send(STATE.RUNNING)
+    const { send, hook, onFinish } = await connectGan()
+    send(GAN_RAW.RUNNING)
 
     hook.unmount()
 
@@ -308,8 +381,8 @@ describe('useBluetoothTimerSolve', () => {
   })
 
   it('leaves a holding state when the view unmounts', async () => {
-    const { send, hook } = await connectAndListen()
-    send(STATE.HANDS_ON)
+    const { send, hook } = await connectGan()
+    send(GAN_RAW.HANDS_ON)
 
     hook.unmount()
 
@@ -318,26 +391,61 @@ describe('useBluetoothTimerSolve', () => {
 
   it('uses the latest save callback', async () => {
     const fake = installFakeGanTimer()
-    await useBluetoothTimerStore.getState().connect()
+    await btStore().connect()
     const first = vi.fn()
     const second = vi.fn()
     const hook = renderHook(
       ({ cb }) =>
         useBluetoothTimerSolve(
-          useBluetoothTimerStore((s) => s.connection),
+          useBluetoothTimerStore((s) => s.status === 'connected'),
           cb
         ),
-      {
-        initialProps: { cb: first }
-      }
+      { initialProps: { cb: first } }
     )
     hook.rerender({ cb: second })
 
-    act(() => fake.send(STATE.RUNNING))
-    act(() => fake.send(STATE.STOPPED, { min: 0, sec: 4, ms: 0 }))
+    act(() => fake.send(GAN_RAW.RUNNING))
+    act(() => fake.send(GAN_RAW.STOPPED, { min: 0, sec: 4, ms: 0 }))
 
     expect(first).not.toHaveBeenCalled()
     expect(second).toHaveBeenCalledWith(4000)
+  })
+
+  it('follows a full QiYi solve with inspection and saves it once', async () => {
+    const { fake, onFinish } = await connectQiyi()
+
+    act(() => fake.sendStatus(QIYI_RAW.INSPECTION))
+    act(() => fake.sendStatus(QIYI_RAW.GET_SET))
+    expect(timer().timerStatus).toBe(TimerStatus.READY)
+    act(() => fake.sendStatus(QIYI_RAW.RUNNING))
+    expect(timer()).toMatchObject({ isSolving: true, timerStatus: TimerStatus.SOLVING })
+
+    await act(async () => {
+      fake.sendRecord(9876, 12000)
+      fake.sendStatus(QIYI_RAW.STOPPED, 9876)
+      fake.sendStatus(QIYI_RAW.FINISHED, 9876)
+      await flush()
+    })
+
+    expect(onFinish).toHaveBeenCalledExactlyOnceWith(9876)
+    expect(timer()).toMatchObject({ isSolving: false, timerStatus: TimerStatus.IDLE, solvingTime: 9876 })
+
+    act(() => fake.sendStatus(QIYI_RAW.IDLE))
+    expect(timer()).toMatchObject({ solvingTime: 0, lastSolve: null })
+  })
+
+  it('picks up a QiYi solve that was already running when the status arrives', async () => {
+    vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'cancelAnimationFrame', 'performance'] })
+    try {
+      const { fake } = await connectQiyi()
+
+      act(() => fake.sendStatus(QIYI_RAW.RUNNING, 2500))
+      expect(timer().solvingTime).toBe(2500)
+      act(() => vi.advanceTimersByTime(500))
+      expect(timer().solvingTime).toBeGreaterThanOrEqual(2900)
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
 
@@ -349,6 +457,12 @@ describe('BluetoothTimer', () => {
       </NextIntlClientProvider>
     )
 
+  const clickConnect = () =>
+    act(async () => {
+      fireEvent.click(screen.getByTestId('bluetooth-timer-connect'))
+      await flush()
+    })
+
   it('explains when the browser has no Web Bluetooth', () => {
     uninstallBluetooth()
     renderTimer()
@@ -356,18 +470,15 @@ describe('BluetoothTimer', () => {
     expect(screen.getByText(messages.Index.HomePage['bluetooth-timer-unsupported'])).toBeInTheDocument()
   })
 
-  it('connects, saves a solve with the device time, and disconnects', async () => {
+  it('connects a GAN timer, saves a solve with the device time, and disconnects', async () => {
     const fake = installFakeGanTimer()
     renderTimer()
 
-    await act(async () => {
-      fireEvent.click(screen.getByTestId('bluetooth-timer-connect'))
-      await flush()
-    })
+    await clickConnect()
     expect(screen.getByTestId('bluetooth-timer-disconnect')).toBeInTheDocument()
 
-    act(() => fake.send(STATE.RUNNING))
-    act(() => fake.send(STATE.STOPPED, { min: 0, sec: 12, ms: 340 }))
+    act(() => fake.send(GAN_RAW.RUNNING))
+    act(() => fake.send(GAN_RAW.STOPPED, { min: 0, sec: 12, ms: 340 }))
     expect(save).toHaveBeenCalledExactlyOnceWith(12340)
 
     await act(async () => {
@@ -378,17 +489,70 @@ describe('BluetoothTimer', () => {
     expect(fake.server.connected).toBe(false)
   })
 
-  it('shows an error toast when the connection fails', async () => {
-    installFakeGanTimer({ services: [] })
+  it('connects a QiYi timer through the MAC form', async () => {
+    const fake = installFakeQiyiTimer({ name: 'QY-Timer-C0DE' })
     renderTimer()
 
+    await clickConnect()
+    await vi.waitFor(() => expect(screen.getByTestId('bluetooth-timer-mac-form')).toBeInTheDocument())
+    const input = screen.getByTestId('bluetooth-timer-mac-input') as HTMLInputElement
+    expect(input.value).toBe('CC:A1:00:00:C0:DE')
+    expect(screen.getByText(messages.Index.HomePage['timer-mac-desc'])).toBeInTheDocument()
+
+    fireEvent.change(input, { target: { value: 'not a mac' } })
+    fireEvent.click(screen.getByTestId('bluetooth-timer-mac-submit'))
+    expect(screen.getByText(messages.Index.HomePage['timer-mac-invalid'])).toBeInTheDocument()
+
+    fireEvent.change(input, { target: { value: 'cc:a1:00:00:c0:de' } })
     await act(async () => {
-      fireEvent.click(screen.getByTestId('bluetooth-timer-connect'))
+      fireEvent.click(screen.getByTestId('bluetooth-timer-mac-submit'))
+      await flush()
+    })
+    await vi.waitFor(() => expect(screen.getByTestId('bluetooth-timer-disconnect')).toBeInTheDocument())
+    expect(fake.messages()[0].cmd).toBe(1)
+
+    act(() => fake.sendStatus(QIYI_RAW.RUNNING))
+    await act(async () => {
+      fake.sendRecord(7777)
+      await flush()
+    })
+    expect(save).toHaveBeenCalledExactlyOnceWith(7777)
+  })
+
+  it('goes back to the connect button when the MAC form is cancelled', async () => {
+    installFakeQiyiTimer({ name: nextQiyiName() })
+    renderTimer()
+
+    await clickConnect()
+    await vi.waitFor(() => expect(screen.getByTestId('bluetooth-timer-mac-form')).toBeInTheDocument())
+    await act(async () => {
+      fireEvent.click(screen.getByText(messages.Index.Inputs.cancel))
       await flush()
     })
 
-    expect(toastError).toHaveBeenCalledWith(messages.Index.HomePage['timer-connection-error'])
+    await vi.waitFor(() =>
+      expect(screen.getByTestId('bluetooth-timer-connect')).toHaveTextContent(messages.Index.HomePage['connect-timer'])
+    )
+    expect(toastError).not.toHaveBeenCalled()
+  })
+
+  it('shows an error toast when the connection fails', async () => {
+    installFakeGanTimer({ name: 'GAN12 ui', services: [] })
+    renderTimer()
+
+    await clickConnect()
+
+    await vi.waitFor(() => expect(toastError).toHaveBeenCalledWith(messages.Index.HomePage['timer-connection-error']))
     expect(screen.getByTestId('bluetooth-timer-connect')).toHaveTextContent(messages.Index.HomePage['retry-connection'])
+  })
+
+  it('asks to turn Bluetooth on when it is off', async () => {
+    installFakeGanTimer({ availability: false })
+    renderTimer()
+
+    await clickConnect()
+
+    expect(toastError).toHaveBeenCalledExactlyOnceWith(messages.Index.HomePage['bluetooth-off'])
   })
 
   it('stays quiet when the picker is dismissed', async () => {
@@ -398,63 +562,34 @@ describe('BluetoothTimer', () => {
     )
     renderTimer()
 
-    await act(async () => {
-      fireEvent.click(screen.getByTestId('bluetooth-timer-connect'))
-      await flush()
-    })
+    await clickConnect()
 
     expect(toastError).not.toHaveBeenCalled()
     expect(screen.getByTestId('bluetooth-timer-connect')).toHaveTextContent(messages.Index.HomePage['connect-timer'])
   })
 
-  it('tells the user when the connection drops on a bad packet', async () => {
-    const fake = installFakeGanTimer()
-    renderTimer()
-    await act(async () => {
-      fireEvent.click(screen.getByTestId('bluetooth-timer-connect'))
-      await flush()
-    })
-
-    const bad = ganTimerPacket(STATE.HANDS_ON)
-    bad[bad.length - 2] ^= 0x01
-    await act(async () => {
-      fake.sendRaw(bad)
-      await flush()
-    })
-
-    expect(toastError).toHaveBeenCalledWith(messages.Index.HomePage['timer-connection-lost'])
-  })
-
-  it('reports a lost connection only once across remounts', async () => {
+  it('tells the user once when the timer turns off', async () => {
     const fake = installFakeGanTimer()
     const first = renderTimer()
+    await clickConnect()
+
     await act(async () => {
-      fireEvent.click(screen.getByTestId('bluetooth-timer-connect'))
-      await flush()
-    })
-    const bad = ganTimerPacket(STATE.HANDS_ON)
-    bad[0] = 0x00
-    await act(async () => {
-      fake.sendRaw(bad)
+      fake.powerOff()
       await flush()
     })
     first.unmount()
-
     renderTimer()
 
-    expect(toastError).toHaveBeenCalledTimes(1)
-    expect(screen.getByTestId('bluetooth-timer-connect')).toHaveTextContent(messages.Index.HomePage['retry-connection'])
+    expect(toastError).toHaveBeenCalledExactlyOnceWith(messages.Index.HomePage['timer-connection-lost'])
+    expect(screen.getByTestId('bluetooth-timer-connect')).toHaveTextContent(messages.Index.HomePage['connect-timer'])
   })
 
   it('hides the connection controls while the timer is in use', async () => {
     const fake = installFakeGanTimer()
     renderTimer()
-    await act(async () => {
-      fireEvent.click(screen.getByTestId('bluetooth-timer-connect'))
-      await flush()
-    })
+    await clickConnect()
 
-    act(() => fake.send(STATE.HANDS_ON))
+    act(() => fake.send(GAN_RAW.HANDS_ON))
 
     expect(screen.getByTestId('bluetooth-timer-disconnect').parentElement).toHaveClass('invisible')
   })
