@@ -10,9 +10,10 @@ license, reproduced here.
 
 Bundled source files:
 
-- Smart cube and Stackmat drivers derived from csTimer
+- Stackmat and Bluetooth timer drivers derived from csTimer
   (https://github.com/cs0x7f/cstimer), GPL-3.0. See
-  public/vendors/cstimer/hardware/CREDITS.md in the repository.
+  packages/stackmat/src/vendor and packages/bluetooth-timer/src/vendor in
+  the repository.
 - Scramble generation ported from tnoodle-lib
   (https://github.com/thewca/tnoodle-lib), GPL-3.0.
 - DSEG7 Classic font by Keshikan (https://www.keshikan.net/fonts-e.html),
