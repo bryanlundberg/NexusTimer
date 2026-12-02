@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
-import type { TimerState } from '@/features/hardware/types'
+import type { StackmatState } from '@nexustimer/stackmat'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
 
-export function useStackmatReset(state: TimerState) {
+export function useStackmatReset(state: StackmatState) {
   const { setLastSolve, setSolvingTime } = useTimerStore.getState()
   const prevIdleTimeRef = useRef(0)
 
