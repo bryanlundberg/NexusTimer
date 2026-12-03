@@ -16,6 +16,7 @@ export const defaultSettings: Settings = {
     hideWhileSolving: false,
     scrambleBackground: false,
     scrambleSize: 'normal',
+    widgetScale: 100,
     timerFont: 'default',
     timerSize: 150,
     haptics: true,

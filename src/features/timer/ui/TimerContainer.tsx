@@ -10,10 +10,7 @@ export default function TimerContainer({ children, className, ...rest }: TimerCo
     <div
       id="touch"
       {...rest}
-      className={twMerge(
-        'flex flex-col justify-between px-2 sm:px-3 grow z-2 has-[[data-scramble-floating]]:z-50',
-        className
-      )}
+      className={twMerge('flex flex-col justify-between px-2 grow z-2 has-[[data-scramble-floating]]:z-50', className)}
     >
       {children}
     </div>

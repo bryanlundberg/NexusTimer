@@ -14,6 +14,9 @@ import { SCRAMBLE_HEIGHT } from '@/shared/const/scramble-height'
 import { TimerMode, TimerStatus } from '@/features/timer/model/enums'
 import { useFocusModeStore } from '@/features/focus-mode/model/useFocusModeStore'
 import { useTimerRailStore } from '@/features/timer-solves-rail/model/useTimerRailStore'
+import { widgetScale } from '@/features/timer/model/widgetScale'
+import WidgetScaleControl from './WidgetScaleControl'
+import type { CSSProperties } from 'react'
 
 export default function TimerWidgets() {
   const isSolving = useTimerStore((store) => store.isSolving)
@@ -72,14 +75,17 @@ export default function TimerWidgets() {
   if (isFocusMode) return null
 
   const isHidden = isSolving || timerStatus !== TimerStatus.IDLE
+  const hasScalableWidgets =
+    settings.features.sessionStats || (settings.features.scrambleImage && timerMode !== TimerMode.VIRTUAL)
 
   return (
     <>
       <div
         className={cn(
-          'flex flex-col gap-1 pb-1 relative max-md:transition-opacity duration-150',
+          'group/widgets flex flex-col gap-1 pb-1 md:pb-2 relative max-md:transition-opacity duration-150',
           isHidden ? 'opacity-0 pointer-events-none transition-opacity' : 'opacity-100'
         )}
+        style={{ '--widget-scale': widgetScale(settings.features.widgetScale) } as CSSProperties}
       >
         <div className="absolute bottom-full right-0 mb-1 flex flex-col items-end gap-1">
           {settings.alerts.solveDelta && !isHidden && lastSolve && <SolveDelta className={compactAlert || undefined} />}
@@ -97,6 +103,7 @@ export default function TimerWidgets() {
           {settings.features.scrambleImage && timerMode !== TimerMode.VIRTUAL && <ScramblePanel />}
           {settings.features.sessionStats && <StatisticsPanel />}
         </div>
+        {hasScalableWidgets && <WidgetScaleControl />}
       </div>
     </>
   )

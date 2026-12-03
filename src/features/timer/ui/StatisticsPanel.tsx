@@ -30,7 +30,7 @@ export default function StatisticsPanel() {
 
   return (
     <motion.div
-      className="flex flex-col gap-1 md:grid md:grid-cols-2 md:gap-1.5"
+      className="flex flex-col gap-1 md:grid md:grid-cols-[repeat(2,minmax(calc(6rem*var(--widget-scale,1)),1fr))] md:gap-2"
       variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }}
       initial="hidden"
       animate="visible"

@@ -58,6 +58,7 @@
       "new-friend-sound": "フレンド申請を承認したとき",
       "cube-turn-sound": "3Dキューブを回すたびにクリック音",
       "scramble-size": "スクランブルの文字の大きさ",
+      "widget-size": "タイマー画面の統計ボックスとスクランブル画像のサイズ",
       "timer-font": "タイマーの数字に使うフォント",
       "timer-size": "タイマーの数字の大きさ",
       "timer-averages": "タイマーの横に表示する平均を選択します"
@@ -800,6 +801,7 @@
       "privacy": "プライバシー",
       "scramble-size": "スクランブルサイズ",
       "scramble-size-large": "大",
+      "widget-size": "ウィジェットのサイズ",
       "scramble-size-normal": "標準",
       "timer-font": "タイマーのフォント",
       "timer-size": "タイマーのサイズ",

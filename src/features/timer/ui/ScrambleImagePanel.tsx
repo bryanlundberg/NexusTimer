@@ -85,9 +85,11 @@ export default function ScrambleImagePanel() {
 
   useEffect(() => () => setZoomInScramble(false), [setZoomInScramble])
 
+  const isShort = height <= SCRAMBLE_HEIGHT
+
   return (
     <motion.div
-      className="relative"
+      className={cn('relative', !isShort && 'md:mx-2 md:min-w-0 md:flex-1')}
       initial={{ opacity: 0.8, top: 100 }}
       animate={{ opacity: 1, top: 0 }}
       transition={{ duration: 0.6, ease: 'easeOut' }}
@@ -105,14 +107,19 @@ export default function ScrambleImagePanel() {
         )}
       </AnimatePresence>
       <div
-        className={'w-fit mx-auto'}
+        className={cn('w-fit mx-auto', !isShort && 'md:w-full')}
         data-no-timer-touch
         onClick={() => setZoomInScramble(true)}
         onContextMenu={(e) => e.preventDefault()}
       >
         <div
           ref={slotRef}
-          className={cn('w-20 h-20 md:w-32 mx-auto cursor-pointer', height <= SCRAMBLE_HEIGHT && 'h-18 max-w-20')}
+          className={cn(
+            'w-20 h-20 md:w-32 mx-auto cursor-pointer',
+            isShort
+              ? 'h-18 max-w-20'
+              : 'size-[calc(5rem*var(--widget-scale,1))] md:h-[calc(6.75rem*var(--widget-scale,1))] md:w-full md:max-w-[calc(28rem*var(--widget-scale,1))]'
+          )}
         >
           <div ref={frameRef} className="size-full">
             <ScrambleDisplay
