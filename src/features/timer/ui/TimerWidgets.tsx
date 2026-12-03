@@ -77,7 +77,7 @@ export default function TimerWidgets() {
     <>
       <div
         className={cn(
-          'flex flex-col gap-1 pb-1 relative max-md:transition-opacity duration-150',
+          'flex flex-col gap-1 pb-1 md:pb-2 relative max-md:transition-opacity duration-150',
           isHidden ? 'opacity-0 pointer-events-none transition-opacity' : 'opacity-100'
         )}
       >
