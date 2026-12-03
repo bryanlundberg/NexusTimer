@@ -58,6 +58,7 @@
       "new-friend-sound": "Quando você aceita um pedido de amizade",
       "cube-turn-sound": "Clique a cada giro do cubo 3D",
       "scramble-size": "O tamanho do texto do embaralhamento",
+      "widget-size": "Tamanho das caixas de estatísticas e da imagem do scramble na tela do timer",
       "timer-font": "A fonte dos números do cronômetro",
       "timer-size": "O tamanho dos números do cronômetro",
       "timer-averages": "Escolha quais médias aparecem ao lado do timer"
@@ -800,6 +801,7 @@
       "privacy": "Privacidade",
       "scramble-size": "Tamanho do embaralhamento",
       "scramble-size-large": "Grande",
+      "widget-size": "Tamanho dos widgets",
       "scramble-size-normal": "Normal",
       "timer-font": "Fonte do cronômetro",
       "timer-size": "Tamanho do cronômetro",

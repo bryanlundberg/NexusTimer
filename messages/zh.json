@@ -58,6 +58,7 @@
       "new-friend-sound": "接受好友请求时",
       "cube-turn-sound": "3D 魔方每次转动时的咔嗒声",
       "scramble-size": "打乱公式文字的大小",
+      "widget-size": "计时器界面上统计框和打乱图像的大小",
       "timer-font": "计时器数字使用的字体",
       "timer-size": "计时器数字的大小",
       "timer-averages": "选择在计时器旁显示哪些平均"
@@ -800,6 +801,7 @@
       "privacy": "隐私",
       "scramble-size": "打乱文字大小",
       "scramble-size-large": "大",
+      "widget-size": "小部件大小",
       "scramble-size-normal": "标准",
       "timer-font": "计时器字体",
       "timer-size": "计时器大小",

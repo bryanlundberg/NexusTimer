@@ -58,6 +58,7 @@
       "new-friend-sound": "Quand tu acceptes une demande d'ami",
       "cube-turn-sound": "Clic à chaque rotation du cube 3D",
       "scramble-size": "La taille du texte du mélange",
+      "widget-size": "Taille des cases de statistiques et de l'image du mélange sur l'écran du chrono",
       "timer-font": "La police des chiffres du chronomètre",
       "timer-size": "La taille des chiffres du chronomètre",
       "timer-averages": "Choisissez les moyennes affichées à côté du chrono"
@@ -800,6 +801,7 @@
       "privacy": "Confidentialité",
       "scramble-size": "Taille du mélange",
       "scramble-size-large": "Grande",
+      "widget-size": "Taille des widgets",
       "scramble-size-normal": "Normale",
       "timer-font": "Police du chronomètre",
       "timer-size": "Taille du chronomètre",

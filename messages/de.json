@@ -58,6 +58,7 @@
       "new-friend-sound": "Wenn du eine Freundschaftsanfrage annimmst",
       "cube-turn-sound": "Klick bei jeder Drehung des 3D-Würfels",
       "scramble-size": "Wie groß der Scramble-Text erscheint",
+      "widget-size": "Größe der Statistikboxen und des Scramble-Bilds auf dem Timer-Bildschirm",
       "timer-font": "Die Schriftart der Timer-Ziffern",
       "timer-size": "Wie groß die Timer-Ziffern erscheinen",
       "timer-averages": "Wähle aus, welche Durchschnitte neben dem Timer erscheinen"
@@ -800,6 +801,7 @@
       "privacy": "Datenschutz",
       "scramble-size": "Scramble-Größe",
       "scramble-size-large": "Groß",
+      "widget-size": "Widget-Größe",
       "scramble-size-normal": "Normal",
       "timer-font": "Timer-Schriftart",
       "timer-size": "Timer-Größe",
