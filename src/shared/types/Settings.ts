@@ -16,6 +16,7 @@ type Features = {
   hideWhileSolving: boolean
   scrambleBackground: boolean
   scrambleSize: 'normal' | 'large'
+  widgetScale: number
   timerFont:
     'default' | 'dseg7' | 'inter' | 'jetbrains-mono' | 'space-mono' | 'oxanium' | 'bebas-neue' | 'press-start-2p'
   timerSize: number
