@@ -116,7 +116,9 @@ export default function ScrambleImagePanel() {
           ref={slotRef}
           className={cn(
             'w-20 h-20 md:w-32 mx-auto cursor-pointer',
-            isShort ? 'h-18 max-w-20' : 'md:h-27 md:w-full md:max-w-md'
+            isShort
+              ? 'h-18 max-w-20'
+              : 'size-[calc(5rem*var(--widget-scale,1))] md:h-[calc(6.75rem*var(--widget-scale,1))] md:w-full md:max-w-[calc(28rem*var(--widget-scale,1))]'
           )}
         >
           <div ref={frameRef} className="size-full">
