@@ -21,13 +21,14 @@ export default function TimerStatTile({ label, value, testId, side, isRecord = f
         visible: { x: 0, opacity: 1, transition: { duration: 0.2 } }
       }}
       className={cn(
-        'font-medium transition-colors md:flex md:min-w-24 md:flex-col md:justify-center md:gap-1 md:px-3 md:py-2 md:text-left',
+        'font-medium transition-colors md:flex md:flex-col md:justify-center md:text-left',
+        'max-md:text-[length:calc(0.75rem*var(--widget-scale,1))] md:min-w-[calc(6rem*var(--widget-scale,1))] md:gap-[calc(0.25rem*var(--widget-scale,1))] md:px-[calc(0.75rem*var(--widget-scale,1))] md:py-[calc(0.5rem*var(--widget-scale,1))]',
         'stat-notch',
         side === 'right' && 'text-right',
         isRecord ? 'text-record md:bg-record/15' : 'md:bg-muted dark:md:bg-muted/50'
       )}
     >
-      <span className="md:flex md:items-center md:gap-1 md:font-display md:text-[9px] md:font-semibold md:uppercase md:tracking-[0.14em] md:text-muted-foreground">
+      <span className="md:flex md:items-center md:gap-1 md:font-display md:text-[length:calc(9px*var(--widget-scale,1))] md:font-semibold md:uppercase md:tracking-[0.14em] md:text-muted-foreground">
         {label}
         <span className="md:hidden">: </span>
         {isRecord && <Trophy aria-hidden className="hidden size-2.5 text-record md:inline" />}
@@ -39,7 +40,7 @@ export default function TimerStatTile({ label, value, testId, side, isRecord = f
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.18 }}
         className={cn(
-          'inline-block font-display tabular-nums md:text-lg md:font-semibold md:leading-none',
+          'inline-block font-display tabular-nums md:text-[length:calc(1.125rem*var(--widget-scale,1))] md:font-semibold md:leading-none',
           isEmpty ? 'md:text-muted-foreground/50' : !isRecord && 'md:text-foreground'
         )}
       >
