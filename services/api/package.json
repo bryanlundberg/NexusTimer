@@ -29,7 +29,7 @@
     "hono": "^4.13.18",
     "meilisearch": "^0.62.0",
     "mongodb": "~7.7.0",
-    "mongoose": "^9.11.4",
+    "mongoose": "^9.12.2",
     "redis": "^6.3.0",
     "zod": "^4.6.7"
   },
