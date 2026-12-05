@@ -5,7 +5,7 @@ import Cropper from 'react-easy-crop'
 import type { Area, Point, Size } from 'react-easy-crop'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
-import { Loader2, ZoomIn, ZoomOut } from 'lucide-react'
+import { SpinnerGlyph, ZoomInGlyph, ZoomOutGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -127,7 +127,7 @@ export function AvatarCropDialog({ open, imageSrc, onConfirm, onCancel }: Avatar
             disabled={zoom <= MIN_ZOOM}
             onClick={() => stepZoom(-ZOOM_STEP)}
           >
-            <ZoomOut className="size-4" />
+            <ZoomOutGlyph className="size-4" />
           </Button>
           <input
             type="range"
@@ -148,7 +148,7 @@ export function AvatarCropDialog({ open, imageSrc, onConfirm, onCancel }: Avatar
             disabled={zoom >= MAX_ZOOM}
             onClick={() => stepZoom(ZOOM_STEP)}
           >
-            <ZoomIn className="size-4" />
+            <ZoomInGlyph className="size-4" />
           </Button>
         </div>
 
@@ -157,7 +157,7 @@ export function AvatarCropDialog({ open, imageSrc, onConfirm, onCancel }: Avatar
             {tAccount('crop-cancel')}
           </Button>
           <Button onClick={handleConfirm} disabled={isProcessing || !imageSrc} className="gap-2">
-            {isProcessing && <Loader2 className="size-4 animate-spin" />}
+            {isProcessing && <SpinnerGlyph className="size-4 animate-spin" />}
             {tAccount('crop-confirm')}
           </Button>
         </DialogFooter>

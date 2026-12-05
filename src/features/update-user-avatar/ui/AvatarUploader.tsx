@@ -4,7 +4,7 @@ import { AvatarCropDialog } from './AvatarCropDialog'
 import { useSession } from '@/shared/model/useSession'
 import { Input } from '@/components/ui/input'
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
-import { Camera, Loader2 } from 'lucide-react'
+import { CameraGlyph, SpinnerGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
@@ -66,9 +66,9 @@ export function AvatarUploader() {
           }`}
         >
           {isUploading ? (
-            <Loader2 className="size-6 text-white animate-spin" />
+            <SpinnerGlyph className="size-6 text-white animate-spin" />
           ) : (
-            <Camera className="size-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
+            <CameraGlyph className="size-5 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
           )}
         </div>
       </button>
