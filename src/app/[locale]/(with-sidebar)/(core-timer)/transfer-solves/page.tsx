@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import CoreHeader from '@/shared/ui/core-header/ui/CoreHeader'
 import { PageBody } from '@/shared/ui/page-body/PageBody'
 import { useTranslations } from 'next-intl'
-import { ArrowRightLeft, ListChecks } from 'lucide-react'
+import { SwapGlyph, ListChecksGlyph } from '@/components/ui/glyph-icons'
 
 export default function TransferSolvesPage() {
   const {
@@ -63,7 +63,7 @@ export default function TransferSolvesPage() {
               className="justify-self-start gap-1.5 bg-muted pointer-coarse:h-10 hover:bg-muted/70 dark:bg-muted/50 dark:hover:bg-muted/70"
               onClick={() => handleToggleAll(allSelected ? 'deselect' : 'select')}
             >
-              <ListChecks className="size-3.5" />
+              <ListChecksGlyph className="size-3.5" />
               <span className="text-xs">{allSelected ? t('deselect-all') : t('select-all')}</span>
             </Button>
             <span
@@ -85,7 +85,7 @@ export default function TransferSolvesPage() {
                 selectedSolves.length === 0
               }
             >
-              <ArrowRightLeft className="size-3.5" />
+              <SwapGlyph className="size-3.5" />
               <span className="text-xs">{isTransferring ? t('transferring') : t('transfer')}</span>
             </Button>
           </div>

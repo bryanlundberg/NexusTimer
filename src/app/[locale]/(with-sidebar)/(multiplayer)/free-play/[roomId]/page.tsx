@@ -8,7 +8,7 @@ import { useSession } from '@/shared/model/useSession'
 import { useRouteSegment } from '@/shared/model/useRouteSegment'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
 import { Button } from '@/components/ui/button'
-import { ChartBarIcon, CheckIcon, Clock, EyeIcon, MessageSquare, Plus } from 'lucide-react'
+import { BarChartGlyph, CheckGlyph, ClockGlyph, EyeGlyph, MessageGlyph, PlusGlyph } from '@/components/ui/glyph-icons'
 import { AvatarGroup, AvatarGroupTooltip } from '@/components/ui/shadcn-io/avatar-group'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import Image from 'next/image'
@@ -36,9 +36,9 @@ import { toLocalTime, toPresence } from '@/features/free-play-room/model/room-vi
 import type { RoomPhase } from '@/features/free-play-room/model/room-state'
 
 const tabs = [
-  { key: 'timer', label: 'timer', icon: Clock },
-  { key: 'results', label: 'results', icon: ChartBarIcon },
-  { key: 'chat', label: 'chat.tab', icon: MessageSquare }
+  { key: 'timer', label: 'timer', icon: ClockGlyph },
+  { key: 'results', label: 'results', icon: BarChartGlyph },
+  { key: 'chat', label: 'chat.tab', icon: MessageGlyph }
 ] as const
 
 type TabKey = (typeof tabs)[number]['key']
@@ -224,12 +224,12 @@ export default function FreePlayRoomPage() {
                 )}
                 {user.status === TimerStatus.INSPECTING && (
                   <div className="absolute inset-0 w-full h-full bg-black/50 rounded-full flex items-center justify-center">
-                    <EyeIcon className="size-3 text-white" />
+                    <EyeGlyph className="size-3 text-white" />
                   </div>
                 )}
                 {user.status === TimerStatus.WAITING_NEXT_ROUND && (
                   <div className="absolute inset-0 w-full h-full bg-success/20 rounded-full flex items-center justify-center">
-                    <CheckIcon className="size-3 text-success" />
+                    <CheckGlyph className="size-3 text-success" />
                   </div>
                 )}
                 <AvatarGroupTooltip>
@@ -256,7 +256,7 @@ export default function FreePlayRoomPage() {
                 className="size-7 shrink-0 pointer-coarse:size-10"
                 onClick={handleInvite}
               >
-                <Plus className="size-3.5" />
+                <PlusGlyph className="size-3.5" />
               </Button>
             </TooltipTrigger>
             <TooltipContent side="bottom" sideOffset={8}>

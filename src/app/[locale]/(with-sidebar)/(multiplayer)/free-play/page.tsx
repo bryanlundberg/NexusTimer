@@ -11,7 +11,7 @@ import RoomCard from '@/features/free-play/ui/room-card'
 import SignInToPlay from '@/features/free-play/ui/sign-in-to-play'
 import { useTranslations } from 'next-intl'
 import { motion } from 'motion/react'
-import { Plus, Gamepad2 } from 'lucide-react'
+import { PlusGlyph, GamepadGlyph } from '@/components/ui/glyph-icons'
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import { useSession } from '@/shared/model/useSession'
 import { useRouter } from '@/shared/config/i18n/navigation'
@@ -81,7 +81,7 @@ export default function FreePlayPage() {
             }
             actions={
               <Button size="default" className="gap-2 pointer-coarse:h-11" onClick={handleCreateRoom}>
-                <Plus className="size-4" />
+                <PlusGlyph className="size-4" />
                 {t('new-room')}
               </Button>
             }
@@ -124,7 +124,7 @@ export default function FreePlayPage() {
                     transition={{ duration: 0.3, delay: 0.2 }}
                     className="flex flex-col items-center justify-center py-16 px-6 notch-br border border-dashed border-muted-foreground/20"
                   >
-                    <Gamepad2 className="size-10 text-muted-foreground/30 mb-4" />
+                    <GamepadGlyph className="size-10 text-muted-foreground/30 mb-4" />
                     <h3 className="text-base font-semibold mb-1">{t('no-active-rooms')}</h3>
                     <p className="text-sm text-muted-foreground text-center max-w-xs">
                       {t('no-active-rooms-description')}

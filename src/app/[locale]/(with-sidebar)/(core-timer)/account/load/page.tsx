@@ -6,7 +6,7 @@ import { Link, useRouter } from '@/shared/config/i18n/navigation'
 import { useState } from 'react'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { CloudDownload, Loader2 } from 'lucide-react'
+import { CloudDownGlyph, SpinnerGlyph } from '@/components/ui/glyph-icons'
 import { useSyncBackup } from '@/shared/model/backup/useSyncBackup'
 import { useUser } from '@/entities/user/model/useUser'
 import { useBackups } from '@/entities/backup/model/useBackups'
@@ -80,7 +80,7 @@ export default function AccountLoadPage() {
 
         <div className="flex flex-col gap-2">
           <Button onClick={handleDownloadDataWrapper} disabled={!user || isLoading} className="h-11 gap-2">
-            {isLoading ? <Loader2 className="size-4 animate-spin" /> : <CloudDownload className="size-4" />}
+            {isLoading ? <SpinnerGlyph className="size-4 animate-spin" /> : <CloudDownGlyph className="size-4" />}
             {t('SettingsPage.load-data-action')}
           </Button>
           <Link

@@ -5,7 +5,7 @@ import { Link, useRouter } from '@/shared/config/i18n/navigation'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
 import { Skeleton } from '@/components/ui/skeleton'
-import { CloudUpload, Loader2 } from 'lucide-react'
+import { CloudUpGlyph, SpinnerGlyph } from '@/components/ui/glyph-icons'
 import { useSyncBackup } from '@/shared/model/backup/useSyncBackup'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
 import { useBackups } from '@/entities/backup/model/useBackups'
@@ -101,7 +101,7 @@ export default function AccountSavePage() {
 
         <div className="flex flex-col gap-2">
           <Button onClick={handleSave} disabled={isUploading} className="h-11 gap-2">
-            {isUploading ? <Loader2 className="size-4 animate-spin" /> : <CloudUpload className="size-4" />}
+            {isUploading ? <SpinnerGlyph className="size-4 animate-spin" /> : <CloudUpGlyph className="size-4" />}
             {t('SettingsPage.save-data-action')}
           </Button>
           <Link href="/account?tab=backups" className={cn(buttonVariants({ variant: 'ghost' }), 'h-11 w-full')}>

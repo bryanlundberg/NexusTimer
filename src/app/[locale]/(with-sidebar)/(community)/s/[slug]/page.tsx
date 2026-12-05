@@ -5,7 +5,15 @@ import { useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { Link, useRouter } from '@/shared/config/i18n/navigation'
 import { useLocale, useTranslations } from 'next-intl'
-import { CalendarIcon, CopyIcon, Layers, Link2Off, RotateCw, Share2, Zap } from 'lucide-react'
+import {
+  CalendarGlyph,
+  CopyGlyph,
+  LayersGlyph,
+  LinkOffGlyph,
+  ReloadGlyph,
+  ShareGlyph,
+  BoltGlyph
+} from '@/components/ui/glyph-icons'
 import { toast } from 'sonner'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -140,7 +148,7 @@ export default function SharedSolvePage() {
               onClick={handleShare}
               data-testid="shared-solve-share-button"
             >
-              <Share2 className="size-4" />
+              <ShareGlyph className="size-4" />
             </Button>
 
             {solve.isOwner && (
@@ -163,7 +171,7 @@ export default function SharedSolvePage() {
                     onSelect={handleUnshare}
                     className="text-destructive focus:text-destructive"
                   >
-                    <Link2Off className="mr-2 size-3" /> {t('unshare')}
+                    <LinkOffGlyph className="mr-2 size-3" /> {t('unshare')}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -178,7 +186,7 @@ export default function SharedSolvePage() {
             {solve.plus2 && !solve.dnf && <span className="align-top text-2xl text-destructive">+2</span>}
           </h1>
           <span className="flex items-center gap-1 text-xs text-muted-foreground">
-            <CalendarIcon className="size-3" />
+            <CalendarGlyph className="size-3" />
             {solvedDate.format('ll')} · {solvedDate.format('HH:mm')}
           </span>
         </section>
@@ -186,9 +194,9 @@ export default function SharedSolvePage() {
         {analysis && (
           <section className="flex flex-col gap-3">
             <div className="grid grid-cols-3 gap-2">
-              <Stat icon={<RotateCw className="size-3" />} label={t('moves')} value={analysis.turnCount} />
-              <Stat icon={<Zap className="size-3" />} label={t('tps')} value={tps ?? '—'} />
-              <Stat icon={<Layers className="size-3" />} label={t('method')} value={analysis.method ?? '—'} />
+              <Stat icon={<ReloadGlyph className="size-3" />} label={t('moves')} value={analysis.turnCount} />
+              <Stat icon={<BoltGlyph className="size-3" />} label={t('tps')} value={tps ?? '—'} />
+              <Stat icon={<LayersGlyph className="size-3" />} label={t('method')} value={analysis.method ?? '—'} />
             </div>
             <SolveBreakdown analysis={analysis} totalMs={solve.time} />
           </section>
@@ -211,7 +219,7 @@ export default function SharedSolvePage() {
               onClick={handleCopyScramble}
               className="absolute right-0 top-0 border p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
-              <CopyIcon className="size-3.5" />
+              <CopyGlyph className="size-3.5" />
             </button>
           </div>
           {!replay && (
