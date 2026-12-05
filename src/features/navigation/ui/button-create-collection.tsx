@@ -1,4 +1,4 @@
-import { PlusIcon } from '@radix-ui/react-icons'
+import { PlusGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import { useTranslations } from 'next-intl'
 import { useCubeActions } from '@/features/manage-cubes/model/useCubeActions'
@@ -15,8 +15,7 @@ export default function ButtonCreateCollection() {
       aria-label={t('CubesPage.new-collection')}
       onClick={handleCreate}
     >
-      <PlusIcon className="size-4" strokeWidth={5} />{' '}
-      <span className="hidden sm:inline">{t('CubesPage.new-collection')}</span>
+      <PlusGlyph className="size-4" /> <span className="hidden sm:inline">{t('CubesPage.new-collection')}</span>
     </Button>
   )
 }

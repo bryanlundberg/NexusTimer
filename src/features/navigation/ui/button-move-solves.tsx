@@ -1,6 +1,6 @@
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
-import { EnterIcon } from '@radix-ui/react-icons'
+import { EnterGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import DialogMoveHistorial from '@/features/move-solves-historial/ui/dialog-move-historial'
@@ -28,7 +28,7 @@ export default function ButtonMoveSolves() {
               className={'gap-2 pointer-coarse:h-10'}
               onClick={handleMoveSolvesToHistory}
             >
-              <EnterIcon />
+              <EnterGlyph />
               <span>{t('SolvesPage.finish-session')}</span>
             </Button>
           </TooltipTrigger>
