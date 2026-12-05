@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { Link } from '@/shared/config/i18n/navigation'
-import { Bug, Lightbulb, Mail, MessagesSquare } from 'lucide-react'
+import { BugGlyph, BulbGlyph, MailGlyph, MessagesGlyph } from '@/components/ui/glyph-icons'
 import LegalHero from '@/app/[locale]/(legal)/_components/LegalHero'
 
 const SUPPORT_EMAIL = 'contact.nexustimer@gmail.com'
@@ -15,21 +15,21 @@ export const metadata: Metadata = {
 
 const ELSEWHERE = [
   {
-    icon: Bug,
+    icon: BugGlyph,
     title: 'Found a bug',
     text: 'Open an issue on GitHub so it can be tracked and you get notified when it is fixed.',
     href: `${REPO_URL}/issues/new?template=bug_report.yml`,
     action: 'Report a bug'
   },
   {
-    icon: Lightbulb,
+    icon: BulbGlyph,
     title: 'Missing a feature',
     text: 'Feature requests go on GitHub too, where other cubers can add to them.',
     href: `${REPO_URL}/issues/new?template=feature_request.yml`,
     action: 'Request a feature'
   },
   {
-    icon: MessagesSquare,
+    icon: MessagesGlyph,
     title: 'Just want to talk',
     text: 'The Discord is the fastest way to reach us and the rest of the community.',
     href: DISCORD_URL,
@@ -48,7 +48,7 @@ export default function ContactUsPage() {
 
       <div className="mx-auto max-w-3xl">
         <div className="surface surface-panel p-8 text-center">
-          <Mail className="mx-auto h-6 w-6 text-primary mb-4" aria-hidden />
+          <MailGlyph className="mx-auto h-6 w-6 text-primary mb-4" aria-hidden />
           <p className="text-sm text-muted-foreground mb-3">Write to us at</p>
           <a
             href={`mailto:${SUPPORT_EMAIL}`}
