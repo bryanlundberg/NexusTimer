@@ -79,7 +79,7 @@ export function createSharedSolvesService({
       const result = await repository.insert(userId, slug, input)
 
       if (result === 'created') {
-        await cache.invalidate(userId, [slug])
+        await cache.added(userId, input.localSolveId, slug)
         return { status: 'created', slug }
       }
       if (result === 'duplicate-local-solve') {
@@ -133,7 +133,7 @@ export function createSharedSolvesService({
 
     async remove(userId, slug) {
       if (!(await repository.deleteBySlug(userId, slug))) return false
-      await cache.invalidate(userId, [slug])
+      await cache.removed(userId, slug)
       return true
     },
 

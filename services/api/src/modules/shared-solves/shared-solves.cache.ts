@@ -1,5 +1,6 @@
 import type { MySharedIds, SharedSolvesPage } from '@nexustimer/contracts'
 import type { RedisClientType } from 'redis'
+import { patchJson } from '../../lib/cache-patch'
 import { logger, serializeError } from '../../lib/logger'
 import type { StoredSharedSolve } from './shared-solves.repository'
 
@@ -20,6 +21,8 @@ export type SharedSolvesCache = {
   getFirstPage(userId: string): Promise<SharedSolvesPage | null>
   primeFirstPage(userId: string, page: SharedSolvesPage): Promise<void>
   invalidate(userId: string, slugs: string[]): Promise<void>
+  added(userId: string, localSolveId: string, slug: string): Promise<void>
+  removed(userId: string, slug: string): Promise<void>
 }
 
 export function createSharedSolvesCache(redis: () => Promise<RedisClientType>): SharedSolvesCache {
@@ -42,6 +45,33 @@ export function createSharedSolvesCache(redis: () => Promise<RedisClientType>): 
       await (await redis()).set(key, value, { EX: ttlSeconds })
     } catch (error) {
       warn(operation, error)
+    }
+  }
+
+  async function changed(
+    userId: string,
+    slug: string,
+    slugValue: string | null,
+    change: (ids: MySharedIds) => MySharedIds
+  ) {
+    try {
+      const client = await redis()
+      const batch = client.multi().del(listKey(userId))
+      if (slugValue) batch.set(slugKey(slug), slugValue, { EX: MISSING_TTL_SECONDS })
+      else batch.del(slugKey(slug))
+      await batch.exec()
+      await patchJson(redis, idsKey(userId), change)
+    } catch (error) {
+      warn('changed', error)
+      await invalidateAll(userId, [slug])
+    }
+  }
+
+  async function invalidateAll(userId: string, slugs: string[]) {
+    try {
+      await (await redis()).del([listKey(userId), idsKey(userId), ...slugs.map(slugKey)])
+    } catch (error) {
+      warn('invalidate', error)
     }
   }
 
@@ -74,12 +104,13 @@ export function createSharedSolvesCache(redis: () => Promise<RedisClientType>): 
       await write(listKey(userId), JSON.stringify(page), USER_TTL_SECONDS, 'primeFirstPage')
     },
 
-    async invalidate(userId, slugs) {
-      try {
-        await (await redis()).del([listKey(userId), idsKey(userId), ...slugs.map(slugKey)])
-      } catch (error) {
-        warn('invalidate', error)
-      }
-    }
+    invalidate: invalidateAll,
+
+    added: (userId, localSolveId, slug) => changed(userId, slug, null, (ids) => ({ ...ids, [localSolveId]: slug })),
+
+    removed: (userId, slug) =>
+      changed(userId, slug, MISSING, (ids) =>
+        Object.fromEntries(Object.entries(ids).filter(([, value]) => value !== slug))
+      )
   }
 }
