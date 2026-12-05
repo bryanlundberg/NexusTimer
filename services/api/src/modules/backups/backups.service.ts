@@ -11,6 +11,7 @@ import { computeUserStats, isValidTimezone, prepareBackupCubes } from '@nexustim
 import type { Storage } from '../../infra/storage'
 import { logger } from '../../lib/logger'
 import type { BestsCache } from '../friends-leaderboards/friends-leaderboards.cache'
+import { toCategoryBests } from '../friends-leaderboards/category-bests'
 import type { RunInBackground } from '../../platform/background'
 import type { RealtimePublisher } from '../../infra/realtime'
 import type { UsersService } from '../users/users.service'
@@ -36,7 +37,7 @@ export type BackupsService = {
 type BackupsDeps = {
   storage: Storage
   users: Pick<UsersService, 'backup' | 'setBackup' | 'saveStats'>
-  bests: Pick<BestsCache, 'invalidate'>
+  bests: Pick<BestsCache, 'setMany'>
   realtime: Pick<RealtimePublisher, 'toUser'>
   background: RunInBackground
   now?: () => number
@@ -114,8 +115,10 @@ export function createBackupsService({
         prepareBackupCubes(decoded.backup),
         timezone && isValidTimezone(timezone) ? timezone : DEFAULT_STATS_TIMEZONE
       )
-      await users.saveStats(userId, { version: USER_STATS_VERSION, backupUpdatedAt: updatedAt, summary })
-      await bests.invalidate(userId)
+      const saved = await users.saveStats(userId, { version: USER_STATS_VERSION, backupUpdatedAt: updatedAt, summary })
+      if (saved !== 'saved') return
+      await bests.setMany([{ userId, categories: toCategoryBests(summary.categories) }])
+      await realtime.toUser(userId, { type: 'stats:updated' })
     })
 
     return { backup }

@@ -1,6 +1,7 @@
 import { gzipSync } from 'node:zlib'
 import type { CurrentBackup, RealtimeEvent } from '@nexustimer/contracts'
 import { describe, expect, it, vi } from 'vitest'
+import type { UserBests } from '../src/modules/friends-leaderboards/friends-leaderboards.repository'
 import type { StatsSnapshot } from '../src/modules/users/users.repository'
 import { createBackupsService, decodeBackup, MAX_BACKUP_BYTES } from '../src/modules/backups/backups.service'
 import { fakeStorage } from './storage-fakes'
@@ -40,12 +41,12 @@ function setup({ userExists = true, fixedSuffix = true } = {}) {
   const state: {
     backup: CurrentBackup | null
     stats: StatsSnapshot[]
-    invalidated: string[]
+    bests: UserBests[]
     published: { userId: string; event: RealtimeEvent }[]
   } = {
     backup: null,
     stats: [],
-    invalidated: [],
+    bests: [],
     published: []
   }
   const tasks: Promise<unknown>[] = []
@@ -62,11 +63,12 @@ function setup({ userExists = true, fixedSuffix = true } = {}) {
       },
       async saveStats(_, stats) {
         state.stats.push(stats)
+        return 'saved'
       }
     },
     bests: {
-      async invalidate(userId) {
-        state.invalidated.push(userId)
+      async setMany(entries) {
+        state.bests.push(...entries)
       }
     },
     realtime: {
@@ -128,7 +130,11 @@ describe('backups service', () => {
       backupUpdatedAt: T0 + 1000,
       summary: { timezone: 'America/Mexico_City', totalSolves: 2, categories: [{ category: '3x3', count: 2 }] }
     })
-    expect(state.invalidated).toEqual([USER])
+    expect(state.bests).toEqual([
+      { userId: USER, categories: [expect.objectContaining({ category: '3x3', count: 2 })] }
+    ])
+    expect(state.bests[0]!.categories[0]!.single).toMatchObject({ time: expect.any(Number) })
+    expect(state.published.map(({ event }) => event.type)).toEqual(['backup:updated', 'stats:updated'])
   })
 
   it('names each backup after its time plus a random suffix nobody can guess', async () => {
@@ -182,7 +188,8 @@ describe('backups service', () => {
     const gone = setup({ userExists: false })
     await gone.service.upload(USER, bytes('[]'), null)
 
-    expect(state.published).toEqual([{ userId: USER, event: { type: 'backup:updated', backup: state.backup } }])
+    const backupEvents = state.published.filter(({ event }) => event.type === 'backup:updated')
+    expect(backupEvents).toEqual([{ userId: USER, event: { type: 'backup:updated', backup: state.backup } }])
     expect('backup' in result && result.backup).toEqual(state.backup)
     expect(gone.state.published).toEqual([])
   })
