@@ -1,6 +1,13 @@
 import Image from 'next/image'
 import { Link } from '@/shared/config/i18n/navigation'
-import { ArrowLeft, ArrowRight, Code2, Gem, Gift, ShieldCheck } from 'lucide-react'
+import {
+  ArrowLeftGlyph,
+  ArrowRightGlyph,
+  CodeGlyph,
+  GemGlyph,
+  GiftGlyph,
+  ShieldCheckGlyph
+} from '@/components/ui/glyph-icons'
 import { Reveal } from '@/shared/ui/reveal/Reveal'
 import { CubeGridTexture } from '@/shared/ui/cube-grid-texture/CubeGridTexture'
 import { BrandMark } from '@/widgets/sidebar/ui/brand-mark'
@@ -11,7 +18,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/shared/lib/utils'
 import { ABOUT, CTA, DISCORD_URL, MOTIVATION, ORIGIN, REPO_URL, STATS } from './content'
 
-const MOTIVATION_ICONS = { code: Code2, gift: Gift, shield: ShieldCheck, quality: Gem } as const
+const MOTIVATION_ICONS = { code: CodeGlyph, gift: GiftGlyph, shield: ShieldCheckGlyph, quality: GemGlyph } as const
 
 export default function AboutContent() {
   return (
@@ -28,7 +35,7 @@ export default function AboutContent() {
           href="/"
           className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground"
         >
-          <ArrowLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+          <ArrowLeftGlyph className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
           {ABOUT.back}
         </Link>
       </header>
@@ -155,7 +162,7 @@ export default function AboutContent() {
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <Link href="/app" className={cn(buttonVariants({ size: 'lg' }), 'group')}>
                   {CTA.app}
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  <ArrowRightGlyph className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
                 <Link
                   href={DISCORD_URL}

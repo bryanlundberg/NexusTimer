@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRightGlyph } from '@/components/ui/glyph-icons'
 import { Reveal } from '@/shared/ui/reveal/Reveal'
 import { TEAM } from './content'
 
@@ -36,7 +36,7 @@ export default function TeamSection() {
                 className="group mt-2 inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground"
               >
                 @{maintainer.handle}
-                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                <ArrowUpRightGlyph className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
             </div>
           </div>
@@ -64,7 +64,7 @@ export default function TeamSection() {
               className="group inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground"
             >
               {TEAM.contributorsLink}
-              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ArrowUpRightGlyph className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </div>
           <p className="mb-8 max-w-2xl text-sm md:text-base text-muted-foreground leading-relaxed text-pretty">

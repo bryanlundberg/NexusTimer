@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRightGlyph } from '@/components/ui/glyph-icons'
 import { Reveal } from '@/shared/ui/reveal/Reveal'
 import { LIBRARIES, LIBRARIES_SECTION } from './content'
 
@@ -32,7 +32,7 @@ export default function LibrariesSection() {
                 >
                   <div className="mb-3 flex items-start justify-between gap-3">
                     <h3 className="font-mono text-sm font-semibold text-foreground">{library.name}</h3>
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground/70 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
+                    <ArrowUpRightGlyph className="h-4 w-4 shrink-0 text-muted-foreground/70 transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
                   </div>
                   <p className="text-sm text-muted-foreground leading-relaxed text-pretty">{library.text}</p>
                   <div className="mt-auto flex flex-wrap gap-2 pt-5">
