@@ -6,7 +6,7 @@ import { useQueryState } from 'nuqs'
 import { toast } from 'sonner'
 import { Link } from '@/shared/config/i18n/navigation'
 import { profilePath } from '@nexustimer/contracts'
-import { Eye, SquareArrowOutUpRight, Mail, X } from 'lucide-react'
+import { EyeGlyph, ExternalGlyph, MailGlyph, CloseGlyph } from '@/components/ui/glyph-icons'
 import { KeyedMutator } from 'swr'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { AvatarUploader } from '@/features/update-user-avatar/ui/AvatarUploader'
@@ -119,7 +119,7 @@ export default function ProfileHero({
                       aria-label={tAccount('wca-unlink')}
                       className="text-muted-foreground hover:text-destructive transition-colors p-0.5"
                     >
-                      <X className="size-3.5" />
+                      <CloseGlyph className="size-3.5" />
                     </button>
                   </AlertDialogTrigger>
                   <AlertDialogContent>
@@ -144,7 +144,7 @@ export default function ProfileHero({
           </h1>
           {isPreview && (
             <span className="inline-flex h-5 shrink-0 items-center gap-1 bg-primary/15 px-1.5 text-[10px] font-bold uppercase tracking-wider text-primary animate-in fade-in zoom-in-95 duration-150">
-              <Eye className="size-3" aria-hidden />
+              <EyeGlyph className="size-3" aria-hidden />
               {tAccount('preview')}
             </span>
           )}
@@ -152,7 +152,7 @@ export default function ProfileHero({
 
         <div className="flex items-center gap-2 text-muted-foreground text-sm flex-wrap justify-center sm:justify-start">
           <span className="flex items-center gap-2 min-w-0">
-            <Mail className="size-3.5 shrink-0" />
+            <MailGlyph className="size-3.5 shrink-0" />
             <span className="truncate">{session.user?.email}</span>
           </span>
           {country && (
@@ -176,7 +176,7 @@ export default function ProfileHero({
           <Link href={profilePath(session.user.id)}>
             <Button variant="outline" size="sm" className="gap-2">
               {tAccount('go-to-profile')}
-              <SquareArrowOutUpRight className="size-3.5" />
+              <ExternalGlyph className="size-3.5" />
             </Button>
           </Link>
 
