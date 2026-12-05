@@ -3,17 +3,16 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import {
-  Check,
-  ChevronDown,
-  Clock,
-  UserCheck,
-  UserLock,
-  UserMinus,
-  UserPlus,
-  UserRoundPlus,
-  UserX,
-  X
-} from 'lucide-react'
+  CheckGlyph,
+  ChevronDownGlyph,
+  ClockGlyph,
+  UserCheckGlyph,
+  UserLockGlyph,
+  UserMinusGlyph,
+  UserPlusGlyph,
+  UserXGlyph,
+  CloseGlyph
+} from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import type { RelationshipStatus } from '@/entities/friendship/model/types'
@@ -38,7 +37,7 @@ export function FriendButton({ userId, name, status, canRequest = true }: Props)
       <>
         <div className="surface surface-panel flex w-full flex-col gap-3 p-3.5 sm:w-auto sm:max-w-xs">
           <div className="flex items-center gap-2.5">
-            <UserRoundPlus className="size-5 shrink-0" />
+            <UserPlusGlyph className="size-5 shrink-0" />
             <div className="flex min-w-0 flex-col gap-1">
               <span className="font-display text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
                 {t('request-label')}
@@ -55,7 +54,7 @@ export function FriendButton({ userId, name, status, canRequest = true }: Props)
               disabled={busy}
               onClick={() => setConfirming(true)}
             >
-              <X className="size-4" />
+              <CloseGlyph className="size-4" />
               {t('decline')}
             </Button>
             <Button
@@ -64,7 +63,7 @@ export function FriendButton({ userId, name, status, canRequest = true }: Props)
               disabled={busy}
               onClick={() => add(userId)}
             >
-              <Check className="size-4" />
+              <CheckGlyph className="size-4" />
               {t('accept')}
             </Button>
           </div>
@@ -89,7 +88,7 @@ export function FriendButton({ userId, name, status, canRequest = true }: Props)
         disabled={busy}
         onClick={() => unblock(userId)}
       >
-        <UserX className="size-4" />
+        <UserXGlyph className="size-4" />
         {t('unblock')}
       </Button>
     )
@@ -98,7 +97,7 @@ export function FriendButton({ userId, name, status, canRequest = true }: Props)
   if (status === 'none' && !canRequest) {
     return (
       <Button size="sm" variant="ghost" className="gap-1.5 pointer-coarse:h-10" disabled>
-        <UserLock className="size-4" />
+        <UserLockGlyph className="size-4" />
         {t('requests-closed-label')}
       </Button>
     )
@@ -107,7 +106,7 @@ export function FriendButton({ userId, name, status, canRequest = true }: Props)
   if (status === 'none') {
     return (
       <Button size="sm" className="gap-1.5 pointer-coarse:h-10" disabled={busy} onClick={() => add(userId)}>
-        <UserPlus className="size-4" />
+        <UserPlusGlyph className="size-4" />
         {t('add-friend')}
       </Button>
     )
@@ -121,14 +120,14 @@ export function FriendButton({ userId, name, status, canRequest = true }: Props)
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button size="sm" variant="ghost" className="gap-1.5 border border-input pointer-coarse:h-10" disabled={busy}>
-            {isFriend ? <UserCheck className="size-4" /> : <Clock className="size-4" />}
+            {isFriend ? <UserCheckGlyph className="size-4" /> : <ClockGlyph className="size-4" />}
             <span>{isFriend ? t('title') : t('request-sent')}</span>
-            <ChevronDown className="size-3.5 opacity-60" />
+            <ChevronDownGlyph className="size-3.5 opacity-60" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem variant="destructive" onSelect={() => setConfirming(true)}>
-            {isFriend ? <UserMinus className="size-4" /> : <X className="size-4" />}
+            {isFriend ? <UserMinusGlyph className="size-4" /> : <CloseGlyph className="size-4" />}
             {t(action)}
           </DropdownMenuItem>
         </DropdownMenuContent>

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Ban, Ellipsis } from 'lucide-react'
+import { BanGlyph, EllipsisGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { useFriendActions } from '@/features/friends/model/useFriendActions'
@@ -29,12 +29,12 @@ export function BlockUserMenu({ userId, name }: Props) {
             aria-label={t('more-actions')}
             disabled={pendingId === userId}
           >
-            <Ellipsis className="size-4" />
+            <EllipsisGlyph className="size-4" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem variant="destructive" onSelect={() => setConfirming(true)}>
-            <Ban className="size-4" />
+            <BanGlyph className="size-4" />
             {t('block')}
           </DropdownMenuItem>
         </DropdownMenuContent>
