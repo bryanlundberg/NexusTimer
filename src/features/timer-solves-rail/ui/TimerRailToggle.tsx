@@ -1,7 +1,7 @@
 'use client'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
-import { PanelRightClose, PanelRightOpen } from 'lucide-react'
+import { PanelCloseGlyph, PanelOpenGlyph } from '@/components/ui/glyph-icons'
 import { useTimerRailStore } from '@/features/timer-solves-rail/model/useTimerRailStore'
 import { useTranslations } from 'next-intl'
 import { Kbd } from '@/components/ui/kbd'
@@ -25,7 +25,7 @@ export default function TimerRailToggle() {
             aria-pressed={isOpen}
             aria-label={isOpen ? t('hide') : t('show')}
           >
-            {isOpen ? <PanelRightClose size={16} /> : <PanelRightOpen size={16} />}
+            {isOpen ? <PanelCloseGlyph size={16} /> : <PanelOpenGlyph size={16} />}
           </Button>
         </TooltipTrigger>
         <TooltipContent>

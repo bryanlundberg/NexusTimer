@@ -2,8 +2,7 @@
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { CopyGlyph } from '@/components/ui/glyph-icons'
-import { Maximize2 } from 'lucide-react'
+import { CopyGlyph, MaximizeGlyph } from '@/components/ui/glyph-icons'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -37,7 +36,7 @@ export default function SolveRowMenu({ solve, x, y, onClose, onOpenDetails }: So
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" side="bottom" sideOffset={2} data-testid="solve-row-menu">
         <DropdownMenuItem onSelect={() => onOpenDetails(solve)}>
-          <Maximize2 /> {t('SolvesRail.open-details')}
+          <MaximizeGlyph /> {t('SolvesRail.open-details')}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuCheckboxItem checked={!!solve.plus2} onSelect={handleTogglePlus2}>
