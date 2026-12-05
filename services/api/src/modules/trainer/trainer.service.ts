@@ -78,7 +78,7 @@ export function createTrainerService({ repository, learnedCache, solvesCache }: 
 
       await Promise.all([
         learnedCache.setLearned(userId, methodSlug, caseId, learned),
-        learnedCache.invalidateSummary(userId)
+        learnedCache.patchSummary(userId, methodSlug, caseId, learned)
       ])
     },
 
@@ -106,7 +106,7 @@ export function createTrainerService({ repository, learnedCache, solvesCache }: 
       if (!deleted) return false
 
       await recompute(userId, deleted.methodSlug, deleted.caseId)
-      await solvesCache.invalidate(userId, deleted.methodSlug)
+      await solvesCache.remove(userId, deleted.methodSlug, solveId)
       return true
     },
 
