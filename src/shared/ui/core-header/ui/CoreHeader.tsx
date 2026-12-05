@@ -16,7 +16,7 @@ import { Button, buttonVariants } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useTranslations } from 'next-intl'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { LogInIcon, SmilePlus } from 'lucide-react'
+import { EnterGlyph, SmilePlusGlyph } from '@/components/ui/glyph-icons'
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import FeedbackModal from '@/features/feedback/ui/FeedbackModal'
 import { MessagesMenu } from '@/widgets/chat/ui/MessagesMenu'
@@ -106,7 +106,7 @@ export default function CoreHeader({ breadcrumbs, actions }: CoreHeaderProps) {
                     aria-label={tHeader('give-feedback')}
                     data-testid="header-feedback-button"
                   >
-                    <SmilePlus className="size-4" />
+                    <SmilePlusGlyph className="size-4" />
                     <span className="hidden sm:inline text-sm font-medium">{tHeader('give-feedback')}</span>
                   </Button>
                 </TooltipTrigger>
@@ -125,7 +125,7 @@ export default function CoreHeader({ breadcrumbs, actions }: CoreHeaderProps) {
             </>
           ) : (
             <Link href="/sign-in" prefetch={false} className={buttonVariants({ size: 'sm' })}>
-              <LogInIcon className="size-4" />
+              <EnterGlyph className="size-4" />
               <span>{tAuth('sign-in')}</span>
             </Link>
           )}

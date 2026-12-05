@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { useMemo, useState } from 'react'
-import { Check, ChevronDown, Globe } from 'lucide-react'
+import { CheckGlyph, ChevronDownGlyph, GlobeGlyph } from '@/components/ui/glyph-icons'
 import { useLocale } from 'next-intl'
 import { countries } from 'country-flag-icons'
 import { Button } from '@/components/ui/button'
@@ -92,13 +92,13 @@ export function CountryCombobox({
               </>
             ) : (
               <>
-                <Globe className="size-4 opacity-50" />
+                <GlobeGlyph className="size-4 opacity-50" />
                 {placeholder}
               </>
             )}
           </span>
           {reserveClearSlot && <span aria-hidden className="w-6 shrink-0" />}
-          <ChevronDown className="size-4 shrink-0 opacity-50" />
+          <ChevronDownGlyph className="size-4 shrink-0 opacity-50" />
         </Button>
       </DialogTrigger>
       <DialogContent className="overflow-hidden p-0 sm:max-w-sm top-[30%] translate-y-0">
@@ -109,9 +109,9 @@ export function CountryCombobox({
             {filtered.length === 0 && <CommandEmpty>{emptyText}</CommandEmpty>}
             {clearLabel && !query && (
               <CommandItem value="__all__" onSelect={() => handleSelect(null)} className="mx-1 mt-1">
-                <Globe className="size-4 opacity-60" />
+                <GlobeGlyph className="size-4 opacity-60" />
                 {clearLabel}
-                {!value && <Check className="ml-auto size-4" />}
+                {!value && <CheckGlyph className="ml-auto size-4" />}
               </CommandItem>
             )}
             <CountryVirtualList items={filtered} value={value} onSelect={handleSelect} />

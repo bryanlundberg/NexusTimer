@@ -1,7 +1,7 @@
 'use client'
 import { Link } from '@/shared/config/i18n/navigation'
 import { useTranslations } from 'next-intl'
-import { CloudUpload } from 'lucide-react'
+import { CloudUpGlyph } from '@/components/ui/glyph-icons'
 import { DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Progress } from '@/components/ui/progress'
@@ -46,7 +46,7 @@ export default function SyncInfoModal() {
           </Button>
         </Link>
         <Button className="gap-1.5" onClick={handleSave}>
-          <CloudUpload className="size-4" />
+          <CloudUpGlyph className="size-4" />
           {t('modal-save')}
         </Button>
       </DialogFooter>

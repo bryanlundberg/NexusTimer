@@ -1,7 +1,7 @@
 'use client'
 import { ReactNode, ElementType, useCallback, useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeftGlyph, ChevronRightGlyph } from '@/components/ui/glyph-icons'
 import { TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { cn } from '@/shared/lib/utils'
 import { INDICATOR_SPRING } from '@/shared/lib/motion'
@@ -66,7 +66,7 @@ export default function ScrollableUnderlineTabs({
           onClick={() => scrollByStep(-1)}
           className="absolute inset-y-0 left-0 z-20 flex w-9 items-center justify-center border-b border-r border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
-          <ChevronLeft className="size-4" />
+          <ChevronLeftGlyph className="size-4" />
         </button>
       )}
 
@@ -104,7 +104,7 @@ export default function ScrollableUnderlineTabs({
           onClick={() => scrollByStep(1)}
           className="absolute inset-y-0 right-0 z-20 flex w-9 items-center justify-center border-b border-l border-border bg-background text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
-          <ChevronRight className="size-4" />
+          <ChevronRightGlyph className="size-4" />
         </button>
       )}
     </div>

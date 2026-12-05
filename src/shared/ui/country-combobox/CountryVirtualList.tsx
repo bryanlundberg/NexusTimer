@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import { useVirtualizer } from '@tanstack/react-virtual'
-import { Check } from 'lucide-react'
+import { CheckGlyph } from '@/components/ui/glyph-icons'
 import { CommandItem } from '@/components/ui/command'
 import { CountryFlag } from '@/shared/ui/country-flag/CountryFlag'
 
@@ -57,7 +57,7 @@ export function CountryVirtualList({
             >
               <CountryFlag code={code} />
               <span className="truncate">{name}</span>
-              {value === code && <Check className="ml-auto size-4" />}
+              {value === code && <CheckGlyph className="ml-auto size-4" />}
             </CommandItem>
           )
         })}
