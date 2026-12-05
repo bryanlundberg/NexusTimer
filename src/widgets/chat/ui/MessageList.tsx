@@ -2,7 +2,7 @@
 
 import { Fragment, useLayoutEffect, useRef } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { Loader2 } from 'lucide-react'
+import { SpinnerGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import dayjs from '@/shared/lib/dayjs'
 import { cn } from '@/shared/lib/utils'
@@ -94,7 +94,7 @@ export function MessageList({
 
       {hasMore && (
         <Button variant="ghost" size="sm" className="mb-3 self-center" disabled={isLoadingOlder} onClick={onLoadOlder}>
-          {isLoadingOlder && <Loader2 className="size-3.5 animate-spin" />}
+          {isLoadingOlder && <SpinnerGlyph className="size-3.5 animate-spin" />}
           {t('load-older')}
         </Button>
       )}

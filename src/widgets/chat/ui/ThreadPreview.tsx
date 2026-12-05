@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
-import { BellOff } from 'lucide-react'
+import { BellOffGlyph } from '@/components/ui/glyph-icons'
 import dayjs from '@/shared/lib/dayjs'
 import { cn } from '@/shared/lib/utils'
 import { CountBadge } from '@/shared/ui/count-badge/CountBadge'
@@ -42,7 +42,7 @@ export function ThreadPreview({ thread: { user, lastMessage, unread, receipts, m
             <span title={user.name} className={cn('truncate text-sm', unread > 0 ? 'font-extrabold' : 'font-bold')}>
               {user.name}
             </span>
-            {muted && <BellOff aria-label={t('muted')} className="size-3 shrink-0 text-muted-foreground" />}
+            {muted && <BellOffGlyph aria-label={t('muted')} className="size-3 shrink-0 text-muted-foreground" />}
           </span>
           {lastMessage && (
             <time dateTime={lastMessage.createdAt} className="shrink-0 text-[10px] text-muted-foreground">

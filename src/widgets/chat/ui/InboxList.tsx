@@ -3,7 +3,7 @@
 import { Link } from '@/shared/config/i18n/navigation'
 import { useSession } from '@/shared/model/useSession'
 import { useTranslations } from 'next-intl'
-import { MessagesSquare, Users } from 'lucide-react'
+import { MessagesGlyph, UsersGlyph } from '@/components/ui/glyph-icons'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/shared/lib/utils'
 import { InboxListSkeleton } from '@/shared/ui/skeletons/chat-skeleton'
@@ -26,12 +26,12 @@ export function InboxList({ activeChatId }: { activeChatId: string | null }) {
   if (data.threads.length === 0) {
     return (
       <ChatEmptyState
-        icon={MessagesSquare}
+        icon={MessagesGlyph}
         title={t('empty')}
         description={t('empty-hint')}
         action={
           <Link href="/friends" className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'gap-1.5')}>
-            <Users className="size-4" />
+            <UsersGlyph className="size-4" />
             {t('go-to-friends')}
           </Link>
         }

@@ -3,7 +3,7 @@
 import { profilePath } from '@nexustimer/contracts'
 import { Link } from '@/shared/config/i18n/navigation'
 import { useTranslations } from 'next-intl'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeftGlyph } from '@/components/ui/glyph-icons'
 import { ConversationPeerSkeleton } from '@/shared/ui/skeletons/chat-skeleton'
 import { useChat } from '@/entities/chat/model/useChat'
 import { ChatAvatar } from '@/entities/chat/ui/ChatAvatar'
@@ -29,7 +29,7 @@ export function ConversationView({ chatId }: { chatId: string }) {
           aria-label={t('back')}
           className="-ml-1 flex size-8 items-center justify-center text-muted-foreground hover:text-foreground md:hidden"
         >
-          <ArrowLeft className="size-4" />
+          <ArrowLeftGlyph className="size-4" />
         </button>
 
         {peer ? (

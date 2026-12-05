@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { Link, useRouter } from '@/shared/config/i18n/navigation'
 import { useSession } from '@/shared/model/useSession'
 import { useTranslations } from 'next-intl'
-import { MessageCircle } from 'lucide-react'
+import { MessageRoundGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import { formatBadgeCount } from '@/shared/lib/badge-count'
 import { CountBadge } from '@/shared/ui/count-badge/CountBadge'
@@ -47,7 +47,7 @@ export function MessagesMenu() {
             className="size-9 pointer-coarse:size-10 [&_svg]:size-5"
             aria-label={unread > 0 ? `${t('title')} (${formatBadgeCount(unread)})` : t('title')}
           >
-            <MessageCircle />
+            <MessageRoundGlyph />
           </Button>
         </DropdownMenuTrigger>
         <CountBadge count={unread} aria-hidden className="pointer-events-none absolute -top-1.5 -right-1.5 z-10" />

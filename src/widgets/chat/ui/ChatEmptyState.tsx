@@ -1,7 +1,7 @@
-import type { LucideIcon } from 'lucide-react'
+import type { GlyphIcon } from '@/components/ui/glyph-icons'
 
 interface Props {
-  icon: LucideIcon
+  icon: GlyphIcon
   title: string
   description?: string
   action?: React.ReactNode
