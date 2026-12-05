@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 import { Link } from '@/shared/config/i18n/navigation'
-import { ArrowLeftIcon, ReloadIcon } from '@radix-ui/react-icons'
+import { ArrowLeftGlyph, ReloadGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import { Nexi } from '@/shared/ui/nexi'
 
@@ -19,11 +19,11 @@ export function OfflineView() {
 
         <div className="mt-8 flex flex-col sm:flex-row items-center gap-3">
           <Button size="lg" onClick={() => window.location.reload()}>
-            <ReloadIcon className="size-4" /> {t('retry')}
+            <ReloadGlyph className="size-4" /> {t('retry')}
           </Button>
           <Link href="/app">
             <Button variant="ghost" size="lg">
-              <ArrowLeftIcon className="size-4" /> {t('back')}
+              <ArrowLeftGlyph className="size-4" /> {t('back')}
             </Button>
           </Link>
         </div>

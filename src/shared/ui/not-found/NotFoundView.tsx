@@ -1,5 +1,5 @@
 import { Link } from '@/shared/config/i18n/navigation'
-import { ArrowLeftIcon, HomeIcon } from '@radix-ui/react-icons'
+import { ArrowLeftGlyph, HomeGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import { Nexi } from '@/shared/ui/nexi'
 
@@ -57,12 +57,12 @@ export function NotFoundView() {
         <div className="mt-8 flex flex-col sm:flex-row items-center gap-3">
           <Link href="/app">
             <Button size="lg">
-              <ArrowLeftIcon className="size-4" /> Back to timer
+              <ArrowLeftGlyph className="size-4" /> Back to timer
             </Button>
           </Link>
           <Link href="/">
             <Button variant="ghost" size="lg">
-              <HomeIcon className="size-4" /> Go to homepage
+              <HomeGlyph className="size-4" /> Go to homepage
             </Button>
           </Link>
         </div>
