@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { useTranslations } from 'next-intl'
-import { Check, Pencil, SendHorizontal, Smile, X } from 'lucide-react'
+import { CheckGlyph, PencilGlyph, SendGlyph, SmileGlyph, CloseGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -107,7 +107,7 @@ export function MessageComposer({
     >
       {editing && (
         <div className="mb-2 flex items-center gap-2 border-l-2 border-[color-mix(in_oklab,var(--primary)_55%,var(--border))] bg-muted/40 px-2 py-1.5">
-          <Pencil className="size-3.5 shrink-0 text-muted-foreground" />
+          <PencilGlyph className="size-3.5 shrink-0 text-muted-foreground" />
           <span className="flex min-w-0 flex-col leading-tight">
             <span className="font-display text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
               {t('editing')}
@@ -120,7 +120,7 @@ export function MessageComposer({
             aria-label={t('cancel')}
             className="ml-auto flex size-6 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
           >
-            <X className="size-4" />
+            <CloseGlyph className="size-4" />
           </button>
         </div>
       )}
@@ -136,7 +136,7 @@ export function MessageComposer({
               aria-label={t('emoji')}
               className={cn('shrink-0 text-muted-foreground', compact && 'size-9')}
             >
-              <Smile className="size-4" />
+              <SmileGlyph className="size-4" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" side="top" className="w-72" innerClassName="p-0">
@@ -178,7 +178,7 @@ export function MessageComposer({
           aria-label={t(editing ? 'save' : 'send')}
           className={cn('shrink-0', compact && 'size-9')}
         >
-          {editing ? <Check className="size-4" /> : <SendHorizontal className="size-4" />}
+          {editing ? <CheckGlyph className="size-4" /> : <SendGlyph className="size-4" />}
         </Button>
       </div>
     </form>

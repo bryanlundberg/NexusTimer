@@ -3,7 +3,14 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
-import { Ban, Bell, BellOff, Eraser, MoreVertical, Trash2 } from 'lucide-react'
+import {
+  BanGlyph,
+  BellGlyph,
+  BellOffGlyph,
+  EraserGlyph,
+  EllipsisVerticalGlyph,
+  TrashGlyph
+} from '@/components/ui/glyph-icons'
 import { buttonVariants } from '@/components/ui/button'
 import {
   AlertDialog,
@@ -72,24 +79,24 @@ export function ChatMenu({ chatId, onDeleted, className }: Props) {
             className
           )}
         >
-          <MoreVertical className="size-4" />
+          <EllipsisVerticalGlyph className="size-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="min-w-44">
           <DropdownMenuItem disabled={!chat} onSelect={toggleMuted}>
-            {chat?.muted ? <Bell className="size-4" /> : <BellOff className="size-4" />}
+            {chat?.muted ? <BellGlyph className="size-4" /> : <BellOffGlyph className="size-4" />}
             {t(chat?.muted ? 'unmute-chat' : 'mute-chat')}
           </DropdownMenuItem>
           <DropdownMenuItem onSelect={() => setPending('clear')}>
-            <Eraser className="size-4" />
+            <EraserGlyph className="size-4" />
             {t('clear-chat')}
           </DropdownMenuItem>
           <DropdownMenuItem variant="destructive" onSelect={() => setPending('delete')}>
-            <Trash2 className="size-4" />
+            <TrashGlyph className="size-4" />
             {t('delete-chat')}
           </DropdownMenuItem>
           {peer && (
             <DropdownMenuItem variant="destructive" onSelect={() => setBlocking(true)}>
-              <Ban className="size-4" />
+              <BanGlyph className="size-4" />
               {t('block-user')}
             </DropdownMenuItem>
           )}

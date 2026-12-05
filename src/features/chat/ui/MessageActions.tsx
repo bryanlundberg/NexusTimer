@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { useTranslations } from 'next-intl'
-import { MoreHorizontal, Pencil, Plus, SmilePlus, Trash2 } from 'lucide-react'
+import { EllipsisGlyph, PencilGlyph, PlusGlyph, SmilePlusGlyph, TrashGlyph } from '@/components/ui/glyph-icons'
 import { buttonVariants } from '@/components/ui/button'
 import {
   AlertDialog,
@@ -78,7 +78,7 @@ export function MessageActions({ isOwn, canEdit, canReact, canDeleteForEveryone,
           }}
         >
           <DropdownMenuTrigger ref={reactTriggerRef} aria-label={t('react')} className={triggerClass}>
-            <SmilePlus className="size-4" />
+            <SmilePlusGlyph className="size-4" />
           </DropdownMenuTrigger>
 
           <DropdownMenuContent
@@ -109,7 +109,7 @@ export function MessageActions({ isOwn, canEdit, canReact, canDeleteForEveryone,
                   onClick={openPicker}
                   className="flex size-8 items-center justify-center text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
                 >
-                  <Plus className="size-4" />
+                  <PlusGlyph className="size-4" />
                 </button>
               </div>
             )}
@@ -119,17 +119,17 @@ export function MessageActions({ isOwn, canEdit, canReact, canDeleteForEveryone,
 
       <DropdownMenu>
         <DropdownMenuTrigger aria-label={t('message-actions')} className={triggerClass}>
-          <MoreHorizontal className="size-4" />
+          <EllipsisGlyph className="size-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align={align} className="min-w-40">
           {canEdit && (
             <DropdownMenuItem onSelect={onEdit}>
-              <Pencil className="size-4" />
+              <PencilGlyph className="size-4" />
               {t('edit')}
             </DropdownMenuItem>
           )}
           <DropdownMenuItem variant="destructive" onSelect={() => setConfirming(true)}>
-            <Trash2 className="size-4" />
+            <TrashGlyph className="size-4" />
             {t('delete')}
           </DropdownMenuItem>
         </DropdownMenuContent>
