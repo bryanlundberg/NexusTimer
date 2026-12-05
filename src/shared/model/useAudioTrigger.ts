@@ -1,28 +1,38 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { useAudioPlayer } from 'react-use-audio-player'
 
-/**
- * Hook to play an audio when a trigger condition changes from false to true.
- *
- * @param {Object} props - The hook properties
- * @param {string} props.audioSrc - The path to the audio file to play
- * @param {boolean} props.trigger - The condition that triggers the audio playback
- * @param {boolean} [props.autoplay=true] - Whether to autoplay the audio when loaded
- */
 type UseAudioTriggerProps = {
   audioSrc: string
   trigger: boolean
   autoplay?: boolean
 }
 
+const VOLUME = 0.25
+
 export const useAudioTrigger = ({ audioSrc, trigger, autoplay = true }: UseAudioTriggerProps) => {
-  const previousTriggerState = useRef(trigger)
-  const { load } = useAudioPlayer()
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+  const previousTrigger = useRef(trigger)
 
   useEffect(() => {
-    if (trigger && !previousTriggerState.current) load(audioSrc, { autoplay, initialVolume: 0.25 })
-    previousTriggerState.current = trigger
-  }, [trigger, audioSrc, autoplay, load])
+    return () => {
+      audioRef.current?.pause()
+      audioRef.current = null
+    }
+  }, [audioSrc])
+
+  useEffect(() => {
+    const isRisingEdge = trigger && !previousTrigger.current
+    previousTrigger.current = trigger
+    if (!isRisingEdge || !autoplay) return
+
+    if (!audioRef.current) {
+      audioRef.current = new Audio(audioSrc)
+      audioRef.current.volume = VOLUME
+    }
+
+    const audio = audioRef.current
+    audio.currentTime = 0
+    audio.play().catch(() => {})
+  }, [trigger, autoplay, audioSrc])
 }
