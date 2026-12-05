@@ -1,7 +1,6 @@
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
-import { X } from 'lucide-react'
-import { SearchGlyph } from '@/components/ui/glyph-icons'
+import { CloseGlyph, SearchGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { useQueryState } from 'nuqs'
 import { CountryCombobox } from '@/shared/ui/country-combobox/CountryCombobox'
@@ -84,7 +83,7 @@ export default function PeoplePageHeader({ total, showing }: PeoplePageHeaderPro
                 }}
                 className="absolute right-1 top-1/2 z-[2] grid size-8 -translate-y-1/2 place-items-center text-muted-foreground transition-colors hover:text-foreground pointer-coarse:size-10"
               >
-                <X className="size-4" />
+                <CloseGlyph className="size-4" />
               </button>
             )}
           </div>
@@ -106,7 +105,7 @@ export default function PeoplePageHeader({ total, showing }: PeoplePageHeaderPro
                 className="size-9 shrink-0 text-muted-foreground/60 hover:text-foreground pointer-coarse:size-11"
                 onClick={() => handleCountryChange(null)}
               >
-                <X className="size-4" />
+                <CloseGlyph className="size-4" />
               </Button>
             )}
           </div>

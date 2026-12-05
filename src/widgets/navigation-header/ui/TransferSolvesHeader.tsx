@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 
-import { ArrowRightIcon } from 'lucide-react'
+import { ArrowRightGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { Cube } from '@/entities/cube/model/types'
 import { useQueryState } from 'nuqs'
@@ -69,7 +69,7 @@ export default function TransferSolvesHeader({ cubes }: TransferSolvesHeaderProp
               isReady ? 'bg-primary/15 text-primary' : 'bg-muted text-muted-foreground'
             )}
           >
-            <ArrowRightIcon className={'size-4 rotate-90 md:rotate-0'} />
+            <ArrowRightGlyph className={'size-4 rotate-90 md:rotate-0'} />
           </span>
         </div>
         <div className="flex w-full min-w-0 flex-col gap-1.5">
