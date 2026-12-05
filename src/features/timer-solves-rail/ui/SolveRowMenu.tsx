@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { CopyIcon } from '@radix-ui/react-icons'
+import { CopyGlyph } from '@/components/ui/glyph-icons'
 import { Maximize2 } from 'lucide-react'
 import {
   DropdownMenu,
@@ -51,7 +51,7 @@ export default function SolveRowMenu({ solve, x, y, onClose, onOpenDetails }: So
         </DropdownMenuCheckboxItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={() => handleClipboard()}>
-          <CopyIcon /> {t('tooltips.copy')}
+          <CopyGlyph /> {t('tooltips.copy')}
         </DropdownMenuItem>
         <DropdownMenuItem
           variant="destructive"
