@@ -3,7 +3,14 @@
 import { useState } from 'react'
 import { Link } from '@/shared/config/i18n/navigation'
 import { useTranslations } from 'next-intl'
-import { Check, Send, UserMinus, UserPlus, Users, X } from 'lucide-react'
+import {
+  CheckGlyph,
+  SendGlyph,
+  UserMinusGlyph,
+  UserPlusGlyph,
+  UsersGlyph,
+  CloseGlyph
+} from '@/components/ui/glyph-icons'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Tabs, TabsContent } from '@/components/ui/tabs'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -18,9 +25,9 @@ import { FriendRow } from '@/widgets/friends/ui/FriendRow'
 import { MessageLink } from '@/features/chat/ui/MessageLink'
 
 const TAB_ICONS = {
-  [FriendsTabs.FRIENDS]: Users,
-  [FriendsTabs.REQUESTS]: UserPlus,
-  [FriendsTabs.SENT]: Send
+  [FriendsTabs.FRIENDS]: UsersGlyph,
+  [FriendsTabs.REQUESTS]: UserPlusGlyph,
+  [FriendsTabs.SENT]: SendGlyph
 } as const
 
 function FriendTable({ children }: { children: React.ReactNode }) {
@@ -122,7 +129,7 @@ export function FriendsPanel() {
                     disabled={pendingId === user._id}
                     onClick={() => setConfirming({ user, action: 'remove-friend' })}
                   >
-                    <UserMinus className="size-3.5" />
+                    <UserMinusGlyph className="size-3.5" />
                     <span className="hidden sm:inline">{t('remove-friend')}</span>
                   </Button>
                 </>
@@ -148,7 +155,7 @@ export function FriendsPanel() {
                     disabled={pendingId === user._id}
                     onClick={() => add(user._id)}
                   >
-                    <Check className="size-3.5" />
+                    <CheckGlyph className="size-3.5" />
                     {t('accept')}
                   </Button>
                   <Button
@@ -158,7 +165,7 @@ export function FriendsPanel() {
                     disabled={pendingId === user._id}
                     onClick={() => setConfirming({ user, action: 'decline' })}
                   >
-                    <X className="size-3.5" />
+                    <CloseGlyph className="size-3.5" />
                     {t('decline')}
                   </Button>
                 </>
@@ -184,7 +191,7 @@ export function FriendsPanel() {
                   disabled={pendingId === user._id}
                   onClick={() => setConfirming({ user, action: 'cancel-request' })}
                 >
-                  <X className="size-3.5" />
+                  <CloseGlyph className="size-3.5" />
                   {t('cancel-request')}
                 </Button>
               ),
