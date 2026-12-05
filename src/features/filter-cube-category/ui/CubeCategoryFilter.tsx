@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslations } from 'next-intl'
-import { Check, ListFilter } from 'lucide-react'
+import { CheckGlyph, FilterGlyph } from '@/components/ui/glyph-icons'
 import { Cube } from '@/entities/cube/model/types'
 import { CUBE_CATEGORIES, CubeCategory } from '@/shared/const/cube-categories'
 import { cubeColorClass } from '@/shared/const/cube-colors'
@@ -54,7 +54,7 @@ export default function CubeCategoryFilter({
           aria-label={t('CubesPage.category')}
         >
           {value === 'all' ? (
-            <ListFilter className="size-4" />
+            <FilterGlyph className="size-4" />
           ) : (
             <span className={cn('size-2 shrink-0 rounded-full', cubeColorClass(value))} />
           )}
@@ -66,14 +66,14 @@ export default function CubeCategoryFilter({
           <span className="size-2 shrink-0 rounded-full bg-muted-foreground" />
           <span className="flex-1">{t('SolvesPage.all')}</span>
           <span className="text-xs text-muted-foreground">{cubes.length}</span>
-          {value === 'all' && <Check className="size-3.5 text-primary" />}
+          {value === 'all' && <CheckGlyph className="size-3.5 text-primary" />}
         </DropdownMenuItem>
         {disciplines.map((d) => (
           <DropdownMenuItem key={d.category} onClick={() => onChange(d.category)}>
             <span className={cn('size-2 shrink-0 rounded-full', cubeColorClass(d.category))} />
             <span className="flex-1 truncate">{d.category}</span>
             <span className="text-xs text-muted-foreground">{d.count}</span>
-            {value === d.category && <Check className="size-3.5 text-primary" />}
+            {value === d.category && <CheckGlyph className="size-3.5 text-primary" />}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>
