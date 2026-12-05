@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { useNow, useTranslations } from 'next-intl'
-import { ListOrdered } from 'lucide-react'
+import { ListOrderedGlyph } from '@/components/ui/glyph-icons'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
 import { PageAside } from '@/shared/ui/page-aside/PageAside'
 import { PageAsideSection } from '@/shared/ui/page-aside/PageAsideSection'
@@ -31,7 +31,7 @@ export default function StatsAside() {
       <RecordsSection records={records} scope={scope} onScopeChange={setScope} />
       <ProgressSection months={months} lastRecordAt={lastRecordAt} />
       <PageAsideSection title={t('actions')}>
-        <AsideAction icon={<ListOrdered />} label={t('view-solves')} href="/solves" />
+        <AsideAction icon={<ListOrderedGlyph />} label={t('view-solves')} href="/solves" />
       </PageAsideSection>
     </PageAside>
   )

@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react'
 import { useTranslations } from 'next-intl'
-import { ArrowLeftRight, ChartNoAxesColumn } from 'lucide-react'
+import { SwapGlyph, BarChartGlyph } from '@/components/ui/glyph-icons'
 import { Solve } from '@/entities/solve/model/types'
 import { PageAside } from '@/shared/ui/page-aside/PageAside'
 import { PageAsideSection } from '@/shared/ui/page-aside/PageAsideSection'
@@ -26,8 +26,8 @@ export default function SolvesAside({ solves, isSession }: SolvesAsideProps) {
       <SolvesSummarySection title={isSession ? t('session-summary') : t('history-summary')} summary={summary} />
       <DistributionSection solves={visible} />
       <PageAsideSection title={t('actions')}>
-        <AsideAction icon={<ChartNoAxesColumn />} label={t('view-stats')} href="/stats" />
-        <AsideAction icon={<ArrowLeftRight />} label={t('transfer-solves')} href="/transfer-solves" />
+        <AsideAction icon={<BarChartGlyph />} label={t('view-stats')} href="/stats" />
+        <AsideAction icon={<SwapGlyph />} label={t('transfer-solves')} href="/transfer-solves" />
       </PageAsideSection>
     </PageAside>
   )

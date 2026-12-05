@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDownGlyph } from '@/components/ui/glyph-icons'
 import { motion, AnimatePresence } from 'motion/react'
 import formatTime from '@/shared/lib/formatTime'
 import getAoTolerance from '@/shared/lib/statistics/getAoTolerance'
@@ -53,7 +53,7 @@ export default function RecordRow({ record, label, when, onOpenSolve }: RecordRo
         >
           {formatTime(record.value)}
         </span>
-        <ChevronDown
+        <ChevronDownGlyph
           className={cn(
             'size-3.5 shrink-0 text-muted-foreground transition-transform',
             !aoWindow && '-rotate-90 opacity-0 group-hover:opacity-100',

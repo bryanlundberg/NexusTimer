@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react'
 import { useTranslations } from 'next-intl'
-import { ArrowLeftRight, Plus } from 'lucide-react'
+import { SwapGlyph, PlusGlyph } from '@/components/ui/glyph-icons'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import CreateCollectionForm from '@/features/manage-cubes/ui/CreateCollectionForm'
@@ -48,8 +48,8 @@ export default function CubesAside() {
       <CubesCategorySection shares={overview.shares} />
       <CubesUsageSection recent={overview.recent} />
       <PageAsideSection title={t('actions')}>
-        <AsideAction icon={<Plus />} label={t('new-cube')} onClick={handleCreate} />
-        <AsideAction icon={<ArrowLeftRight />} label={t('transfer-solves')} href="/transfer-solves" />
+        <AsideAction icon={<PlusGlyph />} label={t('new-cube')} onClick={handleCreate} />
+        <AsideAction icon={<SwapGlyph />} label={t('transfer-solves')} href="/transfer-solves" />
       </PageAsideSection>
     </PageAside>
   )

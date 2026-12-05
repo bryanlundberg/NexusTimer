@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRightGlyph } from '@/components/ui/glyph-icons'
 import { Link } from '@/shared/config/i18n/navigation'
 
 interface AsideActionProps {
@@ -17,7 +17,7 @@ export default function AsideAction({ icon, label, href, onClick }: AsideActionP
     <>
       {icon}
       <span className="min-w-0 flex-1 truncate">{label}</span>
-      <ArrowRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
+      <ArrowRightGlyph className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
     </>
   )
 
