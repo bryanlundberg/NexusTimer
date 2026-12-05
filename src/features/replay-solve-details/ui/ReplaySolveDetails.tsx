@@ -11,7 +11,7 @@ import { useTranslations } from 'next-intl'
 import { useReplaySolveDetails } from '@/features/replay-solve-details/model/useReplaySolveDetails'
 import { Stat } from '@/features/replay-solve-details/ui/Stat'
 import { Field } from '@/features/replay-solve-details/ui/Field'
-import { Clock, RotateCw, Zap } from 'lucide-react'
+import { ClockGlyph, ReloadGlyph, BoltGlyph } from '@/components/ui/glyph-icons'
 
 const RealtimeReplayPlayer = dynamic(
   () => import('@/features/solve-replay/ui/RealtimeReplayPlayer').then((m) => m.RealtimeReplayPlayer),
@@ -47,9 +47,9 @@ export function ReplaySolveDetails() {
 
         <TabsContent value={Tab.Replay} className="flex flex-col gap-4">
           <div className="grid grid-cols-3 gap-2">
-            <Stat icon={<Clock className="size-3" />} label={t('time')} value={formatTime(metadata.time)} />
-            <Stat icon={<RotateCw className="size-3" />} label={t('moves')} value={moveCount ?? '—'} />
-            <Stat icon={<Zap className="size-3" />} label={t('tps')} value={tps ?? '—'} />
+            <Stat icon={<ClockGlyph className="size-3" />} label={t('time')} value={formatTime(metadata.time)} />
+            <Stat icon={<ReloadGlyph className="size-3" />} label={t('moves')} value={moveCount ?? '—'} />
+            <Stat icon={<BoltGlyph className="size-3" />} label={t('tps')} value={tps ?? '—'} />
           </div>
           {hasReplay && <RealtimeReplayPlayer replay={replay!} markers={markers} movesLabel={t('solution')} />}
         </TabsContent>
