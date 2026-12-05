@@ -28,7 +28,7 @@ export default function ButtonMoveSolves() {
               className={'gap-2 pointer-coarse:h-10'}
               onClick={handleMoveSolvesToHistory}
             >
-              <EnterGlyph />
+              <EnterGlyph className="size-4" />
               <span>{t('SolvesPage.finish-session')}</span>
             </Button>
           </TooltipTrigger>

@@ -13,14 +13,22 @@ import type { AnimatedIconHandle } from '@/components/ui/types'
 import { TimerMode } from '@/features/timer/model/enums'
 import LayoutDashboardIcon from '@/components/ui/layout-dashboard-icon'
 import { cn } from '@/shared/lib/utils'
-import { Bluetooth, Cable, Check, ChevronDown, Gamepad2, Keyboard, Timer } from 'lucide-react'
-import type { LucideIcon } from 'lucide-react'
+import {
+  BluetoothGlyph,
+  CableGlyph,
+  CheckGlyph,
+  ChevronDownGlyph,
+  VirtualCubeGlyph,
+  KeyboardGlyph,
+  TimerGlyph,
+  type GlyphIcon
+} from '@/components/ui/glyph-icons'
 
 interface ModeConfig {
   value: TimerMode
   tKey: string
   testId: string
-  icon: LucideIcon
+  icon: GlyphIcon
   requires?: string[]
   badge?: string
   comingSoon?: boolean
@@ -29,30 +37,30 @@ interface ModeConfig {
 const VIRTUAL_ONLY_CATEGORIES: string[] = ['2x2 Virtual', '3x3 Virtual']
 
 const MODES: ModeConfig[] = [
-  { value: TimerMode.NORMAL, tKey: 'normal', testId: 'mode-normal', icon: Timer },
-  { value: TimerMode.MANUAL, tKey: 'manual', testId: 'mode-manual', icon: Keyboard },
-  { value: TimerMode.STACKMAT, tKey: 'stackmat', testId: 'mode-stackmat', icon: Cable },
+  { value: TimerMode.NORMAL, tKey: 'normal', testId: 'mode-normal', icon: TimerGlyph },
+  { value: TimerMode.MANUAL, tKey: 'manual', testId: 'mode-manual', icon: KeyboardGlyph },
+  { value: TimerMode.STACKMAT, tKey: 'stackmat', testId: 'mode-stackmat', icon: CableGlyph },
   {
     value: TimerMode.STACKMAT_BLUETOOTH,
     tKey: 'stackmat-bluetooth',
     testId: 'mode-stackmat-bluetooth',
-    icon: Bluetooth
+    icon: BluetoothGlyph
   },
   {
     value: TimerMode.KEYBOARD_STACKMAT,
     tKey: 'keyboard-stackmat',
     testId: 'mode-keyboard-stackmat',
-    icon: Keyboard
+    icon: KeyboardGlyph
   },
   {
     value: TimerMode.VIRTUAL,
     tKey: 'virtual',
     testId: 'mode-virtual',
-    icon: Gamepad2,
+    icon: VirtualCubeGlyph,
     requires: VIRTUAL_ONLY_CATEGORIES,
     badge: '2x2 · 3x3 Virtual'
   },
-  { value: TimerMode.SMART_CUBE, tKey: 'smart', testId: 'mode-smart', icon: Bluetooth, requires: ['3x3'] }
+  { value: TimerMode.SMART_CUBE, tKey: 'smart', testId: 'mode-smart', icon: BluetoothGlyph, requires: ['3x3'] }
 ]
 
 export default function ButtonSelectMode() {
@@ -102,7 +110,7 @@ export default function ButtonSelectMode() {
         >
           <LayoutDashboardIcon ref={iconRef} size={16} />
           <span className="hidden max-w-28 truncate md:inline-block">{t(`HomePage.modes.${activeMode.tKey}`)}</span>
-          <ChevronDown className="size-4 opacity-50 transition-transform duration-200 group-data-[state=open]:rotate-180" />
+          <ChevronDownGlyph className="size-4 opacity-50 transition-transform duration-200 group-data-[state=open]:rotate-180" />
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
@@ -180,7 +188,7 @@ export default function ButtonSelectMode() {
                     {t(`HomePage.modes-desc.${mode.tKey}`)}
                   </span>
                 </div>
-                <Check
+                <CheckGlyph
                   className={cn(
                     'size-4 shrink-0 self-center text-primary transition-opacity duration-150',
                     isActive ? 'opacity-100' : 'opacity-0'
