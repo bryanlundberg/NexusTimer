@@ -1,8 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { CalendarGlyph, ClockGlyph, CopyGlyph } from '@/components/ui/glyph-icons'
-import { Box } from 'lucide-react'
+import { CalendarGlyph, ClockGlyph, CopyGlyph, CubeGlyph } from '@/components/ui/glyph-icons'
 import { useLocale, useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 import { Badge } from '@/components/ui/badge'
@@ -61,7 +60,7 @@ export function TimelineSolveDialog({ solve, open, onOpenChange }: TimelineSolve
             </span>
             <span className="text-border">·</span>
             <span className="flex min-w-0 items-center gap-1">
-              <Box className="size-3 shrink-0" />
+              <CubeGlyph className="size-3 shrink-0" />
               <span className="truncate">{solve.cubeName}</span>
             </span>
           </div>

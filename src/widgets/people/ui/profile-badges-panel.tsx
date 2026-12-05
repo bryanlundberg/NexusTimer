@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronRight } from 'lucide-react'
+import { ChevronRightGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { AchievementItem } from '@/entities/achievement/ui/achievement-item'
 import { UserBadgesResult } from '@/entities/achievement/model/useUserBadges'
@@ -45,7 +45,7 @@ export function ProfileBadgesPanel({ badges }: { badges: UserBadgesResult }) {
         className="inline-flex cursor-pointer items-center gap-0.5 self-start text-xs font-medium text-primary hover:underline"
       >
         {t('view-all')}
-        <ChevronRight aria-hidden className="size-3.5" />
+        <ChevronRightGlyph aria-hidden className="size-3.5" />
       </button>
     </section>
   )

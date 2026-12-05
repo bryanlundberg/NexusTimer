@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronRight } from 'lucide-react'
+import { ChevronRightGlyph } from '@/components/ui/glyph-icons'
 import { AchievementItem } from '@/entities/achievement/ui/achievement-item'
 import { UserBadgesResult } from '@/entities/achievement/model/useUserBadges'
 import { pickShowcaseBadges } from '@/entities/achievement/model/showcase-badges'
@@ -42,7 +42,7 @@ export function ProfileBadgesStrip({ badges }: Props) {
         className="inline-flex shrink-0 items-center gap-0.5 py-2 text-xs font-medium text-primary hover:underline pointer-coarse:text-[13px]"
       >
         {t('view-all')}
-        <ChevronRight aria-hidden className="size-3.5" />
+        <ChevronRightGlyph aria-hidden className="size-3.5" />
       </button>
     </div>
   )

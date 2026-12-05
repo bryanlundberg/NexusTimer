@@ -1,6 +1,6 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/shared/config/i18n/navigation'
-import { Loader2 } from 'lucide-react'
+import { SpinnerGlyph } from '@/components/ui/glyph-icons'
 import { Button, buttonVariants } from '@/components/ui/button'
 import dayjs from '@/shared/lib/dayjs'
 import { SolveListSkeleton } from '@/widgets/people/ui/skeletons/solve-list-skeleton'
@@ -62,7 +62,7 @@ export default function SharedTabContent({ user, isCurrentUser, shared }: Props)
 
       {!reachedEnd && (
         <Button variant="ghost" size="sm" className="self-center" disabled={isLoadingMore} onClick={loadMore}>
-          {isLoadingMore && <Loader2 className="size-3.5 animate-spin" />}
+          {isLoadingMore && <SpinnerGlyph className="size-3.5 animate-spin" />}
           {t('load-more')}
         </Button>
       )}

@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { CheckCircle2, GitCompareIcon } from 'lucide-react'
+import { CheckCircleGlyph, CompareGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/shared/lib/utils'
 import type { UserProfile } from '@/entities/user/model/user'
@@ -52,9 +52,9 @@ export function CompareUserButton({ user, className }: { user: UserProfile; clas
         onClick={handleClick}
       >
         {isAdded ? (
-          <CheckCircle2 className="size-4 text-primary animate-in zoom-in duration-300" />
+          <CheckCircleGlyph className="size-4 text-primary animate-in zoom-in duration-300" />
         ) : (
-          <GitCompareIcon className="size-4" />
+          <CompareGlyph className="size-4" />
         )}
         <span className="max-sm:sr-only">{t('compare-stats')}</span>
       </Button>

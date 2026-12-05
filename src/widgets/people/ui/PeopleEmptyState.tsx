@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { X } from 'lucide-react'
+import { CloseGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { useQueryState } from 'nuqs'
 import { usePeopleSearch } from '@/widgets/navigation-header/model/usePeopleSearch'
@@ -22,7 +22,7 @@ export default function PeopleEmptyState() {
         <p className="text-[15px] text-muted-foreground sm:text-sm">{t('no-users-found')}</p>
         {country && (
           <Button variant="outline" size="sm" className="gap-1.5 pointer-coarse:h-10" onClick={clearFilters}>
-            <X className="size-4" />
+            <CloseGlyph className="size-4" />
             {t('clear-filters')}
           </Button>
         )}
@@ -39,7 +39,7 @@ export default function PeopleEmptyState() {
         })}
       </p>
       <Button variant="outline" size="sm" className="gap-1.5 pointer-coarse:h-10" onClick={clearFilters}>
-        <X className="size-4" />
+        <CloseGlyph className="size-4" />
         {t(country ? 'clear-filters' : 'clear-search')}
       </Button>
     </div>

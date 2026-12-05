@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDownGlyph } from '@/components/ui/glyph-icons'
 import dayjs from '@/shared/lib/dayjs'
 import formatTime from '@/shared/lib/formatTime'
 import { cn } from '@/shared/lib/utils'
@@ -45,7 +45,7 @@ export function CategoryStatsCard({ stats }: { stats: CategoryStats }) {
           <CategoryBadge category={category as CubeCategory} className="shrink-0" />
         </span>
         {canExpand && (
-          <ChevronDown
+          <ChevronDownGlyph
             className={cn(
               'absolute top-5 right-3 size-4 text-muted-foreground transition-transform duration-200 @xl/tab:top-1/2 @xl/tab:-mt-2',
               isOpen && 'rotate-180'

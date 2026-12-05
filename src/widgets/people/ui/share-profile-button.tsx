@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Share2 } from 'lucide-react'
+import { ShareGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import { useShareProfile } from '@/widgets/people/model/useShareProfile'
 
@@ -19,7 +19,7 @@ export function ShareProfileButton({ userId, name, username, labeled = false }: 
   if (labeled) {
     return (
       <Button size="sm" variant="ghost" className="gap-1.5 pointer-coarse:h-10" onClick={shareProfile}>
-        <Share2 className="size-4" />
+        <ShareGlyph className="size-4" />
         {t('share')}
       </Button>
     )
@@ -34,7 +34,7 @@ export function ShareProfileButton({ userId, name, username, labeled = false }: 
       title={t('share')}
       onClick={shareProfile}
     >
-      <Share2 className="size-4" />
+      <ShareGlyph className="size-4" />
     </Button>
   )
 }

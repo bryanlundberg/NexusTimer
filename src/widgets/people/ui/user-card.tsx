@@ -1,7 +1,7 @@
 'use client'
 
 import { UserDocument } from '@/entities/user/model/user'
-import { CheckCircle2, GitCompareIcon } from 'lucide-react'
+import { CheckCircleGlyph, CompareGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import * as React from 'react'
 import { useState, useRef } from 'react'
@@ -63,9 +63,9 @@ export default function UserCard({ user }: { user: UserDocument }) {
             )}
           >
             {isAdded ? (
-              <CheckCircle2 className="size-3.5 text-primary animate-in zoom-in duration-300" />
+              <CheckCircleGlyph className="size-3.5 text-primary animate-in zoom-in duration-300" />
             ) : (
-              <GitCompareIcon className="size-3.5" />
+              <CompareGlyph className="size-3.5" />
             )}
             <span className="hidden sm:inline">{t('compare')}</span>
           </Button>

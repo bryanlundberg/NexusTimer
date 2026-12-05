@@ -1,4 +1,4 @@
-import { PlayCircle } from 'lucide-react'
+import { PlayCircleGlyph } from '@/components/ui/glyph-icons'
 import { useLocale, useTranslations } from 'next-intl'
 import { Link } from '@/shared/config/i18n/navigation'
 import dayjs from '@/shared/lib/dayjs'
@@ -25,7 +25,7 @@ export function ProfileSharedRow({ item }: { item: SharedSolveItem }) {
           {item.puzzle} · {dayjs(item.sharedAt).locale(locale).fromNow()}
         </span>
       </span>
-      {item.hasReplay && <PlayCircle aria-label={t('has-replay')} className="size-3.5 shrink-0 text-primary" />}
+      {item.hasReplay && <PlayCircleGlyph aria-label={t('has-replay')} className="size-3.5 shrink-0 text-primary" />}
     </Link>
   )
 }

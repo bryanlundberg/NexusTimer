@@ -2,7 +2,7 @@
 
 import { Link } from '@/shared/config/i18n/navigation'
 import { useTranslations } from 'next-intl'
-import { Plus } from 'lucide-react'
+import { PlusGlyph } from '@/components/ui/glyph-icons'
 import type { UserDocument } from '@/entities/user/model/user'
 import { type CompletenessKey, getProfileCompleteness } from '@/entities/user/model/profile-completeness'
 import { cn } from '@/shared/lib/utils'
@@ -66,7 +66,7 @@ export function ProfileCompletenessBar({ user }: { user: UserDocument }) {
               href={href}
               className="inline-flex h-6 items-center gap-1 bg-muted px-2 text-[11px] font-medium text-muted-foreground outline-none transition-colors hover:bg-primary/15 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
             >
-              <Plus className="size-3" aria-hidden />
+              <PlusGlyph className="size-3" aria-hidden />
               {labels[key]}
             </Link>
           </li>

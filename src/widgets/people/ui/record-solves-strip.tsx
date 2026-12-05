@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { CopyIcon } from 'lucide-react'
+import { CopyGlyph } from '@/components/ui/glyph-icons'
 import { toast } from 'sonner'
 import type { CubeCategory } from '@/shared/const/cube-categories'
 import type { RecordSolve } from '@/entities/user-stats/model/types'
@@ -70,7 +70,7 @@ export function RecordSolvesStrip({ single, ao5 = [], ao5Edges, category }: Reco
           onClick={handleCopyScramble}
           className="shrink-0 border p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground pointer-coarse:p-2"
         >
-          <CopyIcon className="size-3.5" />
+          <CopyGlyph className="size-3.5" />
         </button>
       </div>
     </div>

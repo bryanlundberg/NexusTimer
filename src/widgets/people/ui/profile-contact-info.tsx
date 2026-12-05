@@ -2,7 +2,7 @@
 
 import { type CSSProperties, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRightGlyph } from '@/components/ui/glyph-icons'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { parseProfileLink } from '@/shared/lib/profile-links'
 import { PLATFORM_ACCENTS, PLATFORM_LABELS } from '@/shared/const/platform-brand'
@@ -57,7 +57,7 @@ export function ProfileContactInfo({ name, links }: Props) {
                     </span>
                     <span className="truncate text-xs text-muted-foreground">{handle ?? displayUrl(href)}</span>
                   </span>
-                  <ArrowUpRight
+                  <ArrowUpRightGlyph
                     aria-hidden
                     className="ml-auto size-4 shrink-0 text-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
                   />

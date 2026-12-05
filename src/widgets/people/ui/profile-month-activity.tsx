@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeftGlyph, ChevronRightGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { activityLevel, firstDayOfWeek } from '@/widgets/sidebar/lib/monthActivity'
 import {
@@ -71,7 +71,7 @@ export function ProfileMonthActivity({ dailySolves, timezone, className }: Props
             onClick={() => setViewed((month) => shiftMonth(month, -1))}
             className={NAV_BUTTON}
           >
-            <ChevronLeft className="size-3.5" />
+            <ChevronLeftGlyph className="size-3.5" />
           </button>
           <button
             type="button"
@@ -81,7 +81,7 @@ export function ProfileMonthActivity({ dailySolves, timezone, className }: Props
             onClick={() => setViewed((month) => shiftMonth(month, 1))}
             className={NAV_BUTTON}
           >
-            <ChevronRight className="size-3.5" />
+            <ChevronRightGlyph className="size-3.5" />
           </button>
         </div>
       </div>

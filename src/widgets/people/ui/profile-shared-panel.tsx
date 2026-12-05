@@ -1,6 +1,6 @@
 'use client'
 
-import { ChevronRight } from 'lucide-react'
+import { ChevronRightGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import type { SharedSolveItem } from '@/entities/shared-solve/model/types'
 import { usePeopleTab } from '@/features/people-tab/model/usePeopleTab'
@@ -34,7 +34,7 @@ export function ProfileSharedPanel({ items, total }: { items: SharedSolveItem[];
         className="inline-flex cursor-pointer items-center gap-0.5 self-start text-xs font-medium text-primary hover:underline"
       >
         {t('badges.view-all')}
-        <ChevronRight aria-hidden className="size-3.5" />
+        <ChevronRightGlyph aria-hidden className="size-3.5" />
       </button>
     </section>
   )

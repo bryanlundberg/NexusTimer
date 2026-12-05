@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Pencil } from 'lucide-react'
+import { PencilGlyph } from '@/components/ui/glyph-icons'
 import { useRouter } from '@/shared/config/i18n/navigation'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/shared/lib/utils'
@@ -17,7 +17,7 @@ export function EditProfileButton({ className }: { className?: string }) {
       className={cn('gap-1.5 pointer-coarse:h-10', className)}
       onClick={() => router.push('/account')}
     >
-      <Pencil className="size-4" />
+      <PencilGlyph className="size-4" />
       {t('edit-profile')}
     </Button>
   )
