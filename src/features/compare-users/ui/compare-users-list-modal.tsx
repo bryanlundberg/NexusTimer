@@ -1,7 +1,7 @@
 'use client'
 import { profilePath } from '@nexustimer/contracts'
 import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { GitCompareIcon, Plus, Users, X } from 'lucide-react'
+import { CompareGlyph, PlusGlyph, UsersGlyph, CloseGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { useLocale, useTranslations } from 'next-intl'
@@ -50,7 +50,7 @@ export default function CompareUsersListModal() {
 
       {users.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-2 border-y border-border/50 px-5 py-10 text-center">
-          <Users className="size-9 text-muted-foreground/40" aria-hidden />
+          <UsersGlyph className="size-9 text-muted-foreground/40" aria-hidden />
           <p className="text-[15px] text-muted-foreground sm:text-sm">{t('empty')}</p>
         </div>
       ) : (
@@ -87,7 +87,7 @@ export default function CompareUsersListModal() {
                 className="size-9 shrink-0 text-muted-foreground hover:bg-destructive/10 hover:text-destructive pointer-coarse:size-11"
                 onClick={() => removeUser(user._id)}
               >
-                <X className="size-4" />
+                <CloseGlyph className="size-4" />
               </Button>
             </li>
           ))}
@@ -96,7 +96,7 @@ export default function CompareUsersListModal() {
 
       <div className="flex items-center justify-between gap-2 px-3 py-2">
         <Button variant="ghost" size="sm" className="gap-1.5 pointer-coarse:h-10" onClick={handleAddMore}>
-          <Plus className="size-4" />
+          <PlusGlyph className="size-4" />
           {t('add-more')}
         </Button>
         {users.length > 0 && (
@@ -116,7 +116,7 @@ export default function CompareUsersListModal() {
           {t('close')}
         </Button>
         <Button className="w-full gap-1.5 pointer-coarse:h-11" onClick={handleCompare} disabled={!canCompare}>
-          <GitCompareIcon className="size-4" />
+          <CompareGlyph className="size-4" />
           {t('compare')}
         </Button>
       </div>

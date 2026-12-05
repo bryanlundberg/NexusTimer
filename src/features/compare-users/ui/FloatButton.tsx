@@ -1,6 +1,6 @@
 'use client'
 import { Button } from '@/components/ui/button'
-import { GitCompareIcon } from 'lucide-react'
+import { CompareGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { useCompareUsersStore } from '@/features/compare-users/model/useCompareUsersStore'
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
@@ -23,7 +23,7 @@ export default function FloatButton() {
       onClick={handleOpen}
       className="fixed bottom-5 right-5 z-40 px-4"
     >
-      <GitCompareIcon className="size-4.5" strokeWidth={2} />
+      <CompareGlyph className="size-4.5" strokeWidth={2} />
       <span>{t('compare')}</span>
       {users.length > 0 && (
         <span className="bg-primary-foreground/20 px-1.5 py-0.5 text-xs font-bold tabular-nums">{users.length}</span>

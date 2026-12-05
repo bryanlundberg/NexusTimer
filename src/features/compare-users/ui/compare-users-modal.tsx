@@ -1,6 +1,6 @@
 import { profilePath } from '@nexustimer/contracts'
 import { useEffect, useMemo, useRef } from 'react'
-import { XIcon, PlusIcon } from 'lucide-react'
+import { CloseGlyph, PlusGlyph } from '@/components/ui/glyph-icons'
 import { Link, useRouter } from '@/shared/config/i18n/navigation'
 import { useCompareUsersStore } from '@/features/compare-users/model/useCompareUsersStore'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -81,7 +81,7 @@ export default function CompareUsersModal() {
           title={t('close')}
           className="grid size-10 place-items-center justify-self-end text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:size-11"
         >
-          <XIcon className="size-5" />
+          <CloseGlyph className="size-5" />
         </button>
       </header>
 
@@ -104,7 +104,7 @@ export default function CompareUsersModal() {
                     title={t('remove', { name: user.name })}
                     className="absolute -top-1 -right-1 grid size-7 place-items-center rounded-full border bg-background text-muted-foreground transition-colors hover:text-destructive pointer-coarse:size-9"
                   >
-                    <XIcon className="size-3.5" />
+                    <CloseGlyph className="size-3.5" />
                   </button>
                 </div>
                 <Link
@@ -124,7 +124,7 @@ export default function CompareUsersModal() {
               className="group flex cursor-pointer flex-col items-center gap-3 outline-none"
             >
               <div className="flex size-16 items-center justify-center border-4 border-dashed border-muted-foreground/30 transition-all duration-300 group-hover:border-primary/50 group-hover:bg-primary/5 group-focus-visible:border-primary sm:size-24">
-                <PlusIcon
+                <PlusGlyph
                   className="size-8 text-muted-foreground/50 transition-colors group-hover:text-primary sm:size-10"
                   strokeWidth={1.5}
                 />
