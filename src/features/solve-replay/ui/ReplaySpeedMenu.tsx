@@ -1,6 +1,6 @@
 'use client'
 
-import { Gauge } from 'lucide-react'
+import { GaugeGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import {
   DropdownMenu,
@@ -32,7 +32,7 @@ export default function ReplaySpeedMenu({ speed, onChange, className }: ReplaySp
           className
         )}
       >
-        <Gauge className="size-3.5" />
+        <GaugeGlyph className="size-3.5" />
         {speed}×
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="min-w-28">

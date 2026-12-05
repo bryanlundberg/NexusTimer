@@ -2,7 +2,16 @@
 
 import { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Pause, Play, Repeat, RotateCcw, SkipBack, SkipForward, StepBack, StepForward } from 'lucide-react'
+import {
+  PauseGlyph,
+  PlayGlyph,
+  RepeatGlyph,
+  ResetGlyph,
+  SkipBackGlyph,
+  SkipForwardGlyph,
+  StepBackGlyph,
+  StepForwardGlyph
+} from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { buttonVariants } from '@/components/ui/button'
 import formatTime from '@/shared/lib/formatTime'
@@ -129,7 +138,7 @@ export function RealtimeReplayPlayer({
               disabled={index <= 0}
               className={ICON_BUTTON}
             >
-              <SkipBack className="size-4" />
+              <SkipBackGlyph className="size-4" />
             </button>
             <button
               type="button"
@@ -138,7 +147,7 @@ export function RealtimeReplayPlayer({
               disabled={index <= 0}
               className={ICON_BUTTON}
             >
-              <StepBack className="size-4" />
+              <StepBackGlyph className="size-4" />
             </button>
             <button
               type="button"
@@ -147,11 +156,11 @@ export function RealtimeReplayPlayer({
               className={cn(buttonVariants({ size: 'icon' }), 'mx-1 size-11')}
             >
               {isPlaying ? (
-                <Pause className="size-5 fill-current" />
+                <PauseGlyph className="size-5 fill-current" />
               ) : isDone ? (
-                <RotateCcw className="size-5" />
+                <ResetGlyph className="size-5" />
               ) : (
-                <Play className="size-5 translate-x-px fill-current" />
+                <PlayGlyph className="size-5 translate-x-px fill-current" />
               )}
             </button>
             <button
@@ -161,7 +170,7 @@ export function RealtimeReplayPlayer({
               disabled={index >= total}
               className={ICON_BUTTON}
             >
-              <StepForward className="size-4" />
+              <StepForwardGlyph className="size-4" />
             </button>
             <button
               type="button"
@@ -170,7 +179,7 @@ export function RealtimeReplayPlayer({
               disabled={index >= total}
               className={ICON_BUTTON}
             >
-              <SkipForward className="size-4" />
+              <SkipForwardGlyph className="size-4" />
             </button>
           </div>
           <div className="flex flex-1 justify-end">
@@ -181,7 +190,7 @@ export function RealtimeReplayPlayer({
               onClick={() => setLoop((value) => !value)}
               className={cn(ICON_BUTTON, 'size-8', loop && 'bg-muted text-foreground')}
             >
-              <Repeat className="size-4" />
+              <RepeatGlyph className="size-4" />
             </button>
           </div>
         </div>
