@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import { Nexi, type NexiState } from '@/shared/ui/nexi'
-import { MailCheck } from 'lucide-react'
+import { MailCheckGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 
 const RATING_NEXI = [
@@ -122,7 +122,7 @@ export default function FeedbackModal() {
           className="resize-none"
         />
         <p className="flex items-start gap-2 text-[13px] leading-snug text-muted-foreground sm:text-xs">
-          <MailCheck aria-hidden className="mt-px size-4 shrink-0 sm:size-3.5" />
+          <MailCheckGlyph aria-hidden className="mt-px size-4 shrink-0 sm:size-3.5" />
           {t('personal-note')}
         </p>
         {failed && (
