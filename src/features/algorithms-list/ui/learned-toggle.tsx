@@ -1,4 +1,4 @@
-import { Check, Circle } from 'lucide-react'
+import { CheckGlyph, CircleGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/shared/lib/utils'
@@ -32,7 +32,7 @@ export default function LearnedToggle({ learned, onClick, className }: LearnedTo
         className
       )}
     >
-      {learned ? <Check className="size-3.5 text-primary" /> : <Circle className="size-3.5" />}
+      {learned ? <CheckGlyph className="size-3.5 text-primary" /> : <CircleGlyph className="size-3.5" />}
       <span className="hidden sm:inline">{label}</span>
     </Button>
   )

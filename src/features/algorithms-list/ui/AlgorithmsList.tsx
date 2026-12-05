@@ -8,7 +8,7 @@ import type { CaseViz } from '@nexustimer/algorithms'
 import type { PuzzleId } from '@/shared/types/puzzleViz'
 import AlgorithmCard from '@/features/algorithms-list/ui/algorithm-card'
 import { AlgorithmCollection } from '@/features/algorithms-list/model/types'
-import { Filter } from 'lucide-react'
+import { FilterGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { useSession } from '@/shared/model/useSession'
 import { useTranslations } from 'next-intl'
@@ -78,7 +78,7 @@ export const AlgorithmsList = ({ algorithms, viz, puzzle, methodSlug }: Algorith
       {groupKeys.length > 1 && (
         <div className="mb-6">
           <div className="flex items-center gap-2 mb-3">
-            <Filter className="h-3.5 w-3.5 text-muted-foreground" />
+            <FilterGlyph className="h-3.5 w-3.5 text-muted-foreground" />
             <span className="font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               {t('AlgorithmsPage.filters.group')}
             </span>

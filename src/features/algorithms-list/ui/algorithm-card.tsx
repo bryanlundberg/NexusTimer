@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { CaseViz } from '@nexustimer/algorithms'
 import type { PuzzleId } from '@/shared/types/puzzleViz'
-import { ChevronDown, Play } from 'lucide-react'
+import { ChevronDownGlyph, PlayGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 
 import { Badge } from '@/components/ui/badge'
@@ -96,9 +96,9 @@ export default function AlgorithmCard({
 
         <div className="flex shrink-0 items-center gap-1 self-center">
           {onToggleLearned && <LearnedToggle learned={isLearned} onClick={onToggleLearned} />}
-          <ActionButton icon={Play} label={t('play')} onClick={() => primary && openPreview(primary.moves)} />
+          <ActionButton icon={PlayGlyph} label={t('play')} onClick={() => primary && openPreview(primary.moves)} />
           {canExpand && (
-            <ChevronDown
+            <ChevronDownGlyph
               className={cn(
                 'ml-0.5 size-3.5 shrink-0 text-muted-foreground transition-transform',
                 expanded && 'rotate-180'

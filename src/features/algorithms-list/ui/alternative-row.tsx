@@ -1,4 +1,4 @@
-import { Play } from 'lucide-react'
+import { PlayGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Alg } from '@/features/algorithms-list/model/types'
@@ -30,7 +30,7 @@ export default function AlternativeRow({ alt, index, onPreview }: AlternativeRow
         aria-label={t('play')}
         title={t('play')}
       >
-        <Play className="size-3.5" />
+        <PlayGlyph className="size-3.5" />
       </Button>
     </div>
   )

@@ -2,7 +2,7 @@
 
 import { useRouter } from '@/shared/config/i18n/navigation'
 import { useTranslations } from 'next-intl'
-import { Dumbbell } from 'lucide-react'
+import { DumbbellGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/shared/lib/utils'
 import { useTrainerStore } from '@/features/trainer/model/useTrainerStore'
@@ -24,7 +24,7 @@ export default function TrainerCTA({ methodSlug, className }: TrainerCTAProps) {
 
   return (
     <Button size="sm" variant="default" onClick={handleStart} className={cn('pointer-coarse:h-10', className)}>
-      <Dumbbell className="size-3.5" />
+      <DumbbellGlyph className="size-3.5" />
       {t('practiceNow')}
     </Button>
   )
