@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Loader2, Shuffle } from 'lucide-react'
+import { SpinnerGlyph, ShuffleGlyph } from '@/components/ui/glyph-icons'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { Tabs, TabsContent } from '@/components/ui/tabs'
 import { Link, useRouter } from '@/shared/config/i18n/navigation'
@@ -44,7 +44,7 @@ export function AvatarBuilder() {
               {t('cancel')}
             </Link>
             <Button onClick={handleSave} disabled={isSaving} className="gap-2">
-              {isSaving && <Loader2 className="size-4 animate-spin" />}
+              {isSaving && <SpinnerGlyph className="size-4 animate-spin" />}
               {t('save')}
             </Button>
           </>
@@ -55,7 +55,7 @@ export function AvatarBuilder() {
         <aside className="flex shrink-0 flex-col items-center gap-3 lg:sticky lg:top-4 lg:w-64 lg:items-start">
           <AvatarPreview recipe={recipe} />
           <Button type="button" variant="outline" size="sm" className="gap-2" onClick={randomize}>
-            <Shuffle className="size-3.5" />
+            <ShuffleGlyph className="size-3.5" />
             {t('random')}
           </Button>
           <RemoveButtons recipe={recipe} onRemove={remove} />

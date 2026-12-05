@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { CloseGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import type { NexiRecipe } from '@nexustimer/contracts'
 import { REMOVABLE_SLOTS, SLOT_MESSAGES, type RemovableSlot } from '../model/nexiOptions'
@@ -26,7 +26,7 @@ export function RemoveButtons({ recipe, onRemove }: RemoveButtonsProps) {
             className="inline-flex h-7 items-center gap-1 border border-input bg-background px-2 text-xs transition-colors hover:bg-muted/40 active:scale-[0.97] pointer-coarse:h-9"
           >
             {item}
-            <X className="size-3.5 text-muted-foreground" aria-hidden />
+            <CloseGlyph className="size-3.5 text-muted-foreground" aria-hidden />
           </button>
         )
       })}

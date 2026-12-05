@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Palette } from 'lucide-react'
+import { PaletteGlyph } from '@/components/ui/glyph-icons'
 import { buttonVariants } from '@/components/ui/button'
 import { Link } from '@/shared/config/i18n/navigation'
 
@@ -10,7 +10,7 @@ export function EditNexiLink() {
 
   return (
     <Link href="/account/avatar" className={buttonVariants({ variant: 'ghost', size: 'sm', className: 'gap-2' })}>
-      <Palette className="size-3.5" />
+      <PaletteGlyph className="size-3.5" />
       {t('edit')}
     </Link>
   )
