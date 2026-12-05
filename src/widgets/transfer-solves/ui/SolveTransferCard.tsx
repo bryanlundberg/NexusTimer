@@ -3,7 +3,7 @@ import { Solve } from '@/entities/solve/model/types'
 import { Button } from '@/components/ui/button'
 import { useLocale } from 'next-intl'
 import dayjs from '@/shared/lib/dayjs'
-import { Check } from 'lucide-react'
+import { CheckGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 
 interface SolveTransferCardProps {
@@ -56,7 +56,7 @@ export default function SolveTransferCard({ solve, isSelected, onToggle }: Solve
         )}
         data-testid={`solve-select-indicator-${solve.id}`}
       >
-        {isSelected && <Check className="size-3" />}
+        {isSelected && <CheckGlyph className="size-3" />}
       </div>
     </Button>
   )
