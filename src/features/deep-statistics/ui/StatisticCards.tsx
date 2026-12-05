@@ -3,7 +3,7 @@
 import { DeepStatistics } from '@/shared/types/statistics'
 import { ColumnGroup, GROUP_SCOPES, useStatisticCardGroups } from '@/features/deep-statistics/model/statisticCards'
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
-import { SlidersHorizontal } from 'lucide-react'
+import { SlidersGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import CustomAveragesModal from './CustomAveragesModal'
 import StatisticCard from './StatisticCard'
@@ -36,7 +36,7 @@ export default function StatisticCards({ statistics, loadingProps, activeGroup }
                 title={t('averages-title')}
                 className="flex size-7 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
-                <SlidersHorizontal aria-hidden className="size-3.5" />
+                <SlidersGlyph aria-hidden className="size-3.5" />
               </button>
             )}
           </div>

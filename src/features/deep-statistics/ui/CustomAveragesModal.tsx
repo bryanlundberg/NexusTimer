@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { TriangleAlert, X } from 'lucide-react'
+import { WarningGlyph, CloseGlyph } from '@/components/ui/glyph-icons'
 import { DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -73,7 +73,7 @@ export default function CustomAveragesModal({ target }: { target: keyof typeof T
               aria-label={t('averages-remove', { name: `Ao${size}` })}
               className="flex size-7 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
             >
-              <X aria-hidden className="size-3.5" />
+              <CloseGlyph aria-hidden className="size-3.5" />
             </button>
           </li>
         ))}
@@ -110,7 +110,7 @@ export default function CustomAveragesModal({ target }: { target: keyof typeof T
       </form>
 
       <p className="flex items-start gap-1.5 text-[13px] leading-snug text-muted-foreground sm:text-xs">
-        <TriangleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0 text-warning" />
+        <WarningGlyph aria-hidden className="mt-0.5 size-3.5 shrink-0 text-warning" />
         {t('averages-performance')}
       </p>
 
