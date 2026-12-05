@@ -50,4 +50,4 @@ export interface LearnedSummary {
 
 export type UserLearnedResponse = LearnedSummary & { hidden?: true }
 
-export type UserStatsResponse = { stats: UserStatsSummary | null; hidden?: true }
+export type UserStatsResponse = { stats: UserStatsSummary | null; hidden?: true; pending?: true }
