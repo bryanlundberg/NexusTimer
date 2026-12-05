@@ -13,7 +13,7 @@ import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import { editCubeCollection } from '@/features/manage-cubes/api/editCubeCollection'
 import { useEffect } from 'react'
 import { CubeCategoryIcon } from '@/shared/ui/cube-category-icon/CubeCategoryIcon'
-import { TriangleAlert } from 'lucide-react'
+import { WarningGlyph } from '@/components/ui/glyph-icons'
 import dayjs from '@/shared/lib/dayjs'
 import { Solve } from '@/entities/solve/model/types'
 import CubeCategoryGrid from '@/features/manage-cubes/ui/CubeCategoryGrid'
@@ -136,7 +136,7 @@ export default function EditCollectionForm() {
             />
             {categoryChanged && (
               <p className="flex items-start gap-1.5 text-[13px] leading-snug text-muted-foreground sm:text-xs">
-                <TriangleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0 text-warning" />
+                <WarningGlyph aria-hidden className="mt-0.5 size-3.5 shrink-0 text-warning" />
                 {t('Cubes-modal.danger-msg')}
               </p>
             )}

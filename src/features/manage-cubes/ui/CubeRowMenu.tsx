@@ -1,4 +1,4 @@
-import { MoreVertical, Settings, Star, Trash2 } from 'lucide-react'
+import { EllipsisVerticalGlyph, SettingsGlyph, StarGlyph, TrashGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import {
@@ -26,21 +26,21 @@ export function CubeRowMenu({ cube, className }: { cube: Cube; className?: strin
           aria-label={`${t('tooltips.more-actions')} ${cube.name}`}
           data-testid={`cube-menu-button-${cube.name}`}
         >
-          <MoreVertical className="size-4" />
+          <EllipsisVerticalGlyph className="size-4" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onSelect={handleFavorite} data-testid={`favorite-cube-button-${cube.name}`}>
-          <Star className={cn(cube.favorite && 'fill-record text-record')} />
+          <StarGlyph className={cn(cube.favorite && 'fill-record text-record')} />
           {t('CubesPage.favorite')}
         </DropdownMenuItem>
         <DropdownMenuItem onSelect={handleEdit} data-testid={`edit-cube-button-${cube.name}`}>
-          <Settings />
+          <SettingsGlyph />
           {t('CubesPage.edit')}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem variant="destructive" onSelect={handleDelete} data-testid={`delete-cube-button-${cube.name}`}>
-          <Trash2 />
+          <TrashGlyph />
           {t('CubesPage.delete')}
         </DropdownMenuItem>
       </DropdownMenuContent>

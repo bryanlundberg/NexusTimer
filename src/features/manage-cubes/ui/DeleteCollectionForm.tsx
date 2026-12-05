@@ -21,7 +21,7 @@ import { deleteCubeCollection } from '@/features/manage-cubes/api/deleteCubeColl
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import { useEffect } from 'react'
 import RatedIcon from '@/shared/ui/rate-icon/RateIcon'
-import { AlertCircleIcon } from 'lucide-react'
+import { AlertGlyph } from '@/components/ui/glyph-icons'
 
 export default function DeleteCollectionForm() {
   const t = useTranslations('Index')
@@ -76,7 +76,7 @@ export default function DeleteCollectionForm() {
           className={'surface surface-panel'}
           data-testid="dialog-delete-cube-warning"
         >
-          <AlertCircleIcon />
+          <AlertGlyph />
           <AlertTitle>{t('Errors.permanent-delete-warning')}</AlertTitle>
           <AlertDescription>
             <ul className="list-inside list-disc text-sm">

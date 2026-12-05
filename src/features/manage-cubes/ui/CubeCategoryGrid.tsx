@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { Check } from 'lucide-react'
+import { CheckGlyph } from '@/components/ui/glyph-icons'
 import { cubeCollection } from '@/shared/const/cube-collection'
 import { CubeCategory } from '@/shared/const/cube-categories'
 import { CubeCategoryIcon } from '@/shared/ui/cube-category-icon/CubeCategoryIcon'
@@ -48,7 +48,7 @@ export default function CubeCategoryGrid({ value, onChange, testIdPrefix = 'cate
               {cube.name}
             </span>
             {selected && (
-              <Check
+              <CheckGlyph
                 aria-hidden
                 className="absolute top-1.5 right-1.5 size-3.5 shrink-0 text-primary sm:static sm:size-4"
               />

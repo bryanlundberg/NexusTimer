@@ -1,5 +1,4 @@
-import { ArrowDown, ArrowUp, Star } from 'lucide-react'
-import { PlayGlyph } from '@/components/ui/glyph-icons'
+import { ArrowDownGlyph, ArrowUpGlyph, StarGlyph, PlayGlyph } from '@/components/ui/glyph-icons'
 import { useLocale, useTranslations } from 'next-intl'
 import dayjs from '@/shared/lib/dayjs'
 import type { Cube } from '@/entities/cube/model/types'
@@ -57,7 +56,7 @@ export function CubeRow({ cube }: { cube: Cube }) {
           >
             {cube.name}
           </button>
-          {cube.favorite && <Star aria-hidden className="size-3 shrink-0 fill-record text-record" />}
+          {cube.favorite && <StarGlyph aria-hidden className="size-3 shrink-0 fill-record text-record" />}
         </div>
         <div className="flex min-w-0 items-center gap-1.5 truncate text-xs text-muted-foreground tabular-nums">
           <CubeColorDot category={cube.category} />
@@ -91,7 +90,7 @@ export function CubeRow({ cube }: { cube: Cube }) {
               ao12Delta < 0 ? 'text-success' : 'text-muted-foreground'
             )}
           >
-            {ao12Delta < 0 ? <ArrowDown className="size-3" /> : <ArrowUp className="size-3" />}
+            {ao12Delta < 0 ? <ArrowDownGlyph className="size-3" /> : <ArrowUpGlyph className="size-3" />}
             {formatTime(Math.abs(ao12Delta))}s
           </span>
         )}

@@ -1,6 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { FileGlyph, PlusGlyph } from '@/components/ui/glyph-icons'
-import { DatabaseBackupIcon } from 'lucide-react'
+import { FileGlyph, PlusGlyph, DatabaseGlyph } from '@/components/ui/glyph-icons'
 import React from 'react'
 import { useSession } from '@/shared/model/useSession'
 import { useRouter } from '@/shared/config/i18n/navigation'
@@ -154,7 +153,7 @@ export default function EmptyCubes({
         />
         {session?.user && (
           <CardActionButton
-            icon={<DatabaseBackupIcon />}
+            icon={<DatabaseGlyph />}
             onClick={handleClickOnRestoreAccountData}
             data-testid="empty-cubes-restore-account-button"
             title={t('restore-account-data')}
