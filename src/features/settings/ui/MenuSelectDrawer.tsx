@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react'
-import { CheckIcon, ChevronRightIcon } from 'lucide-react'
+import { CheckGlyph, ChevronRightGlyph } from '@/components/ui/glyph-icons'
 import {
   Drawer,
   DrawerContent,
@@ -48,7 +48,7 @@ export default function MenuSelectDrawer({
           <MenuRowText label={label} description={description} />
           <span className="flex max-w-[45%] shrink-0 items-center gap-1 text-sm text-muted-foreground">
             <span className="flex min-w-0 items-center gap-2 truncate">{current?.label}</span>
-            <ChevronRightIcon className="size-4 shrink-0" />
+            <ChevronRightGlyph className="size-4 shrink-0" />
           </span>
         </button>
       </DrawerTrigger>
@@ -80,7 +80,7 @@ export default function MenuSelectDrawer({
                 )}
               >
                 <span className="flex min-w-0 items-center gap-3">{option.label}</span>
-                {selected && <CheckIcon className="size-5 shrink-0 text-primary" />}
+                {selected && <CheckGlyph className="size-5 shrink-0 text-primary" />}
               </button>
             )
           })}

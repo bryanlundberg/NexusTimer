@@ -1,7 +1,6 @@
 'use client'
 import { useTranslations } from 'next-intl'
-import { ResetGlyph } from '@/components/ui/glyph-icons'
-import { Trash } from 'lucide-react'
+import { ResetGlyph, TrashGlyph } from '@/components/ui/glyph-icons'
 import { MenuSection } from './MenuSection'
 import { MenuActionRow } from './MenuActionRow'
 
@@ -24,7 +23,7 @@ export default function SettingsDangerZone({ onResetSettings, onDeleteAppData }:
       />
       <MenuActionRow
         tone="destructive"
-        icon={<Trash />}
+        icon={<TrashGlyph />}
         label={t('SettingsPage.delete-app-data')}
         onClick={onDeleteAppData}
         data-testid="delete-app-data-button"
