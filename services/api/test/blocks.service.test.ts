@@ -53,7 +53,7 @@ describe('blocks service', () => {
     expect(events()).toEqual([])
   })
 
-  it('ends a friendship, drops both friend caches and tells both sides', async () => {
+  it('ends a friendship, takes each side out of the other cache and tells both sides', async () => {
     const { service, redis, friendships, events } = setup()
     friendships.befriend('ana', 'ben')
     redis.sets.set('friends:ana', new Set(['__init__', 'ben']))
@@ -62,7 +62,8 @@ describe('blocks service', () => {
     expect(await service.block('ana', 'ben')).toBe('blocked')
 
     expect(friendships.docs.size).toBe(0)
-    expect(redis.sets.size).toBe(0)
+    expect([...redis.sets.get('friends:ana')!]).toEqual(['__init__'])
+    expect([...redis.sets.get('friends:ben')!]).toEqual(['__init__'])
     expect(events()).toEqual([
       ['ana', { type: 'friend:removed', userId: 'ben' }],
       ['ben', { type: 'friend:removed', userId: 'ana' }]

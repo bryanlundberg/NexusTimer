@@ -16,7 +16,7 @@ export type BlocksService = {
 type BlocksDeps = {
   repository: Pick<BlocksRepository, 'listBlockedBy' | 'block' | 'unblock'>
   friendships: Pick<FriendsRepository, 'deletePair'>
-  friendsCache: Pick<FriendsCache, 'invalidate'>
+  friendsCache: Pick<FriendsCache, 'unlink'>
   users: Pick<UsersService, 'exists' | 'friendUsers'>
   realtime: Pick<RealtimePublisher, 'toUser' | 'toPair'>
 }
@@ -45,7 +45,7 @@ export function createBlocksService({
       if (!(await users.exists(otherId))) return 'not-found'
 
       await repository.block(userId, otherId)
-      if ((await friendships.deletePair(userId, otherId)) === 'accepted') await friendsCache.invalidate(userId, otherId)
+      if ((await friendships.deletePair(userId, otherId)) === 'accepted') await friendsCache.unlink(userId, otherId)
       await realtime.toPair(userId, otherId, 'friend:removed')
       return 'blocked'
     },

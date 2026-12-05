@@ -29,7 +29,7 @@ export type FriendsService = {
 
 type FriendsDeps = {
   repository: FriendsRepository
-  cache: Pick<FriendsCache, 'invalidate'>
+  cache: Pick<FriendsCache, 'link' | 'unlink'>
   limits: FriendRequestLimits
   social: Pick<SocialService, 'mutualFriendIds' | 'blockState'>
   users: Pick<UsersService, 'exists' | 'friendUsers' | 'privacy' | 'mailContact'>
@@ -158,7 +158,7 @@ export function createFriendsService({
         (status === 'pending_in' || (existing.status === 'declined' && !isRequester && !existing.withdrawnAt))
       ) {
         if (!(await repository.accept(existing.id, existing.status))) return currentStatus(userId, otherId)
-        await cache.invalidate(userId, otherId)
+        await cache.link(userId, otherId)
         await realtime.toPair(userId, otherId, 'friend:accepted')
         return { status: 'friends' }
       }
@@ -189,7 +189,7 @@ export function createFriendsService({
 
       if (existing.status === 'accepted') {
         await repository.deleteById(existing.id)
-        await cache.invalidate(userId, otherId)
+        await cache.unlink(userId, otherId)
         await realtime.toPair(userId, otherId, 'friend:removed')
       } else if (existing.status === 'pending' && isRequester) {
         await repository.deleteById(existing.id, 'pending')
