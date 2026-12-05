@@ -1,6 +1,6 @@
 'use client'
 
-import { UserRound } from 'lucide-react'
+import { UserGlyph } from '@/components/ui/glyph-icons'
 import OAuthIconButton from '@/features/authentication/ui/OAuthIconButton'
 import { signInAsDevUser } from '@/features/authentication/model/sign-in-social'
 
@@ -9,7 +9,7 @@ export default function DevLogin() {
 
   return (
     <OAuthIconButton label="Continue as guest" onClick={signInAsDevUser}>
-      <UserRound className="size-5" />
+      <UserGlyph className="size-5" />
     </OAuthIconButton>
   )
 }
