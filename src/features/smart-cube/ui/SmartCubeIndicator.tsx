@@ -1,6 +1,6 @@
 'use client'
 
-import { Bluetooth, X } from 'lucide-react'
+import { BluetoothGlyph, CloseGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { useSmartCubeStore } from '@/features/smart-cube/model/useSmartCubeStore'
 
@@ -18,7 +18,7 @@ export function SmartCubeIndicator() {
         <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60" />
         <span className="relative inline-flex size-2 rounded-full bg-success" />
       </span>
-      <Bluetooth className="size-4 shrink-0 text-primary" />
+      <BluetoothGlyph className="size-4 shrink-0 text-primary" />
       <span className="min-w-0 flex-1 truncate text-foreground">{deviceName ?? 'Smart Cube'}</span>
       <button
         type="button"
@@ -27,7 +27,7 @@ export function SmartCubeIndicator() {
         title={t('disconnect')}
         className="inline-flex size-5 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
       >
-        <X className="size-3.5" />
+        <CloseGlyph className="size-3.5" />
       </button>
     </div>
   )

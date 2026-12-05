@@ -1,6 +1,6 @@
 'use client'
 
-import { Bluetooth } from 'lucide-react'
+import { BluetoothGlyph } from '@/components/ui/glyph-icons'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useSmartCubeStore } from '@/features/smart-cube/model/useSmartCubeStore'
 
@@ -20,7 +20,7 @@ export function SmartCubeIndicatorCompact() {
           aria-label={label}
           className="relative mx-auto flex size-8 items-center justify-center text-primary"
         >
-          <Bluetooth className="size-4" />
+          <BluetoothGlyph className="size-4" />
           <span className="absolute top-1 right-1 size-2 rounded-full bg-success ring-2 ring-sidebar" />
         </span>
       </TooltipTrigger>

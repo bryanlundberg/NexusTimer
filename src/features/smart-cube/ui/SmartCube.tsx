@@ -2,7 +2,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
-import { Compass, RotateCcw } from 'lucide-react'
+import { CompassGlyph, ResetGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import type { SmartCubeConnection } from 'smartcube-web-bluetooth'
@@ -154,7 +154,7 @@ export default function SmartCube({ renderConnected, onCancel, cancelLabel }: Sm
                 onClick={onSync}
                 className="h-7 px-2 gap-1 text-xs text-muted-foreground hover:text-foreground"
               >
-                <RotateCcw className="size-3" />
+                <ResetGlyph className="size-3" />
                 {t('reset-state')}
               </Button>
               {gyroActive && (
@@ -165,7 +165,7 @@ export default function SmartCube({ renderConnected, onCancel, cancelLabel }: Sm
                   onClick={onReset}
                   className="h-7 px-2 gap-1 text-xs text-muted-foreground hover:text-foreground"
                 >
-                  <Compass className="size-3" />
+                  <CompassGlyph className="size-3" />
                   {t('reset-orientation')}
                 </Button>
               )}

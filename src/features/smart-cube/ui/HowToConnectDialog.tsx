@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
-import { Check, Copy, HelpCircle } from 'lucide-react'
+import { CheckGlyph, CopyGlyph, HelpGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -42,7 +42,7 @@ export function HowToConnectDialog() {
         aria-label={t('htc-copy')}
         className="size-7 shrink-0"
       >
-        {copied === url ? <Check className="size-3" /> : <Copy className="size-3" />}
+        {copied === url ? <CheckGlyph className="size-3" /> : <CopyGlyph className="size-3" />}
       </Button>
     </div>
   )
@@ -56,7 +56,7 @@ export function HowToConnectDialog() {
           size="sm"
           className="h-7 px-2 gap-1 text-xs text-muted-foreground hover:text-foreground sm:h-9"
         >
-          <HelpCircle className="size-3.5" />
+          <HelpGlyph className="size-3.5" />
           {t('how-to-connect')}
         </Button>
       </DialogTrigger>
