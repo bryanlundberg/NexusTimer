@@ -61,6 +61,7 @@ export type RealtimeEvent =
   | { type: 'presence'; users: PresenceUser[]; seq?: number }
   | { type: 'presence:self'; status: PresenceStatus }
   | { type: 'backup:updated'; backup: CurrentBackup }
+  | { type: 'stats:updated' }
   | RoomEvent
 
 export type FriendEventType = Extract<RealtimeEvent, { type: `friend:${string}` }>['type']

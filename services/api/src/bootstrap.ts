@@ -80,6 +80,7 @@ import { createTrainerService } from './modules/trainer/trainer.service'
 import { createUsernameLimits } from './modules/usernames/usernames.limits'
 import { usernamesRepository } from './modules/usernames/usernames.repository'
 import { createUsernamesService } from './modules/usernames/usernames.service'
+import { createHandleCache } from './modules/users/handle.cache'
 import { createProfileCache, createStatsCache } from './modules/users/users.cache'
 import { userStatsUserData, usersRepository } from './modules/users/users.repository'
 import { createUsersService } from './modules/users/users.service'
@@ -108,6 +109,7 @@ export function buildApp() {
     repository: usersRepository,
     profileCache: createProfileCache(redis),
     statsCache: createStatsCache(redis),
+    handleCache: createHandleCache(redis),
     achievements
   })
   const nexi = createNexiAvatarsService({ storage, users, quota: createNexiQuota(redis) })

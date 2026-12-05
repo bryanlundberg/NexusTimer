@@ -1,8 +1,9 @@
-import type { PrivacySettings, PublicProfile, StatsVisibility } from '@nexustimer/contracts'
+import type { PrivacySettings, PublicProfile, StatsVisibility, UserStatsSummary } from '@nexustimer/contracts'
 import { DEFAULT_PRIVACY, USERS_PAGE_SIZE } from '@nexustimer/contracts'
 import { describe, expect, it, vi } from 'vitest'
 import { createProfilesService, withoutStats } from '../src/modules/profiles/profiles.service'
 import type { ListedUser } from '../src/modules/users/users.repository'
+import type { StatsLookup } from '../src/modules/users/users.service'
 
 const OWNER = '64b7f0c2a1b2c3d4e5f60718'
 const FRIEND = '64b7f0c2a1b2c3d4e5f60719'
@@ -29,7 +30,7 @@ function setup(visibility: StatsVisibility = 'everyone', listed: ListedUser[] = 
     updateProfile: vi.fn(async () => profileOf(OWNER)),
     list: vi.fn(async () => ({ users: listed, total: 51 })),
     privacy: vi.fn(async () => privacy),
-    statsSummary: vi.fn(async () => null)
+    statsSummary: vi.fn(async (): Promise<StatsLookup> => null)
   }
   const social = {
     blockedEitherWay: vi.fn(async () => ['blocked-id']),
@@ -154,6 +155,17 @@ describe('profiles service', () => {
     expect(await visible.service.learned(OWNER, STRANGER)).toEqual({ total: 2, methods: [] })
     expect(await visible.service.stats(OWNER, STRANGER)).toEqual({ stats: null })
     expect(hidden.trainer.learnedSummary).not.toHaveBeenCalled()
+  })
+
+  it('flags stats from the previous backup as pending', async () => {
+    const { service, users } = setup('everyone')
+    const summary = { totalSolves: 1 } as unknown as UserStatsSummary
+
+    users.statsSummary.mockResolvedValueOnce({ summary, pending: true })
+    expect(await service.stats(OWNER, STRANGER)).toEqual({ stats: summary, pending: true })
+
+    users.statsSummary.mockResolvedValueOnce({ summary, pending: false })
+    expect(await service.stats(OWNER, STRANGER)).toEqual({ stats: summary })
   })
 
   it('answers empty results for malformed ids without touching anything', async () => {

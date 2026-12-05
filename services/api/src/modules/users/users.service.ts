@@ -12,11 +12,13 @@ import {
   type UserStatsSummary
 } from '@nexustimer/contracts'
 import type { AchievementsService } from '../achievements/achievements.service'
+import type { HandleCache } from './handle.cache'
 import type { ProfileCache, StatsCache } from './users.cache'
 import type { AccountSummary, ListedUser, ProfileUpdate, StatsSnapshot, UsersRepository } from './users.repository'
 
 export type UsersListQuery = { name: string; country: string; page: number; excludeIds: string[] }
 export type MailContact = { name: string; email: string | null; privacy: PrivacySettings }
+export type StatsLookup = { summary: UserStatsSummary; pending: boolean } | null
 
 export type UsersService = {
   publicProfiles(ids: string[]): Promise<Map<string, PublicUser>>
@@ -27,14 +29,14 @@ export type UsersService = {
   privacy(id: string): Promise<PrivacySettings>
   privacyMap(ids: string[]): Promise<Map<string, PrivacySettings>>
   updatePrivacy(id: string, input: UpdatePrivacyInput): Promise<PrivacySettings>
-  statsSummary(id: string): Promise<UserStatsSummary | null>
+  statsSummary(id: string): Promise<StatsLookup>
   exists(id: string): Promise<boolean>
   friendUsers(ids: string[], withProfile?: boolean): Promise<Map<string, FriendUser>>
   mailContact(id: string): Promise<MailContact | null>
   backup(id: string): Promise<CurrentBackup | null>
   setBackup(id: string, backup: CurrentBackup | null): Promise<boolean>
   setImage(id: string, url: string): Promise<boolean>
-  saveStats(id: string, stats: StatsSnapshot): Promise<void>
+  saveStats(id: string, stats: StatsSnapshot): Promise<'saved' | 'stale'>
   setWca(id: string, wca: { wcaId: string; verifiedAt: number } | null): Promise<'saved' | 'taken'>
   findByEmail(email: string): Promise<AccountSummary | null>
   forgetProfile(id: string): Promise<void>
@@ -45,6 +47,7 @@ type UsersDeps = {
   repository: UsersRepository
   profileCache: ProfileCache
   statsCache: StatsCache
+  handleCache?: HandleCache
   achievements: Pick<AchievementsService, 'grantedKeys'>
 }
 
@@ -67,9 +70,34 @@ export function buildProfileUpdate(input: Record<string, unknown>): ProfileUpdat
 const isFresh = (stats: StatsSnapshot | null, backupUpdatedAt: number | undefined): stats is StatsSnapshot =>
   !!stats && stats.version === USER_STATS_VERSION && stats.backupUpdatedAt === backupUpdatedAt
 
-export function createUsersService({ repository, profileCache, statsCache, achievements }: UsersDeps): UsersService {
+const isPrevious = (stats: StatsSnapshot | null, backupUpdatedAt: number | undefined): stats is StatsSnapshot =>
+  !!stats &&
+  stats.version === USER_STATS_VERSION &&
+  backupUpdatedAt !== undefined &&
+  stats.backupUpdatedAt !== undefined &&
+  stats.backupUpdatedAt < backupUpdatedAt
+
+export function createUsersService({
+  repository,
+  profileCache,
+  statsCache,
+  handleCache,
+  achievements
+}: UsersDeps): UsersService {
   async function privacy(id: string) {
     return resolvePrivacy((await repository.privacy([id])).get(id))
+  }
+
+  async function profile(id: string) {
+    const cached = await profileCache.get(id)
+    if (cached) return cached
+
+    const found = await repository.findProfile(id)
+    if (!found) return null
+
+    const withAchievements = { ...found, grantedAchievements: await achievements.grantedKeys(id) }
+    await profileCache.set(id, withAchievements)
+    return withAchievements
   }
 
   async function currentBackupUpdatedAt(id: string) {
@@ -88,23 +116,25 @@ export function createUsersService({ repository, profileCache, statsCache, achie
       return profiles
     },
 
-    async profile(id) {
-      const cached = await profileCache.get(id)
-      if (cached) return cached
+    profile,
 
-      const profile = await repository.findProfile(id)
-      if (!profile) return null
+    async idForUsername(username) {
+      const cached = await handleCache?.get(username)
+      if (cached) {
+        if ((await profile(cached))?.username === username) return cached
+        await handleCache?.drop(username)
+      }
 
-      const withAchievements = { ...profile, grantedAchievements: await achievements.grantedKeys(id) }
-      await profileCache.set(id, withAchievements)
-      return withAchievements
+      const id = await repository.findIdByUsername(username)
+      if (id) await handleCache?.set(username, id)
+      return id
     },
-
-    idForUsername: (username) => repository.findIdByUsername(username),
 
     async updateProfile(id, input) {
       const updated = await repository.updateProfile(id, buildProfileUpdate(input))
-      await profileCache.invalidate(id)
+      if (updated)
+        await profileCache.patch(id, (cached) => ({ ...updated, grantedAchievements: cached.grantedAchievements }))
+      else await profileCache.invalidate(id)
       return updated
     },
 
@@ -126,13 +156,17 @@ export function createUsersService({ repository, profileCache, statsCache, achie
 
     async statsSummary(id) {
       const [backupUpdatedAt, cached] = await Promise.all([currentBackupUpdatedAt(id), statsCache.get(id)])
-      if (isFresh(cached, backupUpdatedAt)) return cached.summary
+      if (isFresh(cached, backupUpdatedAt)) return { summary: cached.summary, pending: false }
 
       const snapshot = await repository.statsSnapshot(id)
-      if (!isFresh(snapshot, backupUpdatedAt)) return null
+      if (isFresh(snapshot, backupUpdatedAt)) {
+        await statsCache.set(id, snapshot)
+        return { summary: snapshot.summary, pending: false }
+      }
 
-      await statsCache.set(id, snapshot)
-      return snapshot.summary
+      const candidates: (StatsSnapshot | null)[] = [cached, snapshot]
+      const previous = candidates.find((stats) => isPrevious(stats, backupUpdatedAt))
+      return previous ? { summary: previous.summary, pending: true } : null
     },
 
     exists: (id) => repository.exists(id),
@@ -152,18 +186,22 @@ export function createUsersService({ repository, profileCache, statsCache, achie
 
     async setBackup(id, backup) {
       const found = await repository.setBackup(id, backup)
-      await Promise.all([profileCache.invalidate(id), statsCache.invalidate(id)])
+      if (found) await profileCache.patch(id, ({ backup: _, ...cached }) => (backup ? { ...cached, backup } : cached))
+      else await profileCache.invalidate(id)
       return found
     },
 
     async setImage(id, url) {
       const found = await repository.setImage(id, url)
-      await profileCache.invalidate(id)
+      if (found) await profileCache.patch(id, (cached) => ({ ...cached, image: url }))
+      else await profileCache.invalidate(id)
       return found
     },
 
     async saveStats(id, stats) {
-      if ((await repository.saveStats(id, stats)) === 'saved') await statsCache.set(id, stats)
+      const result = await repository.saveStats(id, stats)
+      if (result === 'saved') await statsCache.set(id, stats)
+      return result
     },
 
     findByEmail: (email) => repository.findAccountByEmail(email),
@@ -176,7 +214,11 @@ export function createUsersService({ repository, profileCache, statsCache, achie
 
     async setWca(id, wca) {
       const result = await repository.setWca(id, wca)
-      if (result === 'saved') await profileCache.invalidate(id)
+      if (result === 'saved') {
+        await profileCache.patch(id, ({ wcaId: _, wcaVerifiedAt: __, ...cached }) =>
+          wca ? { ...cached, wcaId: wca.wcaId, wcaVerifiedAt: wca.verifiedAt } : cached
+        )
+      }
       return result
     }
   }

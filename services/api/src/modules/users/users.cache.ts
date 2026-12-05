@@ -1,5 +1,6 @@
 import type { PublicUser, UserProfileResponse } from '@nexustimer/contracts'
 import type { RedisClientType } from 'redis'
+import { patchJson } from '../../lib/cache-patch'
 import { logger, serializeError } from '../../lib/logger'
 import { toPublicUser } from './public-user'
 import type { StatsSnapshot } from './users.repository'
@@ -19,6 +20,7 @@ export type ProfileCache = {
   get(userId: string): Promise<UserProfileResponse | null>
   set(userId: string, profile: UserProfileResponse): Promise<void>
   invalidate(userId: string): Promise<void>
+  patch(userId: string, change: (profile: UserProfileResponse) => UserProfileResponse): Promise<void>
   getMany(ids: string[]): Promise<Map<string, PublicUser>>
 }
 
@@ -60,6 +62,14 @@ export function createProfileCache(redis: RedisProvider): ProfileCache {
         await (await redis()).del(profileKey(userId))
       } catch (error) {
         warn('profile.invalidate', error)
+      }
+    },
+
+    async patch(userId, change) {
+      try {
+        await patchJson(redis, profileKey(userId), change)
+      } catch (error) {
+        warn('profile.patch', error)
       }
     },
 

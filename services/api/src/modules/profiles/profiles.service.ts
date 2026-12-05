@@ -103,7 +103,9 @@ export function createProfilesService({ users, social, trainer, sharedSolves }: 
     async stats(id, viewerId) {
       if (!isObjectId(id)) return { stats: null }
       if (!(await statsVisibleTo(id, viewerId))) return { stats: null, hidden: true }
-      return { stats: await users.statsSummary(id) }
+      const lookup = await users.statsSummary(id)
+      if (!lookup) return { stats: null }
+      return lookup.pending ? { stats: lookup.summary, pending: true } : { stats: lookup.summary }
     },
 
     async sharedSolves(id, viewerId, cursor) {

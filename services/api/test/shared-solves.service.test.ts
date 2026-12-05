@@ -138,7 +138,7 @@ describe('shared solves service', () => {
     expect(repo.solves.size).toBe(1)
   })
 
-  it('caches the ids and drops them when a new solve is shared', async () => {
+  it('caches the ids and adds a new share to them without asking the database again', async () => {
     const { service, repo } = setup()
 
     await service.myIds(OWNER)
@@ -147,7 +147,14 @@ describe('shared solves service', () => {
 
     await service.share(OWNER, input)
     expect(await service.myIds(OWNER)).toEqual({ 'local-1': 'AAAAAAAAAA' })
-    expect(repo.calls.idsByLocalSolve).toBe(2)
+    expect(repo.calls.idsByLocalSolve).toBe(1)
+
+    const lookups = repo.calls.findBySlug
+    await service.remove(OWNER, 'AAAAAAAAAA')
+    expect(await service.myIds(OWNER)).toEqual({})
+    expect(await service.detail('AAAAAAAAAA', null)).toBeNull()
+    expect(repo.calls.idsByLocalSolve).toBe(1)
+    expect(repo.calls.findBySlug).toBe(lookups)
   })
 
   it('limits new shares to thirty per hour', async () => {

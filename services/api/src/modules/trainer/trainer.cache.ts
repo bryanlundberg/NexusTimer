@@ -1,5 +1,6 @@
 import { type LearnedSummary, TRAINER_PAGE_SIZE, type TrainerSolveItem } from '@nexustimer/contracts'
 import type { RedisClientType } from 'redis'
+import { patchJson } from '../../lib/cache-patch'
 import { logger, serializeError } from '../../lib/logger'
 
 type RedisProvider = () => Promise<RedisClientType>
@@ -15,19 +16,34 @@ const solvesKey = (userId: string, methodSlug: string) => `trainer:solves:${user
 const warn = (operation: string, error: unknown) =>
   logger.warn('trainer cache failed', { operation, error: serializeError(error) })
 
+export function toggleLearned(summary: LearnedSummary, methodSlug: string, caseId: string, learned: boolean) {
+  const method = summary.methods.find((entry) => entry.methodSlug === methodSlug)
+  const has = !!method?.caseIds.includes(caseId)
+  if (has === learned) return summary
+
+  const caseIds = learned ? [...(method?.caseIds ?? []), caseId] : method!.caseIds.filter((id) => id !== caseId)
+  const others = summary.methods.filter((entry) => entry.methodSlug !== methodSlug)
+  return {
+    ...summary,
+    total: summary.total + (learned ? 1 : -1),
+    methods: caseIds.length ? [...others, { ...method, methodSlug, count: caseIds.length, caseIds }] : others
+  }
+}
+
 export type LearnedCache = {
   get(userId: string, methodSlug: string): Promise<string[] | null>
   prime(userId: string, methodSlug: string, caseIds: string[]): Promise<void>
   setLearned(userId: string, methodSlug: string, caseId: string, learned: boolean): Promise<void>
   getSummary(userId: string): Promise<LearnedSummary | null>
   primeSummary(userId: string, summary: LearnedSummary): Promise<void>
-  invalidateSummary(userId: string): Promise<void>
+  patchSummary(userId: string, methodSlug: string, caseId: string, learned: boolean): Promise<void>
 }
 
 export type SolvesCache = {
   getFirstPage(userId: string, methodSlug: string, limit: number): Promise<TrainerSolveItem[] | null>
   prime(userId: string, methodSlug: string, solves: TrainerSolveItem[], complete: boolean): Promise<void>
   push(userId: string, methodSlug: string, solve: TrainerSolveItem): Promise<void>
+  remove(userId: string, methodSlug: string, solveId: string): Promise<void>
   invalidate(userId: string, methodSlug: string): Promise<void>
 }
 
@@ -103,11 +119,13 @@ export function createLearnedCache(redis: RedisProvider): LearnedCache {
       }
     },
 
-    async invalidateSummary(userId) {
+    async patchSummary(userId, methodSlug, caseId, learned) {
       try {
-        await (await redis()).del(learnedSummaryKey(userId))
+        await patchJson<LearnedSummary>(redis, learnedSummaryKey(userId), (summary) =>
+          toggleLearned(summary, methodSlug, caseId, learned)
+        )
       } catch (error) {
-        warn('learned.invalidateSummary', error)
+        warn('learned.patchSummary', error)
       }
     }
   }
@@ -166,6 +184,21 @@ export function createSolvesCache(redis: RedisProvider): SolvesCache {
           .exec()
       } catch (error) {
         warn('solves.push', error)
+        await invalidate(userId, methodSlug)
+      }
+    },
+
+    async remove(userId, methodSlug, solveId) {
+      const key = solvesKey(userId, methodSlug)
+      try {
+        const client = await redis()
+        const items = await client.lRange(key, 0, -1)
+        const item = items.find(
+          (raw) => raw !== SOLVES_SENTINEL && (JSON.parse(raw) as TrainerSolveItem)._id === solveId
+        )
+        if (item) await client.lRem(key, 1, item)
+      } catch (error) {
+        warn('solves.remove', error)
         await invalidate(userId, methodSlug)
       }
     },

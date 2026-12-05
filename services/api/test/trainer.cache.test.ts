@@ -47,13 +47,23 @@ describe('learned cache', () => {
     expect(await cache.get(USER, METHOD)).toEqual(['b'])
   })
 
-  it('drops the profile summary', async () => {
+  it('patches only a summary that is already cached', async () => {
     const redis = fakeRedis()
-    redis.strings.set(`trainer:learned-summary:${USER}`, '{}')
+    const cache = createLearnedCache(redis.provider)
+    const key = `trainer:learned-summary:${USER}`
 
-    await createLearnedCache(redis.provider).invalidateSummary(USER)
+    await cache.patchSummary(USER, METHOD, 'a', true)
+    expect(redis.strings.has(key)).toBe(false)
 
-    expect(redis.strings.size).toBe(0)
+    redis.strings.set(key, JSON.stringify({ total: 1, methods: [{ methodSlug: 'oll', count: 1, caseIds: ['o1'] }] }))
+    await cache.patchSummary(USER, METHOD, 'a', true)
+    expect(JSON.parse(redis.strings.get(key)!)).toEqual({
+      total: 2,
+      methods: [
+        { methodSlug: 'oll', count: 1, caseIds: ['o1'] },
+        { methodSlug: METHOD, count: 1, caseIds: ['a'] }
+      ]
+    })
   })
 
   it('degrades to misses when Redis is down', async () => {
@@ -65,7 +75,7 @@ describe('learned cache', () => {
     expect(await cache.get(USER, METHOD)).toBeNull()
     await expect(cache.prime(USER, METHOD, ['a'])).resolves.toBeUndefined()
     await expect(cache.setLearned(USER, METHOD, 'a', true)).resolves.toBeUndefined()
-    await expect(cache.invalidateSummary(USER)).resolves.toBeUndefined()
+    await expect(cache.patchSummary(USER, METHOD, 'a', true)).resolves.toBeUndefined()
   })
 })
 

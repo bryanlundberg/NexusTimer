@@ -1,5 +1,5 @@
 import type { PrivacySettings } from '@nexustimer/contracts'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import type { Mail } from '../src/infra/mail'
 import { createRealtimePublisher } from '../src/infra/realtime'
 import { pairKeyOf } from '../src/lib/pair-key'
@@ -87,7 +87,7 @@ describe('friends service', () => {
     expect(noAddress.sent).toEqual([])
   })
 
-  it('accepts when the other side asks back and drops both friend caches', async () => {
+  it('accepts when the other side asks back and adds each side to the other cache', async () => {
     const { service, social, redis, events } = setup()
     await service.request('ana', 'ben')
     await social.friendIds('ana')
@@ -95,8 +95,8 @@ describe('friends service', () => {
     events()
 
     expect(await service.request('ben', 'ana')).toEqual({ status: 'friends' })
-    expect(redis.sets.has('friends:ana')).toBe(false)
-    expect(redis.sets.has('friends:ben')).toBe(false)
+    expect([...redis.sets.get('friends:ana')!]).toEqual(['__init__', 'ben'])
+    expect([...redis.sets.get('friends:ben')!]).toEqual(['__init__', 'ana'])
     expect(events()).toEqual([
       ['ben', { type: 'friend:accepted', userId: 'ana' }],
       ['ana', { type: 'friend:accepted', userId: 'ben' }]
@@ -187,14 +187,14 @@ describe('friends service', () => {
     expect(await mutual.service.request('ana', 'cam')).toEqual({ status: 'pending_out' })
   })
 
-  it('removes a friend for both and drops their caches', async () => {
+  it('removes a friend for both and from both caches', async () => {
     const { service, social, friendships, redis, events } = setup()
     friendships.befriend('ana', 'ben')
     expect(await social.areFriends('ana', 'ben')).toBe(true)
 
     await service.remove('ana', 'ben')
 
-    expect(redis.sets.has('friends:ana')).toBe(false)
+    expect([...redis.sets.get('friends:ana')!]).toEqual(['__init__'])
     expect(await social.areFriends('ana', 'ben')).toBe(false)
     expect(events()).toEqual([
       ['ana', { type: 'friend:removed', userId: 'ben' }],
@@ -255,5 +255,23 @@ describe('friends service', () => {
     expect(list.outgoing).toEqual([
       { user: { _id: 'dan', name: 'Dan', username: 'dan', image: '' }, since: expect.any(String) }
     ])
+  })
+})
+
+describe('friends cache links', () => {
+  it('leaves sets nobody primed alone and drops both when Redis fails', async () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {})
+    const redis = fakeRedis()
+    const cache = createFriendsCache(redis.provider)
+    redis.sets.set('friends:ana', new Set(['__init__']))
+
+    await cache.link('ana', 'ben')
+    expect([...redis.sets.get('friends:ana')!]).toEqual(['__init__', 'ben'])
+    expect(redis.sets.has('friends:ben')).toBe(false)
+
+    const client = await redis.provider()
+    vi.spyOn(client, 'sRem').mockRejectedValueOnce(new Error('boom'))
+    await cache.unlink('ana', 'ben')
+    expect(redis.sets.has('friends:ana')).toBe(false)
   })
 })
