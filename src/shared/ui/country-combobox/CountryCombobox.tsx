@@ -103,7 +103,7 @@ export function CountryCombobox({
       </DialogTrigger>
       <DialogContent className="overflow-hidden p-0 sm:max-w-sm top-[30%] translate-y-0">
         <DialogTitle className="sr-only">{searchPlaceholder}</DialogTitle>
-        <Command shouldFilter={false}>
+        <Command>
           <CommandInput placeholder={searchPlaceholder} value={query} onValueChange={setQuery} />
           <CommandList className="max-h-none overflow-visible">
             {filtered.length === 0 && <CommandEmpty>{emptyText}</CommandEmpty>}

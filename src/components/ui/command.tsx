@@ -1,129 +1,163 @@
 'use client'
 
 import * as React from 'react'
-import { type DialogProps } from '@radix-ui/react-dialog'
-import { Command as CommandPrimitive } from 'cmdk'
 import { SearchGlyph } from '@/components/ui/glyph-icons'
 
 import { cn } from '@/shared/lib/utils'
-import { Dialog, DialogContent } from '@/components/ui/dialog'
 
-const Command = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive>
->(({ className, ...props }, ref) => (
-  <CommandPrimitive
-    ref={ref}
-    className={cn('flex h-full w-full flex-col overflow-hidden bg-popover text-popover-foreground', className)}
-    {...props}
-  />
-))
-Command.displayName = CommandPrimitive.displayName
+type CommandContextValue = {
+  active: string | null
+  setActive: (value: string | null) => void
+  baseId: string
+}
 
-const CommandDialog = ({ children, ...props }: DialogProps) => {
+const CommandContext = React.createContext<CommandContextValue | null>(null)
+
+const useCommand = () => {
+  const context = React.useContext(CommandContext)
+  if (!context) throw new Error('Command parts must be used within a Command')
+  return context
+}
+
+const ITEM_SELECTOR = '[data-command-item]:not([data-disabled="true"])'
+const optionId = (baseId: string, value: string) => `${baseId}-option-${value}`
+
+function Command({ className, onKeyDown, ...props }: React.ComponentProps<'div'>) {
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const [active, setActive] = React.useState<string | null>(null)
+  const baseId = React.useId()
+
+  const items = () => Array.from(rootRef.current?.querySelectorAll<HTMLElement>(ITEM_SELECTOR) ?? [])
+
+  React.useLayoutEffect(() => {
+    if (active !== null) return
+    const first = items()[0]?.dataset.value
+    if (first) setActive(first)
+  })
+
+  const move = (offset: number) => {
+    const list = items()
+    if (list.length === 0) return
+    const current = list.findIndex((item) => item.dataset.value === active)
+    const next = current < 0 ? 0 : Math.min(list.length - 1, Math.max(0, current + offset))
+    setActive(list[next].dataset.value ?? null)
+    list[next].scrollIntoView({ block: 'nearest' })
+  }
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    onKeyDown?.(event)
+    if (event.defaultPrevented || event.nativeEvent.isComposing) return
+
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      move(event.key === 'ArrowDown' ? 1 : -1)
+    } else if (event.key === 'Enter') {
+      const list = items()
+      const target = list.find((item) => item.dataset.value === active) ?? list[0]
+      if (!target) return
+      event.preventDefault()
+      target.click()
+    }
+  }
+
   return (
-    <Dialog {...props}>
-      <DialogContent className="overflow-hidden p-0">
-        <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
-          {children}
-        </Command>
-      </DialogContent>
-    </Dialog>
+    <CommandContext.Provider value={{ active, setActive, baseId }}>
+      <div
+        ref={rootRef}
+        data-slot="command"
+        className={cn('flex h-full w-full flex-col overflow-hidden bg-popover text-popover-foreground', className)}
+        onKeyDown={handleKeyDown}
+        {...props}
+      />
+    </CommandContext.Provider>
   )
 }
 
-const CommandInput = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Input>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Input>
->(({ className, ...props }, ref) => (
-  <div className="flex items-center border-b px-3" cmdk-input-wrapper="">
-    <SearchGlyph className="mr-2 h-4 w-4 shrink-0 opacity-50" />
-    <CommandPrimitive.Input
-      ref={ref}
+type CommandInputProps = Omit<React.ComponentProps<'input'>, 'value' | 'onChange'> & {
+  value?: string
+  onValueChange?: (value: string) => void
+}
+
+function CommandInput({ className, value, onValueChange, ...props }: CommandInputProps) {
+  const { active, setActive, baseId } = useCommand()
+
+  return (
+    <div className="flex items-center border-b px-3">
+      <SearchGlyph className="mr-2 h-4 w-4 shrink-0 opacity-50" />
+      <input
+        type="text"
+        role="combobox"
+        aria-expanded
+        aria-autocomplete="list"
+        aria-controls={`${baseId}-list`}
+        aria-activedescendant={active ? optionId(baseId, active) : undefined}
+        autoComplete="off"
+        spellCheck={false}
+        value={value}
+        onChange={(event) => {
+          setActive(null)
+          onValueChange?.(event.target.value)
+        }}
+        className={cn(
+          'flex h-10 w-full bg-transparent py-3 text-base outline-none sm:text-sm placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',
+          className
+        )}
+        {...props}
+      />
+    </div>
+  )
+}
+
+function CommandList({ className, ...props }: React.ComponentProps<'div'>) {
+  const { baseId } = useCommand()
+
+  return (
+    <div
+      id={`${baseId}-list`}
+      role="listbox"
+      className={cn('max-h-[300px] overflow-y-auto overflow-x-hidden', className)}
+      {...props}
+    />
+  )
+}
+
+function CommandEmpty({ className, ...props }: React.ComponentProps<'div'>) {
+  return <div role="presentation" className={cn('py-6 text-center text-sm', className)} {...props} />
+}
+
+type CommandItemProps = Omit<React.ComponentProps<'div'>, 'onSelect'> & {
+  value: string
+  disabled?: boolean
+  onSelect?: (value: string) => void
+}
+
+function CommandItem({ className, value, disabled = false, onSelect, ...props }: CommandItemProps) {
+  const { active, setActive, baseId } = useCommand()
+  const selected = active === value
+
+  return (
+    <div
+      id={optionId(baseId, value)}
+      role="option"
+      aria-selected={selected}
+      aria-disabled={disabled || undefined}
+      data-command-item=""
+      data-value={value}
+      data-selected={selected}
+      data-disabled={disabled}
+      onPointerMove={() => {
+        if (!disabled && !selected) setActive(value)
+      }}
+      onClick={() => {
+        if (!disabled) onSelect?.(value)
+      }}
       className={cn(
-        'flex h-10 w-full bg-transparent py-3 text-base outline-none sm:text-sm placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50',
+        'relative flex cursor-default gap-2 select-none items-center px-2 py-1.5 text-sm outline-none data-[disabled=true]:pointer-events-none data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
         className
       )}
       {...props}
     />
-  </div>
-))
-
-CommandInput.displayName = CommandPrimitive.Input.displayName
-
-const CommandList = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.List>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.List>
->(({ className, ...props }, ref) => (
-  <CommandPrimitive.List
-    ref={ref}
-    className={cn('max-h-[300px] overflow-y-auto overflow-x-hidden', className)}
-    {...props}
-  />
-))
-
-CommandList.displayName = CommandPrimitive.List.displayName
-
-const CommandEmpty = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Empty>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Empty>
->((props, ref) => <CommandPrimitive.Empty ref={ref} className="py-6 text-center text-sm" {...props} />)
-
-CommandEmpty.displayName = CommandPrimitive.Empty.displayName
-
-const CommandGroup = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Group>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Group>
->(({ className, ...props }, ref) => (
-  <CommandPrimitive.Group
-    ref={ref}
-    className={cn(
-      'overflow-hidden p-1 text-foreground [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground',
-      className
-    )}
-    {...props}
-  />
-))
-
-CommandGroup.displayName = CommandPrimitive.Group.displayName
-
-const CommandSeparator = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Separator>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Separator>
->(({ className, ...props }, ref) => (
-  <CommandPrimitive.Separator ref={ref} className={cn('-mx-1 h-px bg-border', className)} {...props} />
-))
-CommandSeparator.displayName = CommandPrimitive.Separator.displayName
-
-const CommandItem = React.forwardRef<
-  React.ElementRef<typeof CommandPrimitive.Item>,
-  React.ComponentPropsWithoutRef<typeof CommandPrimitive.Item>
->(({ className, ...props }, ref) => (
-  <CommandPrimitive.Item
-    ref={ref}
-    className={cn(
-      'relative flex cursor-default gap-2 select-none items-center px-2 py-1.5 text-sm outline-none data-[disabled=true]:pointer-events-none data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground data-[disabled=true]:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
-      className
-    )}
-    {...props}
-  />
-))
-
-CommandItem.displayName = CommandPrimitive.Item.displayName
-
-const CommandShortcut = ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) => {
-  return <span className={cn('ml-auto text-xs tracking-widest text-muted-foreground', className)} {...props} />
+  )
 }
-CommandShortcut.displayName = 'CommandShortcut'
 
-export {
-  Command,
-  CommandDialog,
-  CommandInput,
-  CommandList,
-  CommandEmpty,
-  CommandGroup,
-  CommandItem,
-  CommandShortcut,
-  CommandSeparator
-}
+export { Command, CommandInput, CommandList, CommandEmpty, CommandItem }
