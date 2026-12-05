@@ -2,7 +2,7 @@
 
 import { CSSProperties, useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Cookie } from 'lucide-react'
+import { CookieGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import { getStoredConsent, setAnalyticsConsent, updateGtagConsent } from '@/shared/lib/analyticsConsent'
 
@@ -45,7 +45,7 @@ export default function CookieConsentBanner() {
       <div className="mx-auto flex max-w-5xl flex-col gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-sm font-semibold">
-            <Cookie className="size-4 shrink-0 text-muted-foreground" />
+            <CookieGlyph className="size-4 shrink-0 text-muted-foreground" />
             {t('title')}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
