@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import formatTime from '@/shared/lib/formatTime'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
-import { CalendarGlyph, ClockGlyph, CopyGlyph } from '@/components/ui/glyph-icons'
+import { CalendarGlyph, ClockGlyph, CopyGlyph, ReloadGlyph, BoltGlyph, LayersGlyph } from '@/components/ui/glyph-icons'
 import dayjs from '@/shared/lib/dayjs'
 import { useLocale, useTranslations } from 'next-intl'
 import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -17,7 +17,6 @@ import { tryAnalyzeSolution } from '@/shared/lib/tryAnalyzeSolution'
 import { formatTps } from '@/shared/lib/formatTps'
 import { SolveBreakdown } from '@/features/manage-solves/ui/SolveBreakdown'
 import { cn } from '@/shared/lib/utils'
-import { RotateCw, Zap, Layers } from 'lucide-react'
 import { Stat } from '@/features/replay-solve-details/ui/Stat'
 import Segmented from '@/shared/ui/segmented/Segmented'
 import { FaceGlyph } from '@/shared/ui/face-glyph/FaceGlyph'
@@ -94,10 +93,12 @@ export default function SolveDetails() {
         {analysis && (
           <div className="px-5 pb-4 sm:px-6 flex flex-col gap-3">
             <div className="grid grid-cols-3 gap-2">
-              <Stat icon={<RotateCw className="size-3" />} label="Moves" value={moveCount ?? '—'} />
-              <Stat icon={<Zap className="size-3" />} label="TPS" value={tps ?? '—'} />
+              <Stat icon={<ReloadGlyph className="size-3" />} label="Moves" value={moveCount ?? '—'} />
+              <Stat icon={<BoltGlyph className="size-3" />} label="TPS" value={tps ?? '—'} />
               <Stat
-                icon={startColor ? <FaceGlyph color={startColor} className="size-3" /> : <Layers className="size-3" />}
+                icon={
+                  startColor ? <FaceGlyph color={startColor} className="size-3" /> : <LayersGlyph className="size-3" />
+                }
                 label="Method"
                 value={analysis.method ?? '—'}
               />

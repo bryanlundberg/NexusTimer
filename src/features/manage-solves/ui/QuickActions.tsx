@@ -12,9 +12,8 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { Textarea } from '@/components/ui/textarea'
-import { CopyGlyph, CubeGlyph } from '@/components/ui/glyph-icons'
+import { CopyGlyph, CubeGlyph, SwapGlyph, LinkGlyph, LinkOffGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
-import { ArrowRightLeftIcon, Link2, Link2Off } from 'lucide-react'
 import { QaDeleteIcon, QaBookmarkIcon, QaMoreIcon, QaCommentIcon } from '@/components/ui/quick-action-icons'
 import { useQueryState } from 'nuqs'
 import { useSession } from '@/shared/model/useSession'
@@ -190,16 +189,16 @@ export default function QuickActions({
             data-testid="create-link-button"
             onSelect={() => solve && category && share(solve, category)}
           >
-            <Link2 className="mr-2 size-3" /> {t('SharedSolves.create-link')}
+            <LinkGlyph className="mr-2 size-3" /> {t('SharedSolves.create-link')}
           </DropdownMenuItem>
         )}
         {sharedSlug && (
           <>
             <DropdownMenuItem data-testid="copy-link-button" onSelect={() => copyLink(sharedSlug)}>
-              <Link2 className="mr-2 size-3" /> {t('SharedSolves.copy-link')}
+              <LinkGlyph className="mr-2 size-3" /> {t('SharedSolves.copy-link')}
             </DropdownMenuItem>
             <DropdownMenuItem data-testid="unshare-button" onSelect={() => unshare(sharedSlug)}>
-              <Link2Off className="mr-2 size-3" /> {t('SharedSolves.unshare')}
+              <LinkOffGlyph className="mr-2 size-3" /> {t('SharedSolves.unshare')}
             </DropdownMenuItem>
           </>
         )}
@@ -234,7 +233,7 @@ export default function QuickActions({
               handleTransferCollection()
             }}
           >
-            <ArrowRightLeftIcon size={12} className="mr-2" /> {t('solve-details.transfer-collection')}
+            <SwapGlyph size={12} className="mr-2" /> {t('solve-details.transfer-collection')}
           </DropdownMenuItem>
         )}
       </DropdownMenuContent>
@@ -475,7 +474,7 @@ export default function QuickActions({
                       handleTransferCollection()
                     }}
                   >
-                    <ArrowRightLeftIcon size={12} className="mr-2" /> {t('solve-details.transfer-collection')}
+                    <SwapGlyph size={12} className="mr-2" /> {t('solve-details.transfer-collection')}
                   </DropdownMenuItem>
                 )}
               </DropdownMenuContent>
