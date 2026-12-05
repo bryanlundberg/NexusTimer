@@ -2,7 +2,7 @@
 
 import { motion } from 'motion/react'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { PlayIcon } from '@radix-ui/react-icons'
+import { PlayGlyph } from '@/components/ui/glyph-icons'
 import formatTime from '@/shared/lib/formatTime'
 import { formatTps } from '@/shared/lib/formatTps'
 import dayjs from '@/shared/lib/dayjs'
@@ -103,7 +103,7 @@ export default function LeaderboardTableRow({ solve, index }: LeaderboardTableRo
                 }}
                 className="inline-flex size-6 shrink-0 items-center justify-center text-primary outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:size-10"
               >
-                <PlayIcon className="size-3.5" />
+                <PlayGlyph className="size-3.5" />
               </button>
             </TooltipTrigger>
             <TooltipContent>{t('watch-replay')}</TooltipContent>

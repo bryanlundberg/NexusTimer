@@ -1,6 +1,6 @@
 'use client'
 
-import { PlayIcon } from '@radix-ui/react-icons'
+import { PlayGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import type { LeaderboardSolve } from '@nexustimer/contracts'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -21,7 +21,7 @@ export default function LeaderboardPodiumReplayButton({ solve }: { solve: Leader
           onClick={openModal}
           className="absolute right-1 top-1.5 inline-flex size-7 cursor-pointer items-center justify-center text-primary outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:size-10"
         >
-          <PlayIcon className="size-4" />
+          <PlayGlyph className="size-4" />
         </button>
       </TooltipTrigger>
       <TooltipContent>{t('watch-replay')}</TooltipContent>
