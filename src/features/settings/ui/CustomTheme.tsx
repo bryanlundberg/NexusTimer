@@ -1,7 +1,8 @@
 import { ChangeEvent, useRef } from 'react'
 import { useBackgroundImageStore } from '@/shared/model/settings/useBackgroundImageStore'
 import { useTranslations } from 'next-intl'
-import { Cross2Icon, ImageIcon } from '@radix-ui/react-icons'
+import { ImageGlyph } from '@/components/ui/glyph-icons'
+import { QaDeleteIcon } from '@/components/ui/quick-action-icons'
 
 export default function CustomTheme() {
   const dataInputRef = useRef<HTMLInputElement>(null)
@@ -71,7 +72,7 @@ export default function CustomTheme() {
             }}
             className="absolute top-1 right-1 w-5 h-5 text-destructive-foreground rounded-full bg-destructive flex items-center justify-center hover:scale-110 transition duration-200"
           >
-            <Cross2Icon className="w-3 h-3" />
+            <QaDeleteIcon className="w-3 h-3" />
           </button>
         </div>
       ) : (
@@ -79,7 +80,7 @@ export default function CustomTheme() {
           onClick={openFilePicker}
           className="w-28 h-20 sm:w-36 sm:h-24 notch-br overflow-hidden cursor-pointer transition-all duration-200 border border-dashed border-muted-foreground/20 hover:border-primary text-muted-foreground hover:text-foreground flex items-center justify-center"
         >
-          <ImageIcon className="w-6 h-6" />
+          <ImageGlyph className="w-6 h-6" />
         </div>
       )}
 

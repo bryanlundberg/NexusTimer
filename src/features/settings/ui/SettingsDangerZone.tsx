@@ -1,6 +1,6 @@
 'use client'
 import { useTranslations } from 'next-intl'
-import { UpdateIcon } from '@radix-ui/react-icons'
+import { ResetGlyph } from '@/components/ui/glyph-icons'
 import { Trash } from 'lucide-react'
 import { MenuSection } from './MenuSection'
 import { MenuActionRow } from './MenuActionRow'
@@ -17,7 +17,7 @@ export default function SettingsDangerZone({ onResetSettings, onDeleteAppData }:
     <MenuSection title={t('SettingsPage.danger-zone')} tone="destructive" className="mb-10">
       <MenuActionRow
         tone="destructive"
-        icon={<UpdateIcon />}
+        icon={<ResetGlyph />}
         label={t('SettingsPage.reset-settings')}
         onClick={onResetSettings}
         data-testid="reset-settings-button"
