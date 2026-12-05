@@ -29,8 +29,10 @@ export default function FeedbackModal() {
   const [submitted, setSubmitted] = useState(false)
   const [failed, setFailed] = useState(false)
 
+  const trimmedComment = comment.trim()
+
   const handleSubmit = async () => {
-    if (!rating || !session?.user?.id) return
+    if (!rating || !trimmedComment || !session?.user?.id) return
 
     setIsSubmitting(true)
     setFailed(false)
@@ -38,7 +40,7 @@ export default function FeedbackModal() {
       const res = await fetch('/api/v1/feedback', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ rating, comment })
+        body: JSON.stringify({ rating, comment: trimmedComment })
       })
 
       if (res.ok) setSubmitted(true)
@@ -119,6 +121,8 @@ export default function FeedbackModal() {
           value={comment}
           onChange={(e) => setComment(e.target.value)}
           rows={4}
+          required
+          aria-required
           className="resize-none"
         />
         <p className="flex items-start gap-2 text-[13px] leading-snug text-muted-foreground sm:text-xs">
@@ -136,7 +140,7 @@ export default function FeedbackModal() {
         <Button variant="outline" onClick={close}>
           {t('cancel')}
         </Button>
-        <Button onClick={handleSubmit} disabled={!rating || isSubmitting}>
+        <Button onClick={handleSubmit} disabled={!rating || !trimmedComment || isSubmitting}>
           {isSubmitting ? t('sending') : t('submit')}
         </Button>
       </DialogFooter>

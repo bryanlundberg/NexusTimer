@@ -65,23 +65,13 @@ describe('feedback service', () => {
     expect(sent[0]!.html).toContain('4/5')
   })
 
-  it('stores an empty comment when none was given', async () => {
-    const { service, created, sent, settle } = setup()
-
-    await service.submit(USER, { rating: 5 })
-    await settle()
-
-    expect(created).toEqual([{ userId: USER, rating: 5, comment: '' }])
-    expect(sent[0]!.html).toContain('No comment')
-  })
-
   it('skips the email without an admin address or a user', async () => {
     const noAdmin = setup({ adminEmail: '' })
-    await noAdmin.service.submit(USER, { rating: 3 })
+    await noAdmin.service.submit(USER, { rating: 3, comment: 'Okay' })
     await noAdmin.settle()
 
     const noUser = setup({ userExists: false })
-    await noUser.service.submit(USER, { rating: 3 })
+    await noUser.service.submit(USER, { rating: 3, comment: 'Okay' })
     await noUser.settle()
 
     expect(noAdmin.sent).toEqual([])
@@ -91,7 +81,7 @@ describe('feedback service', () => {
   it('records a failed email in the logs instead of failing the review', async () => {
     const { service, logs, settle } = setup({ mailFails: true })
 
-    await expect(service.submit(USER, { rating: 2 })).resolves.toMatchObject({ rating: 2 })
+    await expect(service.submit(USER, { rating: 2, comment: 'Meh' })).resolves.toMatchObject({ rating: 2 })
     await settle()
 
     expect(logs).toEqual([
@@ -116,11 +106,11 @@ describe('feedback route', () => {
   }
 
   it('answers 401 without a session', async () => {
-    const res = await appWith(vi.fn(), null).request('/api/v1/feedback', post({ rating: 5 }))
+    const res = await appWith(vi.fn(), null).request('/api/v1/feedback', post({ rating: 5, comment: 'Nice' }))
     expect(res.status).toBe(401)
   })
 
-  it('validates the rating', async () => {
+  it('validates the rating and requires a comment', async () => {
     const submit = vi.fn<FeedbackService['submit']>()
     const app = appWith(submit)
 
@@ -130,7 +120,10 @@ describe('feedback route', () => {
       { rating: 6 },
       { rating: 4.5 },
       { rating: '5' },
-      { rating: 5, comment: 3 }
+      { rating: 5, comment: 3 },
+      { rating: 5 },
+      { rating: 5, comment: '' },
+      { rating: 5, comment: '   ' }
     ]) {
       const res = await app.request('/api/v1/feedback', post(body))
       expect(res.status).toBe(400)
@@ -152,7 +145,7 @@ describe('feedback route', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     const res = await appWith(() => Promise.reject(new Error('mongo down'))).request(
       '/api/v1/feedback',
-      post({ rating: 4 })
+      post({ rating: 4, comment: 'Great' })
     )
 
     expect(res.status).toBe(500)
