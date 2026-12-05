@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 import { cubeCollection } from '@/shared/const/cube-collection'
 import { CubeCategoryIcon } from '@/shared/ui/cube-category-icon/CubeCategoryIcon'
 import { useTranslations } from 'next-intl'
-import { ChevronDownIcon } from 'lucide-react'
+import { ChevronDownGlyph } from '@/components/ui/glyph-icons'
 import { CubeNavIcon } from '@/components/ui/nav-icons-solid'
 import { cn } from '@/shared/lib/utils'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
@@ -76,7 +76,7 @@ export default function MainCubeSelector() {
                   {selectedCube ? selectedCube.name : t('HomePage.select-cube')}
                 </span>
               </span>
-              <ChevronDownIcon className="size-4 shrink-0 opacity-50" />
+              <ChevronDownGlyph className="size-4 shrink-0 opacity-50" />
             </button>
           </TooltipTrigger>
           <TooltipContent>
