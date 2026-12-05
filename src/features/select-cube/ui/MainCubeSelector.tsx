@@ -32,7 +32,7 @@ export default function MainCubeSelector() {
 
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() !== 'c') return
+      if (typeof e.key !== 'string' || e.key.toLowerCase() !== 'c') return
       if (e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
       const el = document.activeElement as HTMLElement | null
       const tag = el?.tagName.toLowerCase()

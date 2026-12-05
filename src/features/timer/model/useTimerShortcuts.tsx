@@ -167,7 +167,9 @@ export default function useTimerShortcuts() {
 
     const releaseFocus = (event: KeyboardEvent) => {
       if (event.ctrlKey || event.metaKey || event.altKey) return
-      const isTimerKey = event.code === activationKey || FOCUS_RELEASE_KEYS.has(event.key.toLowerCase())
+      const isTimerKey =
+        event.code === activationKey ||
+        (typeof event.key === 'string' && FOCUS_RELEASE_KEYS.has(event.key.toLowerCase()))
       if (!isTimerKey) return
       const el = document.activeElement as HTMLElement | null
       if (!el || el === document.body || isTypingTarget() || isDialogOpen()) return

@@ -90,7 +90,7 @@ function SidebarProvider({
   // Adds a keyboard shortcut to toggle the sidebar.
   React.useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() !== SIDEBAR_KEYBOARD_SHORTCUT) return
+      if (typeof event.key !== 'string' || event.key.toLowerCase() !== SIDEBAR_KEYBOARD_SHORTCUT) return
       if (event.defaultPrevented || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return
       const el = document.activeElement as HTMLElement | null
       const tag = el?.tagName.toLowerCase()

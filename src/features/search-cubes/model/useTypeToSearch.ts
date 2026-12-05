@@ -14,7 +14,7 @@ export function useTypeToSearch(inputRef: RefObject<HTMLInputElement | null>) {
       const input = inputRef.current
       if (!input || event.defaultPrevented || event.isComposing) return
       if (event.ctrlKey || event.metaKey || event.altKey) return
-      if (event.key.length !== 1 || event.key === ' ') return
+      if (typeof event.key !== 'string' || event.key.length !== 1 || event.key === ' ') return
       if (isEditable(event.target)) return
       if (document.querySelector(OVERLAY_SELECTOR)) return
 

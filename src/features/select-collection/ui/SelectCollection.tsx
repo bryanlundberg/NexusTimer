@@ -95,7 +95,7 @@ export default function SelectCollection() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return
       if (document.activeElement !== searchRef.current) {
-        if (e.key.length === 1 && e.key !== ' ') {
+        if (typeof e.key === 'string' && e.key.length === 1 && e.key !== ' ') {
           e.preventDefault()
           typeIntoSearch((q) => q + e.key)
           return
