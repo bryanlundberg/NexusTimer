@@ -2,7 +2,7 @@
 
 import formatTime from '@/shared/lib/formatTime'
 import { motion } from 'motion/react'
-import { Radio, Trophy } from 'lucide-react'
+import { RadioGlyph, TrophyGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 
 interface LivePlayersPanelProps {
@@ -83,7 +83,7 @@ function PlayerCard({
           <span className="text-xs font-medium truncate leading-tight">{user.name ?? '?'}</span>
           {wins > 0 && (
             <span className="flex items-center gap-0.5 text-record shrink-0">
-              <Trophy className="size-2.5" />
+              <TrophyGlyph className="size-2.5" />
               <span className="text-[10px] font-bold leading-none">{wins}</span>
             </span>
           )}
@@ -109,7 +109,7 @@ export default function LivePlayersPanel({ onlineUsers, solves, currentRound, se
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-1.5 px-1 pb-1 border-b border-border">
-        <Radio className="size-3 text-cube-red" />
+        <RadioGlyph className="size-3 text-cube-red" />
         <span className="font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           {t('current-round')}
         </span>

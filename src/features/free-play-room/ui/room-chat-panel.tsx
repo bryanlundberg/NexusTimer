@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { MessageSquare, SendHorizontal } from 'lucide-react'
+import { MessageGlyph, SendGlyph } from '@/components/ui/glyph-icons'
 import { ROOM_CHAT_MAX_LENGTH } from '@nexustimer/contracts'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -63,7 +63,7 @@ export default function RoomChatPanel({ selfId, className }: RoomChatPanelProps)
   return (
     <div data-no-timer-touch className={cn('flex min-h-0 flex-col', className)}>
       <div className="flex items-center gap-1.5 px-1 pb-1 border-b border-border">
-        <MessageSquare className="size-3 text-muted-foreground" />
+        <MessageGlyph className="size-3 text-muted-foreground" />
         <span className="font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           {t('title')}
         </span>
@@ -127,7 +127,7 @@ export default function RoomChatPanel({ selfId, className }: RoomChatPanelProps)
           className="h-9 min-w-0 text-sm"
         />
         <Button type="submit" size="icon" disabled={!canSend} aria-label={t('send')} className="size-9 shrink-0">
-          <SendHorizontal className="size-4" />
+          <SendGlyph className="size-4" />
         </Button>
       </form>
     </div>

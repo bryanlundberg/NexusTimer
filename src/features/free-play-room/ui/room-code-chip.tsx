@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Check, Copy } from 'lucide-react'
+import { CheckGlyph, CopyGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 
@@ -24,7 +24,7 @@ export default function RoomCodeChip({ code }: { code: string }) {
           className="flex h-7 shrink-0 items-center gap-1.5 px-2 font-mono text-xs font-semibold tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground pointer-coarse:h-10"
         >
           {code}
-          {copied ? <Check className="size-3 text-success" /> : <Copy className="size-3" />}
+          {copied ? <CheckGlyph className="size-3 text-success" /> : <CopyGlyph className="size-3" />}
         </button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={8}>

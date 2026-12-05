@@ -1,4 +1,4 @@
-import { UserX } from 'lucide-react'
+import { UserXGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -39,7 +39,7 @@ export default function RoomPlayersMenu({ players, selfId }: RoomPlayersMenuProp
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button size="icon" variant="ghost" aria-label={t('kick')} className="size-7 shrink-0 pointer-coarse:size-10">
-          <UserX className="size-3.5" />
+          <UserXGlyph className="size-3.5" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-52">

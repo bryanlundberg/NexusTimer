@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { Eye, EyeOff } from 'lucide-react'
+import { EyeGlyph, EyeOffGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -29,7 +29,7 @@ export default function InspectionToggleButton({ enabled, onToggle }: Inspection
             className="size-9 pointer-coarse:size-11"
             onClick={onToggle}
           >
-            {enabled ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
+            {enabled ? <EyeGlyph className="size-4" /> : <EyeOffGlyph className="size-4" />}
           </Button>
         </TooltipTrigger>
         <TooltipContent side="right">{enabled ? t('inspection-on') : t('inspection-off')}</TooltipContent>
