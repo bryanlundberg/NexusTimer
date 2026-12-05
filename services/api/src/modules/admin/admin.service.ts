@@ -1,4 +1,4 @@
-import type { AchievementRarityInput } from '@nexustimer/contracts'
+import type { AchievementRarityInput, RarityUsersPage } from '@nexustimer/contracts'
 import type { Storage } from '../../infra/storage'
 import type { UserDocuments, UserRef } from '../../infra/user-documents'
 import { logger, serializeError } from '../../lib/logger'
@@ -10,6 +10,7 @@ import type { SharedSolvesService } from '../shared-solves/shared-solves.service
 import type { FriendsCache } from '../social/friends.cache'
 import type { SocialService } from '../social/social.service'
 import type { UsersService } from '../users/users.service'
+import type { RarityUsersRepository } from './rarity-users.repository'
 
 type UserIdentity = { _id: string; email: string }
 
@@ -27,6 +28,7 @@ export type AdminService = {
   grant(email: string, key: string): Promise<GrantResult | null>
   revoke(email: string, key: string): Promise<RevokeResult | null>
   saveRarity(stats: AchievementRarityInput): Promise<{ badges: number; computedAt: Date }>
+  rarityUsers(after: string | undefined, limit: number): Promise<RarityUsersPage>
   userSummary(email: string): Promise<UserSummaryResult | null>
   deleteUser(email: string): Promise<DeletedUserResult | null>
 }
@@ -34,6 +36,7 @@ export type AdminService = {
 type AdminDeps = {
   users: Pick<UsersService, 'findByEmail' | 'forgetProfile' | 'forgetCaches'>
   achievements: Pick<AchievementsService, 'list' | 'grant' | 'revoke' | 'saveRarity'>
+  rarityUsers: RarityUsersRepository
   userData: Record<string, UserDocuments>
   accounts: Pick<AccountStore, 'authRecords' | 'deleteUser'>
   storage: Pick<Storage, 'list' | 'delete'>
@@ -46,6 +49,7 @@ type AdminDeps = {
 export function createAdminService({
   users,
   achievements,
+  rarityUsers,
   userData,
   accounts,
   storage,
@@ -104,6 +108,8 @@ export function createAdminService({
       await achievements.saveRarity(stats)
       return { badges: Object.keys(stats.badges).length, computedAt: stats.computedAt }
     },
+
+    rarityUsers: (after, limit) => rarityUsers.page(after, limit),
 
     async userSummary(email) {
       const user = await users.findByEmail(email)

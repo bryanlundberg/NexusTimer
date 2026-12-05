@@ -46,6 +46,7 @@ import { createSharedSolvesService } from './modules/shared-solves/shared-solves
 import { createRarityCache } from './modules/achievements/achievements.cache'
 import { createAchievementsService } from './modules/achievements/achievements.service'
 import { createAdminService } from './modules/admin/admin.service'
+import { rarityUsersRepository } from './modules/admin/rarity-users.repository'
 import { productsRepository } from './modules/products/products.repository'
 import { createProductsService } from './modules/products/products.service'
 import { achievementsRepository, achievementsUserData } from './modules/achievements/achievements.repository'
@@ -221,6 +222,7 @@ export function buildApp() {
     admin: createAdminService({
       users,
       achievements,
+      rarityUsers: rarityUsersRepository,
       userData: {
         solves: solvesUserData,
         sharedSolves: sharedSolvesUserData,

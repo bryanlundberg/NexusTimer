@@ -6,6 +6,7 @@ import {
   ingestProductsSchema,
   isGrantedAchievementKey,
   pendingProductsQuerySchema,
+  rarityUsersQuerySchema,
   PRODUCTS_INDEX,
   scrapedProductsSchema
 } from '@nexustimer/contracts'
@@ -68,6 +69,15 @@ export function adminRoutes(
         return ok(await admin.saveRarity(stats))
       } catch (error) {
         return serverError('admin/rarity:POST', error)
+      }
+    })
+    .get('/rarity/users', async (c) => {
+      try {
+        const query = parseQuery(c.req.url, rarityUsersQuerySchema)
+        if (query instanceof Response) return query
+        return ok(await admin.rarityUsers(query.after, query.limit))
+      } catch (error) {
+        return serverError('admin/rarity/users:GET', error)
       }
     })
     .get('/users', async (c) => {

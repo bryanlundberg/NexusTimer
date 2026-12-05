@@ -86,6 +86,7 @@ export function buildTestApp(overrides: Partial<AppDeps> = {}) {
       grant: unused,
       revoke: unused,
       saveRarity: unused,
+      rarityUsers: unused,
       userSummary: unused,
       deleteUser: unused
     },

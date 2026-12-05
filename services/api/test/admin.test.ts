@@ -53,6 +53,13 @@ function adminSetup({ found = true, failFiles = false } = {}) {
         calls.push('saveRarity')
       }
     },
+    rarityUsers: {
+      page: async (after, limit) => ({
+        registeredUsers: 2,
+        users: [{ id: USER, createdAt: account.createdAt, backupUrl: null, granted: ['contributor'] }],
+        nextCursor: after === undefined && limit === 1 ? USER : null
+      })
+    },
     userData,
     accounts: {
       authRecords: async () => {
@@ -174,6 +181,16 @@ describe('admin service', () => {
     expect(calls).toContain(`deleteUser:${USER}`)
   })
 
+  it('passes the rarity user pages through', async () => {
+    const { service } = adminSetup()
+
+    expect(await service.rarityUsers(undefined, 1)).toEqual({
+      registeredUsers: 2,
+      users: [{ id: USER, createdAt: account.createdAt, backupUrl: null, granted: ['contributor'] }],
+      nextCursor: USER
+    })
+  })
+
   it('stores rarity and reports what it saved', async () => {
     const { service, calls } = adminSetup()
     const stats: AchievementRarityInput = {
@@ -255,6 +272,7 @@ describe('admin routes', () => {
         grant: unused,
         revoke: unused,
         saveRarity: unused,
+        rarityUsers: unused,
         userSummary: unused,
         deleteUser: unused,
         ...admin
@@ -356,6 +374,25 @@ describe('admin routes', () => {
     expect(invalid.status).toBe(400)
     expect(await saved.json()).toEqual({ badges: 1, computedAt: '2026-10-04T00:00:00.000Z' })
     expect(saveRarity.mock.calls[0]![0].computedAt).toBeInstanceOf(Date)
+  })
+
+  it('pages the users a rarity run scans, after a valid cursor only', async () => {
+    const page = { registeredUsers: 3, users: [], nextCursor: null }
+    const rarityUsers = vi.fn<AdminService['rarityUsers']>(async () => page)
+    const app = appWith({ rarityUsers })
+
+    const first = await app.request('/api/v1/admin/rarity/users', asAdmin())
+    const next = await app.request(`/api/v1/admin/rarity/users?after=${USER}&limit=50`, asAdmin())
+    const invalid = await app.request('/api/v1/admin/rarity/users?after=nope', asAdmin())
+    const tooMany = await app.request('/api/v1/admin/rarity/users?limit=501', asAdmin())
+
+    expect(await first.json()).toEqual(page)
+    expect(next.status).toBe(200)
+    expect([invalid.status, tooMany.status]).toEqual([400, 400])
+    expect(rarityUsers.mock.calls).toEqual([
+      [undefined, 200],
+      [USER, 50]
+    ])
   })
 
   it('keeps the ingestion guard rails and failure bodies', async () => {
