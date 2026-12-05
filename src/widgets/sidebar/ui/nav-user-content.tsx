@@ -2,15 +2,15 @@
 
 import { profilePath } from '@nexustimer/contracts'
 import {
-  ArrowRightLeft,
-  ChevronRight,
-  Globe,
-  HardDriveDownload,
-  HardDriveUpload,
-  LogOut,
-  Settings,
-  UserRound
-} from 'lucide-react'
+  SwapGlyph,
+  ChevronRightGlyph,
+  GlobeGlyph,
+  DriveDownGlyph,
+  DriveUpGlyph,
+  ExitGlyph,
+  SettingsGlyph,
+  UserGlyph
+} from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -39,14 +39,14 @@ export function NavUserContent({ user, Item, presence, percent, remaining, isLas
 
   const groups = [
     [
-      { icon: Globe, label: t('NavMain.public-profile'), href: profilePath(user.id) },
-      { icon: UserRound, label: t('NavMain.account'), href: '/account' },
-      { icon: Settings, label: t('NavMain.adjust-app'), href: '/options' }
+      { icon: GlobeGlyph, label: t('NavMain.public-profile'), href: profilePath(user.id) },
+      { icon: UserGlyph, label: t('NavMain.account'), href: '/account' },
+      { icon: SettingsGlyph, label: t('NavMain.adjust-app'), href: '/options' }
     ],
     [
-      { icon: HardDriveUpload, label: t('NavMain.save-data'), href: '/account/save' },
-      { icon: HardDriveDownload, label: t('NavMain.download-data'), href: '/account/load' },
-      { icon: ArrowRightLeft, label: t('NavMain.transfer'), href: '/transfer-solves' }
+      { icon: DriveUpGlyph, label: t('NavMain.save-data'), href: '/account/save' },
+      { icon: DriveDownGlyph, label: t('NavMain.download-data'), href: '/account/load' },
+      { icon: SwapGlyph, label: t('NavMain.transfer'), href: '/transfer-solves' }
     ]
   ]
 
@@ -69,7 +69,7 @@ export function NavUserContent({ user, Item, presence, percent, remaining, isLas
           <span className="truncate font-display text-[15px] font-semibold tracking-tight">{user.name}</span>
           {user.email && <span className="truncate text-xs text-muted-foreground">{user.email}</span>}
         </div>
-        <ChevronRight className="size-4 shrink-0 text-muted-foreground opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus:translate-x-0.5 group-focus:opacity-100 pointer-coarse:opacity-100" />
+        <ChevronRightGlyph className="size-4 shrink-0 text-muted-foreground opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100 group-focus:translate-x-0.5 group-focus:opacity-100 pointer-coarse:opacity-100" />
       </Item>
 
       <NavUserBackupRow Item={Item} percent={percent} remaining={remaining} isLast={isLast} />
@@ -92,7 +92,7 @@ export function NavUserContent({ user, Item, presence, percent, remaining, isLas
       <div className="mt-auto border-t border-border py-1">
         <Item variant="destructive" onClick={handleResetDeviceData} className="cursor-pointer gap-3 px-3 py-1.5">
           <span className="flex size-7 shrink-0 items-center justify-center bg-destructive/10">
-            <LogOut className="size-4 text-destructive" />
+            <ExitGlyph className="size-4 text-destructive" />
           </span>
           {t('NavMain.log-out')}
         </Item>

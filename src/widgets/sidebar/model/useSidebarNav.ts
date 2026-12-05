@@ -2,7 +2,7 @@
 
 import { useMemo, type ElementType } from 'react'
 import { useTranslations } from 'next-intl'
-import { PlusIcon, type LucideIcon } from 'lucide-react'
+import { PlusGlyph, type GlyphIcon } from '@/components/ui/glyph-icons'
 import {
   TimerNavIcon,
   SolvesNavIcon,
@@ -31,7 +31,7 @@ export interface SidebarNavItem {
   url: string
   icon: ElementType
   badge?: string
-  action?: { icon: LucideIcon; label: string; onClick: () => void }
+  action?: { icon: GlyphIcon; label: string; onClick: () => void }
   items?: { title: string; url: string }[]
 }
 
@@ -62,7 +62,7 @@ export function useSidebarNav(): SidebarNavSection[] {
             title: t('NavMain.cubes'),
             url: '/cubes',
             icon: CubeNavIcon,
-            action: { icon: PlusIcon, label: t('CubesPage.new-collection'), onClick: handleCreate }
+            action: { icon: PlusGlyph, label: t('CubesPage.new-collection'), onClick: handleCreate }
           },
           { title: t('NavMain.settings'), url: '/options', icon: SettingsNavIcon }
         ]

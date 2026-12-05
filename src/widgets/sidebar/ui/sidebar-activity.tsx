@@ -3,7 +3,7 @@
 import { useId, useMemo } from 'react'
 import { useTranslations } from 'next-intl'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDownGlyph } from '@/components/ui/glyph-icons'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
 import { cn } from '@/shared/lib/utils'
 import { cachedActivityStreak } from '@/widgets/sidebar/lib/cachedActivity'
@@ -47,7 +47,7 @@ export function SidebarActivity() {
               ))}
             </span>
           )}
-          <ChevronDown
+          <ChevronDownGlyph
             aria-hidden
             className={cn(
               'size-3.5 text-muted-foreground transition-transform group-hover:text-foreground motion-reduce:transition-none',

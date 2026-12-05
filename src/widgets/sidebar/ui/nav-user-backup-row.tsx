@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRightGlyph } from '@/components/ui/glyph-icons'
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import SyncInfoModal from '@/shared/ui/core-header/ui/SyncInfoModal'
 import { BackupRing } from '@/widgets/sidebar/ui/backup-ring'
@@ -31,7 +31,7 @@ export function NavUserBackupRow({ Item, percent, remaining, isLast }: NavUserBa
           {t('modal-title')} · {Math.round(percent)}%
         </span>
       </span>
-      <ChevronRight className="size-4 shrink-0 text-muted-foreground" />
+      <ChevronRightGlyph className="size-4 shrink-0 text-muted-foreground" />
     </Item>
   )
 }

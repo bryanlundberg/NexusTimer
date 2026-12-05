@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { useRef } from 'react'
-import { MonitorDown } from 'lucide-react'
+import { MonitorDownGlyph } from '@/components/ui/glyph-icons'
 import {
   Sidebar,
   SidebarContent,
@@ -98,7 +98,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               onClick={install}
               className="group flex items-center gap-2 border bg-background/60 px-3 py-2 text-xs font-medium cursor-pointer transition-colors hover:border-primary hover:bg-accent"
             >
-              <MonitorDown className="size-4 text-primary transition-transform group-hover:translate-y-0.5" />
+              <MonitorDownGlyph className="size-4 text-primary transition-transform group-hover:translate-y-0.5" />
               <span>{t('NavMain.install-app')}</span>
             </button>
           )}
