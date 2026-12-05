@@ -5,7 +5,7 @@ import SolveDelta from './SolveDelta'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
 import { useSettingsStore } from '@/shared/model/settings/useSettingsStore'
 import { useTranslations } from 'next-intl'
-import { Trophy } from 'lucide-react'
+import { TrophyGlyph } from '@/components/ui/glyph-icons'
 import { useWindowHeight } from '@/shared/model/useWindowHeight'
 import { cn } from '@/shared/lib/utils'
 import { DESKTOP_MIN_WIDTH, timerStatSizes } from '@/shared/lib/statistics/averageSizes'
@@ -49,7 +49,7 @@ export default function TimerWidgets() {
           compactAlert
         )}
       >
-        <Trophy aria-hidden className="size-3.5 shrink-0 text-record" />
+        <TrophyGlyph aria-hidden className="size-3.5 shrink-0 text-record" />
         <span>
           {t('new_best_average')} <span className="font-mono font-semibold">{newBestAverages.join(' · ')}</span>
         </span>

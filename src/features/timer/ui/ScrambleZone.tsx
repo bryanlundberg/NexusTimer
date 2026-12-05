@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import { AnimatePresence, motion } from 'motion/react'
-import { Keyboard } from 'lucide-react'
+import { KeyboardGlyph } from '@/components/ui/glyph-icons'
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden'
 
 import { Button } from '@/components/ui/button'
@@ -223,7 +223,7 @@ export function ScrambleZone() {
                       className="size-10 pointer-coarse:size-11"
                       aria-label={t('HomePage.keyboard')}
                     >
-                      <Keyboard className="size-5" />
+                      <KeyboardGlyph className="size-5" />
                     </Button>
                   </DialogTrigger>
                 </TooltipTrigger>

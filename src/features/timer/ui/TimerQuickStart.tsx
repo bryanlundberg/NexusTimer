@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { Plus } from 'lucide-react'
+import { PlusGlyph } from '@/components/ui/glyph-icons'
 import { Nexi } from '@/shared/ui/nexi'
 import { Button } from '@/components/ui/button'
 import { CubeCategory } from '@/shared/const/cube-categories'
@@ -49,7 +49,7 @@ export default function TimerQuickStart() {
         className="text-muted-foreground"
         onClick={() => open({ id: 'create-cube', component: <CreateCollectionForm /> })}
       >
-        <Plus />
+        <PlusGlyph />
         {t('quick-start-other')}
       </Button>
     </div>

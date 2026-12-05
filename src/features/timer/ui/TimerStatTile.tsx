@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import { Trophy } from 'lucide-react'
+import { TrophyGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 
 interface TimerStatTileProps {
@@ -31,7 +31,7 @@ export default function TimerStatTile({ label, value, testId, side, isRecord = f
       <span className="md:flex md:items-center md:gap-1 md:font-display md:text-[length:calc(9px*var(--widget-scale,1))] md:font-semibold md:uppercase md:tracking-[0.14em] md:text-muted-foreground">
         {label}
         <span className="md:hidden">: </span>
-        {isRecord && <Trophy aria-hidden className="hidden size-2.5 text-record md:inline" />}
+        {isRecord && <TrophyGlyph aria-hidden className="hidden size-2.5 text-record md:inline" />}
       </span>
       <motion.span
         key={value}

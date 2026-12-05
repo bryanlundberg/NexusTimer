@@ -3,7 +3,7 @@
 import * as React from 'react'
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { CornerDownLeft } from 'lucide-react'
+import { ReturnGlyph } from '@/components/ui/glyph-icons'
 import { Input } from '@/components/ui/input'
 import convertToMs from '@/shared/lib/convertToMs'
 import formatTime from '@/shared/lib/formatTime'
@@ -63,7 +63,7 @@ export default function ManualModeForm({
           onMouseDown={(e) => e.preventDefault()}
           className="absolute right-2 top-1/2 z-[2] -translate-y-1/2 p-2 text-muted-foreground/60 transition-opacity duration-200 hover:text-foreground focus-visible:text-foreground focus-visible:outline-none disabled:pointer-events-none disabled:opacity-0"
         >
-          <CornerDownLeft className="size-5" />
+          <ReturnGlyph className="size-5" />
         </button>
       </div>
       {value && <div className="text-xl font-mono text-muted-foreground">{formatTime(convertToMs(value))}</div>}

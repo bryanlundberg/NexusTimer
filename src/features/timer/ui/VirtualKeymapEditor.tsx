@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { RotateCcw } from 'lucide-react'
+import { ResetGlyph } from '@/components/ui/glyph-icons'
 
 import { Button } from '@/components/ui/button'
 
@@ -62,7 +62,7 @@ export default function VirtualKeymapEditor() {
 
       <div className="flex justify-end">
         <Button variant="outline" size="sm" onClick={resetKeymap}>
-          <RotateCcw />
+          <ResetGlyph />
           Restore defaults
         </Button>
       </div>
