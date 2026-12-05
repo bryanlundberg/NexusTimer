@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import formatTime from '@/shared/lib/formatTime'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
-import { CalendarIcon, ClockIcon, CopyIcon } from '@radix-ui/react-icons'
+import { CalendarGlyph, ClockGlyph, CopyGlyph } from '@/components/ui/glyph-icons'
 import dayjs from '@/shared/lib/dayjs'
 import { useLocale, useTranslations } from 'next-intl'
 import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -79,12 +79,12 @@ export default function SolveDetails() {
           </div>
           <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground mt-1">
             <span className="flex items-center gap-1">
-              <CalendarIcon className="size-3.5" />
+              <CalendarGlyph className="size-3.5" />
               {formattedDate} · {formattedTime}
             </span>
             <span className="text-border">·</span>
             <span className="flex items-center gap-1">
-              <ClockIcon className="size-3.5" />
+              <ClockGlyph className="size-3.5" />
               {relative}
             </span>
           </div>
@@ -118,7 +118,7 @@ export default function SolveDetails() {
               onClick={handleCopyScramble}
               className="absolute right-0 top-0 cursor-pointer p-1 text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
             >
-              <CopyIcon className="size-4" />
+              <CopyGlyph className="size-4" />
             </button>
           </div>
           {solve?.comment && (

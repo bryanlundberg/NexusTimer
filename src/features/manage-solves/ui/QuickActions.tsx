@@ -12,7 +12,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { Textarea } from '@/components/ui/textarea'
-import { CopyIcon, CubeIcon } from '@radix-ui/react-icons'
+import { CopyGlyph, CubeGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { ArrowRightLeftIcon, Link2, Link2Off } from 'lucide-react'
 import { QaDeleteIcon, QaBookmarkIcon, QaMoreIcon, QaCommentIcon } from '@/components/ui/quick-action-icons'
@@ -211,7 +211,7 @@ export default function QuickActions({
               handleClipboard()
             }}
           >
-            <CopyIcon className="mr-2" /> {t('tooltips.copy')}
+            <CopyGlyph className="mr-2" /> {t('tooltips.copy')}
           </DropdownMenuItem>
         )}
         {!hideMoveToHistory && (
@@ -222,7 +222,7 @@ export default function QuickActions({
               handleMoveToHistorial()
             }}
           >
-            <CubeIcon className="mr-2" />{' '}
+            <CubeGlyph className="mr-2" />{' '}
             {t(tabMode === SolveTab.SESSION ? 'solve-details.move-to-history' : 'solve-details.move-to-session')}
           </DropdownMenuItem>
         )}
@@ -450,7 +450,7 @@ export default function QuickActions({
                       handleClipboard()
                     }}
                   >
-                    <CopyIcon className="mr-2" /> {t('tooltips.copy')}
+                    <CopyGlyph className="mr-2" /> {t('tooltips.copy')}
                   </DropdownMenuItem>
                 )}
                 {!hideMoveToHistory && (
@@ -461,7 +461,7 @@ export default function QuickActions({
                       handleMoveToHistorial()
                     }}
                   >
-                    <CubeIcon className="mr-2" />{' '}
+                    <CubeGlyph className="mr-2" />{' '}
                     {t(
                       tabMode === SolveTab.SESSION ? 'solve-details.move-to-history' : 'solve-details.move-to-session'
                     )}
