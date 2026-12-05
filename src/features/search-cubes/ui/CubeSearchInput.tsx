@@ -1,8 +1,7 @@
 import { useRef } from 'react'
 import { Input } from '@/components/ui/input'
 import { useTypeToSearch } from '@/features/search-cubes/model/useTypeToSearch'
-import { X } from 'lucide-react'
-import { SearchGlyph } from '@/components/ui/glyph-icons'
+import { CloseGlyph, SearchGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 
 interface CubeSearchInputProps {
@@ -46,7 +45,7 @@ export default function CubeSearchInput({ value, onChange }: CubeSearchInputProp
           onClick={() => onChange('')}
           className="absolute right-1 top-1/2 z-[2] grid size-8 -translate-y-1/2 place-items-center text-muted-foreground transition-colors hover:text-foreground"
         >
-          <X className="size-4" />
+          <CloseGlyph className="size-4" />
         </button>
       )}
     </div>
