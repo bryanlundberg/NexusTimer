@@ -1,25 +1,113 @@
 'use client'
 
 import * as React from 'react'
-import { OTPInput, OTPInputContext } from 'input-otp'
 import { MinusGlyph } from '@/components/ui/glyph-icons'
 
 import { cn } from '@/shared/lib/utils'
 
+type InputOTPContextValue = {
+  value: string
+  activeIndex: number
+}
+
+const InputOTPContext = React.createContext<InputOTPContextValue>({ value: '', activeIndex: -1 })
+
+const digitsOnly = (text: string) => text.replace(/\D/g, '')
+
+const selectSlot = (input: HTMLInputElement, index: number) => {
+  const end = index < input.value.length ? index + 1 : index
+  input.setSelectionRange(index, end)
+}
+
+type InputOTPProps = Omit<React.ComponentProps<'input'>, 'value' | 'onChange' | 'maxLength'> & {
+  maxLength: number
+  value: string
+  onChange: (value: string) => void
+  containerClassName?: string
+}
+
 function InputOTP({
+  maxLength,
+  value,
+  onChange,
   className,
   containerClassName,
+  children,
+  onFocus,
+  onBlur,
   ...props
-}: React.ComponentProps<typeof OTPInput> & {
-  containerClassName?: string
-}) {
+}: InputOTPProps) {
+  const containerRef = React.useRef<HTMLDivElement>(null)
+  const [focused, setFocused] = React.useState(false)
+  const [caret, setCaret] = React.useState(0)
+
+  const activeIndex = focused ? Math.min(caret, maxLength - 1) : -1
+
+  const syncSelection = (input: HTMLInputElement) => {
+    const start = Math.min(input.selectionStart ?? input.value.length, input.value.length)
+    if (input.selectionStart === input.selectionEnd && start < input.value.length) selectSlot(input, start)
+    setCaret(start)
+  }
+
+  const moveTo = (input: HTMLInputElement, index: number) => {
+    const next = Math.max(0, Math.min(index, input.value.length))
+    selectSlot(input, next)
+    setCaret(next)
+  }
+
+  const slotIndexAt = (clientX: number) => {
+    const slots = Array.from(containerRef.current?.querySelectorAll('[data-slot="input-otp-slot"]') ?? [])
+    const index = slots.findIndex((slot) => clientX < slot.getBoundingClientRect().right)
+    return index < 0 ? slots.length - 1 : index
+  }
+
   return (
-    <OTPInput
-      data-slot="input-otp"
-      containerClassName={cn('flex items-center gap-2 has-disabled:opacity-50', containerClassName)}
-      className={cn('disabled:cursor-not-allowed', className)}
-      {...props}
-    />
+    <InputOTPContext.Provider value={{ value, activeIndex }}>
+      <div
+        ref={containerRef}
+        data-slot="input-otp"
+        className={cn('relative flex items-center gap-2 has-disabled:opacity-50', containerClassName)}
+      >
+        {children}
+        <input
+          type="text"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          spellCheck={false}
+          value={value}
+          onChange={(event) => onChange(digitsOnly(event.target.value).slice(0, maxLength))}
+          onPaste={(event) => {
+            const pasted = digitsOnly(event.clipboardData.getData('text'))
+            if (pasted.length < 2) return
+            event.preventDefault()
+            const next = pasted.slice(0, maxLength)
+            onChange(next)
+            setCaret(next.length)
+          }}
+          onSelect={(event) => syncSelection(event.currentTarget)}
+          onClick={(event) => moveTo(event.currentTarget, slotIndexAt(event.clientX))}
+          onKeyDown={(event) => {
+            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+              event.preventDefault()
+              moveTo(event.currentTarget, caret + (event.key === 'ArrowLeft' ? -1 : 1))
+            }
+          }}
+          onFocus={(event) => {
+            setFocused(true)
+            onFocus?.(event)
+          }}
+          onBlur={(event) => {
+            setFocused(false)
+            onBlur?.(event)
+          }}
+          className={cn(
+            'absolute inset-0 h-full w-full bg-transparent text-base text-transparent caret-transparent outline-none selection:bg-transparent disabled:cursor-not-allowed',
+            className
+          )}
+          {...props}
+        />
+      </div>
+    </InputOTPContext.Provider>
   )
 }
 
@@ -34,8 +122,10 @@ function InputOTPSlot({
 }: React.ComponentProps<'div'> & {
   index: number
 }) {
-  const inputOTPContext = React.useContext(OTPInputContext)
-  const { char, hasFakeCaret, isActive } = inputOTPContext?.slots[index] ?? {}
+  const { value, activeIndex } = React.useContext(InputOTPContext)
+  const char = value[index]
+  const isActive = index === activeIndex
+  const hasFakeCaret = isActive && !char
 
   return (
     <div
