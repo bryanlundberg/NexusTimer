@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUp, Star } from 'lucide-react'
-import { PlayIcon } from '@radix-ui/react-icons'
+import { PlayGlyph } from '@/components/ui/glyph-icons'
 import { useLocale, useTranslations } from 'next-intl'
 import dayjs from '@/shared/lib/dayjs'
 import type { Cube } from '@/entities/cube/model/types'
@@ -43,7 +43,7 @@ export function CubeRow({ cube }: { cube: Cube }) {
           category={cube.category}
           className="size-6 text-muted-foreground pointer-fine:group-hover:invisible pointer-fine:group-has-[[data-cube-nav]:focus-visible]:invisible"
         />
-        <PlayIcon className="invisible absolute size-5 text-primary pointer-fine:group-hover:visible pointer-fine:group-has-[[data-cube-nav]:focus-visible]:visible" />
+        <PlayGlyph className="invisible absolute size-5 text-primary pointer-fine:group-hover:visible pointer-fine:group-has-[[data-cube-nav]:focus-visible]:visible" />
       </div>
 
       <div className="flex min-w-0 flex-col gap-0.5">

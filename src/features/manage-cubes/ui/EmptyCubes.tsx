@@ -1,5 +1,5 @@
 import { Button } from '@/components/ui/button'
-import { FileTextIcon, PlusIcon } from '@radix-ui/react-icons'
+import { FileGlyph, PlusGlyph } from '@/components/ui/glyph-icons'
 import { DatabaseBackupIcon } from 'lucide-react'
 import React from 'react'
 import { useSession } from '@/shared/model/useSession'
@@ -146,7 +146,7 @@ export default function EmptyCubes({
 
       <div className="flex flex-col gap-2.5 w-full">
         <CardActionButton
-          icon={<PlusIcon />}
+          icon={<PlusGlyph />}
           onClick={handleClickOnCreate}
           data-testid="empty-cubes-create-button"
           title={t('new-collection')}
@@ -162,7 +162,7 @@ export default function EmptyCubes({
           />
         )}
         <CardActionButton
-          icon={<FileTextIcon />}
+          icon={<FileGlyph />}
           onClick={handleClickOnImportOtherTimers}
           data-testid="empty-cubes-import-other-timers-button"
           title={t('import-from-other-timers')}
