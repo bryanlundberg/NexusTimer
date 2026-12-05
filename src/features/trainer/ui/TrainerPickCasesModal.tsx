@@ -12,7 +12,7 @@ import AlgorithmRender from '@/shared/ui/puzzle/AlgorithmRender'
 import type { CaseViz } from '@nexustimer/algorithms'
 import type { CaseRender } from '@/shared/lib/puzzle/caseRender'
 import { cn } from '@/shared/lib/utils'
-import { Check } from 'lucide-react'
+import { CheckGlyph } from '@/components/ui/glyph-icons'
 import { buildVizConfig } from '@/features/trainer/lib/trainerUtils'
 
 interface TrainerPickCasesModalProps {
@@ -63,7 +63,7 @@ const CaseTile = memo(function CaseTile({ alg, config, isSelected, onToggle }: C
     >
       {isSelected && (
         <div className="absolute top-1.5 right-1.5 size-4 bg-primary text-primary-foreground flex items-center justify-center z-10">
-          <Check className="size-3" />
+          <CheckGlyph className="size-3" />
         </div>
       )}
       <div

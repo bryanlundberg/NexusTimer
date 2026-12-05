@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef } from 'react'
-import { Loader2 } from 'lucide-react'
+import { SpinnerGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import TrashIcon from '@/components/ui/trash-icon'
 import type { AnimatedIconHandle } from '@/components/ui/types'
@@ -28,7 +28,7 @@ export default function TrainerDeleteSolveButton({ label, onClick, pending = fal
       onMouseEnter={() => trashRef.current?.startAnimation()}
       onMouseLeave={() => trashRef.current?.stopAnimation()}
     >
-      {pending ? <Loader2 className="size-3.5 animate-spin" /> : <TrashIcon ref={trashRef} size={14} />}
+      {pending ? <SpinnerGlyph className="size-3.5 animate-spin" /> : <TrashIcon ref={trashRef} size={14} />}
     </Button>
   )
 }

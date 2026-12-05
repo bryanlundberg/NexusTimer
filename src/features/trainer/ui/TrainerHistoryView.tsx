@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import { useSession } from '@/shared/model/useSession'
 import { useTranslations } from 'next-intl'
-import { Layers, Target } from 'lucide-react'
+import { LayersGlyph, TargetGlyph } from '@/components/ui/glyph-icons'
 import { Tabs, TabsContent } from '@/components/ui/tabs'
 import ScrollableUnderlineTabs from '@/shared/ui/animated-tabs/ScrollableUnderlineTabs'
 import TrainerMethodSelect from '@/features/trainer/ui/TrainerMethodSelect'
@@ -84,8 +84,8 @@ export default function TrainerHistoryView() {
       <Tabs value={tab} onValueChange={setTab} className="flex flex-col gap-3">
         <ScrollableUnderlineTabs
           items={[
-            { value: 'method', icon: Layers, label: t('tabs.method') },
-            { value: 'case', icon: Target, label: t('tabs.currentCase') }
+            { value: 'method', icon: LayersGlyph, label: t('tabs.method') },
+            { value: 'case', icon: TargetGlyph, label: t('tabs.currentCase') }
           ]}
           activeValue={tab}
           layoutId="trainer-history-tab-indicator"

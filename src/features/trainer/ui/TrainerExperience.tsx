@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from '@/shared/config/i18n/navigation'
 import { useTranslations } from 'next-intl'
-import { BarChart3, Bluetooth, Settings as SettingsIcon } from 'lucide-react'
+import { BarChartGlyph, BluetoothGlyph, SettingsGlyph as SettingsIcon } from '@/components/ui/glyph-icons'
 import SmartCube from '@/features/smart-cube/ui/SmartCube'
 import { Button, buttonVariants } from '@/components/ui/button'
 import TrainerSmartTimer from '@/features/trainer/ui/TrainerSmartTimer'
@@ -273,7 +273,7 @@ export default function TrainerExperience() {
                   : 'text-muted-foreground'
               )}
             >
-              <Bluetooth className="size-4" />
+              <BluetoothGlyph className="size-4" />
             </Button>
           )}
 
@@ -321,7 +321,7 @@ export default function TrainerExperience() {
                 title={t('methodStats')}
                 className={buttonVariants({ size: 'sm' })}
               >
-                <BarChart3 className="size-4 shrink-0" />
+                <BarChartGlyph className="size-4 shrink-0" />
                 <span className="hidden lg:inline">{t('methodStats')}</span>
               </Link>
             ) : undefined

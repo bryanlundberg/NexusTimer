@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
-import { SkipForward, Check, Circle, Undo2 } from 'lucide-react'
+import { SkipForwardGlyph, CheckGlyph, CircleGlyph, UndoGlyph } from '@/components/ui/glyph-icons'
 import AlgorithmRender from '@/shared/ui/puzzle/AlgorithmRender'
 import type { CaseRender } from '@/shared/lib/puzzle/caseRender'
 import type { ReactNode } from 'react'
@@ -68,7 +68,7 @@ export default function TrainerCurrentCase({
         isLearned ? 'bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary' : 'text-muted-foreground'
       )}
     >
-      {isLearned ? <Check className="size-4" /> : <Circle className="size-4" />}
+      {isLearned ? <CheckGlyph className="size-4" /> : <CircleGlyph className="size-4" />}
     </Button>
   )
 
@@ -81,7 +81,7 @@ export default function TrainerCurrentCase({
       title={t('actions.skip')}
       className="size-9 text-muted-foreground"
     >
-      <SkipForward className="size-4" />
+      <SkipForwardGlyph className="size-4" />
     </Button>
   )
 
@@ -155,7 +155,7 @@ export default function TrainerCurrentCase({
               title={lastSolveTime ? `${t('actions.undoLast')} · ${lastSolveTime}` : t('actions.undoLast')}
               className="size-9 text-muted-foreground"
             >
-              <Undo2 className="size-4" />
+              <UndoGlyph className="size-4" />
             </Button>
           )}
 

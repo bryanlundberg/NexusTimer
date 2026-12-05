@@ -1,9 +1,9 @@
 'use client'
 
-import type { LucideIcon } from 'lucide-react'
+import type { GlyphIcon } from '@/components/ui/glyph-icons'
 
 interface TrainerStatCardProps {
-  icon: LucideIcon
+  icon: GlyphIcon
   label: string
   value: string
   sub?: string

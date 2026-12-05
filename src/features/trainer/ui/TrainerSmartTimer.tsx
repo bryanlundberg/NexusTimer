@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { RotateCcw } from 'lucide-react'
+import { ResetGlyph } from '@/components/ui/glyph-icons'
 import { CubeEngine } from 'cube-state-engine'
 import type { SmartCubeConnection } from 'smartcube-web-bluetooth'
 import { Button } from '@/components/ui/button'
@@ -184,7 +184,7 @@ export default function TrainerSmartTimer({ connection }: TrainerSmartTimerProps
           onClick={handleResync}
           className="h-6 px-2 gap-1 text-xs text-muted-foreground hover:text-foreground"
         >
-          <RotateCcw className="size-3" />
+          <ResetGlyph className="size-3" />
           {t('smart.resync')}
         </Button>
       </div>

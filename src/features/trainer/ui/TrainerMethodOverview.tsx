@@ -2,7 +2,14 @@
 
 import { useMemo } from 'react'
 import { useTranslations } from 'next-intl'
-import { Hash, Timer, BookOpenCheck, Grid3x3, TrendingUp, TrendingDown } from 'lucide-react'
+import {
+  HashGlyph,
+  TimerGlyph,
+  BookCheckGlyph,
+  Grid3Glyph,
+  TrendUpGlyph,
+  TrendDownGlyph
+} from '@/components/ui/glyph-icons'
 import type { TrainerMethodStatsDoc } from '@/entities/trainer-stats/model/types'
 import type { ALGORITHM_SET } from '@/shared/const/algorithms-sets'
 import { computeMethodOverview } from '@/features/trainer/lib/methodOverview'
@@ -46,15 +53,15 @@ export default function TrainerMethodOverview({ set, stats, targetMs, isLoading 
   return (
     <div className="flex flex-col gap-2">
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-3 py-1">
-        <TrainerStatCard icon={Hash} label={t('executions')} value={String(totalSolves)} />
-        <TrainerStatCard icon={Timer} label={t('average')} value={avgMs !== null ? `${formatMs(avgMs)}s` : '—'} />
+        <TrainerStatCard icon={HashGlyph} label={t('executions')} value={String(totalSolves)} />
+        <TrainerStatCard icon={TimerGlyph} label={t('average')} value={avgMs !== null ? `${formatMs(avgMs)}s` : '—'} />
         <TrainerStatCard
-          icon={BookOpenCheck}
+          icon={BookCheckGlyph}
           label={tStats('algorithmsLearned')}
           value={`${learnedIds.length}/${set.algorithms.length}`}
         />
         <TrainerStatCard
-          icon={Grid3x3}
+          icon={Grid3Glyph}
           label={t('coverage')}
           value={`${practicedCount}/${set.algorithms.length}`}
           sub={`${Math.round((practicedCount / Math.max(set.algorithms.length, 1)) * 100)}%`}
@@ -66,7 +73,7 @@ export default function TrainerMethodOverview({ set, stats, targetMs, isLoading 
           {best.length > 0 && (
             <div className="flex flex-col gap-1">
               <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                <TrendingUp className="size-3" />
+                <TrendUpGlyph className="size-3" />
                 {t('bestCase')}
               </span>
               <div className="flex flex-col divide-y divide-border/40">
@@ -86,7 +93,7 @@ export default function TrainerMethodOverview({ set, stats, targetMs, isLoading 
           {worst.length > 0 && (
             <div className="flex flex-col gap-1">
               <span className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                <TrendingDown className="size-3" />
+                <TrendDownGlyph className="size-3" />
                 {t('focusCases')}
               </span>
               <div className="flex flex-col divide-y divide-border/40">
