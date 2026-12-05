@@ -1,7 +1,7 @@
 'use client'
 import dayjs from '@/shared/lib/dayjs'
 import { useLocale, useTranslations } from 'next-intl'
-import { ArchiveRestore, Loader2, Trash2 } from 'lucide-react'
+import { ArchiveRestoreGlyph, SpinnerGlyph, TrashGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import { formatBytes } from '@/shared/lib/format-bytes'
 import { BackupFile } from '@/entities/backup/model/types'
@@ -53,7 +53,7 @@ export default function BackupListItem({
         title={t('SettingsPage.backup-apply')}
         className="size-11 shrink-0 text-muted-foreground hover:text-foreground sm:size-9"
       >
-        {isApplying ? <Loader2 className="size-4 animate-spin" /> : <ArchiveRestore className="size-4" />}
+        {isApplying ? <SpinnerGlyph className="size-4 animate-spin" /> : <ArchiveRestoreGlyph className="size-4" />}
       </Button>
       <Button
         variant="ghost"
@@ -64,7 +64,7 @@ export default function BackupListItem({
         title={t('Inputs.delete')}
         className="size-11 shrink-0 text-muted-foreground hover:text-destructive sm:size-9"
       >
-        {isDeleting ? <Loader2 className="size-4 animate-spin" /> : <Trash2 className="size-4" />}
+        {isDeleting ? <SpinnerGlyph className="size-4 animate-spin" /> : <TrashGlyph className="size-4" />}
       </Button>
     </div>
   )
