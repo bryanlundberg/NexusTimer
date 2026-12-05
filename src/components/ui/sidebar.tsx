@@ -4,7 +4,7 @@
 import * as React from 'react'
 import { Slot } from '@radix-ui/react-slot'
 import { cva, VariantProps } from 'class-variance-authority'
-import { PanelRightCloseIcon, PanelRightOpenIcon } from 'lucide-react'
+import { PanelCloseGlyph, PanelOpenGlyph } from '@/components/ui/glyph-icons'
 
 import { useIsMobile } from '@/shared/model/use-mobile'
 import { useSwipeToClose } from '@/shared/model/useSwipeToClose'
@@ -268,7 +268,7 @@ function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<'
       }}
       {...props}
     >
-      {open ? <PanelRightOpenIcon /> : <PanelRightCloseIcon />}
+      {open ? <PanelOpenGlyph /> : <PanelCloseGlyph />}
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   )

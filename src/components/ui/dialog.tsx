@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
-import { XIcon } from 'lucide-react'
+import { CloseGlyph } from '@/components/ui/glyph-icons'
 import { Drawer as DrawerPrimitive } from 'vaul'
 
 import { cn } from '@/shared/lib/utils'
@@ -164,7 +164,7 @@ function DialogContent({
           </div>
           {showCloseButton && (
             <DialogPrimitive.Close data-slot="dialog-close" className={closeButtonClassName}>
-              <XIcon />
+              <CloseGlyph />
               <span className="sr-only">Close</span>
             </DialogPrimitive.Close>
           )}
@@ -189,7 +189,7 @@ function DialogContent({
           {children}
           {showCloseButton && (
             <DialogPrimitive.Close data-slot="dialog-close" className={closeButtonClassName}>
-              <XIcon />
+              <CloseGlyph />
               <span className="sr-only">Close</span>
             </DialogPrimitive.Close>
           )}

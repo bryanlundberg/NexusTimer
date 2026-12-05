@@ -1,7 +1,7 @@
 // @ts-nocheck
 'use client'
 
-import { UploadIcon } from 'lucide-react'
+import { UploadGlyph } from '@/components/ui/glyph-icons'
 import type { ReactNode } from 'react'
 import { createContext, useContext } from 'react'
 import type { DropEvent, DropzoneOptions, FileRejection } from 'react-dropzone'
@@ -122,7 +122,7 @@ export const DropzoneContent = ({ children, className }: DropzoneContentProps) =
   return (
     <div className={cn('flex flex-col items-center justify-center', className)}>
       <div className="flex size-8 items-center justify-center bg-muted text-muted-foreground">
-        <UploadIcon size={16} />
+        <UploadGlyph size={16} />
       </div>
       <p className="my-2 w-full truncate font-medium text-sm">
         {src.length > maxLabelItems
@@ -170,7 +170,7 @@ export const DropzoneEmptyState = ({ children, className }: DropzoneEmptyStatePr
   return (
     <div className={cn('flex flex-col items-center justify-center', className)}>
       <div className="flex size-8 items-center justify-center bg-muted text-muted-foreground">
-        <UploadIcon size={16} />
+        <UploadGlyph size={16} />
       </div>
       <p className="my-2 w-full truncate text-wrap font-medium text-sm">Upload {maxFiles === 1 ? 'a file' : 'files'}</p>
       <p className="w-full truncate text-wrap text-muted-foreground text-xs">Drag and drop or click to upload</p>

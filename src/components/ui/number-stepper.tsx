@@ -1,7 +1,7 @@
 'use client'
 
 import * as React from 'react'
-import { MinusIcon, PlusIcon } from 'lucide-react'
+import { MinusGlyph, PlusGlyph } from '@/components/ui/glyph-icons'
 
 import { cn } from '@/shared/lib/utils'
 
@@ -80,7 +80,7 @@ function NumberStepper({
         onClick={() => nudge(-1)}
         className={buttonClassName}
       >
-        <MinusIcon />
+        <MinusGlyph />
       </button>
       <label className="relative z-[1] flex min-w-0 flex-1 cursor-text items-center justify-center gap-1">
         <input
@@ -119,7 +119,7 @@ function NumberStepper({
         onClick={() => nudge(1)}
         className={buttonClassName}
       >
-        <PlusIcon />
+        <PlusGlyph />
       </button>
     </div>
   )
