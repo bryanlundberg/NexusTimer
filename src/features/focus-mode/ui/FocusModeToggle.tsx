@@ -1,6 +1,6 @@
 'use client'
 
-import { Focus } from 'lucide-react'
+import { FocusGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -24,7 +24,7 @@ export default function FocusModeToggle() {
           aria-label={t('focus-mode')}
           data-testid="focus-mode-toggle"
         >
-          <Focus className="size-5" />
+          <FocusGlyph className="size-5" />
         </Button>
       </TooltipTrigger>
       <TooltipContent>

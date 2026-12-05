@@ -1,6 +1,6 @@
 'use client'
 
-import { X } from 'lucide-react'
+import { CloseGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
@@ -41,7 +41,7 @@ export default function FocusModeExitButton() {
               aria-label={t('exit-focus-mode')}
               data-testid="focus-mode-exit"
             >
-              <X className="size-5" />
+              <CloseGlyph className="size-5" />
             </Button>
           </TooltipTrigger>
           <TooltipContent>
