@@ -8,6 +8,7 @@ import { getRedis, pingRedis } from './infra/redis'
 import { createSearchAdmin, createSearchEngine } from './infra/search'
 import { createStorage } from './infra/storage'
 import { createWcaClient } from './infra/wca'
+import { tracked } from './lib/cache-metrics'
 import { runInBackground } from './platform/background'
 import { createSuggestionLimits } from './modules/algorithms/suggestions.limits'
 import { createSuggestionsService } from './modules/algorithms/suggestions.service'
@@ -80,6 +81,7 @@ import { createTrainerService } from './modules/trainer/trainer.service'
 import { createUsernameLimits } from './modules/usernames/usernames.limits'
 import { usernamesRepository } from './modules/usernames/usernames.repository'
 import { createUsernamesService } from './modules/usernames/usernames.service'
+import { createHandleCache } from './modules/users/handle.cache'
 import { createProfileCache, createStatsCache } from './modules/users/users.cache'
 import { userStatsUserData, usersRepository } from './modules/users/users.repository'
 import { createUsersService } from './modules/users/users.service'
@@ -102,28 +104,29 @@ export function buildApp() {
     emulator: env.FILES_EMULATOR,
     endpoint: env.FILES_ENDPOINT
   })
-  const achievements = createAchievementsService(achievementsRepository, createRarityCache(redis))
+  const achievements = createAchievementsService(achievementsRepository, tracked('rarity', createRarityCache(redis)))
   const presence = createPresenceStore(redis, realtime)
   const users = createUsersService({
     repository: usersRepository,
-    profileCache: createProfileCache(redis),
-    statsCache: createStatsCache(redis),
+    profileCache: tracked('profile', createProfileCache(redis)),
+    statsCache: tracked('stats', createStatsCache(redis)),
+    handleCache: tracked('handle', createHandleCache(redis)),
     achievements
   })
   const nexi = createNexiAvatarsService({ storage, users, quota: createNexiQuota(redis) })
   const getAuth = createAuthProvider(env, mail, nexi)
   const accounts = createAccountStore(getAuth)
-  const friendsCache = createFriendsCache(redis)
-  const bestsCache = createBestsCache(redis)
+  const friendsCache = tracked('friends', createFriendsCache(redis))
+  const bestsCache = tracked('bests', createBestsCache(redis))
   const social = createSocialService({ blocks: blocksRepository, friends: friendsRepository, friendsCache })
   const trainer = createTrainerService({
     repository: trainerRepository,
-    learnedCache: createLearnedCache(redis),
-    solvesCache: createSolvesCache(redis)
+    learnedCache: tracked('learned', createLearnedCache(redis)),
+    solvesCache: tracked('trainerSolves', createSolvesCache(redis))
   })
   const sharedSolves = createSharedSolvesService({
     repository: sharedSolvesRepository,
-    cache: createSharedSolvesCache(redis),
+    cache: tracked('sharedSolves', createSharedSolvesCache(redis)),
     quota: createShareQuota(redis),
     users,
     social
@@ -156,7 +159,7 @@ export function buildApp() {
     leaderboards: createLeaderboardsService({
       solves: solvesRepository,
       users,
-      cache: createLeaderboardCache(redis)
+      cache: tracked('leaderboard', createLeaderboardCache(redis))
     }),
     friendsLeaderboard: createFriendsLeaderboardService({
       repository: friendsLeaderboardRepository,
