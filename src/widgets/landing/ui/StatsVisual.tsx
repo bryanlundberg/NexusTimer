@@ -2,7 +2,7 @@
 
 import { useRef } from 'react'
 import { useInView, useReducedMotion } from 'motion/react'
-import { TrendingDown } from 'lucide-react'
+import { TrendDownGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { useCycle } from '../model/useCycle'
 
@@ -79,7 +79,7 @@ export default function StatsVisual() {
             {MONTHS[active]} {activeMean.toFixed(2)}
           </span>
           <span className="inline-flex items-center gap-1 bg-[var(--cube-green)]/15 px-1.5 py-0.5 font-bold text-[var(--cube-green)]">
-            <TrendingDown className="size-3" aria-hidden />
+            <TrendDownGlyph className="size-3" aria-hidden />
             {(MONTHLY[0] - activeMean).toFixed(2)}s
           </span>
         </span>

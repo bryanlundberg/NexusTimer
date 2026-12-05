@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { Bluetooth, BookOpen, LineChart } from 'lucide-react'
+import { BluetoothGlyph, BookGlyph, LineChartGlyph } from '@/components/ui/glyph-icons'
 import { Link } from '@/shared/config/i18n/navigation'
 import CornerHandles from './CornerHandles'
 
@@ -10,9 +10,9 @@ export default function PlatformSection() {
   const t = useTranslations('LandingPage')
 
   const features = [
-    { icon: Bluetooth, title: t('bento.smart-title'), desc: t('bento.smart-desc') },
-    { icon: BookOpen, title: t('bento.algs-title'), desc: t('bento.algs-desc') },
-    { icon: LineChart, title: t('bento.stats-title'), desc: t('bento.stats-desc') }
+    { icon: BluetoothGlyph, title: t('bento.smart-title'), desc: t('bento.smart-desc') },
+    { icon: BookGlyph, title: t('bento.algs-title'), desc: t('bento.algs-desc') },
+    { icon: LineChartGlyph, title: t('bento.stats-title'), desc: t('bento.stats-desc') }
   ]
 
   return (

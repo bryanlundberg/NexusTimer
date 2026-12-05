@@ -1,5 +1,5 @@
 import type { ElementType } from 'react'
-import { Check } from 'lucide-react'
+import { CheckGlyph } from '@/components/ui/glyph-icons'
 import { BrandMark } from '@/widgets/sidebar/ui/brand-mark'
 import { cn } from '@/shared/lib/utils'
 
@@ -46,7 +46,7 @@ export default function AccountMerge({
                 i === active ? 'scale-110' : 'scale-100'
               )}
             >
-              <Check className="size-3 text-[var(--lp-accent)]" strokeWidth={3} aria-hidden />
+              <CheckGlyph className="size-3 text-[var(--lp-accent)]" strokeWidth={3} aria-hidden />
             </span>
           </li>
         ))}

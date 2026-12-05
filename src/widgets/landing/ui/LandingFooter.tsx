@@ -1,6 +1,6 @@
 import { Link } from '@/shared/config/i18n/navigation'
 import { getLocale, getTranslations } from 'next-intl/server'
-import { Code2 } from 'lucide-react'
+import { CodeGlyph } from '@/components/ui/glyph-icons'
 import { BrandMark } from '@/widgets/sidebar/ui/brand-mark'
 import LandingLanguageSelect from './LandingLanguageSelect'
 
@@ -85,7 +85,7 @@ export default async function LandingFooter() {
               rel="noreferrer"
               className="mt-6 inline-flex items-center gap-2 text-xs text-muted-foreground transition-colors duration-300 hover:text-foreground"
             >
-              <Code2 className="size-3.5" aria-hidden />
+              <CodeGlyph className="size-3.5" aria-hidden />
               GNU General Public License v3.0
             </a>
           </div>

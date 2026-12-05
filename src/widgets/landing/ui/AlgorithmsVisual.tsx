@@ -3,7 +3,7 @@
 import { useRef } from 'react'
 import { useInView, useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
-import { Check } from 'lucide-react'
+import { CheckGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { useCycle } from '../model/useCycle'
 
@@ -159,7 +159,7 @@ export default function AlgorithmsVisual() {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.25, delay: isActive ? 0.45 + c.moves.length * MOVE_STEP_S : 0 }}
                 >
-                  <Check className="size-3" strokeWidth={3} aria-hidden />
+                  <CheckGlyph className="size-3" strokeWidth={3} aria-hidden />
                   Learned
                 </m.span>
               )}

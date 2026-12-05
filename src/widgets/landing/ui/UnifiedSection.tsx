@@ -3,7 +3,15 @@
 import { useRef } from 'react'
 import { useInView } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { Bluetooth, BookOpen, LineChart, ListChecks, MessagesSquare, Swords, Timer } from 'lucide-react'
+import {
+  BluetoothGlyph,
+  BookGlyph,
+  LineChartGlyph,
+  ListChecksGlyph,
+  MessagesGlyph,
+  SwordsGlyph,
+  TimerGlyph
+} from '@/components/ui/glyph-icons'
 import { useCycle } from '../model/useCycle'
 import CornerHandles from './CornerHandles'
 import ToolStream from './ToolStream'
@@ -37,13 +45,13 @@ export default function UnifiedSection() {
   ]
 
   const features = [
-    { icon: Timer, label: timer },
-    { icon: Bluetooth, label: 'Smart cube' },
-    { icon: BookOpen, label: algorithms },
-    { icon: ListChecks, label: t('unified.learned') },
-    { icon: Swords, label: t('footer.multiplayer') },
-    { icon: MessagesSquare, label: t('footer.community') },
-    { icon: LineChart, label: t('footer.statistics') }
+    { icon: TimerGlyph, label: timer },
+    { icon: BluetoothGlyph, label: 'Smart cube' },
+    { icon: BookGlyph, label: algorithms },
+    { icon: ListChecksGlyph, label: t('unified.learned') },
+    { icon: SwordsGlyph, label: t('footer.multiplayer') },
+    { icon: MessagesGlyph, label: t('footer.community') },
+    { icon: LineChartGlyph, label: t('footer.statistics') }
   ]
 
   const active = useCycle(features.length, 900, inView)

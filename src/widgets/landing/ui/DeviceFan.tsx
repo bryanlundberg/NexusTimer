@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { Check, Monitor, Smartphone, Tablet } from 'lucide-react'
+import { CheckGlyph, MonitorGlyph, PhoneGlyph, TabletGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { useCycle } from '../model/useCycle'
 import FlowLines from './FlowLines'
@@ -12,9 +12,9 @@ export default function DeviceFan({ running }: { running: boolean }) {
   const t = useTranslations('LandingPage.unified')
 
   const devices = [
-    { icon: Monitor, label: t('computer') },
-    { icon: Tablet, label: t('tablet') },
-    { icon: Smartphone, label: t('phone') }
+    { icon: MonitorGlyph, label: t('computer') },
+    { icon: TabletGlyph, label: t('tablet') },
+    { icon: PhoneGlyph, label: t('phone') }
   ]
 
   const active = useCycle(devices.length, 1200, running)
@@ -35,7 +35,7 @@ export default function DeviceFan({ running }: { running: boolean }) {
                 <Icon className="size-5" aria-hidden />
                 <span className="max-w-full truncate text-sm font-medium">{label}</span>
                 <span className="flex max-w-full items-center gap-1 text-xs text-muted-foreground">
-                  <Check className="size-3 shrink-0" strokeWidth={3} aria-hidden />
+                  <CheckGlyph className="size-3 shrink-0" strokeWidth={3} aria-hidden />
                   <span className="truncate">{t('synced')}</span>
                 </span>
               </div>

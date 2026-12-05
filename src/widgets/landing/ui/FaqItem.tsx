@@ -1,7 +1,7 @@
 'use client'
 
 import { useId } from 'react'
-import { Plus } from 'lucide-react'
+import { PlusGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 
 export default function FaqItem({
@@ -28,7 +28,7 @@ export default function FaqItem({
           className="flex w-full items-center justify-between gap-6 px-5 py-5 text-left outline-none transition-colors hover:bg-foreground/4 focus-visible:bg-foreground/8 md:px-10 md:py-6"
         >
           <span className="text-base font-medium text-foreground md:text-lg">{question}</span>
-          <Plus
+          <PlusGlyph
             aria-hidden
             className={cn(
               'size-5 shrink-0 text-muted-foreground transition-transform duration-300',

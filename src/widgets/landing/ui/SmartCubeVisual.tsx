@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useInView, useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
-import { Bluetooth } from 'lucide-react'
+import { BluetoothGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { DEMO_SEQUENCE } from '../lib/cubeMoves'
 import LandingCube from './LandingCube'
@@ -42,7 +42,7 @@ export default function SmartCubeVisual() {
       </span>
 
       <span className="flex size-6 shrink-0 items-center justify-center bg-foreground">
-        <Bluetooth className="size-3.5 text-[var(--lp-accent)]" strokeWidth={2.5} aria-hidden />
+        <BluetoothGlyph className="size-3.5 text-[var(--lp-accent)]" strokeWidth={2.5} aria-hidden />
       </span>
 
       <span aria-hidden className="relative h-px min-w-4 flex-1 border-t border-dashed border-foreground/40">

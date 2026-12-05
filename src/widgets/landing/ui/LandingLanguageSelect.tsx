@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Globe } from 'lucide-react'
+import { ChevronDownGlyph, GlobeGlyph } from '@/components/ui/glyph-icons'
 import { languages } from '@/shared/const/languages'
 import { useSwitchLocale } from '@/shared/config/i18n/useSwitchLocale'
 
@@ -44,9 +44,12 @@ export default function LandingLanguageSelect({ label }: { label: string }) {
         onClick={() => setOpen((value) => !value)}
         className="field field-hover inline-flex h-9 items-center gap-2 px-3 text-xs text-muted-foreground hover:text-foreground disabled:opacity-60 pointer-coarse:h-10"
       >
-        <Globe className="size-3.5" aria-hidden />
+        <GlobeGlyph className="size-3.5" aria-hidden />
         <span>{current.name}</span>
-        <ChevronDown className={`size-3.5 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} aria-hidden />
+        <ChevronDownGlyph
+          className={`size-3.5 transition-transform duration-300 ${open ? 'rotate-180' : ''}`}
+          aria-hidden
+        />
       </button>
 
       {open && (

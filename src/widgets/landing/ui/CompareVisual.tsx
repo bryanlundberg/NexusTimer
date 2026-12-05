@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import Image from 'next/image'
 import { useInView, useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
-import { Trophy } from 'lucide-react'
+import { TrophyGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { useCycle } from '../model/useCycle'
 
@@ -60,7 +60,7 @@ export default function CompareVisual() {
                   animate={{ scale: 1, rotate: 0 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 14 }}
                 >
-                  <Trophy className="size-2.5 fill-background text-background" />
+                  <TrophyGlyph className="size-2.5 fill-background text-background" />
                 </m.span>
               )}
             </span>
@@ -113,7 +113,7 @@ export default function CompareVisual() {
                         transition={{ type: 'spring', stiffness: 400, damping: 15 }}
                         className="inline-flex"
                       >
-                        <Trophy className="size-3 shrink-0 fill-record text-record" />
+                        <TrophyGlyph className="size-3 shrink-0 fill-record text-record" />
                       </m.span>
                     )}
                     {tm.toFixed(2)}

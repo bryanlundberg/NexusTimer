@@ -2,7 +2,7 @@
 
 import { useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
-import { WifiOff } from 'lucide-react'
+import { WifiOffGlyph } from '@/components/ui/glyph-icons'
 
 export default function OfflineVisual() {
   const reduce = useReducedMotion()
@@ -17,7 +17,7 @@ export default function OfflineVisual() {
           reduce ? { duration: 0 } : { duration: 2.8, ease: 'easeInOut', repeat: Infinity, repeatType: 'mirror' }
         }
       >
-        <WifiOff className="size-20 text-[var(--cube-red)]" strokeWidth={1.5} aria-hidden />
+        <WifiOffGlyph className="size-20 text-[var(--cube-red)]" strokeWidth={1.5} aria-hidden />
       </m.span>
     </div>
   )

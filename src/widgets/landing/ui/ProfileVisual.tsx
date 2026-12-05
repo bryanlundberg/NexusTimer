@@ -4,7 +4,7 @@ import { useRef } from 'react'
 import Image from 'next/image'
 import { useInView, useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
-import { Check, Copy, Link2 } from 'lucide-react'
+import { CheckGlyph, CopyGlyph, LinkGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { useCycle } from '../model/useCycle'
 
@@ -124,7 +124,7 @@ export default function ProfileVisual() {
           copied ? 'border-[var(--cube-green)]/50 bg-[var(--cube-green)]/8' : 'border-border'
         )}
       >
-        <Link2 className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
+        <LinkGlyph className="size-3.5 shrink-0 text-muted-foreground" aria-hidden />
         <span className="min-w-0 flex-1 truncate font-mono text-[10px] text-foreground">nexustimer.com/redsito</span>
         <span
           className={cn(
@@ -132,7 +132,11 @@ export default function ProfileVisual() {
             copied ? 'bg-[var(--cube-green)] text-background' : 'bg-foreground/10 text-foreground'
           )}
         >
-          {copied ? <Check className="size-3" strokeWidth={3} aria-hidden /> : <Copy className="size-3" aria-hidden />}
+          {copied ? (
+            <CheckGlyph className="size-3" strokeWidth={3} aria-hidden />
+          ) : (
+            <CopyGlyph className="size-3" aria-hidden />
+          )}
           {copied ? 'Copied' : 'Copy'}
         </span>
       </div>
