@@ -1,7 +1,7 @@
 'use client'
 
 import { Fragment, useEffect, useId, useRef, useState } from 'react'
-import { Search, X } from 'lucide-react'
+import { SearchGlyph, CloseGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { Spinner } from '@/components/ui/spinner'
 import { cn } from '@/shared/lib/utils'
@@ -104,7 +104,7 @@ export function ProductSearchInput({
     <div ref={containerRef} className="relative">
       {/* Field */}
       <div className={cn('field flex items-center gap-2 px-2.5 transition-colors duration-150')}>
-        <Search
+        <SearchGlyph
           className={cn('size-4 shrink-0 transition-colors', focused ? 'text-primary' : 'text-muted-foreground')}
         />
         <input
@@ -138,7 +138,7 @@ export function ProductSearchInput({
             aria-label={t('clear')}
             className="text-muted-foreground hover:text-foreground shrink-0 rounded p-0.5 transition-colors pointer-coarse:-mr-1.5 pointer-coarse:p-2"
           >
-            <X className="size-4" />
+            <CloseGlyph className="size-4" />
           </button>
         )}
       </div>
@@ -182,7 +182,7 @@ export function ProductSearchInput({
                       className="size-full object-contain p-0.5"
                     />
                   ) : (
-                    <Search className="text-muted-foreground/50 size-3.5" />
+                    <SearchGlyph className="text-muted-foreground/50 size-3.5" />
                   )}
                 </div>
 
