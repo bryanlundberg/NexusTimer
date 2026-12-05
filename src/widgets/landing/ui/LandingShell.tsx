@@ -2,7 +2,7 @@
 
 import { ReactNode, useRef, useState } from 'react'
 import { LazyMotion } from 'motion/react'
-import { useLenis } from '../model/useLenis'
+import { useSmoothScroll } from '../model/useSmoothScroll'
 import LandingHeader from './LandingHeader'
 import PinnedBar from './PinnedBar'
 import HeroPanel from './HeroPanel'
@@ -22,9 +22,8 @@ const loadMotionFeatures = () => import('../model/motionFeatures').then((mod) =>
 export default function LandingShell({ footer }: { footer: ReactNode }) {
   const [pastHero, setPastHero] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
 
-  useLenis(containerRef, contentRef)
+  useSmoothScroll(containerRef)
 
   return (
     <LazyMotion features={loadMotionFeatures} strict>
@@ -34,7 +33,7 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
           onScroll={(e) => setPastHero(e.currentTarget.scrollTop > e.currentTarget.clientHeight - 64)}
           className="relative h-full overflow-y-auto overflow-x-hidden"
         >
-          <div ref={contentRef} className="flex min-h-full flex-col">
+          <div className="flex min-h-full flex-col">
             <div className={frame}>
               <PinnedBar showAction={pastHero} />
               <LandingHeader />
