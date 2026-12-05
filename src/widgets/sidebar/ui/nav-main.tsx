@@ -13,7 +13,7 @@ import {
   SidebarMenuSubItem,
   useSidebar
 } from '@/components/ui/sidebar'
-import { ChevronRightIcon } from '@radix-ui/react-icons'
+import { ChevronRightGlyph } from '@/components/ui/glyph-icons'
 import { Link, usePathname } from '@/shared/config/i18n/navigation'
 import { useEffect, useState } from 'react'
 import { cn } from '@/shared/lib/utils'
@@ -130,7 +130,7 @@ export function NavMain({ items, label }: { items: SidebarNavItem[]; label?: str
                       <SidebarMenuAction
                         className={cn('data-[state=open]:rotate-90', isMobile ? 'top-3!' : 'top-2.5!')}
                       >
-                        <ChevronRightIcon />
+                        <ChevronRightGlyph />
                         <span className="sr-only">{t('toggle-section', { title: item.title })}</span>
                       </SidebarMenuAction>
                     </CollapsibleTrigger>
