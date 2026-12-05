@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 import GoogleButton from '@/features/authentication/ui/GoogleButton'
 import DiscordButton from '@/features/authentication/ui/DiscordButton'
-import { LogIn } from 'lucide-react'
+import { EnterGlyph } from '@/components/ui/glyph-icons'
 
 export default function AccountNotAuth() {
   const t = useTranslations('Index')
@@ -12,7 +12,7 @@ export default function AccountNotAuth() {
       <div className="w-full max-w-sm space-y-8 text-center">
         <div className="flex flex-col items-center gap-4">
           <div className="flex items-center justify-center size-16 bg-primary/10 text-primary">
-            <LogIn className="size-7" />
+            <EnterGlyph className="size-7" />
           </div>
           <div className="space-y-2">
             <h1 className="text-2xl font-bold tracking-tight">{t('SettingsPage.account')}</h1>
