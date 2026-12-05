@@ -1,6 +1,6 @@
 'use client'
 
-import { Lightbulb } from 'lucide-react'
+import { BulbGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import SuggestAlgorithmModal from './SuggestAlgorithmModal'
@@ -26,7 +26,7 @@ export default function SuggestAlgorithmButton({ methods, initialSlug }: Props) 
       }
       className="leading-7 text-background-foreground hover:underline flex items-center justify-center gap-2 text-sm w-fit cursor-pointer"
     >
-      <Lightbulb size={16} />
+      <BulbGlyph size={16} />
       {t('button')}
     </button>
   )
