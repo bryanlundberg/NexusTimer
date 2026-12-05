@@ -2,7 +2,7 @@ import type { ClipboardEvent, KeyboardEvent } from 'react'
 import { Control, useController } from 'react-hook-form'
 import { Reorder, useDragControls } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { GripVertical, Link2, X } from 'lucide-react'
+import { GripGlyph, LinkGlyph, CloseGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { AccountInfoForm } from '@/features/account-form/model/types'
@@ -64,7 +64,7 @@ export function ProfileLinkRow({ id, control, index, count, onRemove, onMove, on
             onKeyDown={handleKeyDown}
             className="grid h-11 w-7 shrink-0 cursor-grab sm:h-10 touch-none place-items-center text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:cursor-grabbing"
           >
-            <GripVertical className="size-4" />
+            <GripGlyph className="size-4" />
           </button>
         )}
 
@@ -90,7 +90,7 @@ export function ProfileLinkRow({ id, control, index, count, onRemove, onMove, on
               className={cn(iconClass, 'text-foreground animate-in fade-in zoom-in-50 duration-200')}
             />
           ) : (
-            <Link2 aria-hidden className={cn(iconClass, 'text-muted-foreground')} />
+            <LinkGlyph aria-hidden className={cn(iconClass, 'text-muted-foreground')} />
           )}
           {info?.platform && info.handle && (
             <span
@@ -111,7 +111,7 @@ export function ProfileLinkRow({ id, control, index, count, onRemove, onMove, on
           onClick={onRemove}
           className="size-11 shrink-0 text-muted-foreground hover:text-destructive sm:size-10"
         >
-          <X className="size-4" />
+          <CloseGlyph className="size-4" />
         </Button>
       </div>
       {invalid && (

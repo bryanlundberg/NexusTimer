@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDownGlyph } from '@/components/ui/glyph-icons'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -55,7 +55,7 @@ export function MainColorsSelect({ id, value, onChange, clearLabel }: MainColors
               <span className={cn('truncate', !label && 'text-muted-foreground')}>{label ?? t('placeholder')}</span>
             </span>
             {selected.length > 0 && <FieldClearSlot />}
-            <ChevronDown className="size-4 shrink-0 opacity-50" />
+            <ChevronDownGlyph className="size-4 shrink-0 opacity-50" />
           </button>
         </DropdownMenuTrigger>
 

@@ -27,9 +27,7 @@ import { FieldClearButton } from '@/features/account-form/ui/FieldClearButton'
 import { FieldClearSlot } from '@/features/account-form/ui/FieldClearSlot'
 import { useScrollToHash } from '@/features/account-form/model/useScrollToHash'
 import { FormSaveActions } from '@/features/account-form/ui/FormSaveActions'
-import { MarsIcon } from '@/features/account-form/ui/MarsIcon'
-import { VenusIcon } from '@/features/account-form/ui/VenusIcon'
-import { VenusAndMarsIcon } from '@/features/account-form/ui/VenusAndMarsIcon'
+import { MarsGlyph, VenusGlyph, VenusMarsGlyph } from '@/components/ui/glyph-icons'
 import { normalizeProfileLink } from '@/shared/lib/profile-links'
 import { MenuSection } from '@/features/settings/ui/MenuSection'
 import { MenuFieldRow } from '@/features/settings/ui/MenuFieldRow'
@@ -159,7 +157,7 @@ export default function AccountInfoForm({ user, mutate, onPreviewChange }: Accou
                 <Select value={field.value ?? ''} onValueChange={field.onChange}>
                   <SelectTrigger id="account-pronoun" className="h-11 w-full sm:h-10">
                     <span className="flex flex-1 items-center gap-2 min-w-0">
-                      {!field.value && <VenusAndMarsIcon className="size-4 shrink-0 text-muted-foreground" />}
+                      {!field.value && <VenusMarsGlyph className="size-4 shrink-0 text-muted-foreground" />}
                       <SelectValue placeholder={t('select-pronoun')} />
                     </span>
                     {field.value && <FieldClearSlot />}
@@ -167,19 +165,19 @@ export default function AccountInfoForm({ user, mutate, onPreviewChange }: Accou
                   <SelectContent>
                     <SelectItem value={'He'}>
                       <span className="flex items-center gap-2">
-                        <MarsIcon className="size-4 text-muted-foreground" />
+                        <MarsGlyph className="size-4 text-muted-foreground" />
                         {t('pronouns.he')}
                       </span>
                     </SelectItem>
                     <SelectItem value={'She'}>
                       <span className="flex items-center gap-2">
-                        <VenusIcon className="size-4 text-muted-foreground" />
+                        <VenusGlyph className="size-4 text-muted-foreground" />
                         {t('pronouns.she')}
                       </span>
                     </SelectItem>
                     <SelectItem value={'Other'}>
                       <span className="flex items-center gap-2">
-                        <VenusAndMarsIcon className="size-4 text-muted-foreground" />
+                        <VenusMarsGlyph className="size-4 text-muted-foreground" />
                         {t('pronouns.other')}
                       </span>
                     </SelectItem>

@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { Loader2, Save, Undo2 } from 'lucide-react'
+import { SpinnerGlyph, SaveGlyph, UndoGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 
 interface FormSaveActionsProps {
@@ -82,7 +82,7 @@ export function FormSaveActions({ isDirty, isValid, isSubmitting, onDiscard, onS
             aria-label={t('discard')}
             className="h-10 px-3 sm:h-8 sm:px-2.5"
           >
-            <Undo2 className="size-4 sm:hidden" aria-hidden />
+            <UndoGlyph className="size-4 sm:hidden" aria-hidden />
             <span className="hidden sm:inline">{t('discard')}</span>
           </Button>
           <Button
@@ -92,7 +92,7 @@ export function FormSaveActions({ isDirty, isValid, isSubmitting, onDiscard, onS
             title={isMac() ? '⌘ S' : 'Ctrl S'}
             className="h-10 gap-1.5 px-4 sm:h-8 sm:px-3"
           >
-            {isSubmitting ? <Loader2 className="size-4 animate-spin" /> : <Save className="size-4" />}
+            {isSubmitting ? <SpinnerGlyph className="size-4 animate-spin" /> : <SaveGlyph className="size-4" />}
             {tInputs('save')}
           </Button>
         </motion.div>

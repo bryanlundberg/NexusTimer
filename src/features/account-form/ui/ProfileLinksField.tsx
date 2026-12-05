@@ -1,7 +1,7 @@
 import { Control, UseFormSetValue, useFieldArray } from 'react-hook-form'
 import { Reorder } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { Plus } from 'lucide-react'
+import { PlusGlyph } from '@/components/ui/glyph-icons'
 import { MenuActionRow } from '@/features/settings/ui/MenuActionRow'
 import { AccountInfoForm } from '@/features/account-form/model/types'
 import { ProfileLinkRow } from '@/features/account-form/ui/ProfileLinkRow'
@@ -59,7 +59,7 @@ export function ProfileLinksField({
       </div>
 
       {fields.length < MAX_PROFILE_LINKS && (
-        <MenuActionRow icon={<Plus />} label={t('add')} onClick={() => append({ url: '' })} />
+        <MenuActionRow icon={<PlusGlyph />} label={t('add')} onClick={() => append({ url: '' })} />
       )}
     </>
   )

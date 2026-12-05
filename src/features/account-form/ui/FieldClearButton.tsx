@@ -1,4 +1,4 @@
-import { X } from 'lucide-react'
+import { CloseGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 
 export function FieldClearButton({
@@ -21,7 +21,7 @@ export function FieldClearButton({
         className
       )}
     >
-      <X className="size-3.5" />
+      <CloseGlyph className="size-3.5" />
     </button>
   )
 }
