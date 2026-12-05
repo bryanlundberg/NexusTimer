@@ -9,7 +9,14 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
-import { ArrowDown, ArrowUp, CalendarDays, Clock, RotateCcw, SlidersHorizontal } from 'lucide-react'
+import {
+  ArrowDownGlyph,
+  ArrowUpGlyph,
+  CalendarGlyph,
+  ClockGlyph,
+  ResetGlyph,
+  SlidersGlyph
+} from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { Order, Sort } from '@/shared/types/enums'
 import { useSolvesSort } from '@/features/solves-grid/model/useSolvesSort'
@@ -36,7 +43,7 @@ export default function SolvesViewOptionsButton() {
           className={'relative size-9 pointer-coarse:size-10'}
           aria-label={t('SolvesPage.view-options')}
         >
-          <SlidersHorizontal />
+          <SlidersGlyph />
           {isCustomized && <span className="absolute top-1.5 right-1.5 size-2 rounded-full bg-primary" />}
         </Button>
       </DropdownMenuTrigger>
@@ -51,7 +58,7 @@ export default function SolvesViewOptionsButton() {
               aria-label={t('SolvesPage.reset-view')}
               className="flex size-5 items-center justify-center text-muted-foreground hover:text-foreground cursor-pointer transition-colors"
             >
-              <RotateCcw className="size-3" />
+              <ResetGlyph className="size-3" />
             </button>
           )}
         </DropdownMenuLabel>
@@ -60,11 +67,11 @@ export default function SolvesViewOptionsButton() {
         <DropdownMenuLabel>{t('SolvesPage.sort')}</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={sortType} onValueChange={(value) => setSort(value as Sort)}>
           <DropdownMenuRadioItem value={Sort.DATE}>
-            <CalendarDays />
+            <CalendarGlyph />
             {t('SolvesPage.date')}
           </DropdownMenuRadioItem>
           <DropdownMenuRadioItem value={Sort.TIME}>
-            <Clock />
+            <ClockGlyph />
             {t('SolvesPage.time')}
           </DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>
@@ -73,11 +80,11 @@ export default function SolvesViewOptionsButton() {
         <DropdownMenuLabel>{t('SolvesPage.order')}</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={orderType} onValueChange={(value) => setOrder(value as Order)}>
           <DropdownMenuRadioItem value={Order.DESC}>
-            <ArrowDown />
+            <ArrowDownGlyph />
             {t('SolvesPage.descending')}
           </DropdownMenuRadioItem>
           <DropdownMenuRadioItem value={Order.ASC}>
-            <ArrowUp />
+            <ArrowUpGlyph />
             {t('SolvesPage.ascending')}
           </DropdownMenuRadioItem>
         </DropdownMenuRadioGroup>

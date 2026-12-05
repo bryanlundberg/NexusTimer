@@ -4,7 +4,7 @@ import { cn } from '@/shared/lib/utils'
 import { useLocale, useTranslations } from 'next-intl'
 import { useQueryState } from 'nuqs'
 import { toast } from 'sonner'
-import { ArrowRightLeft, ListChecks, Share2, Trash, X } from 'lucide-react'
+import { SwapGlyph, ListChecksGlyph, ShareGlyph, TrashGlyph, CloseGlyph } from '@/components/ui/glyph-icons'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
 import { createShareMessage } from '@/features/deep-statistics/lib/createShareMessage'
@@ -129,7 +129,7 @@ export default function SolvesSelectionBar({ allIds }: SolvesSelectionBarProps) 
             onClick={exit}
             className="justify-self-start gap-1.5 bg-muted pointer-coarse:h-10 hover:bg-muted/70 dark:bg-muted/50 dark:hover:bg-muted/70"
           >
-            <X className="size-3.5" />
+            <CloseGlyph className="size-3.5" />
             <span className="text-xs">{t('SolvesPage.selection.cancel')}</span>
           </Button>
 
@@ -145,7 +145,7 @@ export default function SolvesSelectionBar({ allIds }: SolvesSelectionBarProps) 
             onClick={() => selectAll(allIds)}
             data-testid="bulk-select-all-button"
           >
-            <ListChecks className="size-3.5" />
+            <ListChecksGlyph className="size-3.5" />
             <span className="text-xs">{t('SolvesPage.selection.select-all')}</span>
           </Button>
         </div>
@@ -159,7 +159,7 @@ export default function SolvesSelectionBar({ allIds }: SolvesSelectionBarProps) 
             onClick={() => setConfirmOpen(true)}
             data-testid="bulk-delete-button"
           >
-            <Trash className="size-3.5" />
+            <TrashGlyph className="size-3.5" />
             <span className="truncate text-xs">{t('SolvesPage.selection.delete')}</span>
           </Button>
 
@@ -171,7 +171,7 @@ export default function SolvesSelectionBar({ allIds }: SolvesSelectionBarProps) 
             onClick={handleShare}
             data-testid="bulk-share-button"
           >
-            <Share2 className="size-3.5" />
+            <ShareGlyph className="size-3.5" />
             <span className="truncate text-xs">{t('SolvesPage.share')}</span>
           </Button>
 
@@ -182,7 +182,7 @@ export default function SolvesSelectionBar({ allIds }: SolvesSelectionBarProps) 
             onClick={handleMove}
             data-testid={isSession ? 'bulk-move-to-history-button' : 'bulk-move-to-session-button'}
           >
-            <ArrowRightLeft className="size-3.5" />
+            <SwapGlyph className="size-3.5" />
             <span className="truncate text-xs">
               {t(isSession ? 'SolvesPage.selection.move-to-history' : 'SolvesPage.selection.move-to-session')}
             </span>

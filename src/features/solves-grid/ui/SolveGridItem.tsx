@@ -2,7 +2,7 @@ import { Solve } from '@/entities/solve/model/types'
 import formatTime from '@/shared/lib/formatTime'
 import { useLocale } from 'next-intl'
 import dayjs from '@/shared/lib/dayjs'
-import { Check, Star, Trophy } from 'lucide-react'
+import { CheckGlyph, StarGlyph, TrophyGlyph } from '@/components/ui/glyph-icons'
 import { QaCommentIcon } from '@/components/ui/quick-action-icons'
 import useSolveGridItem from '@/features/solves-grid/model/useSolveGridItem'
 import { useSolvesSelection } from '@/features/solves-grid/model/SolvesSelectionContext'
@@ -67,7 +67,7 @@ export default function SolveGridItem({ index, orderedSolves, solve, isRecord = 
           data-testid={`bookmark-icon-${index}`}
         >
           <div className="absolute left-0 top-0 size-0 border-r-[20px] border-t-[20px] border-r-transparent border-t-record" />
-          <Star className="absolute left-[2px] top-[2px] size-2 fill-white text-white" />
+          <StarGlyph className="absolute left-[2px] top-[2px] size-2 fill-white text-white" />
         </div>
       )}
 
@@ -79,7 +79,7 @@ export default function SolveGridItem({ index, orderedSolves, solve, isRecord = 
           )}
           data-testid={`solve-select-indicator-${index}`}
         >
-          {selected && <Check className="size-3" />}
+          {selected && <CheckGlyph className="size-3" />}
         </div>
       ) : (
         <div className="absolute top-1 right-1 md:top-2 md:right-2 text-[10px] tabular-nums text-muted-foreground/70">
@@ -117,7 +117,7 @@ export default function SolveGridItem({ index, orderedSolves, solve, isRecord = 
       </div>
 
       <div className="absolute left-1 bottom-1 md:left-2 md:bottom-2 flex items-center gap-2 text-xs text-muted-foreground">
-        {isRecord && <Trophy aria-hidden className="size-3 md:size-3.5 text-record" />}
+        {isRecord && <TrophyGlyph aria-hidden className="size-3 md:size-3.5 text-record" />}
         {item.comment && (
           <span className="flex items-center gap-1" data-testid={`comment-icon-${index}`}>
             <QaCommentIcon className="size-3 md:size-3.5" />
