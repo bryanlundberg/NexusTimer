@@ -10,7 +10,7 @@ import { useQueryState } from 'nuqs'
 import { DeepStatistics } from '@/shared/types/statistics'
 import StatisticsViewContainer from '@/widgets/statistics-view/ui/StatisticsViewContainer'
 import { STATES } from '@/shared/const/states'
-import { Loader2 } from 'lucide-react'
+import { SpinnerGlyph } from '@/components/ui/glyph-icons'
 import { SmartStatIcon } from '@/components/ui/stats-icons'
 import CategoryIcon from '@/components/ui/category-icon'
 import PuzzleIcon from '@/components/ui/puzzle-icon'
@@ -79,7 +79,7 @@ export default function StatisticsViewSwitcher({ statistics, loadingProps }: Sta
             <div className="relative min-h-50">
               {loadingProps.data ? (
                 <div className="absolute inset-0 flex items-center justify-center bg-background/50 z-10">
-                  <Loader2 className="size-8 animate-spin text-primary" />
+                  <SpinnerGlyph className="size-8 animate-spin text-primary" />
                 </div>
               ) : (
                 <LineGraphStatistics solves={activeSolves} />
