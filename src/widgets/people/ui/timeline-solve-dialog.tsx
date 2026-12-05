@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { CalendarIcon, ClockIcon, CopyIcon } from '@radix-ui/react-icons'
+import { CalendarGlyph, ClockGlyph, CopyGlyph } from '@/components/ui/glyph-icons'
 import { Box } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { toast } from 'sonner'
@@ -51,12 +51,12 @@ export function TimelineSolveDialog({ solve, open, onOpenChange }: TimelineSolve
           </div>
           <div className="mt-0.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
             <span className="flex items-center gap-1">
-              <CalendarIcon className="size-3" />
+              <CalendarGlyph className="size-3" />
               {date.format('ll')} · {date.format('HH:mm')}
             </span>
             <span className="text-border">·</span>
             <span className="flex items-center gap-1">
-              <ClockIcon className="size-3" />
+              <ClockGlyph className="size-3" />
               {date.fromNow()}
             </span>
             <span className="text-border">·</span>
@@ -79,7 +79,7 @@ export function TimelineSolveDialog({ solve, open, onOpenChange }: TimelineSolve
               onClick={handleCopyScramble}
               className="absolute top-0 right-0 cursor-pointer p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
-              <CopyIcon className="size-3.5" />
+              <CopyGlyph className="size-3.5" />
             </button>
           </div>
           <div className="flex flex-col items-center gap-2.5">

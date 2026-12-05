@@ -1,7 +1,7 @@
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { X } from 'lucide-react'
-import { MagnifyingGlassIcon } from '@radix-ui/react-icons'
+import { SearchGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { useQueryState } from 'nuqs'
 import { CountryCombobox } from '@/shared/ui/country-combobox/CountryCombobox'
@@ -57,7 +57,7 @@ export default function PeoplePageHeader({ total, showing }: PeoplePageHeaderPro
       <div className="flex flex-col gap-1.5 w-full sm:w-auto">
         <div className="flex flex-col gap-2 sm:flex-row">
           <div className="relative group flex-1 sm:flex-none">
-            <MagnifyingGlassIcon className="pointer-events-none absolute left-3 top-1/2 z-[2] -translate-y-1/2 size-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
+            <SearchGlyph className="pointer-events-none absolute left-3 top-1/2 z-[2] -translate-y-1/2 size-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
             <Input
               type="search"
               inputMode="search"
