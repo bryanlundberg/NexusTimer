@@ -2,7 +2,7 @@
 
 import { Link } from '@/shared/config/i18n/navigation'
 import { useTranslations } from 'next-intl'
-import { ChevronUp, Maximize2, Minus, X } from 'lucide-react'
+import { ChevronUpGlyph, MaximizeGlyph, MinusGlyph, CloseGlyph } from '@/components/ui/glyph-icons'
 import { Skeleton } from '@/components/ui/skeleton'
 import { cn } from '@/shared/lib/utils'
 import { CountBadge } from '@/shared/ui/count-badge/CountBadge'
@@ -81,17 +81,17 @@ export function ChatWindow({ chatId, minimized }: DockWindow) {
           title={t('expand')}
           className={dockIconButtonClass}
         >
-          <Maximize2 className="size-3.5" />
+          <MaximizeGlyph className="size-3.5" />
         </Link>
         <DockIconButton
           onClick={() => toggleMinimized(chatId)}
           aria-label={minimized ? t('restore') : t('minimize')}
           title={minimized ? t('restore') : t('minimize')}
         >
-          {minimized ? <ChevronUp className="size-4" /> : <Minus className="size-4" />}
+          {minimized ? <ChevronUpGlyph className="size-4" /> : <MinusGlyph className="size-4" />}
         </DockIconButton>
         <DockIconButton onClick={() => closeWindow(chatId)} aria-label={t('close')} title={t('close')}>
-          <X className="size-4" />
+          <CloseGlyph className="size-4" />
         </DockIconButton>
       </header>
 
