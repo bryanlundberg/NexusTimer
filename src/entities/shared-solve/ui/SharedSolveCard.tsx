@@ -1,6 +1,6 @@
 import { Link } from '@/shared/config/i18n/navigation'
 import { useLocale, useTranslations } from 'next-intl'
-import { PlayCircle } from 'lucide-react'
+import { PlayCircleGlyph } from '@/components/ui/glyph-icons'
 import formatTime from '@/shared/lib/formatTime'
 import dayjs from '@/shared/lib/dayjs'
 import { CubeCategoryTile } from '@/shared/ui/cube-category-icon/CubeCategoryIcon'
@@ -40,7 +40,7 @@ export function SharedSolveCard({ item }: Props) {
         <span className="text-[10px] text-muted-foreground">{dayjs(item.sharedAt).locale(locale).fromNow()}</span>
         {item.hasReplay && (
           <span className="inline-flex items-center gap-1 text-[10px] text-primary" title={t('has-replay')}>
-            <PlayCircle className="size-3" />
+            <PlayCircleGlyph className="size-3" />
             {t('replay')}
           </span>
         )}
