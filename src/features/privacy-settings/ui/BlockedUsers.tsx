@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
-import { UserX } from 'lucide-react'
+import { UserXGlyph } from '@/components/ui/glyph-icons'
 import dayjs from '@/shared/lib/dayjs'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -37,7 +37,7 @@ export function BlockedUsers() {
               disabled={pendingId === user._id}
               onClick={() => unblock(user._id)}
             >
-              <UserX className="size-3.5" />
+              <UserXGlyph className="size-3.5" />
               {tFriends('unblock')}
             </Button>
           }
