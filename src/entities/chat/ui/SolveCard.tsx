@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocale, useTranslations } from 'next-intl'
-import { Copy } from 'lucide-react'
+import { CopyGlyph } from '@/components/ui/glyph-icons'
 import { toast } from 'sonner'
 import dayjs from '@/shared/lib/dayjs'
 import { cn } from '@/shared/lib/utils'
@@ -77,7 +77,7 @@ export function SolveCard({ data, className }: Props) {
           title={t('copy-scramble')}
           className="shrink-0 border p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
-          <Copy className="size-3" />
+          <CopyGlyph className="size-3" />
         </button>
       </span>
 

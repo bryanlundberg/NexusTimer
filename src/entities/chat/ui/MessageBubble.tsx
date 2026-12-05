@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { Ban } from 'lucide-react'
+import { BanGlyph } from '@/components/ui/glyph-icons'
 import dayjs from '@/shared/lib/dayjs'
 import { cn } from '@/shared/lib/utils'
 import { useLongPress } from '@/shared/model/useLongPress'
@@ -81,7 +81,7 @@ export function MessageBubble({ message, isOwn, myId, status, onRetry, onReact, 
     >
       {isDeleted ? (
         <span className="inline-flex items-center gap-1.5 text-muted-foreground italic">
-          <Ban className="size-3.5 shrink-0" />
+          <BanGlyph className="size-3.5 shrink-0" />
           {t('deleted-message')}
         </span>
       ) : soloCard ? (

@@ -1,16 +1,16 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { AlertCircle, Check, CheckCheck, Clock } from 'lucide-react'
+import { AlertGlyph, CheckGlyph, DoubleCheckGlyph, ClockGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import type { MessageStatus } from '@/entities/chat/lib/message-status'
 
 const ICONS = {
-  sending: Clock,
-  failed: AlertCircle,
-  sent: Check,
-  delivered: CheckCheck,
-  read: CheckCheck
+  sending: ClockGlyph,
+  failed: AlertGlyph,
+  sent: CheckGlyph,
+  delivered: DoubleCheckGlyph,
+  read: DoubleCheckGlyph
 } as const
 
 const COLORS: Record<MessageStatus, string> = {
