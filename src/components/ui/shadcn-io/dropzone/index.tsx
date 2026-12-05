@@ -1,20 +1,19 @@
-// @ts-nocheck
 'use client'
 
 import { UploadGlyph } from '@/components/ui/glyph-icons'
-import type { ReactNode } from 'react'
-import { createContext, useContext } from 'react'
-import type { DropEvent, DropzoneOptions, FileRejection } from 'react-dropzone'
-import { useDropzone } from 'react-dropzone'
+import type { ChangeEvent, ComponentProps, DragEvent, ReactNode } from 'react'
+import { createContext, useContext, useRef, useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/shared/lib/utils'
 
+export type DropzoneAccept = Record<string, string[]>
+
 type DropzoneContextType = {
   src?: File[]
-  accept?: DropzoneOptions['accept']
-  maxSize?: DropzoneOptions['maxSize']
-  minSize?: DropzoneOptions['minSize']
-  maxFiles?: DropzoneOptions['maxFiles']
+  accept?: DropzoneAccept
+  maxSize?: number
+  minSize?: number
+  maxFiles?: number
 }
 
 const renderBytes = (bytes: number) => {
@@ -30,12 +29,41 @@ const renderBytes = (bytes: number) => {
   return `${size.toFixed(2)}${units[unitIndex]}`
 }
 
+const acceptAttribute = (accept?: DropzoneAccept) =>
+  accept
+    ? Object.entries(accept)
+        .flatMap(([mime, extensions]) => [mime, ...extensions])
+        .join(',')
+    : undefined
+
+const isAccepted = (file: File, accept?: DropzoneAccept) => {
+  if (!accept) return true
+  const name = file.name.toLowerCase()
+  return Object.entries(accept).some(
+    ([mime, extensions]) => file.type === mime || extensions.some((extension) => name.endsWith(extension.toLowerCase()))
+  )
+}
+
+const validate = (files: File[], { accept, maxFiles, maxSize, minSize }: DropzoneContextType) => {
+  if (maxFiles && files.length > maxFiles) return `Too many files, the limit is ${maxFiles}`
+  for (const file of files) {
+    if (!isAccepted(file, accept)) return `${file.name} has an unsupported file type`
+    if (maxSize && file.size > maxSize) return `${file.name} is larger than ${renderBytes(maxSize)}`
+    if (minSize && file.size < minSize) return `${file.name} is smaller than ${renderBytes(minSize)}`
+  }
+  return null
+}
+
 const DropzoneContext = createContext<DropzoneContextType | undefined>(undefined)
 
-export type DropzoneProps = Omit<DropzoneOptions, 'onDrop'> & {
+export type DropzoneProps = Omit<ComponentProps<typeof Button>, 'onDrop' | 'onError' | 'children'> & {
+  accept?: DropzoneAccept
+  maxFiles?: number
+  maxSize?: number
+  minSize?: number
   src?: File[]
-  className?: string
-  onDrop?: (acceptedFiles: File[], fileRejections: FileRejection[], event: DropEvent) => void
+  onDrop?: (files: File[]) => void
+  onError?: (error: Error) => void
   children?: ReactNode
 }
 
@@ -52,24 +80,34 @@ export const Dropzone = ({
   children,
   ...props
 }: DropzoneProps) => {
-  const { getRootProps, getInputProps, isDragActive } = useDropzone({
-    accept,
-    maxFiles,
-    maxSize,
-    minSize,
-    onError,
-    disabled,
-    onDrop: (acceptedFiles, fileRejections, event) => {
-      if (fileRejections.length > 0) {
-        const message = fileRejections.at(0)?.errors.at(0)?.message
-        onError?.(new Error(message))
-        return
-      }
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [isDragActive, setIsDragActive] = useState(false)
 
-      onDrop?.(acceptedFiles, fileRejections, event)
-    },
-    ...props
-  })
+  const handleFiles = (files: File[]) => {
+    if (disabled || files.length === 0) return
+    const error = validate(files, { accept, maxFiles, maxSize, minSize })
+    if (error) {
+      onError?.(new Error(error))
+      return
+    }
+    onDrop?.(files)
+  }
+
+  const handleDragOver = (event: DragEvent<HTMLButtonElement>) => {
+    event.preventDefault()
+    if (!disabled) setIsDragActive(true)
+  }
+
+  const handleDrop = (event: DragEvent<HTMLButtonElement>) => {
+    event.preventDefault()
+    setIsDragActive(false)
+    handleFiles(Array.from(event.dataTransfer.files))
+  }
+
+  const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
+    handleFiles(Array.from(event.target.files ?? []))
+    event.target.value = ''
+  }
 
   return (
     <DropzoneContext.Provider key={JSON.stringify(src)} value={{ src, accept, maxSize, minSize, maxFiles }}>
@@ -82,9 +120,21 @@ export const Dropzone = ({
         disabled={disabled}
         type="button"
         variant="outline"
-        {...getRootProps()}
+        onClick={() => inputRef.current?.click()}
+        onDragOver={handleDragOver}
+        onDragLeave={() => setIsDragActive(false)}
+        onDrop={handleDrop}
+        {...props}
       >
-        <input {...getInputProps()} disabled={disabled} />
+        <input
+          ref={inputRef}
+          type="file"
+          hidden
+          accept={acceptAttribute(accept)}
+          multiple={maxFiles !== 1}
+          disabled={disabled}
+          onChange={handleChange}
+        />
         {children}
       </Button>
     </DropzoneContext.Provider>
