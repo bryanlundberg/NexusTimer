@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
 import { useCubeActions } from '@/features/manage-cubes/model/useCubeActions'
-import { PlusIcon, Search } from 'lucide-react'
+import { PlusGlyph, SearchGlyph } from '@/components/ui/glyph-icons'
 import { Nexi } from '@/shared/ui/nexi'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { CubeListItem } from '@/features/select-collection/ui/CubeListItem'
@@ -150,7 +150,7 @@ export default function SelectCollection() {
           {/* Search + category filter */}
           <div className="flex items-center gap-2 border-b p-2">
             <div className="field group flex flex-1 items-center gap-2 px-3">
-              <Search className="size-4 shrink-0 text-muted-foreground transition-colors group-focus-within:text-primary" />
+              <SearchGlyph className="size-4 shrink-0 text-muted-foreground transition-colors group-focus-within:text-primary" />
               <input
                 ref={searchRef}
                 value={query}
@@ -198,7 +198,7 @@ export default function SelectCollection() {
           {/* Create collection (fixed footer) */}
           <div className="border-t p-2">
             <Button variant="outline" onClick={handleCreate} className="w-full justify-center gap-2">
-              <PlusIcon className="size-4" />
+              <PlusGlyph className="size-4" />
               {t('CubesPage.new-collection')}
             </Button>
             <div className="flex items-center justify-center gap-4 pt-2 text-[11px] text-muted-foreground pointer-coarse:hidden">

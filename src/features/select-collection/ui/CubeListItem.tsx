@@ -4,7 +4,7 @@ import { cn } from '@/shared/lib/utils'
 import getBestTime from '@/shared/lib/statistics/getBestTime'
 import formatTime from '@/shared/lib/formatTime'
 import { CubeCategoryIcon } from '@/shared/ui/cube-category-icon/CubeCategoryIcon'
-import { Check, Star } from 'lucide-react'
+import { CheckGlyph, StarGlyph } from '@/components/ui/glyph-icons'
 import { useEffect, useRef } from 'react'
 
 export function CubeListItem({
@@ -56,8 +56,8 @@ export function CubeListItem({
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
-        {cube.favorite && <Star className="size-3.5 fill-record text-record" />}
-        {isSelected && <Check className="size-4 text-primary" />}
+        {cube.favorite && <StarGlyph className="size-3.5 fill-record text-record" />}
+        {isSelected && <CheckGlyph className="size-4 text-primary" />}
       </div>
     </button>
   )
