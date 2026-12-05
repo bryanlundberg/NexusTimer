@@ -1,5 +1,6 @@
 import { USER_STATS_VERSION, type UserStatsSummary } from '@nexustimer/contracts'
 import { describe, expect, it } from 'vitest'
+import { createHandleCache } from '../src/modules/users/handle.cache'
 import { createProfileCache, createStatsCache } from '../src/modules/users/users.cache'
 import type { UsersRepository } from '../src/modules/users/users.repository'
 import { buildProfileUpdate, createUsersService } from '../src/modules/users/users.service'
@@ -94,15 +95,27 @@ describe('users service writes', () => {
 
   const snapshot = { version: USER_STATS_VERSION, backupUpdatedAt: 5, summary: {} as UserStatsSummary }
 
-  it('drops the profile and stats caches when the backup changes', async () => {
+  it('patches the cached backup and keeps the stats until the new ones land', async () => {
     const { users, redis } = setup({ setBackup: async () => true })
+    const backup = { url: 'https://files.test/b.json', updatedAt: 5 }
 
-    expect(await users.setBackup('u1', { url: 'https://files.test/b.json', updatedAt: 5 })).toBe(true)
-    expect(redis.strings.has('user:profile:u1')).toBe(false)
-    expect(redis.strings.has('user:stats:u1')).toBe(false)
+    expect(await users.setBackup('u1', backup)).toBe(true)
+    expect(JSON.parse(redis.strings.get('user:profile:u1')!)).toEqual({ backup })
+    expect(redis.strings.get('user:stats:u1')).toBe('{}')
+
+    await users.setBackup('u1', null)
+    expect(JSON.parse(redis.strings.get('user:profile:u1')!)).toEqual({})
   })
 
-  it('drops only the profile cache when the image changes', async () => {
+  it('patches the cached image and keeps the stats', async () => {
+    const { users, redis } = setup({ setImage: async () => true })
+
+    expect(await users.setImage('u1', 'https://files.test/a.png')).toBe(true)
+    expect(JSON.parse(redis.strings.get('user:profile:u1')!)).toEqual({ image: 'https://files.test/a.png' })
+    expect(redis.strings.get('user:stats:u1')).toBe('{}')
+  })
+
+  it('drops only the profile cache when the image owner is missing', async () => {
     const { users, redis } = setup({ setImage: async () => false })
 
     expect(await users.setImage('u1', 'https://files.test/a.png')).toBe(false)
@@ -187,26 +200,38 @@ describe('users service profiles and stats', () => {
     expect(calls.findProfile).toBe(1)
   })
 
-  it('drops the cached profile after an update', async () => {
-    const { service, redis } = setup()
+  it('rewrites the cached profile after an update and keeps its achievements', async () => {
+    const { service, redis, calls } = setup()
     await service.profile('u1')
 
     await service.updateProfile('u1', { name: 'Ana B' })
 
-    expect(redis.strings.has('user:profile:u1')).toBe(false)
+    expect(JSON.parse(redis.strings.get('user:profile:u1')!)).toEqual({ ...profile, grantedAchievements: ['early'] })
+    expect(await service.profile('u1')).toEqual({ ...profile, grantedAchievements: ['early'] })
+    expect(calls.findProfile).toBe(1)
   })
 
-  it('serves stats only when they match the current backup and stats version', async () => {
+  it('serves stats that match the current backup and stats version', async () => {
     const fresh = setup({ version: USER_STATS_VERSION, backupUpdatedAt: 100 })
-    expect(await fresh.service.statsSummary('u1')).toBe(summary)
-    expect(await fresh.service.statsSummary('u1')).toEqual(summary)
+    expect(await fresh.service.statsSummary('u1')).toEqual({ summary, pending: false })
+    expect(await fresh.service.statsSummary('u1')).toEqual({ summary, pending: false })
     expect(fresh.calls.statsSnapshot).toBe(1)
-
-    const outdatedBackup = setup({ version: USER_STATS_VERSION, backupUpdatedAt: 99 })
-    expect(await outdatedBackup.service.statsSummary('u1')).toBeNull()
 
     const oldVersion = setup({ version: USER_STATS_VERSION - 1, backupUpdatedAt: 100 })
     expect(await oldVersion.service.statsSummary('u1')).toBeNull()
+  })
+
+  it('serves the previous backup stats as pending while the new ones are computed', async () => {
+    const { service, redis } = setup({ version: USER_STATS_VERSION, backupUpdatedAt: 99 })
+
+    expect(await service.statsSummary('u1')).toEqual({ summary, pending: true })
+    expect(redis.strings.has('user:stats:u1')).toBe(false)
+  })
+
+  it('never serves stats of a backup newer than the current one', async () => {
+    const { service } = setup({ version: USER_STATS_VERSION, backupUpdatedAt: 101 })
+
+    expect(await service.statsSummary('u1')).toBeNull()
   })
 
   it('replaces a cached summary from an older backup with the fresh one from the database', async () => {
@@ -216,7 +241,7 @@ describe('users service profiles and stats', () => {
       JSON.stringify({ version: USER_STATS_VERSION, backupUpdatedAt: 50, summary: {} })
     )
 
-    expect(await service.statsSummary('u1')).toBe(summary)
+    expect(await service.statsSummary('u1')).toEqual({ summary, pending: false })
     expect(calls.statsSnapshot).toBe(1)
     expect(JSON.parse(redis.strings.get('user:stats:u1')!).backupUpdatedAt).toBe(100)
   })
@@ -232,5 +257,62 @@ describe('users service profiles and stats', () => {
     await service.statsSummary('u1')
 
     expect(calls.backupUpdatedAt).toBe(0)
+  })
+})
+
+describe('users service username lookup', () => {
+  function setup(holders: Record<string, string>) {
+    const redis = fakeRedis()
+    const profiles: Record<string, string> = Object.fromEntries(Object.entries(holders).map(([name, id]) => [id, name]))
+    const calls = { findIdByUsername: 0 }
+    const repository = {
+      async findIdByUsername(username: string) {
+        calls.findIdByUsername++
+        return holders[username] ?? null
+      },
+      async findProfile(id: string) {
+        const username = profiles[id]
+        return username ? { _id: id, name: username, username, image: '' } : null
+      }
+    } as unknown as UsersRepository
+    const service = createUsersService({
+      repository,
+      profileCache: createProfileCache(redis.provider),
+      statsCache: createStatsCache(redis.provider),
+      handleCache: createHandleCache(redis.provider),
+      achievements: { grantedKeys: async () => [] }
+    })
+    return { service, redis, calls, holders, profiles }
+  }
+
+  it('asks the database once per username and answers from the cache after that', async () => {
+    const { service, redis, calls } = setup({ ana: 'u1' })
+
+    expect(await service.idForUsername('ana')).toBe('u1')
+    expect(await service.idForUsername('ana')).toBe('u1')
+    expect(calls.findIdByUsername).toBe(1)
+    expect(redis.strings.get('user:handle:ana')).toBe('u1')
+  })
+
+  it('never caches a username nobody holds', async () => {
+    const { service, redis } = setup({})
+
+    expect(await service.idForUsername('ghost')).toBeNull()
+    expect(redis.strings.has('user:handle:ghost')).toBe(false)
+  })
+
+  it('rechecks the database when the cached holder renamed or left', async () => {
+    const { service, redis, calls, holders, profiles } = setup({ ana: 'u1' })
+    await service.idForUsername('ana')
+
+    delete holders.ana
+    holders.ana = 'u2'
+    profiles.u1 = 'ana_b'
+    profiles.u2 = 'ana'
+    redis.strings.delete('user:profile:u1')
+
+    expect(await service.idForUsername('ana')).toBe('u2')
+    expect(calls.findIdByUsername).toBe(2)
+    expect(redis.strings.get('user:handle:ana')).toBe('u2')
   })
 })

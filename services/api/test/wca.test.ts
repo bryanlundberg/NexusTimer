@@ -136,7 +136,7 @@ describe('wca service', () => {
 })
 
 describe('users setWca', () => {
-  it('drops the cached profile only when the WCA ID was saved', async () => {
+  it('patches the cached profile only when the WCA ID was saved', async () => {
     const redis = fakeRedis()
     let result: 'saved' | 'taken' = 'taken'
     const users = createUsersService({
@@ -145,14 +145,18 @@ describe('users setWca', () => {
       statsCache: createStatsCache(redis.provider),
       achievements: { grantedKeys: async () => [] }
     })
-    redis.strings.set(`user:profile:${USER}`, '{}')
+    const cached = () => JSON.parse(redis.strings.get(`user:profile:${USER}`)!)
+    redis.strings.set(`user:profile:${USER}`, JSON.stringify({ wcaId: 'OLD', wcaVerifiedAt: 0 }))
 
     expect(await users.setWca(USER, { wcaId: 'X', verifiedAt: 1 })).toBe('taken')
-    expect(redis.strings.has(`user:profile:${USER}`)).toBe(true)
+    expect(cached()).toEqual({ wcaId: 'OLD', wcaVerifiedAt: 0 })
 
     result = 'saved'
+    expect(await users.setWca(USER, { wcaId: 'X', verifiedAt: 1 })).toBe('saved')
+    expect(cached()).toEqual({ wcaId: 'X', wcaVerifiedAt: 1 })
+
     expect(await users.setWca(USER, null)).toBe('saved')
-    expect(redis.strings.has(`user:profile:${USER}`)).toBe(false)
+    expect(cached()).toEqual({})
   })
 })
 
