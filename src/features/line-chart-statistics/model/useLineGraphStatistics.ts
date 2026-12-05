@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useTheme } from 'next-themes'
-import { convertCSS } from 'colorizr'
+import { cssColorToRgb } from '@/shared/lib/cssColorToRgb'
 import {
   ChartOptions,
   createChart,
@@ -46,11 +46,7 @@ export type ChartPoint = {
 }
 
 function cssColor(variable: string, fallback: string) {
-  try {
-    return convertCSS(getComputedStyle(document.documentElement).getPropertyValue(variable), 'rgb')
-  } catch {
-    return fallback
-  }
+  return cssColorToRgb(getComputedStyle(document.documentElement).getPropertyValue(variable)) ?? fallback
 }
 
 function withAlpha(rgb: string, alpha: number) {

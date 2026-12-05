@@ -1,4 +1,4 @@
-import { convertCSS } from 'colorizr'
+import { cssColorToRgb } from '@/shared/lib/cssColorToRgb'
 
 export interface ChartTheme {
   background: string
@@ -10,13 +10,7 @@ export interface ChartTheme {
 /** Reads the current CSS-variable palette so lightweight-charts matches the app theme. */
 export function readChartTheme(): ChartTheme {
   const root = document.documentElement
-  const toRgb = (v: string, fallback: string) => {
-    try {
-      return convertCSS(getComputedStyle(root).getPropertyValue(v), 'rgb')
-    } catch {
-      return fallback
-    }
-  }
+  const toRgb = (v: string, fallback: string) => cssColorToRgb(getComputedStyle(root).getPropertyValue(v)) ?? fallback
   return {
     background: toRgb('--background', 'rgba(0,0,0,0)'),
     text: toRgb('--muted-foreground', '#888'),
