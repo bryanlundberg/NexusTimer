@@ -1,4 +1,5 @@
 import * as z from 'zod'
+import { objectIdSchema } from './common'
 import { CUBE_CATEGORIES } from './cube-categories'
 
 export const ADMIN_TOKEN_HEADER = 'x-admin-token'
@@ -29,6 +30,15 @@ export type AchievementRarityResponse = {
   computedAt: string
   badges: Record<string, number>
 } | null
+
+export const rarityUsersQuerySchema = z.object({
+  after: objectIdSchema.optional(),
+  limit: z.coerce.number().int().positive().max(500).default(200)
+})
+
+export type RarityUser = { id: string; createdAt: string; backupUrl: string | null; granted: string[] }
+
+export type RarityUsersPage = { registeredUsers: number; users: RarityUser[]; nextCursor: string | null }
 
 export const PRODUCTS_INDEX = 'products'
 
