@@ -1,8 +1,5 @@
-import mongoose from 'mongoose'
-import connectDB from '@/shared/config/mongodb/mongodb'
-import User from '@/entities/user/model/user'
+import { ADMIN_TOKEN_HEADER, type RarityUser, type RarityUsersPage } from '@nexustimer/contracts'
 import type { UserProfile } from '@/entities/user/model/user'
-import UserAchievement from '@/entities/achievement/model/user-achievement'
 import { resolveBadges } from '@/entities/achievement/model/resolve-badges'
 import { RarityAccumulator, type AchievementRarityStats } from '@/entities/achievement/model/rarity'
 import { filterCubes } from '@/entities/cube/lib/filterCubes'
@@ -14,24 +11,39 @@ const PROGRESS_EVERY = 50
 /* How many backups are downloaded at once. */
 const CONCURRENCY = 6
 
-interface UserRow {
-  _id: mongoose.Types.ObjectId
-  createdAt: Date
-  backup?: { url?: string }
+const PAGE_SIZE = 200
+
+interface AdminApi {
+  baseUrl: string
+  token: string
 }
 
-async function* batched<T>(source: AsyncIterable<T>, size: number): AsyncGenerator<T[]> {
-  let batch: T[] = []
+function adminApi(): AdminApi {
+  const baseUrl = process.env.INGESTION_BASE_URL
+  const token = process.env.ADMIN_TOKEN
+  if (!baseUrl || !token) throw new Error('INGESTION_BASE_URL and ADMIN_TOKEN are required')
 
-  for await (const item of source) {
-    batch.push(item)
-    if (batch.length === size) {
-      yield batch
-      batch = []
-    }
-  }
+  return { baseUrl: `${baseUrl.replace(/\/$/, '')}/api/v1/admin`, token }
+}
 
-  if (batch.length > 0) yield batch
+async function adminFetch(api: AdminApi, path: string, init: RequestInit = {}): Promise<Response> {
+  const response = await fetch(`${api.baseUrl}${path}`, {
+    ...init,
+    headers: { 'content-type': 'application/json', [ADMIN_TOKEN_HEADER]: api.token, ...init.headers }
+  })
+
+  if (!response.ok) throw new Error(`${path} failed: HTTP ${response.status} ${await response.text()}`)
+  return response
+}
+
+async function* userPages(api: AdminApi): AsyncGenerator<RarityUsersPage> {
+  let after: string | null = null
+  do {
+    const query = new URLSearchParams({ limit: String(PAGE_SIZE), ...(after && { after }) })
+    const page = (await (await adminFetch(api, `/rarity/users?${query}`)).json()) as RarityUsersPage
+    yield page
+    after = page.nextCursor
+  } while (after)
 }
 
 /**
@@ -46,24 +58,6 @@ async function loadCubes(url: string): Promise<Cube[]> {
   return filterCubes(preventDuplicateDeleteStatus(normalizeOldData(json)))
 }
 
-function publishTarget(): { url: string; token: string } {
-  const baseUrl = process.env.INGESTION_BASE_URL
-  const token = process.env.ADMIN_TOKEN
-  if (!baseUrl || !token) throw new Error('INGESTION_BASE_URL and ADMIN_TOKEN are required to publish')
-
-  return { url: `${baseUrl.replace(/\/$/, '')}/api/v1/admin/rarity`, token }
-}
-
-async function publish({ url, token }: { url: string; token: string }, stats: AchievementRarityStats): Promise<void> {
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-admin-token': token },
-    body: JSON.stringify(stats)
-  })
-
-  if (!response.ok) throw new Error(`Publish failed: HTTP ${response.status} ${await response.text()}`)
-}
-
 /** Every badge id a user currently holds, tiers included. */
 function heldBadgeIds(user: UserProfile, cubes: Cube[]): string[] {
   return resolveBadges({ user, cubes })
@@ -74,42 +68,18 @@ function heldBadgeIds(user: UserProfile, cubes: Cube[]): string[] {
 
 async function main() {
   const startedAt = Date.now()
-  const target = publishTarget()
-
-  const connected = await connectDB()
-  if (!connected) throw new Error('Could not connect to MongoDB — is MONGODB_URI set?')
-
-  // Granted badges are awarded manually and live in their own collection. One
-  // read up front beats a query per user.
-  const grantedByUser = new Map<string, string[]>()
-  const granted = await UserAchievement.find({}, { userId: 1, key: 1, _id: 0 }).lean<
-    Array<{ userId: mongoose.Types.ObjectId; key: string }>
-  >()
-  for (const { userId, key } of granted) {
-    const id = String(userId)
-    const keys = grantedByUser.get(id)
-    if (keys) keys.push(key)
-    else grantedByUser.set(id, [key])
-  }
-  console.log(`Loaded granted achievements for ${grantedByUser.size} users.`)
-
-  // Exact, not estimated: this number is the denominator, and the estimate
-  // reads collection metadata that can lag behind reality.
-  const registeredUsers = await User.countDocuments()
+  const api = adminApi()
 
   const accumulator = new RarityAccumulator()
-  const cursor = User.find({}, { _id: 1, createdAt: 1, backup: 1 }).lean<UserRow>().cursor()
+  let registeredUsers = 0
 
-  const countRow = async (row: UserRow): Promise<void> => {
-    const id = String(row._id)
-    const granted = grantedByUser.get(id) ?? []
-    const url = row.backup?.url
-    const user = { _id: id, createdAt: row.createdAt, grantedAchievements: granted } as UserProfile
+  const countUser = async ({ id, createdAt, backupUrl, granted }: RarityUser): Promise<void> => {
+    const user = { _id: id, createdAt: new Date(createdAt), grantedAchievements: granted } as UserProfile
 
     try {
       // No backup is not the same as no badges: account age and granted keys
       // still unlock things, so an empty cube list goes through the same rules.
-      const cubes = url ? await loadCubes(url) : []
+      const cubes = backupUrl ? await loadCubes(backupUrl) : []
       accumulator.countUser([...granted, ...heldBadgeIds(user, cubes)])
     } catch (error) {
       // A broken or unreachable backup must not take the run down with it.
@@ -119,17 +89,22 @@ async function main() {
   }
 
   let logged = 0
-  for await (const batch of batched(cursor, CONCURRENCY)) {
-    await Promise.all(batch.map(countRow))
+  for await (const page of userPages(api)) {
+    // Exact, not estimated: this number is the denominator.
+    if (registeredUsers === 0) registeredUsers = page.registeredUsers
 
-    if (accumulator.scannedCount - logged >= PROGRESS_EVERY) {
-      logged = accumulator.scannedCount
-      console.log(`  ${logged} users scanned...`)
+    for (let start = 0; start < page.users.length; start += CONCURRENCY) {
+      await Promise.all(page.users.slice(start, start + CONCURRENCY).map(countUser))
+
+      if (accumulator.scannedCount - logged >= PROGRESS_EVERY) {
+        logged = accumulator.scannedCount
+        console.log(`  ${logged} users scanned...`)
+      }
     }
   }
 
-  const stats = accumulator.finalize({ registeredUsers })
-  await publish(target, stats)
+  const stats: AchievementRarityStats = accumulator.finalize({ registeredUsers })
+  await adminFetch(api, '/rarity', { method: 'POST', body: JSON.stringify(stats) })
 
   const seconds = ((Date.now() - startedAt) / 1000).toFixed(1)
   console.log(
@@ -152,12 +127,9 @@ async function main() {
     console.log('Rarest badges anyone actually holds:')
     for (const [id, entry] of ranked) console.log(`  ${entry.pct.toFixed(2).padStart(6)}%  ${id}`)
   }
-
-  await mongoose.disconnect()
 }
 
-main().catch(async (error) => {
+main().catch((error) => {
   console.error(error)
-  await mongoose.disconnect().catch(() => {})
   process.exit(1)
 })

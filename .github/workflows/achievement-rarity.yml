@@ -32,7 +32,6 @@ jobs:
 
       - name: Compute and publish rarity
         env:
-          MONGODB_URI: ${{ secrets.MONGODB_URI }}
           INGESTION_BASE_URL: ${{ vars.INGESTION_BASE_URL }}
           ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
         run: node --import tsx scripts/compute-rarity.ts
