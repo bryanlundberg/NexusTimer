@@ -38,6 +38,13 @@ export function fakeRedis() {
     async rPush(key: string, values: string | string[]) {
       lists.set(key, [...(lists.get(key) ?? []), ...asArray(values)])
     },
+    async lRem(key: string, count: number, value: string) {
+      const list = lists.get(key) ?? []
+      const index = list.indexOf(value)
+      if (count !== 1 || index === -1) return 0
+      list.splice(index, 1)
+      return 1
+    },
     async lTrim(key: string, start: number, stop: number) {
       const list = lists.get(key)
       if (list) lists.set(key, list.slice(start, stop + 1))
@@ -71,6 +78,15 @@ export function fakeRedis() {
       const next = Number(strings.get(key) ?? 0) + 1
       strings.set(key, String(next))
       return next
+    },
+    async eval(_script: string, { keys, arguments: args }: { keys: string[]; arguments: string[] }) {
+      const [key] = keys
+      if (key && strings.get(key) === args[0]) {
+        strings.set(key, args[1]!)
+        return 1
+      }
+      await commands.del(keys)
+      return 0
     },
     async del(keys: string | string[]) {
       for (const key of asArray(keys)) {
