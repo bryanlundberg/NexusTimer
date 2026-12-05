@@ -2,7 +2,7 @@ import { useSession } from '@/shared/model/useSession'
 import { useRouter } from '@/shared/config/i18n/navigation'
 import { Controller, useForm } from 'react-hook-form'
 import { DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Globe2, Lock } from 'lucide-react'
+import { GlobeGlyph, LockGlyph } from '@/components/ui/glyph-icons'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -71,9 +71,9 @@ export default function CreateRoomModal() {
       <DialogHeader className="shrink-0">
         <DialogTitle className="text-lg font-semibold tracking-tight flex items-center gap-2">
           {isPrivate ? (
-            <Lock className="size-4 text-muted-foreground" />
+            <LockGlyph className="size-4 text-muted-foreground" />
           ) : (
-            <Globe2 className="size-4 text-muted-foreground" />
+            <GlobeGlyph className="size-4 text-muted-foreground" />
           )}
           {isPrivate ? t('title-private') : t('title')}
         </DialogTitle>
@@ -168,7 +168,7 @@ export default function CreateRoomModal() {
             className="surface surface-panel flex cursor-pointer select-none items-center justify-between gap-4 p-4 [-webkit-tap-highlight-color:transparent]"
           >
             <span className="flex items-center gap-3">
-              <Lock className="size-4 shrink-0 text-muted-foreground" />
+              <LockGlyph className="size-4 shrink-0 text-muted-foreground" />
               <span className="flex flex-col gap-0.5">
                 <span className="text-[15px] leading-snug sm:text-sm">{t('private')}</span>
                 <span className="text-[13px] leading-snug text-muted-foreground sm:text-xs">

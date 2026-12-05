@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { motion } from 'motion/react'
-import { LogIn } from 'lucide-react'
+import { EnterGlyph } from '@/components/ui/glyph-icons'
 import { Link } from '@/shared/config/i18n/navigation'
 import ConnectedUsersIcon from '@/features/free-play/ui/connected-users-icon'
 import { buttonVariants } from '@/components/ui/button'
@@ -21,7 +21,7 @@ export default function SignInToPlay() {
       <h3 className="text-base font-semibold mb-1">{t('account-required')}</h3>
       <p className="text-sm text-muted-foreground text-center max-w-xs mb-5">{t('account-required-description')}</p>
       <Link href="/sign-in" className={cn(buttonVariants({ variant: 'outline' }), 'pointer-coarse:h-11')}>
-        <LogIn />
+        <EnterGlyph />
         {tAuth('sign-in')}
       </Link>
     </motion.div>

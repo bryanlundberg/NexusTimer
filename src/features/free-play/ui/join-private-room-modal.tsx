@@ -4,7 +4,7 @@ import { DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/c
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { isImeEnter } from '@/shared/lib/isImeEnter'
-import { Lock } from 'lucide-react'
+import { LockGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import { toast } from 'sonner'
@@ -76,7 +76,7 @@ export default function JoinPrivateRoomModal({ room }: JoinPrivateRoomModalProps
     <DialogContent className="sm:max-w-sm">
       <DialogHeader>
         <DialogTitle className="flex items-center gap-2 text-lg font-semibold tracking-tight">
-          <Lock className="size-4 text-muted-foreground" />
+          <LockGlyph className="size-4 text-muted-foreground" />
           {t('title')}
         </DialogTitle>
         <DialogDescription className="flex flex-col gap-1">

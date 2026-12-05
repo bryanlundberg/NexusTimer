@@ -1,4 +1,4 @@
-import { Clock, Timer, Users, ArrowRight, Lock } from 'lucide-react'
+import { ClockGlyph, TimerGlyph, UsersGlyph, ArrowRightGlyph, LockGlyph } from '@/components/ui/glyph-icons'
 import formatTime from '@/shared/lib/formatTime'
 import { Link } from '@/shared/config/i18n/navigation'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
@@ -32,7 +32,7 @@ export default function RoomCard({ room, onJoinPrivate }: RoomCardProps) {
               <span className="relative inline-flex size-2 rounded-full bg-success" />
             </span>
           )}
-          {isPrivate && <Lock className="size-3 text-muted-foreground shrink-0" />}
+          {isPrivate && <LockGlyph className="size-3 text-muted-foreground shrink-0" />}
           <h3 className="text-sm font-semibold truncate transition-colors group-hover:text-primary">{room.name}</h3>
         </div>
         <span className="flex-shrink-0 bg-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
@@ -62,7 +62,7 @@ export default function RoomCard({ room, onJoinPrivate }: RoomCardProps) {
               ))
             ) : (
               <div className="size-6 rounded-full bg-muted flex items-center justify-center">
-                <Users className="size-3 text-muted-foreground" />
+                <UsersGlyph className="size-3 text-muted-foreground" />
               </div>
             )}
             {usersPresence.length > 3 && (
@@ -78,7 +78,7 @@ export default function RoomCard({ room, onJoinPrivate }: RoomCardProps) {
 
         {room.roundDeadline > 0 && !isFinished && (
           <div className="flex items-center gap-1 text-xs text-muted-foreground">
-            <Timer className="size-3 animate-pulse motion-reduce:animate-none" />
+            <TimerGlyph className="size-3 animate-pulse motion-reduce:animate-none" />
             <span className="font-mono tabular-nums">{mmss}</span>
           </div>
         )}
@@ -88,12 +88,12 @@ export default function RoomCard({ room, onJoinPrivate }: RoomCardProps) {
       <div className="flex items-center justify-between pt-2 border-t border-border/60">
         <div className="flex items-center gap-3 text-xs text-muted-foreground">
           <span className="flex items-center gap-1 tabular-nums">
-            <Clock className="size-3" />
+            <ClockGlyph className="size-3" />
             {formatTime(room.maxRoundTime * 1000)}
           </span>
           <span>{dayjs(room.createdAt).locale(locale).fromNow()}</span>
         </div>
-        <ArrowRight className="size-3.5 -translate-x-1 text-primary opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:translate-x-0" />
+        <ArrowRightGlyph className="size-3.5 -translate-x-1 text-primary opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:translate-x-0" />
       </div>
     </div>
   )
