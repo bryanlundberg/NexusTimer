@@ -4,7 +4,13 @@ import { CUBE_CATEGORIES } from './cube-categories'
 
 export const ADMIN_TOKEN_HEADER = 'x-admin-token'
 
-export const GRANTED_ACHIEVEMENT_KEYS = ['public-sponsor', 'contributor', 'bug-hunter', 'playstore-beta'] as const
+export const GRANTED_ACHIEVEMENT_KEYS = [
+  'public-sponsor',
+  'contributor',
+  'bug-hunter',
+  'playstore-beta',
+  'winter-2026'
+] as const
 
 export type GrantedAchievementKey = (typeof GRANTED_ACHIEVEMENT_KEYS)[number]
 
