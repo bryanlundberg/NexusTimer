@@ -15,6 +15,7 @@ const FAMILY_ORDER = [
   'contributor',
   'bug-hunter',
   'playstore-beta',
+  'winter-2026',
   'first-year',
   'speed-3x3',
   'oh-speed',
@@ -80,8 +81,8 @@ const OPENING_THRESHOLD: Record<string, number> = {
 /** Generated ladders are checked by shape rather than by a hand-copied value. */
 const GENERATED = new Set(CATEGORY_ACHIEVEMENTS.map((a) => a.id))
 
-const TOTAL_TIERS = 229
-const TOTAL_FAMILIES = 55
+const TOTAL_TIERS = 230
+const TOTAL_FAMILIES = 56
 const MAX_LADDER_DEPTH = 10
 
 function familyFor(id: string, cubes: Cube[]): BadgeFamily {
