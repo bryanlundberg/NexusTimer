@@ -1615,6 +1615,28 @@
       "loop": "Zapętl",
       "speed": "Prędkość",
       "speed-value": "Prędkość odtwarzania {speed}×"
+    },
+    "Events": {
+      "winter-2026": {
+        "name": "Zima 2026",
+        "description": "Zaznacz obecność w {total} różnych dniach przed końcem wydarzenia, aby zdobyć odznakę Zima 2026."
+      },
+      "sign-in-to-join": "Zaloguj się, aby dołączyć",
+      "completed": "Odznaka zdobyta",
+      "gift-ready": "Dzisiejsza obecność czeka",
+      "come-back-tomorrow": "Wróć jutro",
+      "progress-short": "{count}/{total} dni",
+      "progress": "Obecność: {count} z {total} dni",
+      "sign-in": "Zaloguj się, aby dołączyć",
+      "badge-earned": "Odznaka zdobyta. Jest już na Twoim profilu.",
+      "come-back-in": "Następna obecność za {hours} godz. {minutes} min",
+      "claim-today": "Zaznacz dzisiejszą obecność",
+      "ends-at": "Kończy się {date}",
+      "badge-unlocked": "Osiągnięcie odblokowane!",
+      "claimed": "Obecność zaznaczona",
+      "claim-error": "Nie udało się zaznaczyć obecności. Spróbuj ponownie.",
+      "reminder": "Możesz już zaznaczyć dzisiejszą obecność",
+      "open": "Otwórz"
     }
   },
   "Metadata": {

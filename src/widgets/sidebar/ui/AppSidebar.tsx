@@ -19,6 +19,8 @@ import { Link } from '@/shared/config/i18n/navigation'
 import { useTranslations } from 'next-intl'
 import { NavMain } from '@/widgets/sidebar/ui/nav-main'
 import { SidebarActivity } from '@/widgets/sidebar/ui/sidebar-activity'
+import { EventSidebarPreview } from '@/features/events/ui/EventSidebarPreview'
+import { useActiveEvent } from '@/features/events/model/useActiveEvent'
 import { SidebarScrollFade } from '@/widgets/sidebar/ui/sidebar-scroll-fade'
 import { BrandMark } from '@/widgets/sidebar/ui/brand-mark'
 import { SmartCubeIndicator } from '@/features/smart-cube/ui/SmartCubeIndicator'
@@ -35,6 +37,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const isFocusMode = useFocusModeStore((store) => store.isFocusMode)
   const menuRef = useRef<HTMLDivElement>(null)
   const sections = useSidebarNav()
+  const { event } = useActiveEvent()
 
   const scrollRef = useRef<HTMLDivElement>(null)
 
@@ -91,7 +94,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </div>
         <div className="flex flex-col gap-2 group-data-[collapsible=icon]:hidden">
           <SmartCubeIndicator />
-          <SidebarActivity />
+          {event ? <EventSidebarPreview onOpen={() => isMobile && setOpenMobile(false)} /> : <SidebarActivity />}
           {isInstallable && (
             <button
               type="button"

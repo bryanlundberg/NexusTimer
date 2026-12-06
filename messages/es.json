@@ -1615,6 +1615,28 @@
       "loop": "Repetir en bucle",
       "speed": "Velocidad",
       "speed-value": "Velocidad de reproducción {speed}×"
+    },
+    "Events": {
+      "winter-2026": {
+        "name": "Invierno 2026",
+        "description": "Marca tu asistencia en {total} días distintos antes de que termine el evento para ganar la insignia Invierno 2026."
+      },
+      "sign-in-to-join": "Inicia sesión para participar",
+      "completed": "Insignia obtenida",
+      "gift-ready": "Asistencia de hoy disponible",
+      "come-back-tomorrow": "Vuelve mañana",
+      "progress-short": "{count}/{total} días",
+      "progress": "{count} de {total} días con asistencia",
+      "sign-in": "Inicia sesión para participar",
+      "badge-earned": "Insignia obtenida. Ya está en tu perfil.",
+      "come-back-in": "Próxima asistencia en {hours} h {minutes} min",
+      "claim-today": "Marcar asistencia de hoy",
+      "ends-at": "Termina el {date}",
+      "badge-unlocked": "¡Logro desbloqueado!",
+      "claimed": "Asistencia marcada",
+      "claim-error": "No se pudo marcar tu asistencia. Inténtalo de nuevo.",
+      "reminder": "Ya puedes marcar tu asistencia de hoy",
+      "open": "Abrir"
     }
   },
   "Metadata": {

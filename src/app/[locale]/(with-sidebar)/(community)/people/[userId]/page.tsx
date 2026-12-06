@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { isObjectId } from '@nexustimer/contracts'
 import { notFound } from 'next/navigation'
 import { useSWRConfig } from 'swr'
@@ -13,12 +13,17 @@ import { PageBody } from '@/shared/ui/page-body/PageBody'
 import { PullToRefresh } from '@/shared/ui/pull-to-refresh/PullToRefresh'
 import { useRouteSegment } from '@/shared/model/useRouteSegment'
 import { usePeopleTab } from '@/features/people-tab/model/usePeopleTab'
+import { preloadProfilePage } from '@/widgets/people/model/preloadProfilePage'
 import { ProfileTabSkeleton } from '@/widgets/people/ui/skeletons/profile-tab-skeleton'
 
 export default function PeopleDetailsPage() {
   const segment = useRouteSegment('/people')
   const scrollRef = useRef<HTMLDivElement>(null)
   const { cache, mutate } = useSWRConfig()
+
+  useLayoutEffect(() => {
+    if (segment) preloadProfilePage(segment)
+  }, [segment])
 
   const { data: user } = useUser(segment)
   const userId: string | undefined = isObjectId(segment) ? segment : user?._id

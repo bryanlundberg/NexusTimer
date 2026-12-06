@@ -1639,6 +1639,28 @@
       "loop": "Repetir em loop",
       "speed": "Velocidade",
       "speed-value": "Velocidade de reprodução {speed}×"
+    },
+    "Events": {
+      "winter-2026": {
+        "name": "Inverno 2026",
+        "description": "Marque presença em {total} dias diferentes antes do fim do evento para ganhar a insígnia Inverno 2026."
+      },
+      "sign-in-to-join": "Entre para participar",
+      "completed": "Insígnia conquistada",
+      "gift-ready": "Presença de hoje disponível",
+      "come-back-tomorrow": "Volte amanhã",
+      "progress-short": "{count}/{total} dias",
+      "progress": "Presença em {count} de {total} dias",
+      "sign-in": "Entre para participar",
+      "badge-earned": "Insígnia conquistada. Ela já está no seu perfil.",
+      "come-back-in": "Próxima presença em {hours} h {minutes} min",
+      "claim-today": "Marcar presença hoje",
+      "ends-at": "Termina em {date}",
+      "badge-unlocked": "Conquista desbloqueada!",
+      "claimed": "Presença marcada",
+      "claim-error": "Não foi possível marcar presença. Tente novamente.",
+      "reminder": "Você já pode marcar presença hoje",
+      "open": "Abrir"
     }
   },
   "Multiplayer": {

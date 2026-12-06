@@ -1639,6 +1639,28 @@
       "loop": "Boucle",
       "speed": "Vitesse",
       "speed-value": "Vitesse de lecture {speed}×"
+    },
+    "Events": {
+      "winter-2026": {
+        "name": "Hiver 2026",
+        "description": "Marque ta présence sur {total} jours différents avant la fin de l'événement pour gagner le badge Hiver 2026."
+      },
+      "sign-in-to-join": "Connecte-toi pour participer",
+      "completed": "Badge obtenu",
+      "gift-ready": "Présence du jour disponible",
+      "come-back-tomorrow": "Reviens demain",
+      "progress-short": "{count}/{total} jours",
+      "progress": "Présence marquée {count} jours sur {total}",
+      "sign-in": "Connecte-toi pour participer",
+      "badge-earned": "Badge obtenu. Il est maintenant sur ton profil.",
+      "come-back-in": "Prochaine présence dans {hours} h {minutes} min",
+      "claim-today": "Marquer ma présence",
+      "ends-at": "Se termine le {date}",
+      "badge-unlocked": "Succès débloqué !",
+      "claimed": "Présence marquée",
+      "claim-error": "Impossible de marquer ta présence. Réessaie.",
+      "reminder": "Tu peux marquer ta présence aujourd'hui",
+      "open": "Ouvrir"
     }
   },
   "Multiplayer": {

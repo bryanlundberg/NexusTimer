@@ -1,6 +1,6 @@
 import useSWR from 'swr'
 
-const fetchUser = async (url: string) => {
+export const fetchUser = async (url: string) => {
   const res = await fetch(url)
   if (res.status === 404) return null
   if (!res.ok) throw new Error(`GET ${url} failed (${res.status})`)

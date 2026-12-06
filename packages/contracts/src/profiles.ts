@@ -1,4 +1,5 @@
 import type { CubingMethod, Layers } from './profile'
+import type { SharedSolvesPage } from './shared-solves'
 import type { UserStatsSummary } from './user-stats'
 
 export const USERS_PAGE_SIZE = 24
@@ -51,3 +52,10 @@ export interface LearnedSummary {
 export type UserLearnedResponse = LearnedSummary & { hidden?: true }
 
 export type UserStatsResponse = { stats: UserStatsSummary | null; hidden?: true; pending?: true }
+
+export interface UserPageResponse {
+  profile: UserProfileResponse
+  stats: UserStatsResponse
+  learned: UserLearnedResponse
+  sharedSolves: SharedSolvesPage
+}

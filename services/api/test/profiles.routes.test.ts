@@ -27,6 +27,7 @@ function appWith(overrides: Partial<ProfilesService>, userId: string | null = US
     profiles: {
       list: unused,
       profile: unused,
+      page: unused,
       update: unused,
       learned: unused,
       stats: unused,
@@ -119,5 +120,23 @@ describe('profiles routes', () => {
     await app.request(`/api/v1/users/${USER}/shared-solves?cursor=abc`)
 
     expect(sharedSolves).toHaveBeenCalledWith(USER, null, 'abc')
+  })
+
+  it('answers the profile page by id or username, or 404', async () => {
+    const body = {
+      profile,
+      stats: { stats: null },
+      learned: { total: 0, methods: [] },
+      sharedSolves: { items: [], total: 0, nextCursor: null }
+    }
+    const page = vi.fn<ProfilesService['page']>((handle) => Promise.resolve(handle === 'ana' ? body : null))
+    const app = appWith({ page }, null)
+
+    const found = await app.request('/api/v1/users/ana/page')
+    const missing = await app.request('/api/v1/users/ghost/page')
+
+    expect(await found.json()).toEqual(body)
+    expect(missing.status).toBe(404)
+    expect(page).toHaveBeenCalledWith('ana', null)
   })
 })

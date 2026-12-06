@@ -6,6 +6,7 @@ import StatisticsProvider from '@/components/statistics-provider'
 import { MobileBottomNav } from '@/widgets/mobile-bottom-nav/ui/MobileBottomNav'
 import AppShellProviders from '@/components/app-shell-providers'
 import { ChatDock } from '@/widgets/chat-dock/ui/ChatDock'
+import { EventLayer } from '@/features/events/ui/EventLayer'
 import { appMessages } from '@/shared/config/i18n/messageScopes'
 import { MessagesScope } from '@/shared/ui/messages-scope/MessagesScope'
 
@@ -23,6 +24,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
           <MobileBottomNav />
         </SidebarInset>
         <ChatDock />
+        <EventLayer />
       </AppShellProviders>
     </MessagesScope>
   )

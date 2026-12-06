@@ -1639,6 +1639,28 @@
       "loop": "Schleife",
       "speed": "Geschwindigkeit",
       "speed-value": "Wiedergabegeschwindigkeit {speed}×"
+    },
+    "Events": {
+      "winter-2026": {
+        "name": "Winter 2026",
+        "description": "Check an {total} verschiedenen Tagen ein, bevor das Event endet, und verdiene das Abzeichen Winter 2026."
+      },
+      "sign-in-to-join": "Melde dich an, um mitzumachen",
+      "completed": "Abzeichen erhalten",
+      "gift-ready": "Check-in für heute offen",
+      "come-back-tomorrow": "Komm morgen wieder",
+      "progress-short": "{count}/{total} Tage",
+      "progress": "{count} von {total} Tagen eingecheckt",
+      "sign-in": "Melde dich an, um mitzumachen",
+      "badge-earned": "Abzeichen erhalten. Es ist jetzt in deinem Profil.",
+      "come-back-in": "Nächster Check-in in {hours} Std. {minutes} Min.",
+      "claim-today": "Heute einchecken",
+      "ends-at": "Endet am {date}",
+      "badge-unlocked": "Erfolg freigeschaltet!",
+      "claimed": "Für heute eingecheckt",
+      "claim-error": "Check-in fehlgeschlagen. Versuch es erneut.",
+      "reminder": "Der heutige Check-in ist offen",
+      "open": "Öffnen"
     }
   },
   "Multiplayer": {

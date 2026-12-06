@@ -341,7 +341,7 @@ describe('admin routes', () => {
 
     expect(invalid.status).toBe(400)
     expect(await invalid.json()).toEqual({
-      message: 'Invalid key. Allowed: public-sponsor, contributor, bug-hunter, playstore-beta'
+      message: 'Invalid key. Allowed: public-sponsor, contributor, bug-hunter, playstore-beta, winter-2026'
     })
     expect(granted.status).toBe(200)
     expect(grant).toHaveBeenCalledWith('ana@test.dev', 'contributor')

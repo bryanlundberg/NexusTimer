@@ -1639,6 +1639,28 @@
       "loop": "반복",
       "speed": "속도",
       "speed-value": "재생 속도 {speed}×"
+    },
+    "Events": {
+      "winter-2026": {
+        "name": "윈터 2026",
+        "description": "이벤트가 끝나기 전에 서로 다른 {total}일 동안 출석하면 윈터 2026 배지를 얻을 수 있어요."
+      },
+      "sign-in-to-join": "로그인하고 참여하기",
+      "completed": "배지 획득",
+      "gift-ready": "오늘 출석할 수 있어요",
+      "come-back-tomorrow": "내일 다시 오세요",
+      "progress-short": "{count}/{total}일",
+      "progress": "{total}일 중 {count}일 출석",
+      "sign-in": "로그인하고 참여하기",
+      "badge-earned": "배지를 획득했어요. 이제 프로필에 표시돼요.",
+      "come-back-in": "다음 출석까지 {hours}시간 {minutes}분",
+      "claim-today": "오늘 출석하기",
+      "ends-at": "{date}에 종료",
+      "badge-unlocked": "업적 달성!",
+      "claimed": "출석했어요",
+      "claim-error": "출석하지 못했어요. 다시 시도해 주세요.",
+      "reminder": "오늘의 출석 체크가 열렸어요",
+      "open": "열기"
     }
   },
   "Multiplayer": {

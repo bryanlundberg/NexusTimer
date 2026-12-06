@@ -1615,6 +1615,28 @@
       "loop": "Ulitin",
       "speed": "Bilis",
       "speed-value": "Bilis ng playback {speed}×"
+    },
+    "Events": {
+      "winter-2026": {
+        "name": "Winter 2026",
+        "description": "Mag-check in sa {total} magkakaibang araw bago matapos ang event para makuha ang badge na Winter 2026."
+      },
+      "sign-in-to-join": "Mag-sign in para sumali",
+      "completed": "Nakuha ang badge",
+      "gift-ready": "Bukas na ang check-in ngayon",
+      "come-back-tomorrow": "Bumalik bukas",
+      "progress-short": "{count}/{total} araw",
+      "progress": "{count} sa {total} araw ang naka-check in",
+      "sign-in": "Mag-sign in para sumali",
+      "badge-earned": "Nakuha ang badge. Nasa profile mo na ito.",
+      "come-back-in": "Susunod na check-in sa {hours}h {minutes}m",
+      "claim-today": "Mag-check in ngayon",
+      "ends-at": "Magtatapos sa {date}",
+      "badge-unlocked": "Na-unlock ang achievement!",
+      "claimed": "Naka-check in ka na ngayon",
+      "claim-error": "Hindi makapag-check in. Subukang muli.",
+      "reminder": "Bukas na ang check-in ngayong araw",
+      "open": "Buksan"
     }
   },
   "Metadata": {
