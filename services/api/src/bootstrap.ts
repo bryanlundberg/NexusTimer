@@ -76,6 +76,9 @@ import {
   trainerSolvesUserData,
   trainerStatsUserData
 } from './modules/trainer/trainer.repository'
+import { eventsRepository, eventsUserData } from './modules/events/events.repository'
+import { eventsClock } from './modules/events/events.clock'
+import { createEventsService } from './modules/events/events.service'
 import { createTrainerService } from './modules/trainer/trainer.service'
 import { createUsernameLimits } from './modules/usernames/usernames.limits'
 import { usernamesRepository } from './modules/usernames/usernames.repository'
@@ -203,6 +206,7 @@ export function buildApp() {
       log: recordLog,
       background: runInBackground
     }),
+    events: createEventsService({ repository: eventsRepository, achievements, users, now: eventsClock }),
     suggestions: createSuggestionsService({
       github: createGithub({
         appId: env.GITHUB_APP_ID,
@@ -234,6 +238,7 @@ export function buildApp() {
         userStats: userStatsUserData,
         feedback: feedbackUserData,
         achievements: achievementsUserData,
+        events: eventsUserData,
         friendships: friendshipsUserData,
         friendRequestEmails: friendRequestEmailsUserData,
         blocks: blocksUserData,
