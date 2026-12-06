@@ -46,6 +46,14 @@ export const ACHIEVEMENTS_CONFIG: Achievement[] = [
     type: 'granted'
   },
   {
+    id: 'winter-2026',
+    title: 'Holiday Spirit 2026',
+    description: 'Earned during the winter of 2026. A season that will not come back.',
+    icon: 'badge-winter-2026.svg',
+    color: 'rgba(56,189,248,0.8)',
+    type: 'granted'
+  },
+  {
     id: 'first-year',
     title: 'Early User',
     description: 'Joined during the first year after launch.',
