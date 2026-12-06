@@ -145,6 +145,7 @@ export function buildTestApp(overrides: Partial<AppDeps> = {}) {
     nexi: { save: unused, createForNewUser: unused },
     usernames: { availability: unused, change: unused },
     feedback: { submit: unused },
+    events: { status: unused, claim: unused },
     suggestions: { allow: unused, suggest: unused },
     roomLobby: { list: unused },
     scrambles: async () => [],
