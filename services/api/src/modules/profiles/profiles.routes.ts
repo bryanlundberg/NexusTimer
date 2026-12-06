@@ -2,6 +2,7 @@ import type {
   PublicProfile,
   SharedSolvesPage,
   UserLearnedResponse,
+  UserPageResponse,
   UserProfileResponse,
   UsersListResponse,
   UserStatsResponse
@@ -38,6 +39,14 @@ export function profilesRoutes(
         return profile ? ok<UserProfileResponse>(profile) : notFound('User not found')
       } catch (error) {
         return serverError('users/[id]:GET', error)
+      }
+    })
+    .get('/:handle/page', viewer, async (c) => {
+      try {
+        const page = await profiles.page(c.req.param('handle'), c.var.viewerId)
+        return page ? ok<UserPageResponse>(page) : notFound('User not found')
+      } catch (error) {
+        return serverError('users/[handle]/page:GET', error)
       }
     })
     .patch('/:id', signedIn, async (c) => {
