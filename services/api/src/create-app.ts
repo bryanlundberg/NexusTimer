@@ -22,6 +22,8 @@ import { backupsRoutes } from './modules/backups/backups.routes'
 import type { BackupsService } from './modules/backups/backups.service'
 import { chatsRoutes } from './modules/chats/chats.routes'
 import type { ChatsService } from './modules/chats/chats.service'
+import { eventsRoutes } from './modules/events/events.routes'
+import type { EventsService } from './modules/events/events.service'
 import { feedbackRoutes } from './modules/feedback/feedback.routes'
 import type { FeedbackService } from './modules/feedback/feedback.service'
 import { friendsLeaderboardRoutes } from './modules/friends-leaderboards/friends-leaderboards.routes'
@@ -77,6 +79,7 @@ export type AppDeps = {
   nexi: NexiAvatarsService
   usernames: UsernamesService
   feedback: FeedbackService
+  events: EventsService
   suggestions: SuggestionsService
   roomLobby: RoomLobby
   scrambles: ScrambleGenerator
@@ -121,6 +124,7 @@ export function createApp(deps: AppDeps) {
   app.route('/v1/chats', chatsRoutes(deps.chats, signedIn))
   app.route('/v1/backups', backupsRoutes(deps.backups, signedIn))
   app.route('/v1/feedback', feedbackRoutes(deps.feedback, signedIn))
+  app.route('/v1/events', eventsRoutes(deps.events, signedIn))
   app.route('/v1/algorithms/suggestions', suggestionsRoutes(deps.suggestions))
   app.route('/v1/rooms', lobbyRoutes(deps.roomLobby))
   app.route('/internal', scramblesRoutes(env.REALTIME_SECRET, deps.scrambles))
