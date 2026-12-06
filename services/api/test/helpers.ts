@@ -118,7 +118,15 @@ export function buildTestApp(overrides: Partial<AppDeps> = {}) {
       userPage: unused,
       forgetUser: unused
     },
-    profiles: { list: unused, profile: unused, update: unused, learned: unused, stats: unused, sharedSolves: unused },
+    profiles: {
+      list: unused,
+      profile: unused,
+      page: unused,
+      update: unused,
+      learned: unused,
+      stats: unused,
+      sharedSolves: unused
+    },
     friends: { list: unused, relationship: unused, request: unused, remove: unused },
     blocks: { list: unused, block: unused, unblock: unused },
     privacy: { privacy: unused, updatePrivacy: unused },

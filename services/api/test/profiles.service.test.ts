@@ -185,4 +185,42 @@ describe('profiles service', () => {
 
     expect(sharedSolves.userPage).toHaveBeenCalledWith(OWNER, STRANGER, 'cursor')
   })
+
+  it('builds the whole profile page from a username in one call', async () => {
+    const { service, users, sharedSolves } = setup('everyone')
+    const summary = { totalSolves: 1 } as unknown as UserStatsSummary
+    users.statsSummary.mockResolvedValueOnce({ summary, pending: false })
+
+    const page = await service.page('Owner', STRANGER)
+
+    expect(page).toEqual({
+      profile: expect.objectContaining({ _id: OWNER, grantedAchievements: ['early'] }),
+      stats: { stats: summary },
+      learned: { total: 2, methods: [] },
+      sharedSolves: { items: [], total: 3, nextCursor: null }
+    })
+    expect(page?.profile.backup).toEqual({ updatedAt: 1700 })
+    expect(users.privacy).toHaveBeenCalledTimes(1)
+    expect(sharedSolves.userPage).toHaveBeenCalledWith(OWNER, STRANGER, null)
+  })
+
+  it('hides stats and learned cases on the page with the profile privacy', async () => {
+    const { service, users, trainer } = setup('friends')
+
+    const page = await service.page(OWNER, STRANGER)
+
+    expect(page?.profile).toMatchObject({ statsHidden: true })
+    expect(page?.stats).toEqual({ stats: null, hidden: true })
+    expect(page?.learned).toEqual({ total: 0, methods: [], hidden: true })
+    expect(page?.sharedSolves.total).toBe(3)
+    expect(users.statsSummary).not.toHaveBeenCalled()
+    expect(trainer.learnedSummary).not.toHaveBeenCalled()
+  })
+
+  it('answers null for a page of an unknown user', async () => {
+    const { service } = setup()
+
+    expect(await service.page('ghost', null)).toBeNull()
+    expect(await service.page(STRANGER, null)).toBeNull()
+  })
 })
