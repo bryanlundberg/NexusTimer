@@ -1639,6 +1639,28 @@
       "loop": "लूप",
       "speed": "गति",
       "speed-value": "प्लेबैक गति {speed}×"
+    },
+    "Events": {
+      "winter-2026": {
+        "name": "विंटर 2026",
+        "description": "इवेंट खत्म होने से पहले {total} अलग-अलग दिनों पर अपनी हाज़िरी लगाएं और विंटर 2026 बैज पाएं।"
+      },
+      "sign-in-to-join": "भाग लेने के लिए साइन इन करें",
+      "completed": "बैज मिल गया",
+      "gift-ready": "आज की हाज़िरी खुली है",
+      "come-back-tomorrow": "कल फिर आएं",
+      "progress-short": "{count}/{total} दिन",
+      "progress": "{total} में से {count} दिन हाज़िरी लगी",
+      "sign-in": "भाग लेने के लिए साइन इन करें",
+      "badge-earned": "बैज मिल गया। यह अब आपकी प्रोफ़ाइल पर है।",
+      "come-back-in": "अगली हाज़िरी {hours} घं {minutes} मि में",
+      "claim-today": "आज की हाज़िरी लगाएं",
+      "ends-at": "{date} को समाप्त",
+      "badge-unlocked": "उपलब्धि अनलॉक हुई!",
+      "claimed": "हाज़िरी लग गई",
+      "claim-error": "हाज़िरी नहीं लग सकी। फिर से कोशिश करें।",
+      "reminder": "आज की हाज़िरी लगाने का समय है",
+      "open": "खोलें"
     }
   },
   "Multiplayer": {

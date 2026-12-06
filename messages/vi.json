@@ -1615,6 +1615,28 @@
       "loop": "Lặp lại",
       "speed": "Tốc độ",
       "speed-value": "Tốc độ phát {speed}×"
+    },
+    "Events": {
+      "winter-2026": {
+        "name": "Mùa đông 2026",
+        "description": "Điểm danh vào {total} ngày khác nhau trước khi sự kiện kết thúc để có huy hiệu Mùa đông 2026."
+      },
+      "sign-in-to-join": "Đăng nhập để tham gia",
+      "completed": "Đã nhận huy hiệu",
+      "gift-ready": "Đã có thể điểm danh hôm nay",
+      "come-back-tomorrow": "Hãy quay lại vào ngày mai",
+      "progress-short": "{count}/{total} ngày",
+      "progress": "Đã điểm danh {count}/{total} ngày",
+      "sign-in": "Đăng nhập để tham gia",
+      "badge-earned": "Đã nhận huy hiệu. Huy hiệu đã có trên hồ sơ của bạn.",
+      "come-back-in": "Lần điểm danh tiếp theo sau {hours} giờ {minutes} phút",
+      "claim-today": "Điểm danh hôm nay",
+      "ends-at": "Kết thúc vào {date}",
+      "badge-unlocked": "Đã mở khóa thành tích!",
+      "claimed": "Đã điểm danh",
+      "claim-error": "Không thể điểm danh. Hãy thử lại.",
+      "reminder": "Hôm nay bạn đã có thể điểm danh",
+      "open": "Mở"
     }
   },
   "Metadata": {

@@ -1615,6 +1615,28 @@
       "loop": "Ulangi",
       "speed": "Kecepatan",
       "speed-value": "Kecepatan pemutaran {speed}×"
+    },
+    "Events": {
+      "winter-2026": {
+        "name": "Winter 2026",
+        "description": "Catat kehadiranmu pada {total} hari berbeda sebelum acara berakhir untuk mendapatkan lencana Winter 2026."
+      },
+      "sign-in-to-join": "Masuk untuk ikut",
+      "completed": "Lencana didapat",
+      "gift-ready": "Absen hari ini sudah dibuka",
+      "come-back-tomorrow": "Kembali besok",
+      "progress-short": "{count}/{total} hari",
+      "progress": "Hadir {count} dari {total} hari",
+      "sign-in": "Masuk untuk ikut",
+      "badge-earned": "Lencana didapat. Sekarang ada di profilmu.",
+      "come-back-in": "Absen berikutnya dalam {hours} j {minutes} m",
+      "claim-today": "Catat kehadiran hari ini",
+      "ends-at": "Berakhir {date}",
+      "badge-unlocked": "Pencapaian terbuka!",
+      "claimed": "Kehadiran tercatat",
+      "claim-error": "Gagal mencatat kehadiran. Coba lagi.",
+      "reminder": "Kamu sudah bisa absen hari ini",
+      "open": "Buka"
     }
   },
   "Metadata": {

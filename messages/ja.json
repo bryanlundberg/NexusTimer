@@ -1639,6 +1639,28 @@
       "loop": "ループ",
       "speed": "速度",
       "speed-value": "再生速度 {speed}×"
+    },
+    "Events": {
+      "winter-2026": {
+        "name": "ウィンター 2026",
+        "description": "イベント終了までに異なる{total}日間チェックインすると、ウィンター 2026 バッジを獲得できます。"
+      },
+      "sign-in-to-join": "サインインして参加",
+      "completed": "バッジ獲得済み",
+      "gift-ready": "今日のチェックインができます",
+      "come-back-tomorrow": "また明日来てください",
+      "progress-short": "{count}/{total}日",
+      "progress": "{total}日中{count}日チェックイン済み",
+      "sign-in": "サインインして参加",
+      "badge-earned": "バッジを獲得しました。プロフィールに表示されています。",
+      "come-back-in": "次のチェックインまで {hours}時間{minutes}分",
+      "claim-today": "今日チェックインする",
+      "ends-at": "{date} に終了",
+      "badge-unlocked": "実績解除！",
+      "claimed": "チェックインしました",
+      "claim-error": "チェックインできませんでした。もう一度お試しください。",
+      "reminder": "今日のチェックインができます",
+      "open": "開く"
     }
   },
   "Multiplayer": {

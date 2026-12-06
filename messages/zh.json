@@ -1639,6 +1639,28 @@
       "loop": "循环",
       "speed": "速度",
       "speed-value": "播放速度 {speed}×"
+    },
+    "Events": {
+      "winter-2026": {
+        "name": "2026 冬季",
+        "description": "在活动结束前的 {total} 个不同日子签到，即可获得 2026 冬季徽章。"
+      },
+      "sign-in-to-join": "登录即可参加",
+      "completed": "已获得徽章",
+      "gift-ready": "今天可以签到了",
+      "come-back-tomorrow": "明天再来",
+      "progress-short": "{count}/{total} 天",
+      "progress": "已签到 {count}/{total} 天",
+      "sign-in": "登录即可参加",
+      "badge-earned": "已获得徽章，现在显示在你的个人资料中。",
+      "come-back-in": "下次签到：{hours} 小时 {minutes} 分钟后",
+      "claim-today": "今日签到",
+      "ends-at": "{date} 结束",
+      "badge-unlocked": "成就已解锁！",
+      "claimed": "签到成功",
+      "claim-error": "签到失败，请重试。",
+      "reminder": "今天可以签到了",
+      "open": "打开"
     }
   },
   "Multiplayer": {

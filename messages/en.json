@@ -1615,6 +1615,28 @@
       "loop": "Loop",
       "speed": "Speed",
       "speed-value": "Playback speed {speed}×"
+    },
+    "Events": {
+      "winter-2026": {
+        "name": "Winter 2026",
+        "description": "Check in on {total} different days before the event ends to earn the Winter 2026 badge."
+      },
+      "sign-in-to-join": "Sign in to join",
+      "completed": "Badge earned",
+      "gift-ready": "Today's check-in is open",
+      "come-back-tomorrow": "Come back tomorrow",
+      "progress-short": "{count}/{total} days",
+      "progress": "{count} of {total} days checked in",
+      "sign-in": "Sign in to join",
+      "badge-earned": "Badge earned. It's on your profile now.",
+      "come-back-in": "Next check-in in {hours}h {minutes}m",
+      "claim-today": "Check in today",
+      "ends-at": "Ends {date}",
+      "badge-unlocked": "Achievement unlocked!",
+      "claimed": "Checked in for today",
+      "claim-error": "Couldn't check in. Try again.",
+      "reminder": "Today's check-in is open",
+      "open": "Open"
     }
   },
   "Metadata": {

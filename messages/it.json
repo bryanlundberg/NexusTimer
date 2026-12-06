@@ -1615,6 +1615,28 @@
       "loop": "Ripeti in loop",
       "speed": "Velocità",
       "speed-value": "Velocità di riproduzione {speed}×"
+    },
+    "Events": {
+      "winter-2026": {
+        "name": "Inverno 2026",
+        "description": "Segna la tua presenza in {total} giorni diversi prima della fine dell'evento per ottenere il badge Inverno 2026."
+      },
+      "sign-in-to-join": "Accedi per partecipare",
+      "completed": "Badge ottenuto",
+      "gift-ready": "Presenza di oggi disponibile",
+      "come-back-tomorrow": "Torna domani",
+      "progress-short": "{count}/{total} giorni",
+      "progress": "Presente {count} giorni su {total}",
+      "sign-in": "Accedi per partecipare",
+      "badge-earned": "Badge ottenuto. Ora è nel tuo profilo.",
+      "come-back-in": "Prossima presenza tra {hours} h {minutes} min",
+      "claim-today": "Segna la presenza di oggi",
+      "ends-at": "Termina il {date}",
+      "badge-unlocked": "Obiettivo sbloccato!",
+      "claimed": "Presenza segnata",
+      "claim-error": "Impossibile segnare la presenza. Riprova.",
+      "reminder": "Puoi segnare la presenza di oggi",
+      "open": "Apri"
     }
   },
   "Metadata": {
