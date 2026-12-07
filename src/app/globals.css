@@ -632,6 +632,38 @@
   }
 }
 
+@keyframes lp-word {
+  from {
+    opacity: 0;
+    transform: translateY(0.55em) rotateX(-70deg);
+    filter: blur(12px);
+  }
+}
+
+.lp-word {
+  animation: lp-word 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes lp-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  60%,
+  to {
+    background-position: 0% 0;
+  }
+}
+
+@keyframes lp-sweep {
+  from {
+    translate: 0 0;
+  }
+  45%,
+  to {
+    translate: 600% 0;
+  }
+}
+
 .lp-rise {
   animation: lp-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -643,6 +675,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .lp-rise,
+  .lp-word,
   .lp-underline {
     animation: none;
   }
