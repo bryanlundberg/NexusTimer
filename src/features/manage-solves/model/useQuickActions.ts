@@ -13,6 +13,8 @@ import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import { SolveTab } from '@/shared/types/enums'
 import moveSolveSession from '@/features/manage-solves/api/moveSolveSession'
 import { updateComment } from '@/features/manage-solves/api/updateComment'
+import { flySolvesToTab } from '@/shared/lib/flySolvesToTab'
+import { discardSolveCards } from '@/shared/lib/discardSolveCards'
 
 export default function useQuickActions(solve: Solve) {
   const router = useRouter()
@@ -64,7 +66,9 @@ export default function useQuickActions(solve: Solve) {
     const tab = await inferSolveTab()
     if (!tab) return
 
-    syncUI(await deleteSolve({ cubeId, solveId, solveTab: tab }))
+    const updated = await deleteSolve({ cubeId, solveId, solveTab: tab })
+    discardSolveCards([solveId])
+    syncUI(updated)
   }
 
   const handleClipboard = (customMessage?: { title?: string; description?: string }) => {
@@ -107,9 +111,9 @@ export default function useQuickActions(solve: Solve) {
     const currentTab = await inferSolveTab()
     if (!currentTab) return
 
-    patchCube(await moveSolveSession({ cubeId, solveId, fromTab: currentTab }))
-
-    toast.success(`Solve ${formatTime(solve.time)} moved`, { duration: 1500 })
+    const updated = await moveSolveSession({ cubeId, solveId, fromTab: currentTab })
+    flySolvesToTab(currentTab === SolveTab.SESSION ? SolveTab.ALL : SolveTab.SESSION, [solveId])
+    patchCube(updated)
     close()
   }
 
