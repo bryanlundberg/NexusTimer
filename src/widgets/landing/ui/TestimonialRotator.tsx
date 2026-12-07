@@ -7,6 +7,7 @@ import * as m from 'motion/react-m'
 import { Link } from '@/shared/config/i18n/navigation'
 import { cn } from '@/shared/lib/utils'
 import { REVIEWS } from '../lib/reviews'
+import SplitReveal from './SplitReveal'
 import CornerHandles from './CornerHandles'
 
 export default function TestimonialRotator() {
@@ -16,7 +17,7 @@ export default function TestimonialRotator() {
   return (
     <section className="px-4 pt-20 md:px-0 md:pt-28">
       <h2 className="text-center font-[family-name:var(--font-space-grotesk)] text-balance text-4xl font-medium tracking-[-0.035em] md:text-6xl">
-        {t('label')}
+        <SplitReveal segments={[{ text: t('label') }]} onView />
       </h2>
 
       <div className="relative mt-14 grid gap-px border border-border bg-border md:mt-20 md:grid-cols-3 md:border-x-0">

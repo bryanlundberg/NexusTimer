@@ -13,6 +13,8 @@ import {
   TimerGlyph
 } from '@/components/ui/glyph-icons'
 import { useCycle } from '../model/useCycle'
+import SplitReveal from './SplitReveal'
+import Reveal from './Reveal'
 import CornerHandles from './CornerHandles'
 import ToolStream from './ToolStream'
 import FlowLines from './FlowLines'
@@ -60,9 +62,11 @@ export default function UnifiedSection() {
     <section className="px-4 pt-20 md:px-0 md:pt-28">
       <div className="mx-auto max-w-3xl text-center">
         <h2 className="font-[family-name:var(--font-space-grotesk)] text-balance text-4xl font-medium tracking-[-0.035em] md:text-6xl">
-          {t('unified.title')}
+          <SplitReveal segments={[{ text: t('unified.title') }]} onView />
         </h2>
-        <p className="mt-5 text-pretty text-base text-muted-foreground md:text-lg">{t('unified.subtitle')}</p>
+        <Reveal delay={0.25}>
+          <p className="mt-5 text-pretty text-base text-muted-foreground md:text-lg">{t('unified.subtitle')}</p>
+        </Reveal>
       </div>
 
       <div ref={ref} className="relative mt-14 border border-border md:mt-20 md:border-x-0">
