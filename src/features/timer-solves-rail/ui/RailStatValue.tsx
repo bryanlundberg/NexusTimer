@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from 'motion/react'
 import { cn } from '@/shared/lib/utils'
+import DigitCells from '@/shared/ui/digit-cells/DigitCells'
 
 const TICK_TRANSITION = { duration: 0.2, ease: [0.16, 1, 0.3, 1] } as const
 
@@ -22,7 +23,7 @@ export default function RailStatValue({ value, className }: RailStatValueProps) 
           transition={TICK_TRANSITION}
           className="inline-block"
         >
-          {value}
+          <DigitCells text={value} />
         </motion.span>
       </AnimatePresence>
     </span>
