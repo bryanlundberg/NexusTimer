@@ -16,6 +16,10 @@ import ClosingPanel from './ClosingPanel'
 import RailFrame from './RailFrame'
 import SectionBand from './SectionBand'
 import { frame } from '../lib/rails'
+import { LandingScrollContext } from '../model/landingScroll'
+import ScrollProgress from './ScrollProgress'
+import VelocityMarquee from './VelocityMarquee'
+import AssemblyScene from './AssemblyScene'
 
 const loadMotionFeatures = () => import('../model/motionFeatures').then((mod) => mod.default)
 
@@ -27,41 +31,47 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
 
   return (
     <LazyMotion features={loadMotionFeatures} strict>
-      <div className="lp-root lp-night relative h-dvh w-dvw overflow-hidden text-foreground">
-        <div
-          ref={containerRef}
-          onScroll={(e) => setPastHero(e.currentTarget.scrollTop > e.currentTarget.clientHeight - 64)}
-          className="relative h-full overflow-y-auto overflow-x-hidden"
-        >
-          <div className="flex min-h-full flex-col">
-            <div className={frame}>
-              <PinnedBar showAction={pastHero} />
-              <LandingHeader />
+      <LandingScrollContext value={containerRef}>
+        <div className="lp-root lp-night relative h-dvh w-dvw overflow-hidden text-foreground">
+          <ScrollProgress />
+          <div
+            ref={containerRef}
+            onScroll={(e) => setPastHero(e.currentTarget.scrollTop > e.currentTarget.clientHeight - 64)}
+            className="relative h-full overflow-y-auto overflow-x-hidden"
+          >
+            <div className="flex min-h-full flex-col">
+              <div className={frame}>
+                <PinnedBar showAction={pastHero} />
+                <LandingHeader />
 
-              <main>
-                <HeroPanel />
-                <RailFrame>
-                  <PlatformSection />
-                  <SectionBand variant="hatch" />
-                  <UnifiedSection />
-                  <SectionBand />
-                  <FeatureGrid />
-                  <SectionBand variant="hatch" />
-                  <OpenSourceSection />
-                  <SectionBand />
-                  <TestimonialRotator />
-                  <SectionBand variant="hatch" />
-                  <FaqSection />
-                  <SectionBand />
-                </RailFrame>
-                <ClosingPanel />
-              </main>
+                <main>
+                  <HeroPanel />
+                  <RailFrame>
+                    <AssemblyScene />
+                    <SectionBand />
+                    <PlatformSection />
+                    <SectionBand variant="hatch" />
+                    <UnifiedSection />
+                    <SectionBand />
+                    <VelocityMarquee />
+                    <FeatureGrid />
+                    <SectionBand variant="hatch" />
+                    <OpenSourceSection />
+                    <SectionBand />
+                    <TestimonialRotator />
+                    <SectionBand variant="hatch" />
+                    <FaqSection />
+                    <SectionBand />
+                  </RailFrame>
+                  <ClosingPanel />
+                </main>
 
-              {footer}
+                {footer}
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </LandingScrollContext>
     </LazyMotion>
   )
 }
