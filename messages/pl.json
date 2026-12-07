@@ -269,11 +269,8 @@
         "cancel": "Anuluj",
         "delete-confirm-title": "Usunąć {count} ułożeń?",
         "delete-confirm-desc": "Tej akcji nie można cofnąć.",
-        "deleted-toast": "Usunięto {count} ułożeń",
-        "moved-toast": "Przeniesiono {count} ułożeń do historii",
         "move-to-session": "Przenieś do sesji",
-        "select-all": "Zaznacz wszystko",
-        "moved-to-session-toast": "Przeniesiono {count} ułożeń do sesji"
+        "select-all": "Zaznacz wszystko"
       },
       "finish-session": "Zakończ",
       "tooltips": {

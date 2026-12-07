@@ -269,11 +269,8 @@
         "cancel": "ยกเลิก",
         "delete-confirm-title": "ลบการต่อ {count} รายการ?",
         "delete-confirm-desc": "การกระทำนี้ไม่สามารถยกเลิกได้",
-        "deleted-toast": "ลบการต่อ {count} รายการแล้ว",
-        "moved-toast": "ย้ายการต่อ {count} รายการไปยังประวัติแล้ว",
         "move-to-session": "ย้ายไปเซสชัน",
-        "select-all": "เลือกทั้งหมด",
-        "moved-to-session-toast": "ย้ายการต่อ {count} รายการไปยังเซสชันแล้ว"
+        "select-all": "เลือกทั้งหมด"
       },
       "finish-session": "เสร็จสิ้น",
       "tooltips": {

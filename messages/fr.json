@@ -259,14 +259,11 @@
       "selection": {
         "move-to-session": "Déplacer vers la session",
         "select-all": "Tout sélectionner",
-        "moved-to-session-toast": "{count} temps déplacés vers la session",
         "cancel": "Annuler",
         "delete": "Supprimer",
         "delete-confirm-desc": "Cette action est irréversible.",
         "delete-confirm-title": "Supprimer {count} solves ?",
-        "deleted-toast": "{count} solves supprimés",
         "move-to-history": "Déplacer vers l’historique",
-        "moved-toast": "{count} solves déplacés vers l’historique",
         "selected": "{count} sélectionnés"
       },
       "tooltips": {

@@ -259,14 +259,11 @@
       "selection": {
         "move-to-session": "In Sitzung verschieben",
         "select-all": "Alle wählen",
-        "moved-to-session-toast": "{count} Lösungen in die Sitzung verschoben",
         "cancel": "Abbrechen",
         "delete": "Löschen",
         "delete-confirm-desc": "Diese Aktion kann nicht rückgängig gemacht werden.",
         "delete-confirm-title": "{count} Solves löschen?",
-        "deleted-toast": "{count} Solves gelöscht",
         "move-to-history": "In den Verlauf verschieben",
-        "moved-toast": "{count} Solves in den Verlauf verschoben",
         "selected": "{count} ausgewählt"
       },
       "tooltips": {

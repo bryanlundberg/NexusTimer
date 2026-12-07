@@ -259,14 +259,11 @@
       "selection": {
         "move-to-session": "移至当前组",
         "select-all": "全选",
-        "moved-to-session-toast": "已将 {count} 个还原移至当前组",
         "cancel": "取消",
         "delete": "删除",
         "delete-confirm-desc": "此操作无法撤销。",
         "delete-confirm-title": "删除 {count} 条复原记录？",
-        "deleted-toast": "已删除 {count} 条复原记录",
         "move-to-history": "移至历史记录",
-        "moved-toast": "已将 {count} 条复原记录移至历史",
         "selected": "已选择 {count} 条"
       },
       "tooltips": {

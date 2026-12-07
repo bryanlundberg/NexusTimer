@@ -269,11 +269,8 @@
         "cancel": "Annulla",
         "delete-confirm-title": "Eliminare {count} solve?",
         "delete-confirm-desc": "Questa azione non può essere annullata.",
-        "deleted-toast": "{count} solve eliminati",
-        "moved-toast": "{count} solve spostati nella cronologia",
         "move-to-session": "Sposta nella sessione",
-        "select-all": "Seleziona tutto",
-        "moved-to-session-toast": "{count} solve spostati nella sessione"
+        "select-all": "Seleziona tutto"
       },
       "finish-session": "Concludi",
       "tooltips": {

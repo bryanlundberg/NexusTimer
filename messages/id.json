@@ -269,11 +269,8 @@
         "cancel": "Batal",
         "delete-confirm-title": "Hapus {count} solve?",
         "delete-confirm-desc": "Tindakan ini tidak dapat dibatalkan.",
-        "deleted-toast": "{count} solve dihapus",
-        "moved-toast": "{count} solve dipindahkan ke riwayat",
         "move-to-session": "Pindahkan ke sesi",
-        "select-all": "Pilih Semua",
-        "moved-to-session-toast": "{count} solve dipindahkan ke sesi"
+        "select-all": "Pilih Semua"
       },
       "finish-session": "Selesai",
       "tooltips": {

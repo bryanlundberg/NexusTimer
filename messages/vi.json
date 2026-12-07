@@ -269,11 +269,8 @@
         "cancel": "Hủy",
         "delete-confirm-title": "Xóa {count} lượt giải?",
         "delete-confirm-desc": "Thao tác này không thể hoàn tác.",
-        "deleted-toast": "Đã xóa {count} lượt giải",
-        "moved-toast": "Đã chuyển {count} lượt giải vào lịch sử",
         "move-to-session": "Chuyển đến phiên",
-        "select-all": "Chọn tất cả",
-        "moved-to-session-toast": "Đã chuyển {count} lượt giải đến phiên"
+        "select-all": "Chọn tất cả"
       },
       "finish-session": "Hoàn tất",
       "tooltips": {

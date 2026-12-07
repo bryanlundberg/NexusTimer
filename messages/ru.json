@@ -259,14 +259,11 @@
       "selection": {
         "move-to-session": "Переместить в сессию",
         "select-all": "Выбрать все",
-        "moved-to-session-toast": "{count} сборок перемещено в сессию",
         "cancel": "Отмена",
         "delete": "Удалить",
         "delete-confirm-desc": "Это действие нельзя отменить.",
         "delete-confirm-title": "Удалить сборки ({count})?",
-        "deleted-toast": "Удалено сборок: {count}",
         "move-to-history": "Переместить в историю",
-        "moved-toast": "Перемещено в историю: {count}",
         "selected": "Выбрано: {count}"
       },
       "tooltips": {

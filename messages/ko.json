@@ -259,14 +259,11 @@
       "selection": {
         "move-to-session": "세션으로 이동",
         "select-all": "전체 선택",
-        "moved-to-session-toast": "{count}개의 솔브를 세션으로 이동했습니다",
         "cancel": "취소",
         "delete": "삭제",
         "delete-confirm-desc": "이 작업은 되돌릴 수 없습니다.",
         "delete-confirm-title": "솔브 {count}개를 삭제할까요?",
-        "deleted-toast": "솔브 {count}개 삭제됨",
         "move-to-history": "기록으로 이동",
-        "moved-toast": "솔브 {count}개를 기록으로 이동함",
         "selected": "{count}개 선택됨"
       },
       "tooltips": {

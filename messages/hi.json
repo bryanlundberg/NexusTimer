@@ -259,14 +259,11 @@
       "selection": {
         "move-to-session": "सत्र में ले जाएं",
         "select-all": "सभी चुनें",
-        "moved-to-session-toast": "{count} समाधान सत्र में ले जाए गए",
         "cancel": "रद्द करें",
         "delete": "हटाएँ",
         "delete-confirm-desc": "यह क्रिया पूर्ववत नहीं की जा सकती।",
         "delete-confirm-title": "{count} सॉल्व हटाएँ?",
-        "deleted-toast": "{count} सॉल्व हटाए गए",
         "move-to-history": "इतिहास में ले जाएँ",
-        "moved-toast": "{count} सॉल्व इतिहास में ले जाए गए",
         "selected": "{count} चयनित"
       },
       "tooltips": {

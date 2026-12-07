@@ -259,14 +259,11 @@
       "selection": {
         "move-to-session": "セッションへ移動",
         "select-all": "すべて選択",
-        "moved-to-session-toast": "{count}件のソルブをセッションへ移動しました",
         "cancel": "キャンセル",
         "delete": "削除",
         "delete-confirm-desc": "この操作は元に戻せません。",
         "delete-confirm-title": "{count} 件のソルブを削除しますか？",
-        "deleted-toast": "{count} 件のソルブを削除しました",
         "move-to-history": "履歴に移動",
-        "moved-toast": "{count} 件のソルブを履歴に移動しました",
         "selected": "{count} 件選択中"
       },
       "tooltips": {

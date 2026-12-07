@@ -266,14 +266,11 @@
       "selection": {
         "move-to-session": "Перемістити до сесії",
         "select-all": "Вибрати всі",
-        "moved-to-session-toast": "{count} складань переміщено до сесії",
         "cancel": "Скасувати",
         "delete": "Видалити",
         "delete-confirm-desc": "Цю дію не можна скасувати.",
         "delete-confirm-title": "Видалити збірки ({count})?",
-        "deleted-toast": "Видалено збірок: {count}",
         "move-to-history": "Перемістити в історію",
-        "moved-toast": "Переміщено в історію: {count}",
         "selected": "Вибрано: {count}"
       },
       "tooltips": {

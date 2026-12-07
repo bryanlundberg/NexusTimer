@@ -267,12 +267,9 @@
         "delete": "Eliminar",
         "delete-confirm-desc": "Esta acción no se puede deshacer.",
         "delete-confirm-title": "¿Eliminar {count} tiempos?",
-        "deleted-toast": "{count} tiempos eliminados",
         "move-to-history": "Mover al historial",
-        "moved-toast": "{count} tiempos movidos al historial",
         "selected": "{count} seleccionados",
         "move-to-session": "Mover a la sesión",
-        "moved-to-session-toast": "{count} tiempos movidos a la sesión",
         "select-all": "Seleccionar todo"
       },
       "tooltips": {
