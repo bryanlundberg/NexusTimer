@@ -26,13 +26,14 @@ import SolveDetails from '@/features/manage-solves/ui/SolveDetails'
 import SolvesTrend from '@/shared/ui/solves-trend/SolvesTrend'
 import SolveRowMenu from '@/features/timer-solves-rail/ui/SolveRowMenu'
 import RailStatValue from '@/features/timer-solves-rail/ui/RailStatValue'
+import DigitCells from '@/shared/ui/digit-cells/DigitCells'
 import { useEnteringRow } from '@/features/timer-solves-rail/model/useEnteringRow'
 import styles from './timer-solves-rail.module.css'
 
 type RailTab = 'category' | 'cube'
 
 const GRID_COLS = '1.3rem minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr)'
-const STAT_COLS = '3.5rem minmax(0, 1fr) minmax(0, 1fr)'
+const STAT_COLS = '2.75rem minmax(0, 1fr) minmax(2.75rem, auto)'
 const ROW_HEIGHT = 36
 
 export default function TimerSolvesRail() {
@@ -67,38 +68,37 @@ export default function TimerSolvesRail() {
   }, [cubes, selectedCube, tab, isVisible])
 
   const { stats, bestTime, bestAo5, bestAo12 } = useMemo(() => {
-    const actualAo = (n: number) => {
-      if (solves.length < n) return '-'
-      const ao = calcCurrentAo(solves, n)
-      return ao === 0 ? 'DNF' : formatTime(ao)
+    const format = (value: number | null) => {
+      if (value === null) return '-'
+      return value === 0 ? 'DNF' : formatTime(value)
     }
+
+    const actualAo = (n: number) => (solves.length < n ? null : calcCurrentAo(solves, n))
 
     const bestAo = (n: number) => {
       const best = calcBestAo(solves, n)
-      return Number.isFinite(best) && best > 0 ? formatTime(best) : '-'
+      return Number.isFinite(best) && best > 0 ? best : null
     }
 
     const valid = solves.filter((solve) => !solve.dnf)
     const current = solves[0]
     const bestTime = valid.length === 0 ? null : getBestTime({ solves: valid })
-    const actualSingle = !current ? '-' : current.dnf ? 'DNF' : formatTime(current.time)
-    const bestSingle = bestTime === null ? '-' : formatTime(bestTime)
+    const actualSingle = !current ? null : current.dnf ? 0 : current.time
 
-    const stat = (label: string, n: number, actual: string, best: string) => ({
+    const stat = (label: string, actual: number | null, best: number | null) => ({
       label,
-      actual,
-      best,
-      isRecord: solves.length > n && actual !== '-' && actual !== 'DNF' && actual === best
+      actual: format(actual),
+      best: best === null ? '-' : formatTime(best)
     })
 
     return {
       bestTime,
-      bestAo5: bestAo(5),
-      bestAo12: bestAo(12),
+      bestAo5: format(bestAo(5)),
+      bestAo12: format(bestAo(12)),
       stats: [
-        stat(t('single'), 1, actualSingle, bestSingle),
+        stat(t('single'), actualSingle, bestTime),
         ...resolveAverages(railAverages, DEFAULT_RAIL_AVERAGES).map((size) =>
-          stat(`Ao${size}`, size, actualAo(size), bestAo(size))
+          stat(`Ao${size}`, actualAo(size), bestAo(size))
         )
       ]
     }
@@ -120,14 +120,13 @@ export default function TimerSolvesRail() {
         plus2: solve.plus2,
         time: solve.dnf ? 'DNF' : formatTime(solve.time),
         number: solves.length - index,
-        isBest: solves.length > 1 && !solve.dnf && solve.time === bestTime,
         ao5,
         ao12,
         isBestAo5: solves.length > 5 && ao5 !== '-' && ao5 === bestAo5,
         isBestAo12: solves.length > 12 && ao12 !== '-' && ao12 === bestAo12
       }
     })
-  }, [solves, bestTime, bestAo5, bestAo12])
+  }, [solves, bestAo5, bestAo12])
 
   const listKey = `${tab}:${selectedCube?.id ?? ''}`
   const enteringId = useEnteringRow(listKey, rows[0]?.id, rows.length)
@@ -162,8 +161,7 @@ export default function TimerSolvesRail() {
       onAnimationComplete={() => setIsCollapsed(!isOpen)}
       className="hidden md:flex shrink-0 min-h-0 overflow-hidden"
     >
-      <div className="flex h-full w-52 lg:w-64 min-h-0 flex-col overflow-hidden border-s border-border glass-25 backdrop-blur-md">
-        {/* Switch */}
+      <div className="flex h-full w-52 lg:w-64 min-h-0 flex-col overflow-hidden border-s border-border bg-background">
         <div className="p-2">
           <Segmented
             value={tab}
@@ -174,10 +172,9 @@ export default function TimerSolvesRail() {
           />
         </div>
 
-        {/* Stats */}
-        <div className="px-3 pb-3">
+        <div className="px-3.5 pb-3">
           <div
-            className="grid items-end gap-x-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"
+            className="grid items-end gap-x-2 pb-1 font-display text-[9px] font-medium uppercase tracking-[0.12em] text-muted-foreground/80"
             style={{ gridTemplateColumns: STAT_COLS }}
           >
             <span />
@@ -187,33 +184,35 @@ export default function TimerSolvesRail() {
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="grid items-baseline gap-x-2 py-0.5"
+              className="grid items-baseline gap-x-2 border-b border-border/70 py-1.5"
               style={{ gridTemplateColumns: STAT_COLS }}
             >
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <span className="font-display text-[10px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
                 {stat.label}
               </span>
               <RailStatValue
                 key={`${listKey}-actual`}
                 value={stat.actual}
                 className={cn(
-                  'font-mono text-xs tabular-nums',
-                  stat.isRecord ? 'font-semibold text-record' : 'text-muted-foreground'
+                  'font-display text-sm font-medium leading-none',
+                  stat.actual === '-' ? 'text-muted-foreground/50' : 'text-foreground'
                 )}
               />
               <RailStatValue
                 key={`${listKey}-best`}
                 value={stat.best}
-                className="font-mono text-xs font-semibold tabular-nums text-foreground"
+                className={cn(
+                  'font-display text-xs font-medium',
+                  stat.best === '-' ? 'text-muted-foreground/50' : 'text-muted-foreground'
+                )}
               />
             </div>
           ))}
-          <SolvesTrend solves={solves} bestTime={bestTime} />
+          <SolvesTrend solves={solves} bestTime={bestTime} className="mt-3" />
         </div>
 
-        {/* Column header */}
         <div
-          className="grid items-center gap-1.5 border-y border-border bg-muted/30 px-2 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground"
+          className="grid items-center gap-1.5 border-b border-border px-3.5 pb-1.5 text-[10px] font-medium text-muted-foreground"
           style={{ gridTemplateColumns: GRID_COLS }}
         >
           <span>#</span>
@@ -222,7 +221,6 @@ export default function TimerSolvesRail() {
           <span className="text-right">Ao12</span>
         </div>
 
-        {/* Rows (virtualized) */}
         {rows.length === 0 ? (
           <p className="px-3 py-6 text-center text-xs text-muted-foreground">
             {!selectedCube ? t('select-cube') : t('no-solves')}
@@ -233,6 +231,7 @@ export default function TimerSolvesRail() {
               {virtualizer.getVirtualItems().map((virtualRow) => {
                 const row = rows[virtualRow.index]
                 const solve = solves[virtualRow.index]
+                const isLatest = virtualRow.index === 0
                 return (
                   <div
                     key={row.id}
@@ -251,45 +250,47 @@ export default function TimerSolvesRail() {
                       onClick={() => openSolveDetails(solve)}
                       onContextMenu={(event) => openRowMenu(event, solve)}
                       className={cn(
-                        'relative grid h-full w-full cursor-pointer items-center gap-1.5 border-b border-border/50 px-2 text-left transition-colors hover:bg-accent/50',
-                        virtualRow.index === 0 && 'bg-accent/30',
+                        'relative grid h-full w-full cursor-pointer items-center gap-1.5 border-b border-border/70 px-3.5 text-left font-display transition-colors hover:bg-muted/40',
                         row.id === enteringId && styles.entering,
-                        menu?.id === row.id && 'bg-accent/60'
+                        menu?.id === row.id && 'bg-muted/60'
                       )}
                       style={{ gridTemplateColumns: GRID_COLS }}
                     >
-                      {virtualRow.index === 0 && (
-                        <span aria-hidden className="absolute inset-y-2 left-0 w-0.5 bg-primary" />
-                      )}
-                      <span className="text-xs font-semibold tabular-nums text-muted-foreground/70">{row.number}</span>
+                      <span
+                        className={cn(
+                          'text-[11px] font-medium',
+                          isLatest ? 'text-primary' : 'text-muted-foreground/70'
+                        )}
+                      >
+                        {row.number}
+                      </span>
 
                       <span
                         className={cn(
-                          'text-right font-mono text-sm font-semibold tabular-nums',
-                          row.dnf && 'text-destructive',
-                          row.isBest && 'text-record'
+                          'flex justify-end whitespace-nowrap text-[13px] font-medium',
+                          row.dnf && 'text-destructive'
                         )}
                       >
-                        {row.time}
+                        <DigitCells text={row.time} />
                         {row.plus2 && <span className="text-destructive">+</span>}
                       </span>
 
                       <span
                         className={cn(
-                          'text-right font-mono text-xs tabular-nums',
-                          row.isBestAo5 ? 'font-semibold text-record' : 'text-muted-foreground'
+                          'text-right text-xs',
+                          row.isBestAo5 ? 'text-foreground' : 'text-muted-foreground'
                         )}
                       >
-                        {row.ao5}
+                        <DigitCells text={row.ao5} />
                       </span>
 
                       <span
                         className={cn(
-                          'text-right font-mono text-xs tabular-nums',
-                          row.isBestAo12 ? 'font-semibold text-record' : 'text-muted-foreground'
+                          'text-right text-xs',
+                          row.isBestAo12 ? 'text-foreground' : 'text-muted-foreground'
                         )}
                       >
-                        {row.ao12}
+                        <DigitCells text={row.ao12} />
                       </span>
                     </button>
                   </div>
