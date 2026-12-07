@@ -60,12 +60,6 @@ export default function SolvesSelectionBar({ allIds }: SolvesSelectionBarProps) 
   const handleMove = async () => {
     const ids = Array.from(selectedIds)
     await moveSelectedToHistory(ids)
-    toast.success(
-      t(isSession ? 'SolvesPage.selection.moved-toast' : 'SolvesPage.selection.moved-to-session-toast', {
-        count: ids.length
-      }),
-      { duration: 1500 }
-    )
     exit()
   }
 
@@ -104,7 +98,6 @@ export default function SolvesSelectionBar({ allIds }: SolvesSelectionBarProps) 
   const handleDelete = async () => {
     const ids = Array.from(selectedIds)
     await deleteSelected(ids)
-    toast.success(t('SolvesPage.selection.deleted-toast', { count: ids.length }), { duration: 1500 })
     setConfirmOpen(false)
     exit()
   }
