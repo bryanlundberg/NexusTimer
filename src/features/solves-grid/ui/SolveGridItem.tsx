@@ -50,6 +50,7 @@ export default function SolveGridItem({ index, orderedSolves, solve, isRecord = 
     <Button
       variant={'outline'}
       data-testid={`solve-grid-item-${index}`}
+      data-solve-id={solve.id}
       onClick={handleClick}
       onContextMenu={handleContextMenu}
       {...handlers}
