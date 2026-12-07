@@ -1,0 +1,16 @@
+@media (max-width: 639.98px) {
+  .list section > :global(.surface-panel) {
+    margin-inline: -0.75rem;
+    clip-path: none;
+    background-color: transparent !important;
+  }
+
+  .list section > :global(.surface-panel)::before {
+    display: none;
+  }
+
+  .list section > :is(h2, p) {
+    margin-inline: -0.75rem;
+    padding-inline: 1rem;
+  }
+}
