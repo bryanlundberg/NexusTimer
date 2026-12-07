@@ -1,0 +1,24 @@
+.row {
+  transition: transform 220ms var(--ease-solve);
+}
+
+.entering {
+  animation: rail-row-enter 220ms var(--ease-solve);
+}
+
+@keyframes rail-row-enter {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    transition: none;
+  }
+
+  .entering {
+    animation: none;
+  }
+}
