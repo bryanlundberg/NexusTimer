@@ -5,6 +5,8 @@ import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import { cubesDB } from '@/entities/cube/api/indexdb'
+import { flySolvesToTab } from '@/shared/lib/flySolvesToTab'
+import { SolveTab } from '@/shared/types/enums'
 
 export default function DialogMoveHistorial() {
   const overlayStore = useOverlayStore()
@@ -14,7 +16,9 @@ export default function DialogMoveHistorial() {
 
   const handleMoveSessionToHistorial = async () => {
     if (selectedCube) {
-      patchCubes(await cubesDB.endSessionForCube(selectedCube))
+      const updated = await cubesDB.endSessionForCube(selectedCube)
+      flySolvesToTab(SolveTab.ALL)
+      patchCubes(updated)
       overlayStore.close()
       return
     }
