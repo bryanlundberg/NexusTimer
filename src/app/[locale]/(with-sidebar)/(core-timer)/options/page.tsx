@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { cn } from '@/shared/lib/utils'
 import { useSettingsStore } from '@/shared/model/settings/useSettingsStore'
 import { defaultSettings } from '@/shared/model/settings/defaultSettings'
 import useWebsiteColors from '@/shared/model/useWebsiteColors'
@@ -22,6 +23,7 @@ import MenuSoundsSection from '@/features/settings/ui/MenuSoundsSection'
 import MenuThemeSection from '@/features/settings/ui/MenuThemeSection'
 import MenuPrivacySection from '@/features/settings/ui/MenuPrivacySection'
 import MenuDataSection from '@/features/settings/ui/MenuDataSection'
+import settingsList from '@/features/settings/ui/settings-list.module.css'
 
 export default function OptionsPage() {
   const { settings, setSettings } = useSettingsStore()
@@ -64,19 +66,22 @@ export default function OptionsPage() {
     <ScrollArea className={'max-h-dvh overflow-auto'} overscrollStretch>
       <CoreHeader breadcrumbs={[{ label: t('SettingsPage.options'), href: '/options' }]} />
       <PageBody variant="hero" className="w-full max-w-6xl mx-auto px-3 sm:px-6 pb-4">
-        <div className="flex items-start gap-10">
-          <SettingsSectionsNav observeKey={formKey} />
-          <div key={formKey} className="flex-1 min-w-0 max-w-2xl mx-auto lg:mx-0 flex flex-col gap-8">
+        <div className="flex items-start justify-center gap-10">
+          <div
+            key={formKey}
+            className={cn(settingsList.list, 'flex-1 min-w-0 max-w-2xl mx-auto lg:mx-0 flex flex-col gap-8')}
+          >
             <MenuSelectLanguage />
             <MenuTimerSection control={control} />
+            <MenuThemeSection />
             <MenuFeaturesSection control={control} />
             <MenuAlertsSection control={control} />
             <MenuSoundsSection control={control} />
-            <MenuThemeSection />
             <MenuPrivacySection />
             <MenuDataSection />
             <SettingsDangerZone onResetSettings={handleResetSettings} onDeleteAppData={handleDeleteAppData} />
           </div>
+          <SettingsSectionsNav observeKey={formKey} />
         </div>
       </PageBody>
     </ScrollArea>
