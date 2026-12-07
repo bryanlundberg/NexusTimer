@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { cn } from '@/shared/lib/utils'
+import SpotlightCard from './SpotlightCard'
 
 export default function FeatureCard({
   title,
@@ -7,6 +8,7 @@ export default function FeatureCard({
   visual,
   highlight = false,
   wide = false,
+  index = 0,
   className
 }: {
   title: string
@@ -14,10 +16,12 @@ export default function FeatureCard({
   visual: ReactNode
   highlight?: boolean
   wide?: boolean
+  index?: number
   className?: string
 }) {
   return (
-    <div
+    <SpotlightCard
+      index={index}
       className={cn(
         'flex flex-col gap-8 p-6 md:p-8',
         wide && 'md:flex-row md:items-center md:gap-12',
@@ -41,6 +45,6 @@ export default function FeatureCard({
       >
         {visual}
       </div>
-    </div>
+    </SpotlightCard>
   )
 }
