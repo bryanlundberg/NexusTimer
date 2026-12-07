@@ -25,6 +25,9 @@ import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import SolveDetails from '@/features/manage-solves/ui/SolveDetails'
 import SolvesTrend from '@/shared/ui/solves-trend/SolvesTrend'
 import SolveRowMenu from '@/features/timer-solves-rail/ui/SolveRowMenu'
+import RailStatValue from '@/features/timer-solves-rail/ui/RailStatValue'
+import { useEnteringRow } from '@/features/timer-solves-rail/model/useEnteringRow'
+import styles from './timer-solves-rail.module.css'
 
 type RailTab = 'category' | 'cube'
 
@@ -126,6 +129,9 @@ export default function TimerSolvesRail() {
     })
   }, [solves, bestTime, bestAo5, bestAo12])
 
+  const listKey = `${tab}:${selectedCube?.id ?? ''}`
+  const enteringId = useEnteringRow(listKey, rows[0]?.id, rows.length)
+
   const menuSolve = menu ? solves.find((solve) => solve.id === menu.id) : undefined
 
   const openRowMenu = (event: React.MouseEvent<HTMLButtonElement>, solve: Solve) => {
@@ -187,17 +193,19 @@ export default function TimerSolvesRail() {
               <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
                 {stat.label}
               </span>
-              <span
+              <RailStatValue
+                key={`${listKey}-actual`}
+                value={stat.actual}
                 className={cn(
-                  'text-right font-mono text-xs tabular-nums',
+                  'font-mono text-xs tabular-nums',
                   stat.isRecord ? 'font-semibold text-record' : 'text-muted-foreground'
                 )}
-              >
-                {stat.actual}
-              </span>
-              <span className="text-right font-mono text-xs font-semibold tabular-nums text-foreground">
-                {stat.best}
-              </span>
+              />
+              <RailStatValue
+                key={`${listKey}-best`}
+                value={stat.best}
+                className="font-mono text-xs font-semibold tabular-nums text-foreground"
+              />
             </div>
           ))}
           <SolvesTrend solves={solves} bestTime={bestTime} />
@@ -221,13 +229,14 @@ export default function TimerSolvesRail() {
           </p>
         ) : (
           <div ref={scrollRef} className="min-h-0 flex-1 overflow-auto scrollbar-hide">
-            <div style={{ height: virtualizer.getTotalSize(), width: '100%', position: 'relative' }}>
+            <div key={listKey} style={{ height: virtualizer.getTotalSize(), width: '100%', position: 'relative' }}>
               {virtualizer.getVirtualItems().map((virtualRow) => {
                 const row = rows[virtualRow.index]
                 const solve = solves[virtualRow.index]
                 return (
                   <div
                     key={row.id}
+                    className={styles.row}
                     style={{
                       position: 'absolute',
                       top: 0,
@@ -244,6 +253,7 @@ export default function TimerSolvesRail() {
                       className={cn(
                         'relative grid h-full w-full cursor-pointer items-center gap-1.5 border-b border-border/50 px-2 text-left transition-colors hover:bg-accent/50',
                         virtualRow.index === 0 && 'bg-accent/30',
+                        row.id === enteringId && styles.entering,
                         menu?.id === row.id && 'bg-accent/60'
                       )}
                       style={{ gridTemplateColumns: GRID_COLS }}
