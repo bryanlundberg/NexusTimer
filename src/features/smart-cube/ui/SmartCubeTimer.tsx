@@ -7,6 +7,9 @@ import { useSmartCubePlayer } from '@/features/smart-cube/model/useSmartCubePlay
 import { useSmartCubeGyro } from '@/features/smart-cube/model/useSmartCubeGyro'
 import { SolvingTime } from '@/features/smart-cube/ui/SolvingTime'
 import { inspectionLabel } from '@/features/timer/lib/inspection'
+import { timerFontClass } from '@/features/timer/model/timerFonts'
+import { useSettingsStore } from '@/shared/model/settings/useSettingsStore'
+import { cn } from '@/shared/lib/utils'
 
 interface SmartCubeTimerProps {
   connection: SmartCubeConnection
@@ -24,6 +27,8 @@ export function SmartCubeTimer({ connection, secondaryActions }: SmartCubeTimerP
   const inspectionTime = useSmartSessionStore((store) => store.inspectionTime)
   const solveStats = useSmartSessionStore((store) => store.solveStats)
   const resync = useSmartSessionStore((store) => store.resync)
+  const timerFont = useSettingsStore((store) => store.settings.features.timerFont)
+  const font = cn(timerFontClass(timerFont), 'font-normal')
 
   const { canvasRef, canvasStyle, player } = useSmartCubePlayer()
   const { active: gyroActive, resetOrientation } = useSmartCubeGyro({ player, connection })
@@ -44,16 +49,16 @@ export function SmartCubeTimer({ connection, secondaryActions }: SmartCubeTimerP
       <canvas ref={canvasRef} style={canvasStyle} className="overflow-hidden" />
 
       {phase === 'inspecting' && inspectionTime != null ? (
-        <div className="text-5xl sm:text-7xl tabular-nums font-semibold text-timer-inspect">
+        <div className={cn('text-5xl sm:text-7xl tabular-nums text-timer-inspect', font)}>
           {inspectionLabel(inspectionTime)}
         </div>
       ) : lastPenalty === 'dnf' ? (
-        <div className="text-5xl sm:text-7xl font-semibold leading-none text-destructive">DNF</div>
+        <div className={cn('text-5xl sm:text-7xl leading-none text-destructive', font)}>DNF</div>
       ) : (
         <div className="flex items-baseline gap-2">
-          <SolvingTime ms={displayTime || 0} />
+          <SolvingTime ms={displayTime || 0} fontClassName={font} />
           {lastPenalty === 'plus2' && (
-            <span className="text-3xl sm:text-5xl font-semibold leading-none text-destructive">+2</span>
+            <span className={cn('text-3xl sm:text-5xl leading-none text-destructive', font)}>+2</span>
           )}
         </div>
       )}
