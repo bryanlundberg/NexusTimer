@@ -19,18 +19,18 @@ export default function MoveChip({
     [range[0] - 0.01, range[0], range[1]],
     ['oklch(1 0 0 / 45%)', 'oklch(1 0 0 / 100%)', 'oklch(1 0 0 / 100%)']
   )
-  const scale = useTransform(progress, [range[0] - 0.02, range[0], range[1], range[1] + 0.02], [1, 1.12, 1.12, 1])
+  const borderColor = useTransform(
+    progress,
+    [range[0] - 0.01, range[0]],
+    ['oklch(0.95 0.008 265 / 18%)', 'oklch(0.55 0.22 262 / 100%)']
+  )
 
   return (
     <m.span
-      style={{ color, scale }}
-      className="relative inline-flex h-10 min-w-12 items-center justify-center overflow-hidden rounded-[10px] border border-white/15 px-3 font-mono text-lg font-semibold md:h-12 md:min-w-14 md:text-xl"
+      style={{ color, borderColor }}
+      className="notch-br-sm relative inline-flex h-10 min-w-11 items-center justify-center overflow-hidden border px-3 font-mono text-lg font-bold md:h-12 md:min-w-12 md:text-xl"
     >
-      <m.span
-        aria-hidden
-        style={{ scaleX: fill }}
-        className="absolute inset-0 origin-left bg-[linear-gradient(90deg,oklch(0.55_0.22_262/55%),oklch(0.86_0.12_236/45%))]"
-      />
+      <m.span aria-hidden style={{ scaleX: fill }} className="absolute inset-0 origin-left bg-[var(--lp-accent)]" />
       <span className="relative">{move}</span>
     </m.span>
   )
