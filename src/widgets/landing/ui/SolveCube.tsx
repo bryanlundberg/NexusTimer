@@ -1,9 +1,10 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useContext, useEffect, useRef } from 'react'
 import type { MotionValue } from 'motion/react'
 import { transform, useInView } from 'motion/react'
 import { CAMERA, SCRAMBLE, SOLUTION, ZOOM_IN, inverseOf, movesDone, span } from '../model/assembly'
+import { LandingScrollContext } from '../model/landingScroll'
 
 const longitudeAt = transform(CAMERA.at, CAMERA.longitude)
 const latitudeAt = transform(CAMERA.at, CAMERA.latitude)
@@ -11,7 +12,8 @@ const ease = (t: number) => 1 - Math.pow(1 - t, 3)
 
 export default function SolveCube({ progress }: { progress: MotionValue<number> }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const near = useInView(canvasRef, { once: true, margin: '600px 0px' })
+  const container = useContext(LandingScrollContext)
+  const near = useInView(canvasRef, { root: container, once: true, margin: '600px 0px' })
 
   useEffect(() => {
     const canvas = canvasRef.current
