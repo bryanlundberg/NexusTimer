@@ -28,7 +28,7 @@
     "cube-state-engine": "^1.10.0",
     "hono": "^4.13.18",
     "meilisearch": "^0.62.0",
-    "mongodb": "~7.7.0",
+    "mongodb": "~7.9.0",
     "mongoose": "^9.11.4",
     "redis": "^6.3.0",
     "zod": "^4.6.7"
