@@ -175,7 +175,7 @@ export default function SmartCube({ renderConnected, onCancel, cancelLabel }: Sm
       )}
 
       {isConnected ? (
-        <div className={cn('flex flex-col items-center gap-1', hideConnectionInfo && 'invisible')}>
+        <div className={cn('flex flex-col items-center gap-1 mb-2 md:mb-9', hideConnectionInfo && 'invisible')}>
           {deviceName && <span className="text-xs sm:text-sm text-muted-foreground">{deviceName}</span>}
           <Button onClick={disconnect} variant="outline" size="sm" className="sm:h-9 sm:px-4 sm:text-sm">
             {t('disconnect')}
