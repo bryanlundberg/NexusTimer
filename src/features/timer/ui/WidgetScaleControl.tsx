@@ -12,7 +12,7 @@ export default function WidgetScaleControl() {
     <div
       data-no-timer-touch
       data-testid="widget-scale-control"
-      className="absolute bottom-full left-1/2 hidden -translate-x-1/2 pb-1 opacity-0 transition-opacity duration-150 group-hover/widgets:opacity-100 focus-within:opacity-100 md:block"
+      className="absolute bottom-full left-1/2 hidden -translate-x-1/2 pb-1 opacity-0 pointer-events-none transition-opacity duration-150 group-hover/widgets:opacity-100 group-hover/widgets:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto md:block"
     >
       <NumberStepper
         aria-label={t('Settings-menu.widget-size')}
