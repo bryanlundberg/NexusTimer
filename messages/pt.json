@@ -1772,6 +1772,10 @@
     }
   },
   "LandingPage": {
+    "assembly": {
+      "title": "A casa dos speedcubers.",
+      "description": "Cronometre, treine, dispute e se conecte, com um perfil que guarda toda a sua trajetória."
+    },
     "header": {
       "github": "GitHub",
       "start-short": "Começar"
@@ -1822,7 +1826,6 @@
       "secondary": "Importar seus tempos"
     },
     "footer": {
-      "tagline": "A casa dos speedcubers. Cronometre, treine, dispute e se conecte, com um perfil que guarda toda a sua trajetória.",
       "product": "Produto",
       "statistics": "Estatísticas",
       "multiplayer": "Multiplayer",

@@ -37,7 +37,7 @@ export default function SmartCubeVisual() {
   const newest = shown.at(-1)?.step
 
   return (
-    <div ref={ref} className="flex h-32 items-center gap-3">
+    <div ref={ref} className="flex h-32 items-center gap-1.5 sm:gap-2 xl:gap-3">
       <span className="shrink-0">
         <LandingCube size={104} load={inView} move={move} step={step} onTurned={handleTurned} />
       </span>

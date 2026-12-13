@@ -23,7 +23,7 @@ export default function FeatureCard({
     <SpotlightCard
       index={index}
       className={cn(
-        'flex flex-col gap-8 p-6 md:p-8',
+        'flex min-w-0 flex-col gap-6 p-4 min-[400px]:p-6 xl:gap-8 xl:p-8',
         wide && 'md:flex-row md:items-center md:gap-12',
         highlight ? 'lp-panel' : 'bg-background',
         className
@@ -39,7 +39,7 @@ export default function FeatureCard({
         className={cn(
           'mt-auto overflow-hidden text-foreground',
           wide && 'md:mt-0 md:flex-1',
-          !highlight && !wide && 'lp-window border border-border bg-background p-4',
+          !highlight && !wide && 'lp-window rounded-[10px] border border-border bg-background p-2.5 min-[400px]:p-4',
           wide && 'p-3'
         )}
       >

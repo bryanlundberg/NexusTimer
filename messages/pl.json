@@ -1794,6 +1794,10 @@
     }
   },
   "LandingPage": {
+    "assembly": {
+      "title": "Dom speedcuberów.",
+      "description": "Mierz czas, trenuj, rywalizuj i poznawaj innych, z profilem, który zapisuje całą twoją drogę."
+    },
     "header": {
       "github": "GitHub",
       "start-short": "Zacznij"
@@ -1844,7 +1848,6 @@
       "secondary": "Zaimportuj swoje ułożenia"
     },
     "footer": {
-      "tagline": "Dom speedcuberów. Mierz czas, trenuj, rywalizuj i poznawaj innych, z profilem, który zapisuje całą twoją drogę.",
       "product": "Produkt",
       "statistics": "Statystyki",
       "multiplayer": "Multiplayer",

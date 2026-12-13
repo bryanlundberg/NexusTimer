@@ -4,7 +4,7 @@ export default function SectionBand({ variant = 'dots' }: { variant?: 'dots' | '
   return (
     <div
       aria-hidden
-      className={cn('relative h-12 border-b border-border md:h-16', variant === 'dots' ? 'lp-dots' : 'lp-hatch')}
+      className={cn('relative h-8 border-b border-border md:h-10', variant === 'dots' ? 'lp-dots' : 'lp-hatch')}
     >
       <span className="lp-handle left-0 top-full hidden md:block" />
       <span className="lp-handle left-full top-full hidden md:block" />

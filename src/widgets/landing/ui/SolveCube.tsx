@@ -35,13 +35,13 @@ export default function SolveCube({ progress }: { progress: MotionValue<number> 
         let done = movesDone(progress.get())
         if (done) view.show(`${SCRAMBLE} ${SOLUTION.slice(0, done).join(' ')}`)
 
+        canvas.style.opacity = '1'
         const apply = (p: number) => {
           const camera = view.camera
           camera.longitude = longitudeAt(p)
           camera.latitude = latitudeAt(p)
           camera.distance =
             CAMERA.distance[0] + (CAMERA.distance[1] - CAMERA.distance[0]) * ease(span(p, ZOOM_IN[0], ZOOM_IN[1]))
-          canvas.style.opacity = String(Math.min(1, span(p, 0, 0.12) * 1.2))
 
           const target = movesDone(p)
           if (target > done) view.play(SOLUTION.slice(done, target).join(' '))

@@ -1772,6 +1772,10 @@
     }
   },
   "LandingPage": {
+    "assembly": {
+      "title": "Das Zuhause für Speedcuber.",
+      "description": "Stoppen, trainieren, antreten und vernetzen, mit einem Profil, das deinen ganzen Weg festhält."
+    },
     "header": {
       "github": "GitHub",
       "start-short": "Loslegen"
@@ -1822,7 +1826,6 @@
       "secondary": "Lösungen importieren"
     },
     "footer": {
-      "tagline": "Das Zuhause für Speedcuber. Stoppen, trainieren, antreten und vernetzen, mit einem Profil, das deinen ganzen Weg festhält.",
       "product": "Produkt",
       "statistics": "Statistiken",
       "multiplayer": "Mehrspieler",

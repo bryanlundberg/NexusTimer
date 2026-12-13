@@ -13,19 +13,20 @@ export default function OpenSourceSection() {
   const tPages = useTranslations('Metadata.pages')
 
   return (
-    <section className="px-4 pt-20 md:px-0 md:pt-28">
+    <section className="lp-section">
       <div className="mx-auto max-w-3xl text-center">
-        <h2 className="font-[family-name:var(--font-space-grotesk)] text-balance text-4xl font-medium tracking-[-0.035em] md:text-6xl">
+        <h2 className="lp-title">
           <SplitReveal segments={[{ text: t('free.title') }]} onView />
         </h2>
         <Reveal delay={0.25}>
-          <p className="mt-5 text-pretty text-base text-muted-foreground md:text-lg">{t('free.subtitle')}</p>
+          <p className="mt-4 text-pretty text-base text-muted-foreground md:text-xl">{t('free.subtitle')}</p>
         </Reveal>
       </div>
 
-      <div className="relative mt-14 grid gap-px border border-border bg-border sm:grid-cols-2 md:mt-20 md:border-x-0">
+      <div className="relative mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 md:mt-14 md:border-x-0">
         <CornerHandles />
         <PlanColumn
+          primary
           name={t('free.free-name')}
           sub={t('free.free-sub')}
           value="$0"

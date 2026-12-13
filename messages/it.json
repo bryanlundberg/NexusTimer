@@ -1794,6 +1794,10 @@
     }
   },
   "LandingPage": {
+    "assembly": {
+      "title": "La casa degli speedcuber.",
+      "description": "Cronometra, allenati, sfida e connettiti, con un profilo che conserva tutto il tuo percorso."
+    },
     "header": {
       "github": "GitHub",
       "start-short": "Inizia"
@@ -1844,7 +1848,6 @@
       "secondary": "Importa i tuoi solve"
     },
     "footer": {
-      "tagline": "La casa degli speedcuber. Cronometra, allenati, sfida e connettiti, con un profilo che conserva tutto il tuo percorso.",
       "product": "Prodotto",
       "statistics": "Statistiche",
       "multiplayer": "Multiplayer",

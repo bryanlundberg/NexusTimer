@@ -67,7 +67,7 @@ export default function ProfileVisual() {
       </div>
 
       {/* tabs */}
-      <div className="flex items-center gap-4 border-b border-border pb-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3 border-b border-border pb-2">
         {tabs.map((tb) => (
           <span
             key={tb.label}
@@ -87,7 +87,7 @@ export default function ProfileVisual() {
             >
               {tb.count}
             </span>
-            {tb.active && <span className="absolute -bottom-[9px] left-0 h-0.5 w-full bg-[var(--cube-orange)]" />}
+            {tb.active && <span className="absolute bottom-0 left-0 h-0.5 w-full bg-[var(--cube-orange)]" />}
           </span>
         ))}
       </div>

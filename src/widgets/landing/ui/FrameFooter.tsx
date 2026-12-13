@@ -1,11 +1,10 @@
 import { Fragment } from 'react'
 import { getLocale, getTranslations } from 'next-intl/server'
-import { cn } from '@/shared/lib/utils'
 import { ALGORITHM_SETS } from '@/shared/const/algorithms-sets'
-import { languages } from '@/shared/const/languages'
 import { frameColumns } from '../lib/rails'
 import LandingLanguageSelect from './LandingLanguageSelect'
 import AboutBlock from './AboutBlock'
+import FooterColumn from './FooterColumn'
 import FooterAnchor, { type FooterLink } from './FooterAnchor'
 
 const REPO_URL = 'https://github.com/bryanlundberg/NexusTimer'
@@ -19,7 +18,7 @@ export default async function FrameFooter() {
   const tLanding = await getTranslations({ locale, namespace: 'LandingPage' })
   const tAbout = await getTranslations({ locale, namespace: 'LandingPage.about' })
 
-  const columns: { title: string; links: FooterLink[] }[] = [
+  const columns: { title: string; links: FooterLink[]; split?: boolean }[] = [
     {
       title: t('product'),
       links: [
@@ -35,14 +34,11 @@ export default async function FrameFooter() {
     },
     {
       title: t('algorithms'),
+      split: true,
       links: FEATURED_SETS.flatMap((slug) => {
         const set = ALGORITHM_SETS.find((item) => item.slug === slug)
         return set ? [{ href: `/algorithms/${set.slug}`, label: set.title }] : []
       })
-    },
-    {
-      title: t('language'),
-      links: languages.map((language) => ({ href: '/', label: language.name, locale: language.code }))
     },
     {
       title: t('company'),
@@ -81,28 +77,33 @@ export default async function FrameFooter() {
   ]
 
   return (
-    <footer className="relative mt-2 flex min-h-dvh flex-col">
+    <footer className="relative mt-2">
       <div aria-hidden className="lp-rail-x-long absolute left-1/2 top-0 hidden w-[100dvw] -translate-x-1/2 md:block" />
       <div aria-hidden className="lp-rail-y pointer-events-none absolute inset-y-0 left-0 hidden md:block" />
       <div aria-hidden className="lp-rail-y pointer-events-none absolute inset-y-0 right-0 hidden md:block" />
 
-      <div className={cn(frameColumns, 'flex-1')}>
+      <div className={frameColumns}>
         <div aria-hidden className="hidden md:block" />
-        <div className="grid gap-x-8 gap-y-12 px-4 pb-16 pt-14 sm:grid-cols-2 md:grid-cols-3 md:px-0 xl:grid-cols-6">
+        <div className="grid grid-cols-1 gap-x-5 px-3 py-4 [overflow-wrap:anywhere] sm:grid-cols-3 sm:gap-y-8 sm:py-7 md:px-0 lg:grid-cols-5 lg:gap-x-7">
           {columns.map((column) => (
-            <div key={column.title}>
-              <h3 className="mb-5 text-sm text-muted-foreground">{column.title}</h3>
-              <ul className="space-y-3">
+            <FooterColumn key={column.title} title={column.title}>
+              <ul
+                className={
+                  column.split
+                    ? 'grid grid-cols-2 gap-x-2 gap-y-2 sm:grid-cols-1 sm:gap-y-1 lg:grid-cols-2'
+                    : 'space-y-2 sm:space-y-1'
+                }
+              >
                 {column.links.map((link) => (
-                  <li key={`${link.href}-${link.locale ?? ''}`}>
+                  <li key={link.href} className="leading-5">
                     <FooterAnchor
                       link={link}
-                      className="text-base text-foreground transition-colors duration-200 hover:text-muted-foreground"
+                      className="inline-flex min-h-7 items-center text-[0.9375rem] text-foreground sm:min-h-0 transition-colors duration-200 hover:text-muted-foreground"
                     />
                   </li>
                 ))}
               </ul>
-            </div>
+            </FooterColumn>
           ))}
         </div>
         <div aria-hidden className="hidden md:block" />
@@ -113,8 +114,8 @@ export default async function FrameFooter() {
           aria-hidden
           className="lp-rail-x-long absolute left-1/2 top-0 hidden w-[100dvw] -translate-x-1/2 md:block"
         />
-        <div className="flex flex-col gap-4 border-t border-border px-4 py-6 md:flex-row md:items-center md:justify-between md:border-t-0 md:px-6 xl:px-10">
-          <div className="flex items-center gap-4">
+        <div className="flex flex-col gap-4 border-t border-border px-4 py-4 xl:flex-row xl:items-center xl:justify-between md:border-t-0 md:px-[var(--lp-rail)]">
+          <div className="flex flex-wrap items-center gap-4">
             <span className="text-sm text-muted-foreground">{t('copyright', { year: new Date().getFullYear() })}</span>
             <LandingLanguageSelect label={t('language')} />
           </div>
@@ -127,7 +128,7 @@ export default async function FrameFooter() {
             ))}
           </nav>
         </div>
-        <p className="px-4 pb-6 text-xs leading-relaxed text-muted-foreground text-pretty md:px-6 xl:px-10">
+        <p className="px-4 pb-4 text-xs leading-relaxed text-muted-foreground text-pretty md:px-[var(--lp-rail)]">
           {t('trademarks')}
         </p>
       </div>
@@ -137,8 +138,9 @@ export default async function FrameFooter() {
           aria-hidden
           className="lp-rail-x-long absolute left-1/2 top-0 hidden w-[100dvw] -translate-x-1/2 md:block"
         />
-        <div className="border-t border-border px-4 py-8 md:border-t-0 md:px-6 xl:px-10">
+        <div className="border-t border-border px-4 py-3 md:border-t-0 md:px-[var(--lp-rail)]">
           <AboutBlock
+            title={t('about-us')}
             paragraphs={[tAbout('p1'), tAbout('p2'), tAbout('p3'), tAbout('p4')]}
             moreLabel={tAbout('more')}
             lessLabel={tAbout('less')}

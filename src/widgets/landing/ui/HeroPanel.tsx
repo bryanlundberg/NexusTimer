@@ -4,7 +4,6 @@ import { useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import { useTransform } from 'motion/react'
 import { useLandingReducedMotion } from '../model/useLandingMotion'
-import * as m from 'motion/react-m'
 import { Link } from '@/shared/config/i18n/navigation'
 import { Nexi } from '@/shared/ui/nexi'
 import { pillGhost, pillInverse } from '../lib/pill'
@@ -17,7 +16,7 @@ import ScrollCue from './ScrollCue'
 import Magnetic from './Magnetic'
 
 const SHIMMER =
-  'bg-[linear-gradient(110deg,oklch(0.99_0.004_262)_35%,oklch(0.9_0.1_220)_50%,oklch(0.99_0.004_262)_65%)] bg-[length:250%_100%] bg-clip-text text-transparent animate-[lp-shimmer_4.5s_ease-in-out_2s_infinite] motion-reduce:animate-none'
+  'bg-[linear-gradient(110deg,var(--lp-highlight)_35%,var(--lp-shine)_50%,var(--lp-highlight)_65%)] bg-[length:250%_100%] bg-clip-text text-transparent animate-[lp-shimmer_4.5s_ease-in-out_2s_infinite] motion-reduce:animate-none'
 
 export default function HeroPanel() {
   const t = useTranslations('LandingPage')
@@ -25,51 +24,38 @@ export default function HeroPanel() {
   const reduce = useLandingReducedMotion()
   const progress = useSectionScroll(ref, ['start start', 'end start'])
 
-  const contentY = useTransform(progress, [0, 1], [0, -180])
-  const contentOpacity = useTransform(progress, [0, 0.65], [1, 0])
-  const contentScale = useTransform(progress, [0, 1], [1, 0.92])
-  const contentBlur = useTransform(progress, [0, 0.7], ['blur(0px)', 'blur(10px)'])
-  const panelScale = useTransform(progress, [0, 1], [1, 0.95])
   const cubeletsY = useTransform(progress, [0, 1], [0, -320])
   const cueOpacity = useTransform(progress, [0, 0.12], [1, 0])
 
   return (
-    <section ref={ref} className="pt-2">
-      <m.div
-        style={reduce ? undefined : { scale: panelScale }}
-        className="lp-panel relative isolate flex min-h-[calc(100dvh-72px)] origin-top items-center justify-center overflow-hidden rounded-[16px]"
-      >
+    <section ref={ref} className="pt-3 md:mx-[var(--lp-rail)]">
+      <div className="lp-panel lp-sky relative isolate flex min-h-[clamp(36rem,calc(100svh-6.5rem),51rem)] origin-top items-center justify-center overflow-hidden rounded-[16px]">
         <div aria-hidden className="lp-glow" />
         <StickerField />
         <HeroCubelets y={reduce ? undefined : cubeletsY} />
 
-        <m.div
-          style={
-            reduce ? undefined : { y: contentY, opacity: contentOpacity, scale: contentScale, filter: contentBlur }
-          }
-          className="mx-auto max-w-5xl px-6 pb-[22vh] pt-20 text-center"
-        >
-          <h1 className="font-[family-name:var(--font-space-grotesk)] text-balance text-[clamp(2.6rem,7vw,5.75rem)] font-medium leading-[1.05] tracking-[-0.04em]">
+        <div className="mx-auto w-full max-w-4xl px-5 pb-28 pt-24 text-center sm:px-12 lg:px-8">
+          <h1 className="font-[family-name:var(--font-space-grotesk)] text-balance text-[clamp(1.875rem,8.5vw,2.25rem)] md:text-[clamp(2.25rem,5.2vw,4rem)] font-medium leading-[1.05] tracking-[-0.04em]">
             <SplitReveal
               segments={[{ text: t('hero.title-before') }, { text: t('hero.title-highlight'), className: SHIMMER }]}
-              delay={0.3}
+              delay={0.08}
             />
           </h1>
           <p
-            className="lp-rise mx-auto mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl"
-            style={{ animationDelay: '0.8s' }}
+            className="lp-rise mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed sm:text-lg text-muted-foreground md:text-xl"
+            style={{ animationDelay: '0.35s' }}
           >
             {t('hero.subtitle')}
           </p>
           <div
-            className="lp-rise mt-10 flex flex-wrap items-center justify-center gap-3"
-            style={{ animationDelay: '0.95s' }}
+            className="lp-rise mt-8 flex flex-wrap items-center justify-center gap-3"
+            style={{ animationDelay: '0.45s' }}
           >
             <Magnetic>
               <Link href="/app" className={cn(pillInverse, 'group relative overflow-hidden')}>
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-20deg] bg-[linear-gradient(90deg,transparent,oklch(1_0_0/55%),transparent)] animate-[lp-sweep_3.2s_ease-in-out_2.2s_infinite] motion-reduce:hidden"
+                  className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 skew-x-[-20deg] bg-[linear-gradient(90deg,transparent,oklch(1_0_0/18%),transparent)] animate-[lp-sweep_3.2s_ease-in-out_2.2s_infinite] motion-reduce:hidden"
                 />
                 <Nexi state="hello" size={22} className="-ml-1" />
                 {t('hero.cta-primary')}
@@ -81,10 +67,10 @@ export default function HeroPanel() {
               </Link>
             </Magnetic>
           </div>
-        </m.div>
+        </div>
 
         <ScrollCue opacity={cueOpacity} />
-      </m.div>
+      </div>
     </section>
   )
 }

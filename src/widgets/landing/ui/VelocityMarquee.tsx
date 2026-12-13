@@ -29,7 +29,7 @@ export default function VelocityMarquee() {
   return (
     <div
       aria-hidden
-      className="relative flex flex-col gap-4 overflow-hidden border-b border-border py-10 [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)] md:gap-6 md:py-16"
+      className="relative flex flex-col gap-4 overflow-hidden border-b border-border py-8 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)] md:-mx-[var(--lp-rail)] md:gap-5 md:py-10"
     >
       <VelocityRow items={EVENTS} baseVelocity={-2.2} velocity={velocity} />
       <VelocityRow items={[...EVENTS].reverse()} baseVelocity={2.2} velocity={velocity} outlined />

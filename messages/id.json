@@ -1794,6 +1794,10 @@
     }
   },
   "LandingPage": {
+    "assembly": {
+      "title": "Rumah bagi para speedcuber.",
+      "description": "Catat waktu, berlatih, bertanding, dan terhubung, dengan profil yang menyimpan seluruh perjalananmu."
+    },
     "header": {
       "github": "GitHub",
       "start-short": "Mulai"
@@ -1844,7 +1848,6 @@
       "secondary": "Impor solve-mu"
     },
     "footer": {
-      "tagline": "Rumah bagi para speedcuber. Catat waktu, berlatih, bertanding, dan terhubung, dengan profil yang menyimpan seluruh perjalananmu.",
       "product": "Produk",
       "statistics": "Statistik",
       "multiplayer": "Multiplayer",

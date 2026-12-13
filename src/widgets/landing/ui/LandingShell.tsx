@@ -1,11 +1,10 @@
 'use client'
 
-import { ReactNode, useRef, useState } from 'react'
+import { ReactNode, useRef } from 'react'
 import { LazyMotion } from 'motion/react'
 import { ReducedMotionContext, useMotionPreference } from '../model/useLandingMotion'
 import { useSmoothScroll } from '../model/useSmoothScroll'
 import LandingHeader from './LandingHeader'
-import PinnedBar from './PinnedBar'
 import HeroPanel from './HeroPanel'
 import PlatformSection from './PlatformSection'
 import UnifiedSection from './UnifiedSection'
@@ -26,7 +25,6 @@ const loadMotionFeatures = () => import('../model/motionFeatures').then((mod) =>
 
 export default function LandingShell({ footer }: { footer: ReactNode }) {
   const reduce = useMotionPreference()
-  const [pastHero, setPastHero] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
   useSmoothScroll(containerRef, reduce)
@@ -35,16 +33,11 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
     <LazyMotion features={loadMotionFeatures} strict>
       <ReducedMotionContext value={reduce}>
         <LandingScrollContext value={containerRef}>
-          <div className="lp-root lp-night relative h-dvh w-dvw overflow-hidden text-foreground">
+          <div className="lp-root lp-landing relative h-dvh w-dvw overflow-hidden text-foreground">
             <ScrollProgress />
-            <div
-              ref={containerRef}
-              onScroll={(e) => setPastHero(e.currentTarget.scrollTop > e.currentTarget.clientHeight - 64)}
-              className="relative h-full overflow-y-auto overflow-x-hidden"
-            >
+            <div ref={containerRef} className="relative h-full overflow-y-auto overflow-x-hidden scroll-pt-20">
               <div className="flex min-h-full flex-col">
                 <div className={frame}>
-                  <PinnedBar showAction={pastHero} />
                   <LandingHeader />
 
                   <main>
@@ -65,8 +58,8 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
                       <SectionBand variant="hatch" />
                       <FaqSection />
                       <SectionBand />
+                      <ClosingPanel />
                     </RailFrame>
-                    <ClosingPanel />
                   </main>
 
                   {footer}

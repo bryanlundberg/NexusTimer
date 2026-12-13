@@ -1772,6 +1772,10 @@
     }
   },
   "LandingPage": {
+    "assembly": {
+      "title": "스피드큐버의 홈.",
+      "description": "기록하고, 연습하고, 겨루고, 연결되세요. 당신의 모든 여정을 담은 프로필과 함께."
+    },
     "header": {
       "github": "GitHub",
       "start-short": "시작하기"
@@ -1822,7 +1826,6 @@
       "secondary": "풀이 기록 가져오기"
     },
     "footer": {
-      "tagline": "스피드큐버의 홈. 기록하고, 연습하고, 겨루고, 연결되세요. 당신의 모든 여정을 담은 프로필과 함께.",
       "product": "제품",
       "statistics": "통계",
       "multiplayer": "멀티플레이어",

@@ -48,7 +48,7 @@ export default function VelocityRow({
               <span key={`${copy}-${i}`} className="flex items-center">
                 <span
                   className={cn(
-                    'px-6 font-[family-name:var(--font-space-grotesk)] text-5xl font-medium leading-none tracking-[-0.04em] md:px-10 md:text-8xl',
+                    'px-6 font-[family-name:var(--font-space-grotesk)] text-5xl font-medium leading-none tracking-[-0.04em] md:px-8 md:text-[clamp(3rem,5vw,4.5rem)]',
                     outlined || i % 2
                       ? 'text-transparent [-webkit-text-stroke:1px_var(--foreground)]'
                       : 'text-foreground'

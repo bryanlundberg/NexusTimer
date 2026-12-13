@@ -16,7 +16,7 @@ export default function AssemblyCube({ progress }: { progress: MotionValue<numbe
   })
 
   return (
-    <div className="relative flex size-full items-center justify-center">
+    <div className="relative flex w-full items-center justify-center">
       <m.div
         aria-hidden
         style={{ opacity: glow, scale: glowScale }}
@@ -27,7 +27,7 @@ export default function AssemblyCube({ progress }: { progress: MotionValue<numbe
         style={{ scale: shockScale, opacity: shockOpacity }}
         className="absolute aspect-square w-[min(40%,14rem)] rounded-full border-2 border-[oklch(0.9_0.1_220)] shadow-[0_0_40px_oklch(0.86_0.12_236/80%),inset_0_0_40px_oklch(0.86_0.12_236/60%)]"
       />
-      <div className="relative aspect-square w-[min(100%,36rem)]">
+      <div className="relative aspect-square w-[min(100%,38svh)] md:w-[min(100%,78svh,43rem)]">
         <SolveCube progress={progress} />
       </div>
     </div>

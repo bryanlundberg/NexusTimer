@@ -15,12 +15,12 @@ export default function TestimonialRotator() {
   const reduce = useLandingReducedMotion()
 
   return (
-    <section className="px-4 pt-20 md:px-0 md:pt-28">
-      <h2 className="text-center font-[family-name:var(--font-space-grotesk)] text-balance text-4xl font-medium tracking-[-0.035em] md:text-6xl">
+    <section className="lp-section">
+      <h2 className="text-center lp-title">
         <SplitReveal segments={[{ text: t('label') }]} onView />
       </h2>
 
-      <div className="relative mt-14 grid gap-px border border-border bg-border md:mt-20 md:grid-cols-3 md:border-x-0">
+      <div className="relative mt-10 grid gap-px border border-border bg-border md:mt-14 md:grid-cols-3 md:border-x-0">
         <CornerHandles />
         {REVIEWS.map((review, i) => (
           <m.figure
