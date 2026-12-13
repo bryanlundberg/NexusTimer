@@ -1,8 +1,8 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import { useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 export default function Reveal({
   children,
@@ -15,7 +15,7 @@ export default function Reveal({
   y?: number
   className?: string
 }) {
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
 
   return (
     <m.div

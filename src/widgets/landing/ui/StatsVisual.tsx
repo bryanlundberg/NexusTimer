@@ -1,10 +1,11 @@
 'use client'
 
 import { useRef } from 'react'
-import { useInView, useReducedMotion } from 'motion/react'
+import { useInView } from 'motion/react'
 import { TrendDownGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { useCycle } from '../model/useCycle'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 const MONTHS = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct']
 const MONTHLY = [14.08, 13.87, 13.71, 13.62, 13.12, 12.84]
@@ -63,7 +64,7 @@ const SERIES = [
 ]
 
 export default function StatsVisual() {
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { amount: 0.5 })
   const cycle = useCycle(MONTHS.length, 1300, inView)

@@ -2,13 +2,14 @@
 
 import { useRef } from 'react'
 import type { ReactNode } from 'react'
-import { useReducedMotion, useSpring, useTransform } from 'motion/react'
+import { useSpring, useTransform } from 'motion/react'
 import * as m from 'motion/react-m'
 import { useSectionScroll } from '../model/useSectionScroll'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 export default function ScrollTiltFrame({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
   const progress = useSpring(useSectionScroll(ref, ['start end', 'start 0.25']), { stiffness: 90, damping: 24 })
   const rotateX = useTransform(progress, [0, 1], [28, 0])
   const scale = useTransform(progress, [0, 1], [0.86, 1])

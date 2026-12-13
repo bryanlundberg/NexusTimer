@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { useReducedMotion } from 'motion/react'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 const TRAVEL_S = 1.8
 
@@ -14,7 +14,7 @@ export default function FlowLines({
   direction: 'in' | 'out'
   height?: number
 }) {
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
   const ref = useRef<SVGSVGElement>(null)
   const [width, setWidth] = useState(0)
 

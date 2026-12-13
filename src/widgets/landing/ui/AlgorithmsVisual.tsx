@@ -1,18 +1,19 @@
 'use client'
 
 import { useRef } from 'react'
-import { useInView, useReducedMotion } from 'motion/react'
+import { useInView } from 'motion/react'
 import * as m from 'motion/react-m'
 import { CheckGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { useCycle } from '../model/useCycle'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 const LEARNED_BEFORE = 24
 const OLL_TOTAL = 57
 const MOVE_STEP_S = 0.22
 
 export default function AlgorithmsVisual() {
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { amount: 0.5 })
   const sets = [

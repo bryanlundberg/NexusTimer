@@ -1,10 +1,10 @@
 'use client'
 
 import { Fragment } from 'react'
-import { useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
 import { cn } from '@/shared/lib/utils'
 import { splitWords } from '../lib/splitWords'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 type Segment = { text: string; className?: string }
 
@@ -23,7 +23,7 @@ export default function SplitReveal({
   stagger?: number
   onView?: boolean
 }) {
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
   const words = segments.flatMap((segment, s) =>
     splitWords(segment.text).map((part, i, parts) => ({
       ...part,
@@ -36,10 +36,10 @@ export default function SplitReveal({
   return words.map(({ text, space, className }, i) => (
     <Fragment key={i}>
       <span className="inline-block [perspective:600px]">
-        {onView ? (
+        {onView && !reduce ? (
           <m.span
             className={cn('inline-block origin-bottom', className)}
-            initial={reduce ? false : HIDDEN}
+            initial={HIDDEN}
             whileInView={SHOWN}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.9, delay: delay + i * step, ease: EASE }}

@@ -2,13 +2,14 @@
 
 import { useRef } from 'react'
 import { useTranslations } from 'next-intl'
-import { useReducedMotion, useTransform } from 'motion/react'
+import { useTransform } from 'motion/react'
 import * as m from 'motion/react-m'
 import { Link } from '@/shared/config/i18n/navigation'
 import { Nexi } from '@/shared/ui/nexi'
 import { pillGhost, pillInverse } from '../lib/pill'
 import { cn } from '@/shared/lib/utils'
 import { useSectionScroll } from '../model/useSectionScroll'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 import SplitReveal from './SplitReveal'
 import StickerField from './StickerField'
 import HeroCubelets from './HeroCubelets'
@@ -21,7 +22,7 @@ const SHIMMER =
 export default function HeroPanel() {
   const t = useTranslations('LandingPage')
   const ref = useRef<HTMLElement>(null)
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
   const progress = useSectionScroll(ref, ['start start', 'end start'])
 
   const contentY = useTransform(progress, [0, 1], [0, -180])

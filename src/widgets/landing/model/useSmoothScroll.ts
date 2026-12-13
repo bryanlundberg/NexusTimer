@@ -30,11 +30,10 @@ const nestedCanScroll = (target: EventTarget | null, wrapper: HTMLElement, delta
   return false
 }
 
-export function useSmoothScroll(wrapperRef: RefObject<HTMLElement | null>) {
+export function useSmoothScroll(wrapperRef: RefObject<HTMLElement | null>, reduce: boolean) {
   useEffect(() => {
     const wrapper = wrapperRef.current
-    if (!wrapper) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!wrapper || reduce) return
 
     let position = wrapper.scrollTop
     let target = position
@@ -74,5 +73,5 @@ export function useSmoothScroll(wrapperRef: RefObject<HTMLElement | null>) {
       wrapper.removeEventListener('wheel', onWheel)
       wrapper.removeEventListener('scroll', onScroll)
     }
-  }, [wrapperRef])
+  }, [wrapperRef, reduce])
 }

@@ -1,11 +1,11 @@
 'use client'
 
-import { useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
 import { WifiOffGlyph } from '@/components/ui/glyph-icons'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 export default function OfflineVisual() {
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
 
   return (
     <div className="flex items-center justify-center py-6">
