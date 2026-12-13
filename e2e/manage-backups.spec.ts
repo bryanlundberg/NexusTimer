@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { createCube } from './utils/create-cube'
 import { solveOnTimer } from './utils/solve-on-timer'
+import { getIndexedDBData } from './utils/indexdb-helpers'
 import fs from 'fs'
 import { Cube } from '@/entities/cube/model/types'
 
@@ -44,5 +45,35 @@ test.describe('should manage import/exports correctly', () => {
 
     const deletedSolve = data[0].solves.session.findIndex((solve) => solve.isDeleted)
     expect(deletedSolve).not.toBe(-1)
+  })
+
+  test('warns before replacing existing data with an Acubemy import', async ({ page }) => {
+    const showImport = async (session: string) => {
+      await page.goto('/es/options?redirect=import')
+      const buffer = Buffer.from(
+        `solve_id,date,total_time,scramble,session_name\n1,2025-06-17T12:00:00Z,12000,R U,${session}`
+      )
+      await page
+        .getByTestId('import-backup-dropzone')
+        .locator('input[type=file]')
+        .setInputFiles({ name: 'acubemy.csv', mimeType: 'text/csv', buffer })
+    }
+    const review = page.getByRole('dialog', { name: 'Review Imported Data' })
+    await showImport('Existing')
+    await review.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(page).toHaveURL(/\/es\/cubes/)
+    const original = await getIndexedDBData(page)
+    expect(original.map((cube) => cube.name)).toEqual(['Acubemy Existing'])
+
+    await showImport('Practice')
+    await expect(review).toHaveAccessibleDescription(/replaces your current collections and solves/i)
+    await review.getByRole('button', { name: 'Cancel', exact: true }).click()
+    await expect(review).toBeHidden()
+    expect(await getIndexedDBData(page)).toEqual(original)
+
+    await showImport('Practice')
+    await review.getByRole('button', { name: 'Confirm', exact: true }).click()
+    await expect(review).toBeHidden()
+    await expect.poll(async () => (await getIndexedDBData(page)).map((cube) => cube.name)).toEqual(['Acubemy Practice'])
   })
 })
