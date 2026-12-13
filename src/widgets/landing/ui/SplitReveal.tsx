@@ -36,10 +36,10 @@ export default function SplitReveal({
   return words.map(({ text, space, className }, i) => (
     <Fragment key={i}>
       <span className="inline-block [perspective:600px]">
-        {onView ? (
+        {onView && !reduce ? (
           <m.span
             className={cn('inline-block origin-bottom', className)}
-            initial={reduce ? false : HIDDEN}
+            initial={HIDDEN}
             whileInView={SHOWN}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ duration: 0.9, delay: delay + i * step, ease: EASE }}

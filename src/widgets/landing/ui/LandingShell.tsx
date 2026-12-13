@@ -1,6 +1,6 @@
 'use client'
 
-import { ReactNode, useRef, useState } from 'react'
+import { Fragment, ReactNode, useRef, useState } from 'react'
 import { LazyMotion } from 'motion/react'
 import { ReducedMotionContext, useMotionPreference } from '../model/useLandingReducedMotion'
 import { useSmoothScroll } from '../model/useSmoothScroll'
@@ -26,6 +26,7 @@ const loadMotionFeatures = () => import('../model/motionFeatures').then((mod) =>
 
 export default function LandingShell({ footer }: { footer: ReactNode }) {
   const reduce = useMotionPreference()
+  const motionKey = reduce ? 'static' : 'animated'
   const [pastHero, setPastHero] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
@@ -47,26 +48,29 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
                   <PinnedBar showAction={pastHero} />
                   <LandingHeader />
 
-                  <main key={reduce ? 'static' : 'animated'}>
-                    <HeroPanel />
+                  <main>
+                    <HeroPanel key={`hero-${motionKey}`} />
                     <RailFrame>
-                      <AssemblyScene />
-                      <SectionBand />
-                      <PlatformSection />
-                      <SectionBand variant="hatch" />
-                      <UnifiedSection />
-                      <SectionBand />
-                      <VelocityMarquee />
-                      <FeatureGrid />
-                      <SectionBand variant="hatch" />
-                      <OpenSourceSection />
-                      <SectionBand />
-                      <TestimonialRotator />
-                      <SectionBand variant="hatch" />
+                      {/* Reset motion styles without remounting the FAQ accordion. */}
+                      <Fragment key={motionKey}>
+                        <AssemblyScene />
+                        <SectionBand />
+                        <PlatformSection />
+                        <SectionBand variant="hatch" />
+                        <UnifiedSection />
+                        <SectionBand />
+                        <VelocityMarquee />
+                        <FeatureGrid />
+                        <SectionBand variant="hatch" />
+                        <OpenSourceSection />
+                        <SectionBand />
+                        <TestimonialRotator />
+                        <SectionBand variant="hatch" />
+                      </Fragment>
                       <FaqSection />
                       <SectionBand />
                     </RailFrame>
-                    <ClosingPanel />
+                    <ClosingPanel key={`closing-${motionKey}`} />
                   </main>
 
                   {footer}
