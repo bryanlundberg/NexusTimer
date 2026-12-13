@@ -478,7 +478,7 @@
   pointer-events: var(--nav-events);
 }
 .lp-header::before,
-.lp-controls::before {
+.lp-header-group::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -489,18 +489,20 @@
 .lp-header::before {
   border-bottom: 1px solid var(--border);
 }
-.lp-controls {
+.lp-header-group {
+  position: relative;
   isolation: isolate;
+  border-radius: 999px;
   pointer-events: auto;
 }
-.lp-controls::before {
+.lp-header-group::before {
   border: 1px solid var(--border);
   border-radius: 999px;
   opacity: calc(1 - var(--nav-opacity));
   box-shadow: 0 4px 16px rgb(7 25 62 / 10%);
 }
 .lp-header::before,
-.lp-header :is(a, nav) {
+.lp-header nav {
   opacity: var(--nav-opacity);
 }
 .lp-header[data-compact='true']:not(:has(:focus-visible, [aria-expanded='true'])) {
@@ -523,9 +525,12 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .lp-header::before,
-  .lp-controls::before,
-  .lp-header :is(a, nav) {
-    transition: opacity 180ms ease, background-color 180ms ease, color 180ms ease;
+  .lp-header-group::before,
+  .lp-header nav {
+    transition:
+      opacity 180ms ease,
+      background-color 180ms ease,
+      color 180ms ease;
   }
 }
 

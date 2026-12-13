@@ -52,14 +52,12 @@ export default function LandingHeader() {
             </Link>
           ))}
         </nav>
-        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+        <div className="lp-header-group flex min-w-0 items-center gap-1 p-1">
           <Link href="/app" className={cn(pillSolid, pillSmall, '[overflow-wrap:anywhere] max-sm:px-3')}>
             {t('header.start-short')}
           </Link>
-          <div className="lp-controls relative flex shrink-0 items-center">
-            <LandingLanguageSelect label={t('footer.language')} compact />
-            <LandingThemeToggle />
-          </div>
+          <LandingLanguageSelect label={t('footer.language')} compact />
+          <LandingThemeToggle />
         </div>
       </div>
     </header>
