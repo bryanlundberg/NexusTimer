@@ -3,6 +3,7 @@
 import { ReactNode, useRef } from 'react'
 import { LazyMotion } from 'motion/react'
 import { ReducedMotionContext, useMotionPreference } from '../model/useLandingMotion'
+import { useSky } from '../model/useSky'
 import { useSmoothScroll } from '../model/useSmoothScroll'
 import LandingHeader from './LandingHeader'
 import HeroPanel from './HeroPanel'
@@ -25,6 +26,7 @@ const loadMotionFeatures = () => import('../model/motionFeatures').then((mod) =>
 
 export default function LandingShell({ footer }: { footer: ReactNode }) {
   const reduce = useMotionPreference()
+  const skyRef = useSky()
   const containerRef = useRef<HTMLDivElement>(null)
 
   useSmoothScroll(containerRef, reduce)
@@ -33,9 +35,9 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
     <LazyMotion features={loadMotionFeatures} strict>
       <ReducedMotionContext value={reduce}>
         <LandingScrollContext value={containerRef}>
-          <div className="lp-root lp-landing relative h-dvh w-dvw overflow-hidden text-foreground">
+          <div ref={skyRef} className="lp-root lp-landing relative h-dvh w-dvw overflow-hidden text-foreground">
             <ScrollProgress />
-            <div ref={containerRef} className="relative h-full overflow-y-auto overflow-x-hidden scroll-pt-20">
+            <div ref={containerRef} className="relative h-full overflow-y-auto overflow-x-hidden scroll-pt-16">
               <div className="flex min-h-full flex-col">
                 <div className={frame}>
                   <LandingHeader />

@@ -30,7 +30,6 @@ export default function HeroPanel() {
   return (
     <section ref={ref} className="pt-3 md:mx-[var(--lp-rail)]">
       <div className="lp-panel lp-sky relative isolate flex min-h-[clamp(36rem,calc(100svh-6.5rem),51rem)] origin-top items-center justify-center overflow-hidden rounded-[16px]">
-        <div aria-hidden className="lp-glow" />
         <StickerField />
         <HeroCubelets y={reduce ? undefined : cubeletsY} />
 

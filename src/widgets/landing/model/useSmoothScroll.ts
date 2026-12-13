@@ -40,6 +40,12 @@ export function useSmoothScroll(wrapperRef: RefObject<HTMLElement | null>, reduc
     let frame = 0
 
     const step = () => {
+      // An external scroll (e.g. the brand link) takes precedence over wheel inertia.
+      if (Math.abs(wrapper.scrollTop - position) > 1) {
+        frame = 0
+        return
+      }
+
       position += (target - position) * LERP
       if (Math.abs(target - position) < SETTLE_DISTANCE) {
         position = target
@@ -61,17 +67,11 @@ export function useSmoothScroll(wrapperRef: RefObject<HTMLElement | null>, reduc
       if (!frame) frame = requestAnimationFrame(step)
     }
 
-    const onScroll = () => {
-      if (!frame) position = target = wrapper.scrollTop
-    }
-
     wrapper.addEventListener('wheel', onWheel, { passive: false })
-    wrapper.addEventListener('scroll', onScroll, { passive: true })
 
     return () => {
       cancelAnimationFrame(frame)
       wrapper.removeEventListener('wheel', onWheel)
-      wrapper.removeEventListener('scroll', onScroll)
     }
   }, [wrapperRef, reduce])
 }

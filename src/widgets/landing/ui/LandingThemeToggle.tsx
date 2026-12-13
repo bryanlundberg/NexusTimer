@@ -11,6 +11,7 @@ export default function LandingThemeToggle() {
     <button
       type="button"
       className="lp-icon-button"
+      title={t('theme')}
       onClick={(event) => {
         const bounds = event.currentTarget.getBoundingClientRect()
         switchTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark', {
@@ -19,38 +20,14 @@ export default function LandingThemeToggle() {
         })
       }}
     >
-      <span className="sr-only">{t('theme')} </span>
-      <span className="dark:hidden">
-        <span className="sr-only">{t('dark')}</span>
-        <svg
-          aria-hidden
-          width="21"
-          height="21"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinejoin="round"
-        >
-          <path d="M20.8 13.25A9 9 0 0 1 10.75 3.2a9 9 0 1 0 10.05 10.05Z" />
-        </svg>
+      <span className="sr-only">
+        {t('theme')} <span className="dark:hidden">{t('dark')}</span>
+        <span className="hidden dark:inline">{t('light')}</span>
       </span>
-      <span className="hidden dark:block">
-        <span className="sr-only">{t('light')}</span>
-        <svg
-          aria-hidden
-          width="21"
-          height="21"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-        </svg>
-      </span>
+      <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" className="dark:rotate-180">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" />
+      </svg>
     </button>
   )
 }

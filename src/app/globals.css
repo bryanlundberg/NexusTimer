@@ -515,7 +515,7 @@
     content: '';
     position: absolute;
     inset: 0 0 auto;
-    height: 12px;
+    height: 8px;
     pointer-events: auto;
   }
   .lp-header[data-compact='true']:hover {
@@ -537,8 +537,8 @@
 .lp-icon-button {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   flex-shrink: 0;
   border-radius: 50%;
   cursor: pointer;
@@ -568,7 +568,7 @@
 }
 
 /* Let the sky carry the contrast, including the foreground of the inverse buttons. */
-.lp-sky {
+.lp-panel.lp-sky {
   --background: #d5edff;
   --foreground: #0a2449;
   --muted-foreground: #183554;
@@ -576,10 +576,16 @@
   --ring: #1649af;
   --lp-highlight: #103e9e;
   --lp-shine: #064b87;
-  --lp-horizon: rgb(201 242 255 / 48%);
-  background:
-    radial-gradient(ellipse 78% 80% at 50% 76%, #c6e6fc 0%, transparent 72%),
-    linear-gradient(180deg, #529be9, #8cc7fa 46%, #a4d5fc);
+  --lp-zenith: color-mix(in oklab, #549ce9 var(--lp-daylight, 50%), #818fd3);
+  --lp-middle: color-mix(in oklab, #96cefa var(--lp-daylight, 50%), #aabff0);
+  --lp-horizon: color-mix(in oklab, #cdf1ff var(--lp-daylight, 50%), #e1e0fa);
+  --lp-dusk: #ffdcc6;
+  background: linear-gradient(
+    to bottom,
+    var(--lp-zenith),
+    var(--lp-middle) 54%,
+    color-mix(in oklab, var(--lp-dusk) var(--lp-twilight, 0%), var(--lp-horizon))
+  );
 }
 .dark .lp-sky {
   --background: #0c2353;
@@ -589,29 +595,10 @@
   --ring: white;
   --lp-highlight: #8fdaff;
   --lp-shine: #f0fcff;
-  --lp-horizon: rgb(62 185 255 / 58%);
-  background:
-    radial-gradient(ellipse 85% 80% at 50% 110%, #236bea 0%, transparent 68%),
-    linear-gradient(180deg, #060e28, #0c2050 55%, #153c8e);
-}
-
-.lp-sky::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: 11%;
-  right: 12%;
-  width: clamp(2.75rem, 5vw, 4.75rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #fff4c5;
-  box-shadow: 0 0 28px 8px #ffe29688, 0 0 96px 42px #fff1bc4d;
-}
-.dark .lp-sky::before {
-  background: transparent;
-  box-shadow: inset -13px -8px 0 1px #e1f3ff;
-  filter: drop-shadow(0 0 16px #87caffaa);
-  transform: rotate(22deg);
+  --lp-zenith: color-mix(in oklab, #091d42 var(--lp-daylight, 50%), #050b21);
+  --lp-middle: color-mix(in oklab, #123670 var(--lp-daylight, 50%), #0d2050);
+  --lp-horizon: color-mix(in oklab, #3076d8 var(--lp-daylight, 50%), #2051b7);
+  --lp-dusk: #7663ba;
 }
 .dark .lp-sky::after {
   content: '';
@@ -649,12 +636,6 @@
     padding: 3.5rem 0 0;
   }
 }
-@media (max-width: 40rem) {
-  .lp-sky::before {
-    top: 1.5rem;
-    right: 2rem;
-  }
-}
 
 .lp-window {
   --background: oklch(0.205 0.01 265);
@@ -687,12 +668,9 @@
   pointer-events: none;
   border-radius: inherit;
   background:
-    radial-gradient(ellipse 58% 40% at 50% 108%, var(--lp-horizon, rgb(115 218 255 / 42%)), transparent),
+    radial-gradient(ellipse 58% 40% at 50% 108%, rgb(115 218 255 / 42%), transparent),
     radial-gradient(circle, rgb(255 255 255 / 16%) 0.7px, transparent 1.1px) 0 0 / 6px 6px;
   mask-image: linear-gradient(transparent 10%, black);
-}
-.lp-glow-top {
-  transform: rotate(180deg);
 }
 
 .lp-dots {

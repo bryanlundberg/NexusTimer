@@ -21,7 +21,7 @@ export default function LandingLanguageSelect({ label, compact = false }: { labe
             : 'inline-flex h-11 items-center gap-2 rounded-full border border-border px-4 text-sm hover:bg-foreground/5'
         }
       >
-        <GlobeGlyph className={compact ? 'size-[21px]' : 'size-4'} aria-hidden />
+        <GlobeGlyph className={compact ? 'size-5' : 'size-4'} aria-hidden />
         {!compact && (
           <>
             {current.name}
@@ -31,7 +31,7 @@ export default function LandingLanguageSelect({ label, compact = false }: { labe
       </Menu.Trigger>
       <Menu.Content
         side={compact ? 'bottom' : 'top'}
-        align={compact ? 'end' : 'start'}
+        align="start"
         sideOffset={8}
         collisionPadding={12}
         className="z-[70] max-h-[min(22rem,var(--radix-dropdown-menu-content-available-height))] w-56 overflow-y-auto overscroll-contain rounded-[16px] border border-border bg-popover p-1.5 text-popover-foreground shadow-xl"

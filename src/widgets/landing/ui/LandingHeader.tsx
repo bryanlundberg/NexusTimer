@@ -37,14 +37,19 @@ export default function LandingHeader() {
   return (
     <header data-compact={compact} className="lp-header sticky top-0 z-50">
       <div className={headerRow}>
-        <BrandLink />
+        <div className="lp-header-group flex items-center justify-self-start p-0.5">
+          <BrandLink />
+          <span aria-hidden className="mx-1 h-4 w-px bg-border" />
+          <LandingLanguageSelect label={t('footer.language')} compact />
+          <LandingThemeToggle />
+        </div>
         <nav className="hidden min-w-0 items-center justify-center gap-1 md:flex">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
-                'rounded-full px-3 py-2 text-center text-sm font-medium leading-tight text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground lg:text-base',
+                'rounded-full px-3 py-2 text-center text-sm font-medium leading-tight text-muted-foreground transition-colors hover:bg-foreground/8 hover:text-foreground',
                 item.wide && 'hidden xl:block'
               )}
             >
@@ -52,12 +57,10 @@ export default function LandingHeader() {
             </Link>
           ))}
         </nav>
-        <div className="lp-header-group flex min-w-0 items-center gap-1 p-1">
+        <div className="lp-header-group flex min-w-0 items-center justify-self-end p-0.5">
           <Link href="/app" className={cn(pillSolid, pillSmall, '[overflow-wrap:anywhere] max-sm:px-3')}>
             {t('header.start-short')}
           </Link>
-          <LandingLanguageSelect label={t('footer.language')} compact />
-          <LandingThemeToggle />
         </div>
       </div>
     </header>

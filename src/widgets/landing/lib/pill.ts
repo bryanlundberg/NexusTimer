@@ -4,4 +4,4 @@ const base =
 export const pillSolid = `${base} bg-primary text-primary-foreground hover:bg-primary/95`
 export const pillInverse = `${base} bg-foreground text-background hover:bg-foreground/88`
 export const pillGhost = `${base} border border-border bg-background/40 text-foreground backdrop-blur-sm hover:bg-foreground/8`
-export const pillSmall = 'px-4 md:min-h-11 md:min-w-[7.5rem] md:px-5'
+export const pillSmall = 'min-h-10 px-4 md:min-h-10 md:min-w-26 md:px-5 md:text-sm'

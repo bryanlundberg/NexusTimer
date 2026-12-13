@@ -15,10 +15,10 @@ export default function BrandLink() {
         event.preventDefault()
         container.current.scrollTo({ top: 0 })
       }}
-      className="lp-header-group flex h-[52px] shrink-0 items-center gap-2 px-2 min-[420px]:pr-4 [&>div]:size-9 [&_svg]:size-6"
+      className="flex h-10 shrink-0 items-center gap-1.5 rounded-full px-1 min-[420px]:pr-2"
     >
       <BrandMark />
-      <span className="hidden min-[420px]:inline font-brand text-sm sm:text-base md:text-lg font-bold leading-tight tracking-tight text-foreground">
+      <span className="hidden min-[420px]:inline font-brand text-sm sm:text-base font-bold leading-tight tracking-tight text-foreground">
         NEXUSTIMER
       </span>
     </Link>
