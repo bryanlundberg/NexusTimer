@@ -1,8 +1,8 @@
 'use client'
 
-import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { cn } from '@/shared/lib/utils'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 export type CubeletSpec = {
   left: string

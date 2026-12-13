@@ -8,7 +8,6 @@ function subscribe(onChange: () => void) {
   return () => media.removeEventListener('change', onChange)
 }
 
-// The server and the first client render must agree on the cube's time, moves and statistics.
 export function useMotionPreference() {
   return useSyncExternalStore(
     subscribe,

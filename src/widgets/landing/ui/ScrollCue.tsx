@@ -1,8 +1,8 @@
 'use client'
 
 import type { MotionValue } from 'motion/react'
-import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 export default function ScrollCue({ opacity }: { opacity: MotionValue<number> }) {
   const reduce = useLandingReducedMotion()

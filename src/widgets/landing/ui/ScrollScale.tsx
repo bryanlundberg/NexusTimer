@@ -3,9 +3,9 @@
 import { useRef } from 'react'
 import type { ReactNode } from 'react'
 import { useSpring, useTransform } from 'motion/react'
-import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { useSectionScroll } from '../model/useSectionScroll'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 export default function ScrollScale({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -17,11 +17,7 @@ export default function ScrollScale({ children }: { children: ReactNode }) {
 
   return (
     <div ref={ref}>
-      <m.div
-        key={reduce ? 'static' : 'animated'}
-        style={reduce ? undefined : { scale, borderRadius, y }}
-        className="overflow-hidden rounded-[16px]"
-      >
+      <m.div style={reduce ? undefined : { scale, borderRadius, y }} className="overflow-hidden rounded-[16px]">
         {children}
       </m.div>
     </div>

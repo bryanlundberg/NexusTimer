@@ -2,10 +2,10 @@
 
 import { useRef } from 'react'
 import { useInView } from 'motion/react'
-import { useLandingReducedMotion } from '../model/useLandingMotion'
 import { TrendDownGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { useCycle } from '../model/useCycle'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 const MONTHS = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct']
 const MONTHLY = [14.08, 13.87, 13.71, 13.62, 13.12, 12.84]

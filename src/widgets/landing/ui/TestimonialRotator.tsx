@@ -2,13 +2,13 @@
 
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { Link } from '@/shared/config/i18n/navigation'
 import { cn } from '@/shared/lib/utils'
 import { REVIEWS } from '../lib/reviews'
 import SplitReveal from './SplitReveal'
 import CornerHandles from './CornerHandles'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 export default function TestimonialRotator() {
   const t = useTranslations('LandingPage.testimonials')
@@ -24,7 +24,7 @@ export default function TestimonialRotator() {
         <CornerHandles />
         {REVIEWS.map((review, i) => (
           <m.figure
-            key={`${review.userId}-${reduce}`}
+            key={review.userId}
             initial={reduce ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { useLandingReducedMotion } from '../model/useLandingMotion'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 const TRAVEL_S = 1.8
 

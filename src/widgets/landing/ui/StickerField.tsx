@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { useLandingReducedMotion } from '../model/useLandingMotion'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 const CELL = 26
 const BASE = 2

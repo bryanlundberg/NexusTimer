@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useLandingReducedMotion } from './useLandingMotion'
+import { useLandingReducedMotion } from './useLandingReducedMotion'
 
 export function useCycle(count: number, intervalMs: number, running: boolean) {
   const reduce = useLandingReducedMotion()

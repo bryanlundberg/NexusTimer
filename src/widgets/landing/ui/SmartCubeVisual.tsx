@@ -2,12 +2,12 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useInView } from 'motion/react'
-import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { BluetoothGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { DEMO_SEQUENCE } from '../lib/cubeMoves'
 import LandingCube from './LandingCube'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 const PAUSE_MS = 450
 const LOG_SIZE = 4

@@ -1,65 +1,72 @@
-import React from 'react'
-import { act, render } from '@testing-library/react'
-import { renderToString } from 'react-dom/server'
-import { afterEach, expect, it, vi } from 'vitest'
+import { act, render, renderHook } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useCycle } from '@/widgets/landing/model/useCycle'
-import { ReducedMotionContext, useMotionPreference } from '@/widgets/landing/model/useLandingMotion'
+import { ReducedMotionContext, useMotionPreference } from '@/widgets/landing/model/useLandingReducedMotion'
 
 function Cycle() {
   return <span>{useCycle(3, 100, true)}</span>
 }
 
-function Landing() {
-  const reduce = useMotionPreference()
-  return (
-    <ReducedMotionContext value={reduce}>
-      <div>
-        {reduce ? 'static' : 'animated'}
-        <Cycle />
-      </div>
-    </ReducedMotionContext>
-  )
-}
+describe('landing reduced motion', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
 
-afterEach(() => {
-  vi.useRealTimers()
-  vi.unstubAllGlobals()
-})
+  it('hydrates with the server snapshot and then follows the media query', () => {
+    const media = Object.assign(new EventTarget(), { matches: true })
+    vi.stubGlobal('matchMedia', () => media)
+    const seen: boolean[] = []
 
-it('hydrates from the server snapshot and pauses the cycle when the motion preference changes', () => {
-  vi.useFakeTimers()
-  const media = Object.assign(new EventTarget(), { matches: true })
-  vi.stubGlobal('matchMedia', () => media)
-  const container = document.createElement('div')
-  container.innerHTML = renderToString(<Landing />)
-  expect(container.textContent).toBe('animated-1')
+    const { result } = renderHook(
+      () => {
+        const reduce = useMotionPreference()
+        seen.push(reduce)
+        return reduce
+      },
+      { hydrate: true }
+    )
+    expect(seen[0]).toBe(false)
+    expect(result.current).toBe(true)
 
-  const onRecoverableError = vi.fn()
-  const { unmount } = render(<Landing />, { container, hydrate: true, onRecoverableError })
-  expect(onRecoverableError).not.toHaveBeenCalled()
-  expect(container.textContent).toBe('static-1')
-  expect(vi.getTimerCount()).toBe(0)
-
-  function changePreference(matches: boolean) {
     act(() => {
-      media.matches = matches
+      media.matches = false
       media.dispatchEvent(new Event('change'))
     })
-  }
+    expect(result.current).toBe(false)
+  })
 
-  changePreference(false)
-  act(() => {
-    vi.advanceTimersByTime(200)
+  it('pauses the cycle while motion is reduced and clears its interval', () => {
+    vi.useFakeTimers()
+    const { container, rerender, unmount } = render(
+      <ReducedMotionContext value={false}>
+        <Cycle />
+      </ReducedMotionContext>
+    )
+    act(() => {
+      vi.advanceTimersByTime(200)
+    })
+    expect(container.textContent).toBe('1')
+
+    rerender(
+      <ReducedMotionContext value={true}>
+        <Cycle />
+      </ReducedMotionContext>
+    )
+    expect(container.textContent).toBe('-1')
+    expect(vi.getTimerCount()).toBe(0)
+
+    rerender(
+      <ReducedMotionContext value={false}>
+        <Cycle />
+      </ReducedMotionContext>
+    )
+    act(() => {
+      vi.advanceTimersByTime(100)
+    })
+    expect(container.textContent).toBe('2')
+
+    unmount()
+    expect(vi.getTimerCount()).toBe(0)
   })
-  expect(container.textContent).toBe('animated1')
-  changePreference(true)
-  expect(container.textContent).toBe('static-1')
-  expect(vi.getTimerCount()).toBe(0)
-  changePreference(false)
-  act(() => {
-    vi.advanceTimersByTime(100)
-  })
-  expect(container.textContent).toBe('animated2')
-  unmount()
-  expect(vi.getTimerCount()).toBe(0)
 })

@@ -3,9 +3,9 @@
 import { useRef } from 'react'
 import type { ReactNode } from 'react'
 import { useSpring, useTransform } from 'motion/react'
-import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { useSectionScroll } from '../model/useSectionScroll'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 export default function ScrollTiltFrame({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -20,14 +20,10 @@ export default function ScrollTiltFrame({ children }: { children: ReactNode }) {
     <div ref={ref} className="relative isolate [perspective:1400px]">
       <m.div
         aria-hidden
-        style={{ opacity: reduce ? 1 : glow }}
+        style={reduce ? undefined : { opacity: glow }}
         className="pointer-events-none absolute -inset-x-10 -top-10 bottom-1/3 -z-10 bg-[radial-gradient(ellipse_at_center,oklch(0.55_0.22_262/45%),transparent_70%)] blur-2xl"
       />
-      <m.div
-        key={reduce ? 'static' : 'animated'}
-        style={reduce ? undefined : { rotateX, scale, y }}
-        className="origin-top will-change-transform"
-      >
+      <m.div style={reduce ? undefined : { rotateX, scale, y }} className="origin-top will-change-transform">
         {children}
       </m.div>
     </div>

@@ -3,11 +3,11 @@
 import { useRef } from 'react'
 import Image from 'next/image'
 import { useInView } from 'motion/react'
-import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { TrophyGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { useCycle } from '../model/useCycle'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 const USERS = [
   { name: 'redsito', avatar: 3 },

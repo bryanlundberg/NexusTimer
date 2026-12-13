@@ -1,8 +1,8 @@
 'use client'
 
-import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { WifiOffGlyph } from '@/components/ui/glyph-icons'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 export default function OfflineVisual() {
   const reduce = useLandingReducedMotion()

@@ -2,9 +2,9 @@
 
 import type { MotionValue } from 'motion/react'
 import { useAnimationFrame, useMotionValue, useTransform } from 'motion/react'
-import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { cn } from '@/shared/lib/utils'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 const wrap = (min: number, max: number, v: number) => {
   const range = max - min

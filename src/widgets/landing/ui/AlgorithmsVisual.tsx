@@ -2,11 +2,11 @@
 
 import { useRef } from 'react'
 import { useInView } from 'motion/react'
-import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { CheckGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { useCycle } from '../model/useCycle'
+import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
 const LEARNED_BEFORE = 24
 const OLL_TOTAL = 57

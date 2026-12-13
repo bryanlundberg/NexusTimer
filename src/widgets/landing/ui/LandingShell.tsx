@@ -2,7 +2,7 @@
 
 import { ReactNode, useRef, useState } from 'react'
 import { LazyMotion } from 'motion/react'
-import { ReducedMotionContext, useMotionPreference } from '../model/useLandingMotion'
+import { ReducedMotionContext, useMotionPreference } from '../model/useLandingReducedMotion'
 import { useSmoothScroll } from '../model/useSmoothScroll'
 import LandingHeader from './LandingHeader'
 import PinnedBar from './PinnedBar'
@@ -47,10 +47,10 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
                   <PinnedBar showAction={pastHero} />
                   <LandingHeader />
 
-                  <main>
-                    <HeroPanel key={reduce ? 'static' : 'animated'} />
+                  <main key={reduce ? 'static' : 'animated'}>
+                    <HeroPanel />
                     <RailFrame>
-                      <AssemblyScene key={reduce ? 'static' : 'animated'} />
+                      <AssemblyScene />
                       <SectionBand />
                       <PlatformSection />
                       <SectionBand variant="hatch" />
