@@ -1,10 +1,11 @@
 'use client'
 
-import { ReactNode, useRef, useState } from 'react'
+import { ReactNode, useRef } from 'react'
 import { LazyMotion } from 'motion/react'
+import { ReducedMotionContext, useMotionPreference } from '../model/useLandingMotion'
+import { useSky } from '../model/useSky'
 import { useSmoothScroll } from '../model/useSmoothScroll'
 import LandingHeader from './LandingHeader'
-import PinnedBar from './PinnedBar'
 import HeroPanel from './HeroPanel'
 import PlatformSection from './PlatformSection'
 import UnifiedSection from './UnifiedSection'
@@ -24,54 +25,52 @@ import AssemblyScene from './AssemblyScene'
 const loadMotionFeatures = () => import('../model/motionFeatures').then((mod) => mod.default)
 
 export default function LandingShell({ footer }: { footer: ReactNode }) {
-  const [pastHero, setPastHero] = useState(false)
+  const reduce = useMotionPreference()
+  const skyRef = useSky()
   const containerRef = useRef<HTMLDivElement>(null)
 
-  useSmoothScroll(containerRef)
+  useSmoothScroll(containerRef, reduce)
 
   return (
     <LazyMotion features={loadMotionFeatures} strict>
-      <LandingScrollContext value={containerRef}>
-        <div className="lp-root lp-night relative h-dvh w-dvw overflow-hidden text-foreground">
-          <ScrollProgress />
-          <div
-            ref={containerRef}
-            onScroll={(e) => setPastHero(e.currentTarget.scrollTop > e.currentTarget.clientHeight - 64)}
-            className="relative h-full overflow-y-auto overflow-x-hidden"
-          >
-            <div className="flex min-h-full flex-col">
-              <div className={frame}>
-                <PinnedBar showAction={pastHero} />
-                <LandingHeader />
+      <ReducedMotionContext value={reduce}>
+        <LandingScrollContext value={containerRef}>
+          <div ref={skyRef} className="lp-root lp-landing relative h-dvh w-dvw overflow-hidden text-foreground">
+            <ScrollProgress />
+            <div ref={containerRef} className="relative h-full overflow-y-auto overflow-x-hidden scroll-pt-16">
+              <div className="flex min-h-full flex-col">
+                <div className={frame}>
+                  <LandingHeader />
 
-                <main>
-                  <HeroPanel />
-                  <RailFrame>
-                    <AssemblyScene />
-                    <SectionBand />
-                    <PlatformSection />
-                    <SectionBand variant="hatch" />
-                    <UnifiedSection />
-                    <SectionBand />
-                    <VelocityMarquee />
-                    <FeatureGrid />
-                    <SectionBand variant="hatch" />
-                    <OpenSourceSection />
-                    <SectionBand />
-                    <TestimonialRotator />
-                    <SectionBand variant="hatch" />
-                    <FaqSection />
-                    <SectionBand />
-                  </RailFrame>
-                  <ClosingPanel />
-                </main>
+                  <main>
+                    <HeroPanel key={reduce ? 'static' : 'animated'} />
+                    <RailFrame>
+                      <AssemblyScene key={reduce ? 'static' : 'animated'} />
+                      <SectionBand />
+                      <PlatformSection />
+                      <SectionBand variant="hatch" />
+                      <UnifiedSection />
+                      <SectionBand />
+                      <VelocityMarquee />
+                      <FeatureGrid />
+                      <SectionBand variant="hatch" />
+                      <OpenSourceSection />
+                      <SectionBand />
+                      <TestimonialRotator />
+                      <SectionBand variant="hatch" />
+                      <FaqSection />
+                      <SectionBand />
+                      <ClosingPanel />
+                    </RailFrame>
+                  </main>
 
-                {footer}
+                  {footer}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </LandingScrollContext>
+        </LandingScrollContext>
+      </ReducedMotionContext>
     </LazyMotion>
   )
 }

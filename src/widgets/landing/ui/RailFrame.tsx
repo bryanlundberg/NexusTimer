@@ -11,7 +11,7 @@ export default function RailFrame({ children }: { children: ReactNode }) {
           <div className="lp-rail-y absolute inset-y-0 left-0" />
         </div>
 
-        <div className="relative min-w-0 md:pb-16">
+        <div className="relative min-w-0 md:pb-8">
           <div aria-hidden className="lp-rail-y pointer-events-none absolute inset-y-0 left-0 z-[1] hidden md:block" />
           <div aria-hidden className="lp-rail-y pointer-events-none absolute inset-y-0 right-0 z-[1] hidden md:block" />
           {children}

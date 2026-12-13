@@ -1794,6 +1794,10 @@
     }
   },
   "LandingPage": {
+    "assembly": {
+      "title": "Ngôi nhà của các speedcuber.",
+      "description": "Bấm giờ, luyện tập, thi đấu và kết nối, với một hồ sơ lưu trọn hành trình của bạn."
+    },
     "header": {
       "github": "GitHub",
       "start-short": "Bắt đầu"
@@ -1844,7 +1848,6 @@
       "secondary": "Nhập các lượt giải của bạn"
     },
     "footer": {
-      "tagline": "Ngôi nhà của các speedcuber. Bấm giờ, luyện tập, thi đấu và kết nối, với một hồ sơ lưu trọn hành trình của bạn.",
       "product": "Sản phẩm",
       "statistics": "Thống kê",
       "multiplayer": "Multiplayer",

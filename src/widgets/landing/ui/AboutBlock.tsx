@@ -1,50 +1,42 @@
 'use client'
 
 import { useId, useState } from 'react'
-import { cn } from '@/shared/lib/utils'
+import { ChevronDownGlyph } from '@/components/ui/glyph-icons'
 
 export default function AboutBlock({
+  title,
   paragraphs,
   moreLabel,
   lessLabel
 }: {
+  title: string
   paragraphs: string[]
   moreLabel: string
   lessLabel: string
 }) {
   const [open, setOpen] = useState(false)
   const id = useId()
-  const half = Math.ceil(paragraphs.length / 2)
-  const columns = [paragraphs.slice(0, half), paragraphs.slice(half)]
 
   return (
-    <div>
-      <div
-        id={id}
-        className={cn(
-          'grid gap-x-12 gap-y-4 overflow-hidden transition-[max-height] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none md:grid-cols-2',
-          open ? 'max-h-[80rem]' : 'max-h-[4.9rem] [mask-image:linear-gradient(to_bottom,black_35%,transparent)]'
-        )}
-      >
-        {columns.map((column, i) => (
-          <div key={i} className="space-y-4">
-            {column.map((text) => (
-              <p key={text} className="text-sm leading-relaxed text-muted-foreground text-pretty">
-                {text}
-              </p>
-            ))}
-          </div>
-        ))}
-      </div>
+    <>
       <button
         type="button"
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((value) => !value)}
-        className="mt-4 text-sm font-medium text-foreground underline-offset-4 outline-none hover:underline focus-visible:underline"
+        className="flex min-h-11 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
       >
-        {open ? lessLabel : moreLabel}
+        {title}
+        <span className="sr-only">{open ? lessLabel : moreLabel}</span>
+        <ChevronDownGlyph className={open ? 'size-4 rotate-180' : 'size-4'} aria-hidden />
       </button>
-    </div>
+      <div id={id} hidden={!open}>
+        <div className="gap-12 space-y-4 py-3 text-sm leading-relaxed text-pretty text-muted-foreground md:columns-2">
+          {paragraphs.map((text) => (
+            <p key={text}>{text}</p>
+          ))}
+        </div>
+      </div>
+    </>
   )
 }

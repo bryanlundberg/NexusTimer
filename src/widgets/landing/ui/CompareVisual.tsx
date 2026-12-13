@@ -2,7 +2,8 @@
 
 import { useRef } from 'react'
 import Image from 'next/image'
-import { useInView, useReducedMotion } from 'motion/react'
+import { useInView } from 'motion/react'
+import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { TrophyGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
@@ -23,7 +24,7 @@ const HOLD_STEPS = 2
 const COLS = 'grid grid-cols-[4.75rem_repeat(3,minmax(0,1fr))] items-center'
 
 export default function CompareVisual() {
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { amount: 0.5 })
   const cycle = useCycle(CATEGORIES.length + HOLD_STEPS, 1000, inView)

@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
+import { useLandingReducedMotion } from './useLandingMotion'
 
 export function useCycle(count: number, intervalMs: number, running: boolean) {
+  const reduce = useLandingReducedMotion()
   const [index, setIndex] = useState(-1)
 
   useEffect(() => {
-    if (!running || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!running || reduce) return
     const id = window.setInterval(() => setIndex((i) => (i + 1) % count), intervalMs)
     return () => clearInterval(id)
-  }, [count, intervalMs, running])
+  }, [count, intervalMs, running, reduce])
 
-  return index
+  return reduce ? -1 : index
 }

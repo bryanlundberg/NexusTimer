@@ -16,6 +16,7 @@ interface FooterLink {
 export default async function LandingFooter() {
   const locale = await getLocale()
   const t = await getTranslations({ locale, namespace: 'LandingPage.footer' })
+  const assembly = await getTranslations({ locale, namespace: 'LandingPage.assembly' })
   const tPages = await getTranslations({ locale, namespace: 'Metadata.pages' })
 
   const linkClass = 'text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground'
@@ -77,7 +78,9 @@ export default async function LandingFooter() {
                 <span className="text-muted-foreground">.COM</span>
               </span>
             </Link>
-            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">{t('tagline')}</p>
+            <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
+              {assembly('title')} {assembly('description')}
+            </p>
 
             <a
               href={`${REPO_URL}/blob/main/LICENSE`}

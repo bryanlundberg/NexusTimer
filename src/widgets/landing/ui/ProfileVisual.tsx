@@ -2,14 +2,15 @@
 
 import { useRef } from 'react'
 import Image from 'next/image'
-import { useInView, useReducedMotion } from 'motion/react'
+import { useInView } from 'motion/react'
+import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { CheckGlyph, CopyGlyph, LinkGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { useCycle } from '../model/useCycle'
 
 export default function ProfileVisual() {
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { amount: 0.5 })
   const copied = useCycle(2, 1800, inView) === 1
@@ -66,7 +67,7 @@ export default function ProfileVisual() {
       </div>
 
       {/* tabs */}
-      <div className="flex items-center gap-4 border-b border-border pb-2">
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3 border-b border-border pb-2">
         {tabs.map((tb) => (
           <span
             key={tb.label}
@@ -86,7 +87,7 @@ export default function ProfileVisual() {
             >
               {tb.count}
             </span>
-            {tb.active && <span className="absolute -bottom-[9px] left-0 h-0.5 w-full bg-[var(--cube-orange)]" />}
+            {tb.active && <span className="absolute bottom-0 left-0 h-0.5 w-full bg-[var(--cube-orange)]" />}
           </span>
         ))}
       </div>

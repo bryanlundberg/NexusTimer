@@ -1794,6 +1794,10 @@
     }
   },
   "LandingPage": {
+    "assembly": {
+      "title": "Ang tahanan ng mga speedcuber.",
+      "description": "Mag-time, mag-ensayo, makipaglaban at makipag-connect, kasama ang profile na nagtatago ng buong journey mo."
+    },
     "header": {
       "github": "GitHub",
       "start-short": "Magsimula"
@@ -1844,7 +1848,6 @@
       "secondary": "I-import ang mga solve mo"
     },
     "footer": {
-      "tagline": "Ang tahanan ng mga speedcuber. Mag-time, mag-ensayo, makipaglaban at makipag-connect, kasama ang profile na nagtatago ng buong journey mo.",
       "product": "Produkto",
       "statistics": "Statistics",
       "multiplayer": "Multiplayer",

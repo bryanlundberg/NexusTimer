@@ -1772,6 +1772,10 @@
     }
   },
   "LandingPage": {
+    "assembly": {
+      "title": "魔方玩家的家。",
+      "description": "计时、训练、对战、交流，还有一个记录你完整历程的主页。"
+    },
     "header": {
       "github": "GitHub",
       "start-short": "开始"
@@ -1822,7 +1826,6 @@
       "secondary": "导入还原记录"
     },
     "footer": {
-      "tagline": "魔方玩家的家。计时、训练、对战、交流，还有一个记录你完整历程的主页。",
       "product": "产品",
       "statistics": "统计",
       "multiplayer": "多人对战",

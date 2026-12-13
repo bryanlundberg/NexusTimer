@@ -1794,6 +1794,10 @@
     }
   },
   "LandingPage": {
+    "assembly": {
+      "title": "The home for speedcubers.",
+      "description": "Time, train, compete and connect, with a profile that keeps your whole journey."
+    },
     "header": {
       "github": "GitHub",
       "start-short": "Start cubing"
@@ -1844,7 +1848,6 @@
       "secondary": "Import your solves"
     },
     "footer": {
-      "tagline": "The home for speedcubers. Time, train, compete and connect, with a profile that keeps your whole journey.",
       "product": "Product",
       "statistics": "Statistics",
       "multiplayer": "Multiplayer",

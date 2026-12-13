@@ -30,5 +30,5 @@ export const CAMERA = {
   at: [0, 0.4, 0.78, 1],
   longitude: [-3.4, 0.1, 0.55, 0.55 + Math.PI * 2],
   latitude: [-0.15, 0.6, 0.6, 0.6],
-  distance: [30, 7.9, 7.9, 7.9]
+  distance: [10, 7.65, 7.65, 7.65]
 }

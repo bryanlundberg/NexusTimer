@@ -1794,6 +1794,10 @@
     }
   },
   "LandingPage": {
+    "assembly": {
+      "title": "El hogar de los speedcubers.",
+      "description": "Cronometra, entrena, compite y conecta, con un perfil que guarda toda tu trayectoria."
+    },
     "header": {
       "github": "GitHub",
       "start-short": "Empezar"
@@ -1844,7 +1848,6 @@
       "secondary": "Importa tus tiempos"
     },
     "footer": {
-      "tagline": "El hogar de los speedcubers. Cronometra, entrena, compite y conecta, con un perfil que guarda toda tu trayectoria.",
       "product": "Producto",
       "statistics": "Estadísticas",
       "multiplayer": "Multijugador",

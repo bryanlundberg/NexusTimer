@@ -59,17 +59,17 @@ export default function UnifiedSection() {
   const active = useCycle(features.length, 900, inView)
 
   return (
-    <section className="px-4 pt-20 md:px-0 md:pt-28">
+    <section className="lp-section">
       <div className="mx-auto max-w-3xl text-center">
-        <h2 className="font-[family-name:var(--font-space-grotesk)] text-balance text-4xl font-medium tracking-[-0.035em] md:text-6xl">
+        <h2 className="lp-title">
           <SplitReveal segments={[{ text: t('unified.title') }]} onView />
         </h2>
         <Reveal delay={0.25}>
-          <p className="mt-5 text-pretty text-base text-muted-foreground md:text-lg">{t('unified.subtitle')}</p>
+          <p className="mt-4 text-pretty text-base text-muted-foreground md:text-xl">{t('unified.subtitle')}</p>
         </Reveal>
       </div>
 
-      <div ref={ref} className="relative mt-14 border border-border md:mt-20 md:border-x-0">
+      <div ref={ref} className="relative mt-10 border border-border md:mt-14 md:border-x-0">
         <CornerHandles />
         <ToolStream title={t('unified.before')} tools={tools} />
         <div className="bg-background px-6 md:px-8">

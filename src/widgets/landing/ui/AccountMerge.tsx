@@ -15,34 +15,34 @@ export default function AccountMerge({
   active: number
 }) {
   return (
-    <div className="lp-panel relative isolate flex flex-col items-center px-6 pb-8 pt-14 text-center md:px-8 md:pb-10">
+    <div className="lp-panel relative isolate flex flex-col items-center rounded-[16px] px-3 pb-8 pt-14 text-center md:px-8 md:pb-12">
       <div aria-hidden className="lp-glow" />
 
       <div className="absolute left-1/2 top-0 z-10 -translate-x-1/2 -translate-y-1/2">
         <span aria-hidden className="lp-ping absolute inset-0 rounded-[14px] border border-foreground" />
-        <span className="relative flex size-14 items-center justify-center rounded-[14px] border border-border bg-[var(--lp-night)]">
+        <span className="relative flex size-14 items-center justify-center rounded-[14px] border border-border bg-[#0c1b36]">
           <BrandMark />
         </span>
       </div>
 
-      <h3 className="font-[family-name:var(--font-space-grotesk)] text-balance text-2xl font-medium tracking-[-0.02em] md:text-3xl">
+      <h3 className="font-[family-name:var(--font-space-grotesk)] text-balance text-3xl font-medium tracking-[-0.03em] md:text-[2.625rem]">
         {title}
       </h3>
 
-      <ul className="mt-6 flex max-w-3xl flex-wrap justify-center gap-1 rounded-[12px] border border-border bg-[oklch(0.2_0.06_262/0.35)] p-2 backdrop-blur-sm">
+      <ul className="mt-6 flex w-full max-w-5xl flex-col gap-1 sm:flex-row sm:flex-wrap sm:justify-center md:gap-x-3 rounded-[12px] border border-border bg-[#06183e]/40 p-2 md:p-4 backdrop-blur-sm">
         {features.map(({ icon: Icon, label }, i) => (
           <li
             key={label}
             className={cn(
-              'flex items-center gap-2.5 rounded-[8px] px-3 py-2.5 transition-colors duration-300',
+              'flex max-w-full items-center gap-2 text-left rounded-[8px] px-2 py-2.5 md:gap-3 md:px-4 transition-colors duration-300',
               i === active && 'bg-foreground/12'
             )}
           >
-            <Icon className="size-4 shrink-0" aria-hidden />
-            <span className="text-sm font-medium">{label}</span>
+            <Icon className="size-5 shrink-0" aria-hidden />
+            <span className="text-sm font-medium sm:text-base">{label}</span>
             <span
               className={cn(
-                'flex size-5 items-center justify-center rounded-full bg-foreground transition-transform duration-300',
+                'ml-auto flex size-5 shrink-0 items-center justify-center rounded-full sm:ml-0 bg-foreground transition-transform duration-300',
                 i === active ? 'scale-110' : 'scale-100'
               )}
             >

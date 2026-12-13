@@ -13,25 +13,17 @@ export default function MoveChip({
   progress: MotionValue<number>
   range: [number, number]
 }) {
-  const fill = useTransform(progress, range, [0, 1])
-  const color = useTransform(
-    progress,
-    [range[0] - 0.01, range[0], range[1]],
-    ['oklch(1 0 0 / 45%)', 'oklch(1 0 0 / 100%)', 'oklch(1 0 0 / 100%)']
-  )
-  const borderColor = useTransform(
-    progress,
-    [range[0] - 0.01, range[0]],
-    ['oklch(0.95 0.008 265 / 18%)', 'oklch(0.55 0.22 262 / 100%)']
-  )
+  const clipPath = useTransform(progress, range, ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'])
 
   return (
-    <m.span
-      style={{ color, borderColor }}
-      className="notch-br-sm relative inline-flex h-10 min-w-11 items-center justify-center overflow-hidden border px-3 font-mono text-lg font-bold md:h-12 md:min-w-12 md:text-xl"
-    >
-      <m.span aria-hidden style={{ scaleX: fill }} className="absolute inset-0 origin-left bg-[var(--lp-accent)]" />
-      <span className="relative">{move}</span>
-    </m.span>
+    <span className="notch-br-sm relative inline-flex h-10 min-w-0 flex-1 items-center justify-center border border-border bg-card font-mono text-base font-bold text-muted-foreground md:h-12 md:text-xl">
+      {move}
+      <m.span
+        style={{ clipPath }}
+        className="absolute -inset-px grid place-items-center bg-primary text-primary-foreground"
+      >
+        {move}
+      </m.span>
+    </span>
   )
 }

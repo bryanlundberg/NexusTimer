@@ -1772,6 +1772,10 @@
     }
   },
   "LandingPage": {
+    "assembly": {
+      "title": "Le repaire des speedcubeurs.",
+      "description": "Chronométrez, entraînez-vous, affrontez-vous et connectez-vous, avec un profil qui garde tout votre parcours."
+    },
     "header": {
       "github": "GitHub",
       "start-short": "Commencer"
@@ -1822,7 +1826,6 @@
       "secondary": "Importer vos résolutions"
     },
     "footer": {
-      "tagline": "Le repaire des speedcubeurs. Chronométrez, entraînez-vous, affrontez-vous et connectez-vous, avec un profil qui garde tout votre parcours.",
       "product": "Produit",
       "statistics": "Statistiques",
       "multiplayer": "Multijoueur",

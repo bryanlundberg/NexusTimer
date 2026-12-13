@@ -1772,6 +1772,10 @@
     }
   },
   "LandingPage": {
+    "assembly": {
+      "title": "スピードキューバーの拠点。",
+      "description": "計測、練習、対戦、つながり。あなたの歩みすべてを残すプロフィールとともに。"
+    },
     "header": {
       "github": "GitHub",
       "start-short": "はじめる"
@@ -1822,7 +1826,6 @@
       "secondary": "ソルブをインポート"
     },
     "footer": {
-      "tagline": "スピードキューバーの拠点。計測、練習、対戦、つながり。あなたの歩みすべてを残すプロフィールとともに。",
       "product": "プロダクト",
       "statistics": "統計",
       "multiplayer": "マルチプレイヤー",

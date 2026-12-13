@@ -3,7 +3,13 @@ import type { AbstractIntlMessages } from 'next-intl'
 
 const SHELL = ['Cookies', 'Index.Offline']
 
-const LANDING = ['LandingPage', 'Metadata.pages']
+const LANDING = [
+  'LandingPage',
+  'Metadata.pages',
+  'Index.Settings-menu.theme',
+  'Index.Settings-menu.light',
+  'Index.Settings-menu.dark'
+]
 
 const SERVER_ONLY = [
   'OpenGraphImage',
