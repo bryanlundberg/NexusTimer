@@ -2,6 +2,7 @@
 
 import { ReactNode, useRef, useState } from 'react'
 import { LazyMotion } from 'motion/react'
+import { ReducedMotionContext, useMotionPreference } from '../model/useLandingMotion'
 import { useSmoothScroll } from '../model/useSmoothScroll'
 import LandingHeader from './LandingHeader'
 import PinnedBar from './PinnedBar'
@@ -24,54 +25,57 @@ import AssemblyScene from './AssemblyScene'
 const loadMotionFeatures = () => import('../model/motionFeatures').then((mod) => mod.default)
 
 export default function LandingShell({ footer }: { footer: ReactNode }) {
+  const reduce = useMotionPreference()
   const [pastHero, setPastHero] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
 
-  useSmoothScroll(containerRef)
+  useSmoothScroll(containerRef, reduce)
 
   return (
     <LazyMotion features={loadMotionFeatures} strict>
-      <LandingScrollContext value={containerRef}>
-        <div className="lp-root lp-night relative h-dvh w-dvw overflow-hidden text-foreground">
-          <ScrollProgress />
-          <div
-            ref={containerRef}
-            onScroll={(e) => setPastHero(e.currentTarget.scrollTop > e.currentTarget.clientHeight - 64)}
-            className="relative h-full overflow-y-auto overflow-x-hidden"
-          >
-            <div className="flex min-h-full flex-col">
-              <div className={frame}>
-                <PinnedBar showAction={pastHero} />
-                <LandingHeader />
+      <ReducedMotionContext value={reduce}>
+        <LandingScrollContext value={containerRef}>
+          <div className="lp-root lp-night relative h-dvh w-dvw overflow-hidden text-foreground">
+            <ScrollProgress />
+            <div
+              ref={containerRef}
+              onScroll={(e) => setPastHero(e.currentTarget.scrollTop > e.currentTarget.clientHeight - 64)}
+              className="relative h-full overflow-y-auto overflow-x-hidden"
+            >
+              <div className="flex min-h-full flex-col">
+                <div className={frame}>
+                  <PinnedBar showAction={pastHero} />
+                  <LandingHeader />
 
-                <main>
-                  <HeroPanel />
-                  <RailFrame>
-                    <AssemblyScene />
-                    <SectionBand />
-                    <PlatformSection />
-                    <SectionBand variant="hatch" />
-                    <UnifiedSection />
-                    <SectionBand />
-                    <VelocityMarquee />
-                    <FeatureGrid />
-                    <SectionBand variant="hatch" />
-                    <OpenSourceSection />
-                    <SectionBand />
-                    <TestimonialRotator />
-                    <SectionBand variant="hatch" />
-                    <FaqSection />
-                    <SectionBand />
-                  </RailFrame>
-                  <ClosingPanel />
-                </main>
+                  <main>
+                    <HeroPanel />
+                    <RailFrame>
+                      <AssemblyScene key={reduce ? 'static' : 'animated'} />
+                      <SectionBand />
+                      <PlatformSection />
+                      <SectionBand variant="hatch" />
+                      <UnifiedSection />
+                      <SectionBand />
+                      <VelocityMarquee />
+                      <FeatureGrid />
+                      <SectionBand variant="hatch" />
+                      <OpenSourceSection />
+                      <SectionBand />
+                      <TestimonialRotator />
+                      <SectionBand variant="hatch" />
+                      <FaqSection />
+                      <SectionBand />
+                    </RailFrame>
+                    <ClosingPanel />
+                  </main>
 
-                {footer}
+                  {footer}
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </LandingScrollContext>
+        </LandingScrollContext>
+      </ReducedMotionContext>
     </LazyMotion>
   )
 }

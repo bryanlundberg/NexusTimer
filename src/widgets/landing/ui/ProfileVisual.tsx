@@ -2,14 +2,15 @@
 
 import { useRef } from 'react'
 import Image from 'next/image'
-import { useInView, useReducedMotion } from 'motion/react'
+import { useInView } from 'motion/react'
+import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { CheckGlyph, CopyGlyph, LinkGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
 import { useCycle } from '../model/useCycle'
 
 export default function ProfileVisual() {
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { amount: 0.5 })
   const copied = useCycle(2, 1800, inView) === 1

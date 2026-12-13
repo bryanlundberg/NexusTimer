@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { useInView, useReducedMotion } from 'motion/react'
+import { useInView } from 'motion/react'
+import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { BluetoothGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
@@ -14,7 +15,7 @@ const LOG_SIZE = 4
 type Sent = { step: number; move: string }
 
 export default function SmartCubeVisual() {
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { amount: 0.5 })
   const timer = useRef<number | undefined>(undefined)

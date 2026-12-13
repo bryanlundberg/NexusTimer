@@ -1,6 +1,6 @@
 'use client'
 
-import { useReducedMotion } from 'motion/react'
+import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { cn } from '@/shared/lib/utils'
 
@@ -16,7 +16,7 @@ export type CubeletSpec = {
 }
 
 export default function Cubelet({ spec }: { spec: CubeletSpec }) {
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
   const sticker = spec.size / 3 - 2
 
   return (

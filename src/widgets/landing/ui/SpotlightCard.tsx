@@ -1,7 +1,7 @@
 'use client'
 
 import type { PointerEvent, ReactNode } from 'react'
-import { useReducedMotion } from 'motion/react'
+import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { cn } from '@/shared/lib/utils'
 
@@ -14,7 +14,7 @@ export default function SpotlightCard({
   index?: number
   className?: string
 }) {
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
 
   const onMove = (event: PointerEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect()

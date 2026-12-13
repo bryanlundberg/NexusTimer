@@ -1,7 +1,7 @@
 'use client'
 
 import { Fragment } from 'react'
-import { useReducedMotion } from 'motion/react'
+import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { cn } from '@/shared/lib/utils'
 import { splitWords } from '../lib/splitWords'
@@ -23,7 +23,7 @@ export default function SplitReveal({
   stagger?: number
   onView?: boolean
 }) {
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
   const words = segments.flatMap((segment, s) =>
     splitWords(segment.text).map((part, i, parts) => ({
       ...part,

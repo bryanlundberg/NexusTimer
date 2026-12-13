@@ -2,7 +2,8 @@
 
 import { Fragment, useRef } from 'react'
 import { useTranslations } from 'next-intl'
-import { useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
+import { useMotionValue, useSpring, useTransform } from 'motion/react'
+import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { cn } from '@/shared/lib/utils'
 import { CLOCK, SOLUTION, SOLVE_TIME, moveWindow, span } from '../model/assembly'
@@ -17,7 +18,7 @@ const TEXT_RANGE: [number, number] = [0.04, 0.7]
 export default function AssemblyScene() {
   const t = useTranslations('LandingPage.footer')
   const ref = useRef<HTMLElement>(null)
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
   const scrolled = useSpring(useSectionScroll(ref, ['start start', 'end end']), {
     stiffness: 140,
     damping: 30,

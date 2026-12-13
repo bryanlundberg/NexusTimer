@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { useReducedMotion } from 'motion/react'
+import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { Link } from '@/shared/config/i18n/navigation'
 import { cn } from '@/shared/lib/utils'
@@ -12,7 +12,7 @@ import CornerHandles from './CornerHandles'
 
 export default function TestimonialRotator() {
   const t = useTranslations('LandingPage.testimonials')
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
 
   return (
     <section className="px-4 pt-20 md:px-0 md:pt-28">

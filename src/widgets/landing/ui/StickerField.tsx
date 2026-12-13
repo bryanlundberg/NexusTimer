@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import { useLandingReducedMotion } from '../model/useLandingMotion'
 
 const CELL = 26
 const BASE = 2
@@ -13,6 +14,7 @@ const AUTO_RIPPLE_MS = 5200
 type Ripple = { x: number; y: number; start: number }
 
 export default function StickerField() {
+  const reduce = useLandingReducedMotion()
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -21,7 +23,6 @@ export default function StickerField() {
     const ctx = canvas?.getContext('2d')
     if (!canvas || !host || !ctx) return
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     let width = 0
     let height = 0
     let frame = 0
@@ -109,6 +110,7 @@ export default function StickerField() {
     }
 
     const onDown = (event: PointerEvent) => {
+      if (reduce) return
       const rect = host.getBoundingClientRect()
       ripples.push({ x: event.clientX - rect.left, y: event.clientY - rect.top, start: performance.now() })
     }
@@ -141,7 +143,7 @@ export default function StickerField() {
       document.removeEventListener('visibilitychange', onVisibility)
       host.removeEventListener('pointerdown', onDown)
     }
-  }, [])
+  }, [reduce])
 
   return (
     <canvas

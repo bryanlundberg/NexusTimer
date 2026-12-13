@@ -1,7 +1,8 @@
 'use client'
 
 import type { MotionValue } from 'motion/react'
-import { useAnimationFrame, useMotionValue, useReducedMotion, useTransform } from 'motion/react'
+import { useAnimationFrame, useMotionValue, useTransform } from 'motion/react'
+import { useLandingReducedMotion } from '../model/useLandingMotion'
 import * as m from 'motion/react-m'
 import { cn } from '@/shared/lib/utils'
 
@@ -21,7 +22,7 @@ export default function VelocityRow({
   velocity: MotionValue<number>
   outlined?: boolean
 }) {
-  const reduce = useReducedMotion()
+  const reduce = useLandingReducedMotion()
   const base = useMotionValue(0)
   const x = useTransform(base, (v) => `${wrap(-50, 0, v)}%`)
   const skewX = useTransform(velocity, [-6, 0, 6], [-12, 0, 12])
