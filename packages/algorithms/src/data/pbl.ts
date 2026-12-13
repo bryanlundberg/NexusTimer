@@ -37,7 +37,8 @@ export const PBL_ALGS: AlgorithmCollection[] = [
     group: 'PBL',
     algs: [
       { moves: "R' U R' F2 R F' R' F2 R2", id: '9f4c2b6e-7d1a-4f38-8b5c-3e0d7a2f9c41' },
-      { moves: "y2 R' F R' F2 R U' R' F2 R2", id: '1a7e5c3f-2b8d-4a64-b9e0-4f6c1d2a8e57' }
+      { moves: "y2 R' F R' F2 R U' R' F2 R2", id: '1a7e5c3f-2b8d-4a64-b9e0-4f6c1d2a8e57' },
+      { moves: "R' F R' B2 R F' R' B2 R2", id: 'a37e7011-a12c-4b94-92f6-079209110636' }
     ],
     prob: 1 / 9
   },
