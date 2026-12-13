@@ -24,6 +24,7 @@ export default function SpotlightCard({
 
   return (
     <m.div
+      key={reduce ? 'static' : 'animated'}
       onPointerMove={onMove}
       initial={reduce ? false : { opacity: 0, y: 40, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}

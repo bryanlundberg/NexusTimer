@@ -48,7 +48,7 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
                   <LandingHeader />
 
                   <main>
-                    <HeroPanel />
+                    <HeroPanel key={reduce ? 'static' : 'animated'} />
                     <RailFrame>
                       <AssemblyScene key={reduce ? 'static' : 'animated'} />
                       <SectionBand />

@@ -17,8 +17,10 @@ export default function Reveal({
 }) {
   const reduce = useLandingReducedMotion()
 
+  // Motion retains initial inline styles across prop changes. Remount to discard a pending reveal.
   return (
     <m.div
+      key={reduce ? 'static' : 'animated'}
       className={className}
       initial={reduce ? false : { opacity: 0, y, filter: 'blur(8px)' }}
       whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}

@@ -17,7 +17,11 @@ export default function ScrollScale({ children }: { children: ReactNode }) {
 
   return (
     <div ref={ref}>
-      <m.div style={reduce ? undefined : { scale, borderRadius, y }} className="overflow-hidden rounded-[16px]">
+      <m.div
+        key={reduce ? 'static' : 'animated'}
+        style={reduce ? undefined : { scale, borderRadius, y }}
+        className="overflow-hidden rounded-[16px]"
+      >
         {children}
       </m.div>
     </div>

@@ -20,10 +20,14 @@ export default function ScrollTiltFrame({ children }: { children: ReactNode }) {
     <div ref={ref} className="relative isolate [perspective:1400px]">
       <m.div
         aria-hidden
-        style={reduce ? undefined : { opacity: glow }}
+        style={{ opacity: reduce ? 1 : glow }}
         className="pointer-events-none absolute -inset-x-10 -top-10 bottom-1/3 -z-10 bg-[radial-gradient(ellipse_at_center,oklch(0.55_0.22_262/45%),transparent_70%)] blur-2xl"
       />
-      <m.div style={reduce ? undefined : { rotateX, scale, y }} className="origin-top will-change-transform">
+      <m.div
+        key={reduce ? 'static' : 'animated'}
+        style={reduce ? undefined : { rotateX, scale, y }}
+        className="origin-top will-change-transform"
+      >
         {children}
       </m.div>
     </div>

@@ -24,7 +24,7 @@ export default function TestimonialRotator() {
         <CornerHandles />
         {REVIEWS.map((review, i) => (
           <m.figure
-            key={review.userId}
+            key={`${review.userId}-${reduce}`}
             initial={reduce ? false : { opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}
