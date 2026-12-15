@@ -14,12 +14,16 @@ export default function useWebsiteColors() {
     (color: Colors) => {
       if (resolvedTheme !== 'light' && resolvedTheme !== 'dark') return
 
-      if (vivid && supportsVivid(color) && vividPolarity(color) !== resolvedTheme) {
+      // The hydration render reads the store's defaults, not the saved settings.
+      const saved = useSettingsStore.getState().settings.preferences
+      if (saved.colorTheme !== color) return
+
+      if (saved.vivid && supportsVivid(color) && vividPolarity(color) !== resolvedTheme) {
         setTheme(vividPolarity(color))
         return
       }
 
-      paintColorScheme(color, resolvedTheme, vivid)
+      paintColorScheme(color, resolvedTheme, saved.vivid)
     },
     [resolvedTheme, setTheme, vivid]
   )
