@@ -35,8 +35,15 @@ import { TRAINER_DEFAULT_TARGET_SECONDS } from '@/features/trainer/lib/constants
 import { buildVizConfig, formatMs } from '@/features/trainer/lib/trainerUtils'
 import { useSession } from '@/shared/model/useSession'
 import { cn } from '@/shared/lib/utils'
+import { FULL_F2L_TRAINER_METHOD } from '@nexustimer/contracts'
+import FullF2lTrainer from './FullF2lTrainer'
 
 export default function TrainerExperience() {
+  const methodSlug = useTrainerStore((s) => s.methodSlug)
+  return methodSlug === FULL_F2L_TRAINER_METHOD ? <FullF2lTrainer /> : <AlgorithmTrainerExperience />
+}
+
+function AlgorithmTrainerExperience() {
   const t = useTranslations('Index.TrainerPage')
   const tSettings = useTranslations('Index.SettingsPage')
   const { set, sessionCases, currentCase, currentAlg, setup } = useTrainerSession()
@@ -278,7 +285,11 @@ export default function TrainerExperience() {
           )}
 
           <div className="w-full min-w-0 max-w-xs">
-            <TrainerMethodSelect value={set.slug} onChange={setMethod} />
+            <TrainerMethodSelect
+              value={set.slug}
+              onChange={setMethod}
+              disabled={isSolving || timerStatus !== TimerStatus.IDLE}
+            />
           </div>
 
           <Button

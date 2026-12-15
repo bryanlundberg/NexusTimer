@@ -1,7 +1,7 @@
 'use client'
 
 import useSWR from 'swr'
-import { fetcher } from '@/shared/lib/fetcher'
+import { apiRequest } from '@/shared/api/client'
 import type { TrainerMethodStatsDoc } from '@/entities/trainer-stats/model/types'
 
 interface TrainerStatsResponse {
@@ -12,7 +12,7 @@ interface TrainerStatsResponse {
 export const useTrainerStats = (methodSlug: string | null | undefined, enabled = true) => {
   const url = enabled && methodSlug ? `/api/v1/trainer/stats?method=${encodeURIComponent(methodSlug)}` : null
 
-  const { data, error, isLoading, mutate } = useSWR<TrainerStatsResponse>(url, fetcher)
+  const { data, error, isLoading, mutate } = useSWR<TrainerStatsResponse>(url, apiRequest)
 
   return {
     stats: data?.stats ?? null,

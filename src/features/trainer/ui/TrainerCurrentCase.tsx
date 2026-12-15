@@ -26,6 +26,7 @@ interface TrainerCurrentCaseProps {
   sparklineSlot?: ReactNode
   statsSlot?: ReactNode
   centerSlot?: ReactNode
+  showLearned?: boolean
 }
 
 export default function TrainerCurrentCase({
@@ -45,7 +46,8 @@ export default function TrainerCurrentCase({
   showSolveInfo = true,
   sparklineSlot,
   statsSlot,
-  centerSlot
+  centerSlot,
+  showLearned = true
 }: TrainerCurrentCaseProps) {
   const t = useTranslations('Index.TrainerPage')
   const [intPart, decPart] = currentTime.includes('.')
@@ -107,7 +109,7 @@ export default function TrainerCurrentCase({
 
                 {/* Absolute so the two controls never shift the cube off the page's centre line. */}
                 <div className="absolute left-full top-1/2 ml-2 flex -translate-y-1/2 flex-col gap-1">
-                  {learnedButton}
+                  {showLearned && learnedButton}
                   {skipButton}
                 </div>
               </div>
@@ -162,7 +164,7 @@ export default function TrainerCurrentCase({
           {/* Without the cube there is nothing to anchor them to, so they fall back to the bar. */}
           {!showViz && (
             <>
-              {learnedButton}
+              {showLearned && learnedButton}
               {skipButton}
             </>
           )}
