@@ -11,9 +11,16 @@ import { TRAINER_TARGET_OPTIONS } from '@/features/trainer/lib/constants'
 interface TrainerEditTargetModalProps {
   initial: number
   onApply: (next: number) => void
+  options?: readonly number[]
+  description?: string
 }
 
-export default function TrainerEditTargetModal({ initial, onApply }: TrainerEditTargetModalProps) {
+export default function TrainerEditTargetModal({
+  initial,
+  onApply,
+  options = TRAINER_TARGET_OPTIONS,
+  description
+}: TrainerEditTargetModalProps) {
   const t = useTranslations('Index.TrainerPage.editTargetModal')
   const [value, setValue] = useState<number>(initial)
   const { close } = useOverlayStore()
@@ -27,11 +34,11 @@ export default function TrainerEditTargetModal({ initial, onApply }: TrainerEdit
     <DialogContent className="sm:max-w-md">
       <DialogHeader>
         <DialogTitle>{t('title')}</DialogTitle>
-        <DialogDescription>{t('description')}</DialogDescription>
+        <DialogDescription>{description ?? t('description')}</DialogDescription>
       </DialogHeader>
 
-      <div className="grid grid-cols-5 gap-2">
-        {TRAINER_TARGET_OPTIONS.map((seconds) => {
+      <div className={cn('grid gap-2', options.length > 5 ? 'grid-cols-3 sm:grid-cols-6' : 'grid-cols-5')}>
+        {options.map((seconds) => {
           const active = value === seconds
           return (
             <button

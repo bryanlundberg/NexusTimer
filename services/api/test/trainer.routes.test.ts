@@ -1,4 +1,5 @@
 import { ALGORITHM_SET_DEFINITIONS } from '@nexustimer/algorithms'
+import { FULL_F2L_TRAINER_CASE, FULL_F2L_TRAINER_METHOD } from '@nexustimer/contracts'
 import { describe, expect, it, vi } from 'vitest'
 import type { TrainerService } from '../src/modules/trainer/trainer.service'
 import { buildTestApp, testSessions } from './helpers'
@@ -123,6 +124,21 @@ describe('trainer routes', () => {
     expect(await res.json()).toEqual({ solve })
   })
 
+  it('records full F2L attempts separately without accepting arbitrary cases', async () => {
+    const recordSolve = vi.fn(() => Promise.resolve(solve))
+    const app = appWith({ recordSolve })
+    const input = { methodSlug: FULL_F2L_TRAINER_METHOD, caseId: FULL_F2L_TRAINER_CASE, timeMs: 12000 }
+
+    const valid = await app.request('/api/v1/trainer/solves', json('POST', input))
+    const wrongCase = await app.request('/api/v1/trainer/solves', json('POST', { ...input, caseId: pllCase }))
+    const learned = await app.request('/api/v1/trainer/learned', json('POST', { ...input, learned: true }))
+
+    expect(valid.status).toBe(201)
+    expect(recordSolve).toHaveBeenCalledWith(USER, input)
+    expect(wrongCase.status).toBe(400)
+    expect(learned.status).toBe(400)
+  })
+
   it('lists solves with the default limit and validates the cursor', async () => {
     const solves = vi.fn(() => Promise.resolve([solve]))
     const app = appWith({ solves })
@@ -174,5 +190,24 @@ describe('trainer routes', () => {
     expect(setTarget).toHaveBeenCalledWith(USER, { method: 'pll', targetSeconds: 3 })
     expect(await issuePaths(outOfRange)).toEqual([['targetSeconds', 'targetSeconds must be 1–5']])
     expect(await issuePaths(unknown)).toEqual([['method', 'Unknown method']])
+  })
+
+  it('accepts full F2L targets without changing algorithm trainer target limits', async () => {
+    const setTarget = vi.fn(() => Promise.resolve())
+    const app = appWith({ setTarget })
+    const valid = await app.request(
+      '/api/v1/trainer/stats',
+      json('PATCH', { method: FULL_F2L_TRAINER_METHOD, targetSeconds: 20 })
+    )
+    const invalid = await app.request(
+      '/api/v1/trainer/stats',
+      json('PATCH', { method: FULL_F2L_TRAINER_METHOD, targetSeconds: 2 })
+    )
+    const other = await app.request('/api/v1/trainer/stats', json('PATCH', { method: 'pll', targetSeconds: 20 }))
+
+    expect(valid.status).toBe(200)
+    expect(setTarget).toHaveBeenCalledWith(USER, { method: FULL_F2L_TRAINER_METHOD, targetSeconds: 20 })
+    expect(invalid.status).toBe(400)
+    expect(other.status).toBe(400)
   })
 })

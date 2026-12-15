@@ -8,6 +8,7 @@ import {
   TRAINER_RECENT_WINDOW
 } from '@/features/trainer/lib/constants'
 import { averageOfLastN, shuffledRange } from '@/features/trainer/lib/trainerUtils'
+import { FULL_F2L_TRAINER_CASE, FULL_F2L_TRAINER_METHOD } from '@nexustimer/contracts'
 
 const initialPickedIds = (slug: string): Set<string> => {
   const set = ALGORITHM_SETS.find((s) => s.slug === slug)
@@ -174,19 +175,21 @@ export const useTrainerStore = create<TrainerState>((set, get) => ({
 
   hydrateMethodStats: (methodSlug, methodStats) => {
     const set_ = ALGORITHM_SETS.find((s) => s.slug === methodSlug)
-    if (!set_) return
+    const caseIds =
+      methodSlug === FULL_F2L_TRAINER_METHOD ? [FULL_F2L_TRAINER_CASE] : set_?.algorithms.map((alg) => alg.id)
+    if (!caseIds) return
     set((state) => {
       const next = { ...state.caseStats }
       const cases = methodStats?.cases ?? {}
-      for (const alg of set_.algorithms) {
-        const sc = cases[alg.id]
+      for (const caseId of caseIds) {
+        const sc = cases[caseId]
         if (!sc) {
-          delete next[alg.id]
+          delete next[caseId]
           continue
         }
         const recentTimes = sc.recentTimes ?? []
-        next[alg.id] = {
-          caseId: alg.id,
+        next[caseId] = {
+          caseId,
           totalSolves: sc.totalSolves ?? 0,
           best: sc.bestSingleMs ?? null,
           last: sc.lastSolveMs ?? null,

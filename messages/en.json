@@ -1279,6 +1279,21 @@
     "TrainerPage": {
       "breadcrumb": "Trainer",
       "chooseMethod": "Choose a method",
+      "fullF2l": {
+        "title": "Full F2L",
+        "instructions": "Scramble a solved cube, then start the timer and solve the cross and all four F2L pairs. Stop the timer manually.",
+        "resetCube": "Fully solve the cube before applying the next scramble.",
+        "loading": "Generating scramble…",
+        "saving": "Updating trainer…",
+        "scrambleError": "Couldn't generate a scramble. Try again.",
+        "retry": "Retry",
+        "targetDescription": "An attempt is considered passed when you finish below the selected time.",
+        "saveError": "Couldn't save the trainer time.",
+        "targetError": "Couldn't save the target time.",
+        "statsError": "Couldn't refresh trainer statistics.",
+        "historyError": "Couldn't load trainer history. Try again.",
+        "deleteError": "Couldn't delete the trainer time."
+      },
       "algsSuffix": "{count} algs",
       "learned": "Learned",
       "methodStats": "Method stats",

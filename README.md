@@ -42,6 +42,8 @@ with statistics tracked at both the category and the individual cube level.
 
 NexusTimer is a speedcubing timer and statistics tool. Besides the timer, it includes algorithm sets to study and train, smart cube support over Bluetooth for GAN, MoYu and QiYi cubes, multiplayer rooms, leaderboards and an interface in 17 languages. Every feature is free, and user data is never sold.
 
+The trainer also offers full F2L practice: scramble a solved 3x3, manually time the cross and four F2L pairs, then solve the remaining layer before the next scramble. These attempts are kept separate from main-timer solves.
+
 Speedcubing is the practice of solving the Rubik's Cube as quickly as possible. The clip below shows a solve by [Feliks Zemdegs](https://www.worldcubeassociation.org/persons/2009ZEMD01).
 
 <div align="center">

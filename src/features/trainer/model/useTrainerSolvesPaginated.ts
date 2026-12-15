@@ -1,7 +1,7 @@
 'use client'
 
 import useSWRInfinite from 'swr/infinite'
-import { fetcher } from '@/shared/lib/fetcher'
+import { apiRequest } from '@/shared/api/client'
 import type { TrainerSolveListItem } from '@/features/trainer/model/types'
 import { TRAINER_PAGE_SIZE } from '@/features/trainer/lib/constants'
 
@@ -34,7 +34,7 @@ export const useTrainerSolvesPaginated = (
 
   const { data, error, isLoading, isValidating, size, setSize, mutate } = useSWRInfinite<ListResponse>(
     getKey,
-    fetcher,
+    apiRequest,
     { revalidateFirstPage: true }
   )
 

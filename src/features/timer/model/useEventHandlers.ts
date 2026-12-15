@@ -30,6 +30,11 @@ export default function useEventHandlers({
   const pendingTouchEnds = useRef(new Set<() => void>())
   const activationKey = useSettingsStore((state) => state.settings.timer.activationKey) || 'Space'
 
+  // A mode change can detach the keyup listener before the activation key is released.
+  useEffect(() => {
+    releasedKey.current = true
+  }, [timerMode])
+
   const handleHoldWithReleasedState = (at?: number) => {
     handleHold(releasedKey.current, at)
     releasedKey.current = false

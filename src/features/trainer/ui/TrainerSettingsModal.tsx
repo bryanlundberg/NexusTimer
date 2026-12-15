@@ -10,10 +10,11 @@ import { useTrainerStore } from '@/features/trainer/model/useTrainerStore'
 import { useTrainerPrefsStore } from '@/features/trainer/model/useTrainerPrefsStore'
 import { TRAINER_DEFAULT_TARGET_SECONDS } from '@/features/trainer/lib/constants'
 import type { ReactNode } from 'react'
+import { FULL_F2L_DEFAULT_TARGET_SECONDS, FULL_F2L_TRAINER_METHOD } from '@nexustimer/contracts'
 
 interface TrainerSettingsModalProps {
   onEditTarget: () => void
-  onPickCases: () => void
+  onPickCases?: () => void
 }
 
 export default function TrainerSettingsModal({ onEditTarget, onPickCases }: TrainerSettingsModalProps) {
@@ -25,7 +26,12 @@ export default function TrainerSettingsModal({ onEditTarget, onPickCases }: Trai
 
   const methodSlug = useTrainerStore((s) => s.methodSlug)
   const pickedIds = useTrainerStore((s) => s.pickedIds)
-  const targetSeconds = useTrainerStore((s) => s.targetByMethod[s.methodSlug] ?? TRAINER_DEFAULT_TARGET_SECONDS)
+  const targetSeconds = useTrainerStore(
+    (s) =>
+      s.targetByMethod[s.methodSlug] ??
+      (s.methodSlug === FULL_F2L_TRAINER_METHOD ? FULL_F2L_DEFAULT_TARGET_SECONDS : TRAINER_DEFAULT_TARGET_SECONDS)
+  )
+  const fullF2l = methodSlug === FULL_F2L_TRAINER_METHOD
 
   const { pickedCount, totalCount } = useMemo(() => {
     const set = ALGORITHM_SETS.find((s) => s.slug === methodSlug) ?? ALGORITHM_SETS[0]
@@ -42,13 +48,15 @@ export default function TrainerSettingsModal({ onEditTarget, onPickCases }: Trai
       </DialogHeader>
 
       <div className="flex flex-col">
-        <Row label={t('actions.showSolveInfo')}>
-          <Switch
-            checked={showSolveInfo}
-            onCheckedChange={toggleShowSolveInfo}
-            aria-label={t('actions.showSolveInfo')}
-          />
-        </Row>
+        {!fullF2l && (
+          <Row label={t('actions.showSolveInfo')}>
+            <Switch
+              checked={showSolveInfo}
+              onCheckedChange={toggleShowSolveInfo}
+              aria-label={t('actions.showSolveInfo')}
+            />
+          </Row>
+        )}
 
         <Row label={t('stats.target')}>
           <Button variant="outline" size="sm" onClick={onEditTarget} className="h-8 px-3 text-xs">
@@ -56,13 +64,15 @@ export default function TrainerSettingsModal({ onEditTarget, onPickCases }: Trai
           </Button>
         </Row>
 
-        <Row label={t('actions.pickCases')}>
-          <Button variant="outline" size="sm" onClick={onPickCases} className="h-8 px-3 text-xs">
-            <span className="font-mono font-semibold tabular-nums">
-              {pickedCount}/{totalCount}
-            </span>
-          </Button>
-        </Row>
+        {!fullF2l && (
+          <Row label={t('actions.pickCases')}>
+            <Button variant="outline" size="sm" onClick={onPickCases} className="h-8 px-3 text-xs">
+              <span className="font-mono font-semibold tabular-nums">
+                {pickedCount}/{totalCount}
+              </span>
+            </Button>
+          </Row>
+        )}
       </div>
     </DialogContent>
   )
