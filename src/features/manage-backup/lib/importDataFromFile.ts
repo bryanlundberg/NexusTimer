@@ -5,6 +5,7 @@ import { Solve } from '@/entities/solve/model/types'
 import { sortSolvesNewestFirst } from '@/entities/solve/lib/sortSolves'
 import { PLUS_2_PENALTY_MS, withPlus2 } from '@/entities/solve/lib/penalty'
 import { normalizeOldData } from '@nexustimer/stats'
+import { importAcubemyData } from './importAcubemyData'
 
 export { normalizeOldData, preventDuplicateDeleteStatus } from '@nexustimer/stats'
 
@@ -105,7 +106,7 @@ export default async function importDataFromFile(file: File): Promise<Cube[] | f
         try {
           cubes = importCubeDeskData(fileContent)
         } catch {
-          cubes = importTwistyTimerData(fileContent)
+          cubes = importAcubemyData(fileContent) ?? importTwistyTimerData(fileContent)
         }
       }
     }

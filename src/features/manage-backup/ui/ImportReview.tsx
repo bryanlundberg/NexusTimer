@@ -113,7 +113,8 @@ export default function ImportReview({
       <DialogHeader>
         <DialogTitle>Review Imported Data</DialogTitle>
         <DialogDescription>
-          Verify and edit the information before completing the import. You can remove rows you do not want to import.
+          Confirming replaces your current collections and solves with the imported data. Export a backup first if you
+          want to keep your current data. You can edit or remove rows before confirming.
         </DialogDescription>
       </DialogHeader>
 
