@@ -1658,10 +1658,11 @@
     "pages": {
       "home": {
         "title": "Timer Speedcubing dan Platform Latihan Gratis",
-        "description": "Timer speedcubing gratis dan open source untuk semua puzzle WCA. Catat waktu solve, latih algoritma, bertanding dengan cuber lain, dan pantau setiap statistik. Bisa dipakai offline."
+        "description": "Timer speedcubing gratis dan open source untuk semua puzzle WCA. Catat waktu solve, latih algoritma, dan pantau setiap statistik. Bisa dipakai offline."
       },
       "timer": {
         "title": "Timer",
+        "meta-title": "Timer Kubus Rubik Online dengan Scramble",
         "description": "Timer kubus Rubik online gratis dengan scramble, inspeksi, dukungan smart cube, dan statistik lengkap untuk setiap solve. Bisa dipakai offline."
       },
       "leaderboards": {
@@ -1675,7 +1676,19 @@
       "trainer": {
         "title": "Pelatih Algoritma",
         "description": "Latih OLL, PLL, dan lainnya dengan algorithm trainer gratis. Ulangi kasus acak, catat waktu setiap eksekusi, dan pantau algoritma yang sudah kamu kuasai."
+      },
+      "algorithms": {
+        "title": "Algoritma Kubus Rubik: F2L, OLL, dan PLL",
+        "description": "Set algoritma gratis untuk 2x2, 3x3, 4x4, 5x5, Pyraminx, Square-1, dan Megaminx. Setiap kasus dilengkapi diagram, pratinjau 3D, dan alternatif."
+      },
+      "free-play": {
+        "title": "Timer Kubus Multiplayer: Balapan Langsung",
+        "description": "Balapan online dengan cuber lain secara waktu nyata. Buat ruang atau gabung, dan semua menyelesaikan scramble yang sama di setiap ronde. Gratis."
       }
+    },
+    "algorithm-set": {
+      "title": "Algoritma {name}: {count} Kasus",
+      "description": "Pelajari {count} algoritma {name} dengan diagram dan pratinjau 3D, lalu latih dan catat waktunya di pelatih algoritma gratis."
     }
   },
   "OpenGraphImage": {
