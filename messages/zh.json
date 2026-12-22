@@ -1938,6 +1938,7 @@
       },
       "timer": {
         "title": "计时器",
+        "meta-title": "在线魔方计时器，自带打乱公式",
         "description": "免费在线魔方计时器，支持打乱、观察计时、智能魔方，并为每次还原提供详细统计。支持离线使用。"
       },
       "leaderboards": {
@@ -1951,7 +1952,19 @@
       "trainer": {
         "title": "公式训练器",
         "description": "使用免费的公式训练器练习 OLL、PLL 等。随机练习各种情况，为每次执行计时，并记录你已掌握的公式。"
+      },
+      "algorithms": {
+        "title": "魔方公式大全：F2L、OLL、PLL",
+        "description": "免费提供 2x2、3x3、4x4、5x5、Pyraminx、Square-1 和 Megaminx 的公式。每个情况都有图示、3D 预览和备选公式。"
+      },
+      "free-play": {
+        "title": "多人在线魔方计时器：实时对战",
+        "description": "与其他魔友在线实时对战。创建或加入房间，每一轮所有人都解同一个打乱。免费游玩。"
       }
+    },
+    "algorithm-set": {
+      "title": "{name} 公式：{count} 个情况",
+      "description": "通过图示和 3D 预览学习 {count} 个 {name} 公式，并在免费的公式训练器中计时练习。"
     }
   },
   "OpenGraphImage": {
