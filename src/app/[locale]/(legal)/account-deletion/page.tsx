@@ -1,14 +1,13 @@
 import type { Metadata } from 'next'
+import { englishPageMetadata } from '@/shared/config/i18n/pageMetadata'
 import { H2, LegalBody, Li, Para } from '@/shared/ui/typography/Typography'
 import LegalHero from '@/app/[locale]/(legal)/_components/LegalHero'
 
-export const metadata: Metadata = {
-  title: 'Account Deletion - Nexus Timer',
-  description: 'Request the permanent deletion of your NexusTimer account and all associated data.',
-  alternates: {
-    canonical: '/account-deletion'
-  }
-}
+export const metadata: Metadata = englishPageMetadata(
+  '/account-deletion',
+  'Account Deletion - Nexus Timer',
+  'Request the permanent deletion of your NexusTimer account and all associated data.'
+)
 
 const SUPPORT_EMAIL = 'contact.nexustimer@gmail.com'
 const DEFAULT_MESSAGE = 'I request the permanent deletion of my NexusTimer account and all associated data.'
