@@ -12,6 +12,33 @@ export const OG_IMAGES = {
 
 export const ogImage = (url: string, alt?: string) => ({ url, width: 1200, height: 630, ...(alt ? { alt } : {}) })
 
+interface ShareMetadata {
+  title: string
+  description: string
+  url: string
+  locale: string
+  image: string
+}
+
+export const shareMetadata = ({
+  title,
+  description,
+  url,
+  locale,
+  image
+}: ShareMetadata): Pick<Metadata, 'openGraph' | 'twitter'> => ({
+  openGraph: {
+    title,
+    description,
+    url,
+    siteName: 'Nexus Timer',
+    locale,
+    type: 'website',
+    images: [ogImage(image, title)]
+  },
+  twitter: { card: 'summary_large_image', title, description, images: [image] }
+})
+
 export async function siteOpenGraph(image: string = OG_IMAGES.site): Promise<OpenGraph> {
   const locale = await getLocale()
   const t = await getTranslations('Metadata')
