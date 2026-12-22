@@ -23,7 +23,7 @@
     "@nexustimer/stats": "workspace:*",
     "@nexustimer/tnoodle-lib-rs": "workspace:*",
     "bcryptjs": "^3.0.3",
-    "better-auth": "^1.7.12",
+    "better-auth": "^1.7.16",
     "country-flag-icons": "^1.6.20",
     "cube-state-engine": "^1.10.0",
     "hono": "^4.13.18",
