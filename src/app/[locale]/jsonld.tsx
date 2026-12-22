@@ -3,12 +3,11 @@ import { toJsonLd } from '@/shared/lib/jsonLd'
 
 interface JsonLdProps {
   locale: string
-  title: string
   description: string
   url: string
 }
 
-export default function JsonLd({ locale, title, description, url }: JsonLdProps) {
+export default function JsonLd({ locale, description, url }: JsonLdProps) {
   const availableLanguages = locales.map((l) => ({
     '@type': 'Language',
     name: l,
@@ -35,7 +34,7 @@ export default function JsonLd({ locale, title, description, url }: JsonLdProps)
       '@context': 'https://schema.org',
       '@type': ['WebApplication', 'SoftwareApplication'],
       '@id': `${url}/#webapp`,
-      name: title,
+      name: 'Nexus Timer',
       description: description,
       url: url,
       applicationCategory: 'UtilityApplication',
