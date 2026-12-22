@@ -1933,11 +1933,12 @@
     },
     "pages": {
       "home": {
-        "title": "Chronomètre de speedcubing gratuit et plateforme d'entraînement",
-        "description": "Chronomètre de speedcubing gratuit et open source pour tous les puzzles WCA. Chronométrez vos résolutions, entraînez vos algorithmes, affrontez d'autres cubeurs et suivez chaque statistique. Fonctionne hors ligne."
+        "title": "Chronomètre et entraînement de speedcubing",
+        "description": "Chronomètre de speedcubing gratuit et open source pour tous les puzzles WCA. Entraînez vos algorithmes et suivez vos statistiques, même hors ligne."
       },
       "timer": {
         "title": "Chronomètre",
+        "meta-title": "Chronomètre Rubik's Cube en ligne et mélanges",
         "description": "Chronomètre Rubik's cube gratuit en ligne avec mélanges, inspection, smart cubes et statistiques détaillées pour chaque résolution. Fonctionne hors ligne."
       },
       "leaderboards": {
@@ -1951,7 +1952,19 @@
       "trainer": {
         "title": "Entraîneur d'algorithmes",
         "description": "Travaillez l'OLL, la PLL et plus avec un entraîneur d'algorithmes gratuit : cas aléatoires, chrono de chaque exécution et suivi de vos progrès."
+      },
+      "algorithms": {
+        "title": "Algorithmes Rubik's Cube : F2L, OLL et PLL",
+        "description": "Sets d'algorithmes gratuits pour 2x2, 3x3, 4x4, 5x5, Pyraminx, Square-1 et Megaminx. Chaque cas avec schéma, aperçu 3D et alternatives."
+      },
+      "free-play": {
+        "title": "Chronomètre de cube multijoueur en direct",
+        "description": "Affrontez d'autres cubeurs en ligne et en temps réel. Créez une salle ou rejoignez-en une : tout le monde résout le même mélange. Gratuit."
       }
+    },
+    "algorithm-set": {
+      "title": "Algorithmes {name} : {count} cas",
+      "description": "Apprenez {count, plural, one {# algorithme {name}} other {# algorithmes {name}}} avec schémas et aperçu 3D, puis chronométrez-vous dans l'entraîneur gratuit."
     }
   },
   "OpenGraphImage": {

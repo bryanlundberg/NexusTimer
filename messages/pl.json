@@ -1657,11 +1657,12 @@
     },
     "pages": {
       "home": {
-        "title": "Darmowy timer do speedcubingu i platforma treningowa",
-        "description": "Darmowy timer do speedcubingu open source dla każdej układanki WCA. Mierz czasy ułożeń, trenuj algorytmy, rywalizuj z innymi cuberami i śledź każdą statystykę. Działa offline."
+        "title": "Darmowy timer i trening speedcubingu",
+        "description": "Darmowy timer do speedcubingu open source dla każdej układanki WCA. Mierz czasy ułożeń, trenuj algorytmy i śledź każdą statystykę. Działa offline."
       },
       "timer": {
         "title": "Stoper",
+        "meta-title": "Timer online do kostki Rubika ze scramblami",
         "description": "Darmowy timer online do kostki Rubika z generatorem scramble, inspekcją, obsługą smart kostek i szczegółowymi statystykami każdego ułożenia. Działa offline."
       },
       "leaderboards": {
@@ -1675,7 +1676,19 @@
       "trainer": {
         "title": "Trener algorytmów",
         "description": "Ćwicz OLL, PLL i więcej z darmowym trenerem algorytmów. Trenuj losowe przypadki, mierz czas każdego wykonania i śledź, czego już się nauczyłeś."
+      },
+      "algorithms": {
+        "title": "Algorytmy kostki Rubika: F2L, OLL i PLL",
+        "description": "Darmowe zestawy algorytmów dla 2x2, 3x3, 4x4, 5x5, Pyraminx, Square-1 i Megaminx. Każdy przypadek z diagramem, podglądem 3D i alternatywami."
+      },
+      "free-play": {
+        "title": "Timer do kostki multiplayer: gra na żywo",
+        "description": "Rywalizuj online z innymi cuberami w czasie rzeczywistym. Utwórz pokój lub dołącz, a w każdej rundzie wszyscy układają ten sam scramble. Za darmo."
       }
+    },
+    "algorithm-set": {
+      "title": "Algorytmy {name}: {count, plural, one {# przypadek} few {# przypadki} many {# przypadków} other {# przypadku}}",
+      "description": "Poznaj {count, plural, one {# algorytm {name}} few {# algorytmy {name}} many {# algorytmów {name}} other {# algorytmu {name}}} z diagramami i podglądem 3D, a potem ćwicz na czas w darmowym trenerze."
     }
   },
   "OpenGraphImage": {

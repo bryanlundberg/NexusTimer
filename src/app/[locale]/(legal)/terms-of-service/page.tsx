@@ -1,14 +1,13 @@
 import type { Metadata } from 'next'
+import { englishPageMetadata } from '@/shared/config/i18n/pageMetadata'
 import { H2, LegalBody, Li, Para } from '@/shared/ui/typography/Typography'
 import LegalHero from '@/app/[locale]/(legal)/_components/LegalHero'
 
-export const metadata: Metadata = {
-  title: 'Terms of Service - Nexus Timer',
-  description: 'Read the Nexus Timer terms of service and understand the rules and guidelines for using our platform.',
-  alternates: {
-    canonical: '/terms-of-service'
-  }
-}
+export const metadata: Metadata = englishPageMetadata(
+  '/terms-of-service',
+  'Terms of Service - Nexus Timer',
+  'Read the Nexus Timer terms of service and understand the rules and guidelines for using our platform.'
+)
 
 export default function TosPage() {
   return (

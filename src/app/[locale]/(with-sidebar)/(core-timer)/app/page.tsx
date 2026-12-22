@@ -25,7 +25,7 @@ export default function TimerPage() {
   const registerScrambler = useTimerStore((state) => state.registerScrambler)
   const isFocusMode = useFocusModeStore((state) => state.isFocusMode)
   const exitFocusMode = useFocusModeStore((state) => state.exit)
-  const t = useTranslations('Metadata')
+  const t = useTranslations('Metadata.pages.timer')
   const tHomePage = useTranslations('Index.HomePage')
 
   useEffect(() => {
@@ -47,7 +47,7 @@ export default function TimerPage() {
 
   return (
     <div className="flex flex-col grow min-h-0 relative">
-      <h1 className="sr-only">{t('description')}</h1>
+      <h1 className="sr-only">{t('meta-title')}</h1>
       {!isFocusMode && (
         <TimerHeaderCollapse>
           <CoreHeader breadcrumbs={[{ label: tHomePage('title'), href: '/app' }]} />

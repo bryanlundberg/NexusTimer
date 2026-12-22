@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react'
 import { activeDailyClaimEvent, eventDayKey, nextEventDayMs, type DailyClaimEvent } from '@nexustimer/contracts'
 import { eventNow } from '@/features/events/lib/eventNow'
+import { useHydrated } from '@/shared/model/useHydrated'
 
 export function useActiveEvent(): { event: DailyClaimEvent | null; dayKey: string } {
+  const isHydrated = useHydrated()
   const [nowMs, setNowMs] = useState(() => eventNow())
 
   useEffect(() => {
@@ -12,5 +14,5 @@ export function useActiveEvent(): { event: DailyClaimEvent | null; dayKey: strin
     return () => window.clearTimeout(timeout)
   }, [nowMs])
 
-  return { event: activeDailyClaimEvent(nowMs), dayKey: eventDayKey(nowMs) }
+  return { event: isHydrated ? activeDailyClaimEvent(nowMs) : null, dayKey: eventDayKey(nowMs) }
 }

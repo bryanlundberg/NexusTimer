@@ -4,16 +4,19 @@ import CoreHeader from '@/shared/ui/core-header/ui/CoreHeader'
 import { PageBody } from '@/shared/ui/page-body/PageBody'
 import TrainerExperience from '@/features/trainer/ui/TrainerExperience'
 import { localizedPageMetadata } from '@/shared/config/i18n/pageMetadata'
+import { OG_IMAGES } from '@/shared/config/seo/open-graph'
 
 export function generateMetadata(): Promise<Metadata> {
-  return localizedPageMetadata('trainer', '/algorithms/trainer')
+  return localizedPageMetadata('trainer', '/algorithms/trainer', OG_IMAGES.algorithms)
 }
 
 export default async function TrainerPage() {
   const tAlgs = await getTranslations('Index.AlgorithmsPage')
   const t = await getTranslations('Index.TrainerPage')
+  const tPage = await getTranslations('Metadata.pages.trainer')
   return (
     <div className="min-h-dvh flex flex-col">
+      <h1 className="sr-only">{tPage('title')}</h1>
       <CoreHeader breadcrumbs={[{ label: tAlgs('title'), href: '/algorithms' }, { label: t('breadcrumb') }]} />
 
       <PageBody variant="data" className="flex-1 flex flex-col pt-0">

@@ -1,10 +1,14 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import sitemap from '@/app/sitemap'
+import { createTranslator } from 'next-intl'
+import { ALGORITHM_SETS } from '@/shared/const/algorithms-sets'
+import { algorithmSetName } from '@/shared/lib/algorithmSetName'
 import { locales } from '@/shared/config/i18n/locales'
 
 const messagesDir = path.resolve(__dirname, '../messages')
-const seoPages = ['timer', 'leaderboards', 'community', 'trainer']
+const seoPages = ['home', 'timer', 'leaderboards', 'community', 'trainer', 'algorithms', 'free-play']
+const BRAND = ' - Nexus Timer'
 
 describe.each(readdirSync(messagesDir).filter((file) => file.endsWith('.json')))('seo page metadata (%s)', (file) => {
   const pages = JSON.parse(readFileSync(path.join(messagesDir, file), 'utf8')).Metadata?.pages
@@ -13,6 +17,41 @@ describe.each(readdirSync(messagesDir).filter((file) => file.endsWith('.json')))
     expect(pages?.[page]?.title).toBeTruthy()
     expect(pages?.[page]?.description).toBeTruthy()
     expect([...pages[page].description].length).toBeLessThanOrEqual(160)
+
+    const title = (pages[page]['meta-title'] ?? pages[page].title) + BRAND
+    expect([...title].length).toBeLessThanOrEqual(61)
+  })
+})
+
+describe.each([...locales])('algorithm set metadata (%s)', (locale) => {
+  const messages = JSON.parse(readFileSync(path.join(messagesDir, `${locale}.json`), 'utf8'))
+  const t = createTranslator({ locale, messages, namespace: 'Metadata.algorithm-set' })
+  const entries = ALGORITHM_SETS.map((set) => {
+    const values = { name: algorithmSetName(set), count: set.algorithms.length }
+    return { title: t('title', values) + BRAND, description: t('description', values) }
+  })
+
+  it('has a unique title for every set', () => {
+    expect(new Set(entries.map((entry) => entry.title)).size).toBe(ALGORITHM_SETS.length)
+  })
+
+  it('fits in search results', () => {
+    for (const { title, description } of entries) {
+      expect([...title].length, title).toBeLessThanOrEqual(60)
+      expect([...description].length, description).toBeLessThanOrEqual(160)
+    }
+  })
+})
+
+describe('algorithmSetName', () => {
+  it.each([
+    ['pll', 'PLL'],
+    ['cll', '2x2 CLL'],
+    ['parity-4x4', '4x4 Parity'],
+    ['sq1-parity', 'Square-1 Parity'],
+    ['megaminx-eo', 'Megaminx EO']
+  ])('%s is %s', (slug, name) => {
+    expect(algorithmSetName(ALGORITHM_SETS.find((set) => set.slug === slug)!)).toBe(name)
   })
 })
 

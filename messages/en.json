@@ -1662,6 +1662,7 @@
       },
       "timer": {
         "title": "Timer",
+        "meta-title": "Online Rubik's Cube Timer with Scrambles",
         "description": "Free online Rubik's cube timer with scrambles, inspection, smart cube support and detailed statistics for every solve. Works offline."
       },
       "leaderboards": {
@@ -1675,7 +1676,19 @@
       "trainer": {
         "title": "Algorithm Trainer",
         "description": "Practice OLL, PLL and more with a free algorithm trainer. Drill random cases, time every execution and track which algorithms you have learned."
+      },
+      "algorithms": {
+        "title": "Rubik's Cube Algorithms: F2L, OLL and PLL",
+        "description": "Free algorithm sets for 2x2, 3x3, 4x4, 5x5, Pyraminx, Square-1 and Megaminx. See every case with a diagram, a 3D preview and alternative algorithms."
+      },
+      "free-play": {
+        "title": "Multiplayer Cube Timer: Race Friends Live",
+        "description": "Race other cubers online in real time. Open a room or join one, and everyone solves the same scramble each round. Free to play."
       }
+    },
+    "algorithm-set": {
+      "title": "{name} Algorithms: {count, plural, one {# Case} other {# Cases}}",
+      "description": "Learn {count, plural, one {# {name} algorithm} other {# {name} algorithms}} with case diagrams and 3D previews, then practice and time them in the free trainer."
     }
   },
   "OpenGraphImage": {

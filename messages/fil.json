@@ -1657,11 +1657,12 @@
     },
     "pages": {
       "home": {
-        "title": "Libreng Speedcubing Timer at Plataporma sa Pagsasanay",
-        "description": "Libre at open source na speedcubing timer para sa bawat WCA puzzle. I-time ang mga solve, sanayin ang mga algorithm, makipagkarera sa ibang cuber at subaybayan ang bawat stat. Gumagana kahit offline."
+        "title": "Libreng Speedcubing Timer at Pagsasanay",
+        "description": "Libre at open source na speedcubing timer para sa bawat WCA puzzle. I-time ang mga solve, sanayin ang mga algorithm at subaybayan ang stats. Pati offline."
       },
       "timer": {
         "title": "Timer",
+        "meta-title": "Online Rubik's Cube Timer na may Scramble",
         "description": "Libreng online na Rubik's cube timer na may scramble, inspection, suporta sa smart cube at detalyadong estadistika sa bawat solve. Gumagana kahit offline."
       },
       "leaderboards": {
@@ -1675,7 +1676,19 @@
       "trainer": {
         "title": "Algorithm Trainer",
         "description": "Magsanay ng OLL, PLL at iba pa gamit ang libreng algorithm trainer. Ulitin ang mga random na case, orasan ang bawat execution at subaybayan ang natutunan mo."
+      },
+      "algorithms": {
+        "title": "Mga Rubik's Cube Algorithm: F2L, OLL, PLL",
+        "description": "Libreng algorithm set para sa 2x2, 3x3, 4x4, 5x5, Pyraminx, Square-1 at Megaminx. May diagram, 3D preview at mga alternatibo ang bawat case."
+      },
+      "free-play": {
+        "title": "Multiplayer Cube Timer: Live na Karera",
+        "description": "Makipagkarera online sa ibang cuber nang real-time. Gumawa o sumali sa isang room, at pare-pareho ang scramble sa bawat round. Libre."
       }
+    },
+    "algorithm-set": {
+      "title": "Mga {name} Algorithm: {count} Case",
+      "description": "Pag-aralan ang {count} algorithm ng {name} na may diagram at 3D preview, at sanayin ang mga ito nang may oras sa libreng trainer."
     }
   },
   "OpenGraphImage": {

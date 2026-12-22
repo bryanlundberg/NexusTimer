@@ -1658,10 +1658,11 @@
     "pages": {
       "home": {
         "title": "Cronómetro y plataforma de speedcubing gratis",
-        "description": "Cronómetro de speedcubing gratis y de código abierto para todos los puzzles WCA. Cronometra solves, entrena algoritmos, compite con otros cubers y sigue cada estadística. Funciona sin conexión."
+        "description": "Cronómetro de speedcubing gratis y de código abierto para todos los puzzles WCA. Cronometra solves, entrena algoritmos y sigue tus estadísticas. Sin conexión."
       },
       "timer": {
         "title": "Cronómetro",
+        "meta-title": "Cronómetro de cubo Rubik online con mezclas",
         "description": "Cronómetro de cubo Rubik online y gratis con mezclas, inspección, cubos inteligentes y estadísticas detalladas de cada resolución. Funciona sin conexión."
       },
       "leaderboards": {
@@ -1675,7 +1676,19 @@
       "trainer": {
         "title": "Entrenador de algoritmos",
         "description": "Practica OLL, PLL y más con un entrenador de algoritmos gratuito. Repasa casos aleatorios, cronometra cada ejecución y lleva el control de lo que ya aprendiste."
+      },
+      "algorithms": {
+        "title": "Algoritmos de cubo Rubik: F2L, OLL y PLL",
+        "description": "Sets de algoritmos gratis para 2x2, 3x3, 4x4, 5x5, Pyraminx, Square-1 y Megaminx. Cada caso con diagrama, vista previa 3D y algoritmos alternativos."
+      },
+      "free-play": {
+        "title": "Cronómetro de cubo multijugador en vivo",
+        "description": "Compite online en tiempo real con otros cubers. Crea una sala o únete a una, y todos resuelven la misma mezcla en cada ronda. Gratis."
       }
+    },
+    "algorithm-set": {
+      "title": "Algoritmos {name}: {count, plural, one {# caso} other {# casos}}",
+      "description": "Aprende {count, plural, one {# algoritmo de {name}} other {# algoritmos de {name}}} con diagramas y vista previa 3D, y practícalos con tiempo en el entrenador gratis."
     }
   },
   "OpenGraphImage": {
