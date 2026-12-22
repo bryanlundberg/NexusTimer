@@ -1,14 +1,13 @@
 import type { Metadata } from 'next'
+import { englishPageMetadata } from '@/shared/config/i18n/pageMetadata'
 import { H2, LegalBody, Li, Para } from '@/shared/ui/typography/Typography'
 import LegalHero from '@/app/[locale]/(legal)/_components/LegalHero'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy - Nexus Timer',
-  description: 'Read the Nexus Timer privacy policy to understand how we collect, store, and use your information.',
-  alternates: {
-    canonical: '/privacy-policy'
-  }
-}
+export const metadata: Metadata = englishPageMetadata(
+  '/privacy-policy',
+  'Privacy Policy - Nexus Timer',
+  'Read the Nexus Timer privacy policy to understand how we collect, store, and use your information.'
+)
 
 export default function PrivacyPolicyPage() {
   return (
