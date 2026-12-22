@@ -1934,10 +1934,11 @@
     "pages": {
       "home": {
         "title": "Cronômetro e plataforma de speedcubing grátis",
-        "description": "Cronômetro de speedcubing gratuito e de código aberto para todos os puzzles da WCA. Cronometre resoluções, treine algoritmos, dispute com outros cubers e acompanhe cada estatística. Funciona offline."
+        "description": "Cronômetro de speedcubing gratuito e de código aberto para todos os puzzles da WCA. Treine algoritmos e acompanhe cada estatística. Funciona offline."
       },
       "timer": {
         "title": "Cronômetro",
+        "meta-title": "Cronômetro de cubo mágico online e grátis",
         "description": "Cronômetro de cubo mágico online e gratuito com embaralhamentos, inspeção, cubos inteligentes e estatísticas detalhadas de cada resolução. Funciona offline."
       },
       "leaderboards": {
@@ -1951,7 +1952,19 @@
       "trainer": {
         "title": "Treinador de algoritmos",
         "description": "Pratique OLL, PLL e mais com um treinador de algoritmos gratuito. Treine casos aleatórios, cronometre cada execução e acompanhe o que você já aprendeu."
+      },
+      "algorithms": {
+        "title": "Algoritmos de cubo mágico: F2L, OLL e PLL",
+        "description": "Sets de algoritmos grátis para 2x2, 3x3, 4x4, 5x5, Pyraminx, Square-1 e Megaminx. Cada caso com diagrama, prévia 3D e algoritmos alternativos."
+      },
+      "free-play": {
+        "title": "Cronômetro de cubo multiplayer ao vivo",
+        "description": "Dispute online em tempo real com outros cubers. Crie uma sala ou entre em uma, e todos resolvem o mesmo embaralhamento a cada rodada. Grátis."
       }
+    },
+    "algorithm-set": {
+      "title": "Algoritmos {name}: {count, plural, one {# caso} other {# casos}}",
+      "description": "Aprenda {count, plural, one {# algoritmo de {name}} other {# algoritmos de {name}}} com diagramas e prévia 3D e pratique com tempo no treinador gratuito."
     }
   },
   "OpenGraphImage": {
