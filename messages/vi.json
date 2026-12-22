@@ -1657,11 +1657,12 @@
     },
     "pages": {
       "home": {
-        "title": "Đồng hồ speedcubing và nền tảng luyện tập miễn phí",
-        "description": "Đồng hồ speedcubing miễn phí, mã nguồn mở cho mọi puzzle WCA. Bấm giờ các lần giải, luyện thuật toán, thi đấu với các cuber khác và theo dõi mọi chỉ số. Dùng được cả khi ngoại tuyến."
+        "title": "Đồng hồ và luyện tập speedcubing miễn phí",
+        "description": "Đồng hồ speedcubing miễn phí, mã nguồn mở cho mọi puzzle WCA. Bấm giờ, luyện thuật toán và theo dõi mọi chỉ số. Dùng được cả khi ngoại tuyến."
       },
       "timer": {
         "title": "Đồng hồ",
+        "meta-title": "Đồng hồ bấm giờ Rubik trực tuyến có scramble",
         "description": "Bộ đếm giờ Rubik trực tuyến miễn phí với xáo trộn, thời gian quan sát, hỗ trợ smart cube và thống kê chi tiết cho mỗi lần giải. Dùng được cả khi ngoại tuyến."
       },
       "leaderboards": {
@@ -1675,7 +1676,19 @@
       "trainer": {
         "title": "Trình luyện thuật toán",
         "description": "Luyện OLL, PLL và nhiều hơn nữa với công cụ luyện công thức miễn phí. Ôn trường hợp ngẫu nhiên, bấm giờ từng lần thực hiện và theo dõi công thức đã thuộc."
+      },
+      "algorithms": {
+        "title": "Công thức Rubik: F2L, OLL và PLL",
+        "description": "Bộ công thức miễn phí cho 2x2, 3x3, 4x4, 5x5, Pyraminx, Square-1 và Megaminx. Mỗi trường hợp có hình minh họa, bản xem trước 3D và công thức thay thế."
+      },
+      "free-play": {
+        "title": "Đồng hồ Rubik nhiều người chơi: đua live",
+        "description": "Đua trực tuyến với các cuber khác theo thời gian thực. Tạo phòng hoặc tham gia, và mỗi vòng mọi người giải cùng một scramble. Miễn phí."
       }
+    },
+    "algorithm-set": {
+      "title": "Công thức {name}: {count} trường hợp",
+      "description": "Học {count} công thức {name} với hình minh họa và bản xem trước 3D, rồi luyện tập có bấm giờ trong trình luyện miễn phí."
     }
   },
   "OpenGraphImage": {
