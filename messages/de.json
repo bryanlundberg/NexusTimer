@@ -1933,11 +1933,12 @@
     },
     "pages": {
       "home": {
-        "title": "Kostenloser Speedcubing-Timer und Trainingsplattform",
-        "description": "Kostenloser Open-Source-Speedcubing-Timer für alle WCA-Puzzles. Stoppe Solves, trainiere Algorithmen, tritt gegen andere Cuber an und verfolge jede Statistik. Auch offline."
+        "title": "Kostenloser Speedcubing-Timer mit Training",
+        "description": "Kostenloser Open-Source-Speedcubing-Timer für alle WCA-Puzzles. Stoppe Solves, trainiere Algorithmen und verfolge jede Statistik. Auch offline."
       },
       "timer": {
         "title": "Timer",
+        "meta-title": "Zauberwürfel-Timer online mit Scrambles",
         "description": "Kostenloser Online-Timer für den Zauberwürfel mit Scrambles, Inspektion, Smart-Cube-Support und detaillierten Statistiken zu jedem Solve. Auch offline."
       },
       "leaderboards": {
@@ -1951,7 +1952,19 @@
       "trainer": {
         "title": "Algorithmus-Trainer",
         "description": "Übe OLL, PLL und mehr mit einem kostenlosen Algorithmus-Trainer. Trainiere zufällige Fälle, stoppe jede Ausführung und verfolge deinen Lernfortschritt."
+      },
+      "algorithms": {
+        "title": "Zauberwürfel-Algorithmen: F2L, OLL, PLL",
+        "description": "Kostenlose Algorithmen für 2x2, 3x3, 4x4, 5x5, Pyraminx, Square-1 und Megaminx. Jeder Fall mit Diagramm, 3D-Vorschau und Alternativen."
+      },
+      "free-play": {
+        "title": "Multiplayer-Cube-Timer: live gegen Freunde",
+        "description": "Tritt online in Echtzeit gegen andere Cuber an. Erstelle einen Raum oder tritt einem bei, und alle lösen denselben Scramble. Kostenlos."
       }
+    },
+    "algorithm-set": {
+      "title": "{name}-Algorithmen: {count, plural, one {# Fall} other {# Fälle}}",
+      "description": "Lerne {count, plural, one {# {name}-Algorithmus} other {# {name}-Algorithmen}} mit Diagrammen und 3D-Vorschau und übe sie auf Zeit im kostenlosen Trainer."
     }
   },
   "OpenGraphImage": {
