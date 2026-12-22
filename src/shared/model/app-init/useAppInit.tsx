@@ -27,7 +27,10 @@ export function useAppInit() {
       setIsAppReady(true)
     }
 
-    loadData()
+    loadData().catch((error) => {
+      console.error('Failed to load cubes:', error)
+      setIsAppReady(true)
+    })
   }, [])
 
   return { isAppReady }
