@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { englishPageMetadata } from '@/shared/config/i18n/pageMetadata'
 import { Link } from '@/shared/config/i18n/navigation'
 import { BugGlyph, BulbGlyph, MailGlyph, MessagesGlyph } from '@/components/ui/glyph-icons'
 import LegalHero from '@/app/[locale]/(legal)/_components/LegalHero'
@@ -7,11 +8,11 @@ const SUPPORT_EMAIL = 'contact.nexustimer@gmail.com'
 const REPO_URL = 'https://github.com/bryanlundberg/NexusTimer'
 const DISCORD_URL = 'https://discord.gg/eCgTKcavec'
 
-export const metadata: Metadata = {
-  title: 'Contact Us - Nexus Timer',
-  description: 'Get in touch with the Nexus Timer team by email, on Discord, or through GitHub.',
-  alternates: { canonical: '/contact-us' }
-}
+export const metadata: Metadata = englishPageMetadata(
+  '/contact-us',
+  'Contact Us - Nexus Timer',
+  'Get in touch with the Nexus Timer team by email, on Discord, or through GitHub.'
+)
 
 const ELSEWHERE = [
   {
