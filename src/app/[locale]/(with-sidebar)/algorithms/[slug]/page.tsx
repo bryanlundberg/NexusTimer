@@ -15,51 +15,35 @@ import { PageBody } from '@/shared/ui/page-body/PageBody'
 import { PageHeader } from '@/shared/ui/page-header/PageHeader'
 import { localizedAlternates } from '@/shared/config/i18n/alternates'
 import { localizedPath } from '@/shared/config/i18n/locales'
-import { OG_IMAGES, ogImage } from '@/shared/config/seo/open-graph'
+import { OG_IMAGES, shareMetadata } from '@/shared/config/seo/open-graph'
 import { toJsonLd } from '@/shared/lib/jsonLd'
+import { algorithmSetName } from '@/shared/lib/algorithmSetName'
 
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
-  const locale = await getLocale()
-  const t = await getTranslations({ locale, namespace: 'Index.AlgorithmsPage' })
-
   const collection = ALGORITHM_SETS.find((set) => set.slug === slug)
-  if (collection) {
-    const title = collection.title + ' - ' + t('title')
-    const description = t(`descriptions.${collection.slug}`)
-    return {
-      title,
-      description,
-      keywords: [
-        collection.title,
-        "rubik's cube algorithms",
-        'speedcubing algorithms',
-        'cube algorithms',
-        'nexus timer',
-        'algorithm trainer'
-      ],
-      alternates: localizedAlternates(locale, `/algorithms/${slug}`),
-      openGraph: {
-        title,
-        description,
-        siteName: 'Nexus Timer',
-        locale: locale,
-        type: 'website',
-        images: [ogImage(OG_IMAGES.algorithms)]
-      },
-      twitter: {
-        card: 'summary_large_image',
-        title,
-        description
-      }
-    }
-  }
+  if (!collection) return {}
+
+  const locale = await getLocale()
+  const t = await getTranslations({ locale, namespace: 'Metadata.algorithm-set' })
+  const values = { name: algorithmSetName(collection), count: collection.algorithms.length }
+  const path = `/algorithms/${slug}`
+  const title = `${t('title', values)} - Nexus Timer`
+  const description = t('description', values)
 
   return {
-    title: t('title'),
-    description: t('description')
+    title: { absolute: title },
+    description,
+    alternates: localizedAlternates(locale, path),
+    ...shareMetadata({
+      title,
+      description,
+      url: localizedPath(locale, path),
+      locale,
+      image: OG_IMAGES.algorithms
+    })
   }
 }
 
@@ -97,6 +81,7 @@ export default async function AlgorithmsMethodPage({ params }: Props) {
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}/#breadcrumb`,
     itemListElement: [
       {
         '@type': 'ListItem',
