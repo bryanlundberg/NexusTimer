@@ -8,6 +8,7 @@ const LANDING = ['LandingPage', 'Metadata.pages']
 const SERVER_ONLY = [
   'OpenGraphImage',
   'Metadata.keywords',
+  'Metadata.algorithm-set',
   'Index.AlgorithmsPage.guides',
   'Index.AlgorithmsPage.descriptions'
 ]
