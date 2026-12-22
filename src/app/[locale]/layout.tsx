@@ -99,7 +99,6 @@ export default async function LocaleLayout({ children }: { children: React.React
   const messages = await getMessages()
 
   const t = await getTranslations({ locale, namespace: 'Metadata' })
-  const title = t('title')
   const description = t('description')
   const url = `https://nexustimer.com`
 
@@ -108,7 +107,7 @@ export default async function LocaleLayout({ children }: { children: React.React
       <head>
         <LocaleRedirectScript />
         <ColorSchemeScript />
-        <JsonLd locale={locale} title={title} description={description} url={url} />
+        <JsonLd locale={locale} description={description} url={url} />
       </head>
       <body className={`font-sans ${spaceGrotesk.variable} ${chakraPetch.variable}`}>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-441RYCJK0K" strategy="lazyOnload" />
