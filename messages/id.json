@@ -548,8 +548,6 @@
       "requests": "Permintaan",
       "sent": "Terkirim",
       "empty": "Kamu belum punya teman.",
-      "no-requests": "Kamu tidak punya permintaan yang tertunda.",
-      "no-sent": "Kamu belum mengirim permintaan apa pun.",
       "find-cubers": "Cari cuber",
       "mutual": "{count, plural, other {# teman bersama}}",
       "mutual-one": "<accent>{name}</accent> adalah teman bersama",
@@ -630,7 +628,8 @@
       "mute-chat": "Bisukan chat",
       "unmute-chat": "Aktifkan suara",
       "muted": "Dibisukan",
-      "block-user": "Blokir pengguna"
+      "block-user": "Blokir pengguna",
+      "new-message": "Pesan baru"
     },
     "LeaderboardsPage": {
       "title": "Solve Tercepat",
