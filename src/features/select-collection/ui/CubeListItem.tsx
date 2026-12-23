@@ -11,12 +11,14 @@ export function CubeListItem({
   cube,
   onSelect,
   isSelected,
-  isActive = false
+  isActive = false,
+  lastUsed
 }: {
   cube: Cube
   onSelect: (id: string) => void
   isSelected: boolean
   isActive?: boolean
+  lastUsed?: string
 }) {
   const ref = useRef<HTMLButtonElement>(null)
 
@@ -52,7 +54,10 @@ export function CubeListItem({
 
       <div className="flex min-w-0 flex-1 flex-col">
         <p className={cn('truncate text-sm', isSelected && 'font-medium')}>{cube.name}</p>
-        <p className="truncate text-xs text-muted-foreground">PB {pb ?? '--'}</p>
+        <p className="truncate text-xs text-muted-foreground">
+          PB {pb ?? '--'}
+          {lastUsed && ` · ${lastUsed}`}
+        </p>
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
