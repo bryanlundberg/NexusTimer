@@ -96,7 +96,7 @@ export default function ConfirmSolveModal({
               {t('save-to-cube-label')}
             </label>
             <Select value={selectedCubeId} onValueChange={handleSelect} disabled={cubes.length === 0}>
-              <SelectTrigger id="confirm-solve-cube" className="h-10 w-full pointer-coarse:h-11">
+              <SelectTrigger id="confirm-solve-cube" className="w-full">
                 <SelectValue placeholder={cubes.length === 0 ? t('save-to-cube-empty') : t('save-to-cube-none')} />
               </SelectTrigger>
               <SelectContent>
