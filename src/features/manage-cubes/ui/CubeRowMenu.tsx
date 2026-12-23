@@ -22,7 +22,7 @@ export function CubeRowMenu({ cube, className }: { cube: Cube; className?: strin
         <Button
           variant="ghost"
           size="icon"
-          className={cn('relative z-10 size-8 text-muted-foreground pointer-coarse:size-10', className)}
+          className={cn('relative z-10 size-8 text-muted-foreground pointer-coarse:size-11', className)}
           aria-label={`${t('tooltips.more-actions')} ${cube.name}`}
           data-testid={`cube-menu-button-${cube.name}`}
         >
