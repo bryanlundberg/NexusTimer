@@ -1823,12 +1823,6 @@
     "bento": {
       "title": "Więcej niż stoper",
       "subtitle": "Każde zmierzone ułożenie trafia do twoich statystyk, profilu i treningu.",
-      "smart-title": "Gotowy na smart kostki",
-      "smart-desc": "Połącz smart kostki GAN, MoYu lub QiYi przez Bluetooth. Każdy ruch jest śledzony na żywo.",
-      "stats-title": "Dogłębne statystyki",
-      "stats-desc": "Linie trendu i analizy dla każdej kostki pokazują, jak spadają twoje czasy.",
-      "algs-title": "Algorytmy",
-      "algs-desc": "Kompletne zestawy algorytmów dla każdego przypadku, gotowe do nauki i treningu.",
       "stats-benefit": "Sprawdź, czy naprawdę się poprawiasz",
       "stats-story": "Szczęśliwy single niewiele mówi. Wybierz dowolny miesiąc, a linia trendu i rozkład ułożeń pokażą, czy twoja średnia naprawdę spadła, osobno dla każdej kostki.",
       "smart-benefit": "Znajdź miejsce, w którym tracisz czas",
@@ -1849,7 +1843,8 @@
       "google-play": "Pobierz z Google Play"
     },
     "testimonials": {
-      "label": "Co mówią ludzie"
+      "label": "Co mówią ludzie",
+      "more": "Więcej opinii"
     },
     "cta": {
       "title": "Zacznij swoje pierwsze ułożenie.",
