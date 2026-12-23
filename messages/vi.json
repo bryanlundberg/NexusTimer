@@ -1320,7 +1320,8 @@
         "history": "Lịch sử",
         "showSolveInfo": "Hiện thông tin lượt giải",
         "hideSolveInfo": "Ẩn thông tin lượt giải",
-        "viewAlgorithms": "Xem thuật toán"
+        "viewAlgorithms": "Xem thuật toán",
+        "viewSolution": "Xem lời giải"
       },
       "algorithmsModal": {
         "title": "Thuật toán"
@@ -1352,6 +1353,10 @@
         "solved": "Đã giải",
         "resync": "Đặt lại trạng thái",
         "exit": "Thoát chế độ smart"
+      },
+      "casesPicked": "{picked} trong {total} trường hợp",
+      "result": {
+        "newBest": "Kỷ lục mới"
       }
     },
     "TrainerHistoryPage": {
