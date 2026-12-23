@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import AlgorithmRender from '@/shared/ui/puzzle/AlgorithmRender'
 import type { ALGORITHM_SET } from '@/shared/const/algorithms-sets'
 
-const DEFAULT_SIZE = 76
+const DEFAULT_SIZE = 68
 
 export default function MethodThumbnail({ set, size = DEFAULT_SIZE }: { set: ALGORITHM_SET; size?: number }) {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -32,13 +32,9 @@ export default function MethodThumbnail({ set, size = DEFAULT_SIZE }: { set: ALG
   const config = { puzzle: set.puzzle, viz: set.viz, alg: firstMoves ?? '' }
 
   return (
-    <div
-      ref={containerRef}
-      className="flex shrink-0 items-center justify-center overflow-hidden border border-border/70 bg-muted/50 p-1.5 transition-colors duration-200 group-hover:border-foreground/20 group-hover:bg-muted"
-      style={{ width: size, height: size }}
-    >
+    <div ref={containerRef} className="flex shrink-0 items-center justify-center" style={{ width: size, height: size }}>
       {inView && firstMoves ? (
-        <AlgorithmRender config={config} width={size - 14} height={size - 14} />
+        <AlgorithmRender config={config} width={size} height={size} />
       ) : (
         <div className="size-full animate-pulse bg-muted/50" />
       )}
