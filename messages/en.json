@@ -1934,6 +1934,11 @@
       "a6": "Yes. Connect the Stackmat to your device's audio input with a cable and NexusTimer reads the time straight from it.",
       "q7": "Which events and scrambles does it have?",
       "a7": "All the WCA puzzles: 2x2 to 7x7, 3x3 one-handed and blindfolded, 4x4 blindfolded, Pyraminx, Megaminx, Skewb, Square-1 and Clock, plus FTO. Scrambles come from a port of TNoodle, the WCA's official scrambler."
+    },
+    "announcement": {
+      "new": "New",
+      "text": "Stats from every competition",
+      "close": "Close"
     }
   },
   "Cookies": {
