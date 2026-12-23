@@ -56,7 +56,7 @@ export function FriendsPanel() {
     return (
       <div className="flex flex-col gap-2">
         {Array.from({ length: 4 }, (_, i) => (
-          <Skeleton key={i} className="h-20 w-full" />
+          <Skeleton key={i} className="h-[76px] w-full" />
         ))}
       </div>
     )
@@ -121,11 +121,12 @@ export function FriendsPanel() {
               data.friends,
               (user) => (
                 <>
-                  <MessageLink userId={user._id} className="h-8" />
+                  <MessageLink userId={user._id} className="h-9 pointer-coarse:h-11 pointer-coarse:min-w-11" />
                   <Button
                     size="sm"
                     variant="ghost"
-                    className="gap-1.5 h-8 text-muted-foreground"
+                    className="h-9 gap-1.5 text-muted-foreground pointer-coarse:h-11 pointer-coarse:min-w-11"
+                    aria-label={t('remove-friend')}
                     disabled={pendingId === user._id}
                     onClick={() => setConfirming({ user, action: 'remove-friend' })}
                   >
@@ -151,7 +152,7 @@ export function FriendsPanel() {
                 <>
                   <Button
                     size="sm"
-                    className="gap-1.5 h-8 max-sm:flex-1"
+                    className="h-9 gap-1.5 max-sm:flex-1 pointer-coarse:h-11"
                     disabled={pendingId === user._id}
                     onClick={() => add(user._id)}
                   >
@@ -161,7 +162,7 @@ export function FriendsPanel() {
                   <Button
                     size="sm"
                     variant="outline"
-                    className="gap-1.5 h-8 max-sm:flex-1"
+                    className="h-9 gap-1.5 max-sm:flex-1 pointer-coarse:h-11"
                     disabled={pendingId === user._id}
                     onClick={() => setConfirming({ user, action: 'decline' })}
                   >
@@ -187,7 +188,7 @@ export function FriendsPanel() {
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="gap-1.5 h-8 text-muted-foreground max-sm:flex-1"
+                  className="h-9 gap-1.5 text-muted-foreground max-sm:flex-1 pointer-coarse:h-11"
                   disabled={pendingId === user._id}
                   onClick={() => setConfirming({ user, action: 'cancel-request' })}
                 >
