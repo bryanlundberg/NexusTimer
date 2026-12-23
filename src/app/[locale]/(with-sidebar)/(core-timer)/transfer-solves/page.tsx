@@ -40,7 +40,7 @@ export default function TransferSolvesPage() {
   }, [sourceCollection, destinationCollection, cubes])
 
   return (
-    <div className={'h-dvh flex flex-col relative'}>
+    <div className={'h-dvh min-h-0 flex flex-col relative'}>
       <CoreHeader breadcrumbs={[{ label: t('title'), href: '/transfer-solves' }]} />
 
       <PageBody variant="data" className="px-3">
