@@ -64,7 +64,6 @@ export function LimitedField({
           aria-invalid={over || !!error}
           autoComplete={name === 'name' ? 'name' : 'off'}
           enterKeyHint="next"
-          className="h-11 sm:h-10"
         />
       )}
     </MenuFieldRow>
