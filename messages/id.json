@@ -1069,7 +1069,8 @@
         "puzzle": "Puzzle",
         "clear": "Hapus filter",
         "results": "{sets} set · {algorithms, number} algoritma",
-        "group": "Filter berdasarkan grup"
+        "group": "Filter berdasarkan grup",
+        "all": "Semua"
       },
       "learned-toggle": {
         "learned": "Dipelajari",
@@ -1285,7 +1286,8 @@
       "play": "Putar",
       "algorithm-label": "Algoritma",
       "alt": "Alt {index}",
-      "algs-unit": "alg"
+      "algs-unit": "alg",
+      "more-algs": "+{count} lainnya"
     },
     "TrainerPage": {
       "breadcrumb": "Pelatih",
@@ -1343,7 +1345,8 @@
         "applyWithCount": "Terapkan ({count})"
       },
       "cta": {
-        "practiceNow": "Latihan sekarang"
+        "practiceNow": "Latihan sekarang",
+        "practiceGroup": "Latih {group}"
       },
       "smart": {
         "smartCube": "Smart Cube",
