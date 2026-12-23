@@ -1,7 +1,6 @@
 'use client'
 
 import { Tabs } from '@/components/ui/tabs'
-import ScrollableUnderlineTabs from '@/shared/ui/animated-tabs/ScrollableUnderlineTabs'
 import { usePeopleTab } from '@/features/people-tab/model/usePeopleTab'
 import { PeopleTabs as PTabs } from '@/widgets/people/model/types'
 import { PeopleContent } from '@/widgets/people/ui/PeopleContent'
@@ -10,7 +9,9 @@ import { ProfileHeroBanner } from '@/widgets/people/ui/profile-hero-banner'
 import { ProfileCompletenessBar } from '@/widgets/people/ui/profile-completeness'
 import { ProfileBadgesStrip } from '@/widgets/people/ui/profile-badges-strip'
 import { ProfileActions } from '@/widgets/people/ui/profile-actions'
-import { CompareUserButton } from '@/widgets/people/ui/compare-user-button'
+import { ProfileTabBar } from '@/widgets/people/ui/profile-tab-bar'
+import { ShareProfileButton } from '@/widgets/people/ui/share-profile-button'
+import { BlockUserMenu } from '@/features/friends/ui/BlockUserMenu'
 import { ProfileTabSkeleton } from '@/widgets/people/ui/skeletons/profile-tab-skeleton'
 import { ProfileBadgesPanel } from '@/widgets/people/ui/profile-badges-panel'
 import { ProfileStatsPanel } from '@/widgets/people/ui/profile-stats-panel'
@@ -85,37 +86,41 @@ export function PeopleTabs({ user, stats, isLoadingStats = false }: PeopleTabsPr
         <div className="flex min-w-0 flex-col">
           <ProfileHeroBanner
             user={user}
+            corner={
+              <>
+                <ShareProfileButton userId={user._id} name={user.name} username={user.username} />
+                {relationship?.status && relationship.status !== 'blocked' && (
+                  <BlockUserMenu userId={user._id} name={user.name} />
+                )}
+              </>
+            }
             aside={
               showStats && (
                 <ProfileMonthActivity
                   key={user._id}
                   dailySolves={dailySolves}
                   timezone={timezone}
-                  className="hidden shrink-0 @4xl/profile:flex @5xl/profile:hidden"
+                  className="mt-8 hidden shrink-0 @4xl/profile:flex @5xl/profile:hidden"
                 />
               )
             }
           >
             {relationship?.mutual && <MutualFriends mutual={relationship.mutual} />}
-            {hasIncomingRequest && (
-              <div className="mt-1.5">
-                <FriendButton userId={user._id} name={user.name} status="pending_in" />
-              </div>
-            )}
+            {hasIncomingRequest && <FriendButton userId={user._id} name={user.name} status="pending_in" />}
             <ProfileActions
               user={user}
               isCurrentUser={isCurrentUser}
-              isSignedIn={!!session?.user?.id}
+              canCompare={!statsHidden}
               status={relationship?.status}
               canRequest={relationship?.canRequest}
-              className="mt-1.5"
+              className="mt-2"
             />
           </ProfileHeroBanner>
           {showStats && (
             <ProfileStatsPanel
               stats={stats}
               algorithmsLearned={learned?.total}
-              className="border-b border-border/40 px-4 py-4 md:px-6 @lg/profile:grid-cols-4 @5xl/profile:hidden"
+              className="px-4 md:px-6 @lg/profile:grid-cols-4 @5xl/profile:hidden"
             />
           )}
           {isCurrentUser && <ProfileCompletenessBar user={user} />}
@@ -126,28 +131,15 @@ export function PeopleTabs({ user, stats, isLoadingStats = false }: PeopleTabsPr
           )}
 
           <Tabs value={value} onValueChange={(e) => set(e as PTabs)} className="w-full mb-5">
-            <div className="flex flex-wrap items-center justify-between gap-3 px-4 md:px-6 py-3 mt-3">
-              <div className="min-w-0 flex-1">
-                <ScrollableUnderlineTabs
-                  items={tabs.map((tab) => ({
-                    value: tab,
-                    label: (
-                      <span className="inline-flex items-center gap-1.5">
-                        {labels[tab]}
-                        {showCount(tab) && (
-                          <span className="inline-flex items-center justify-center min-w-[1.125rem] h-[1.125rem] px-1 bg-muted text-[10px] font-semibold tabular-nums leading-none text-muted-foreground transition-colors group-data-[state=active]:bg-primary/15 group-data-[state=active]:text-foreground">
-                            {countOf(tab)}
-                          </span>
-                        )}
-                      </span>
-                    )
-                  }))}
-                  activeValue={value}
-                  layoutId="people-tab-indicator"
-                />
-              </div>
-
-              {!statsHidden && <CompareUserButton user={user} className="shrink-0" />}
+            <div className="sticky top-14 z-30 mt-3 border-b border-border/60 bg-background/90 px-4 py-2 backdrop-blur-md md:px-6">
+              <ProfileTabBar
+                items={tabs.map((tab) => ({
+                  value: tab,
+                  label: labels[tab],
+                  count: showCount(tab) ? countOf(tab) : undefined
+                }))}
+                activeValue={value}
+              />
             </div>
 
             {/* Tab content */}
@@ -167,7 +159,7 @@ export function PeopleTabs({ user, stats, isLoadingStats = false }: PeopleTabsPr
 
         {(showStats || shared.items.length > 0) && (
           <aside className="sticky top-16 hidden flex-col gap-8 self-start border-l border-border/40 py-6 pr-4 pl-6 md:pr-6 @5xl/profile:flex">
-            {showStats && <ProfileStatsPanel stats={stats} algorithmsLearned={learned?.total} />}
+            {showStats && <ProfileStatsPanel stats={stats} algorithmsLearned={learned?.total} layout="rows" />}
             {showStats && <ProfileBadgesPanel badges={userBadges} />}
             <ProfileSharedPanel items={shared.items} total={shared.total} />
           </aside>
