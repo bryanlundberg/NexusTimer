@@ -541,8 +541,6 @@
       "requests": "친구 요청",
       "sent": "보낸 요청",
       "empty": "아직 친구가 없습니다.",
-      "no-requests": "대기 중인 친구 요청이 없습니다.",
-      "no-sent": "보낸 요청이 없습니다.",
       "find-cubers": "큐버 찾기",
       "mutual": "{count, plural, other {함께 아는 친구 #명}}",
       "mutual-one": "<accent>{name}</accent>님은 함께 아는 친구입니다",
@@ -623,7 +621,8 @@
       "mute-chat": "채팅 알림 끄기",
       "unmute-chat": "채팅 알림 켜기",
       "muted": "알림 꺼짐",
-      "block-user": "사용자 차단"
+      "block-user": "사용자 차단",
+      "new-message": "새 메시지"
     },
     "LeaderboardsPage": {
       "title": "최고 기록",
