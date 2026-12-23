@@ -688,7 +688,10 @@
         "error": "Impossibile caricare la classifica. Riprova tra poco.",
         "source-hint": "I tempi provengono dall'ultimo backup di ogni cuber, quindi i nuovi record compaiono dopo il backup successivo.",
         "categories-label": "Categorie"
-      }
+      },
+      "scope-global": "Globale",
+      "scope-label": "Classifica",
+      "you": "Tu"
     },
     "NavMain": {
       "platform": "Piattaforma",
