@@ -1320,7 +1320,8 @@
         "showSolveInfo": "Показати інфо спроби",
         "hideSolveInfo": "Сховати інфо спроби",
         "viewAlgorithms": "Переглянути алгоритми",
-        "undoLast": "Скасувати"
+        "undoLast": "Скасувати",
+        "viewSolution": "Показати розв’язок"
       },
       "algorithmsModal": {
         "title": "Алгоритми"
@@ -1352,6 +1353,10 @@
         "solved": "Зібрано",
         "resync": "Скинути стан",
         "exit": "Вийти з розумного режиму"
+      },
+      "casesPicked": "{picked} з {total} випадків",
+      "result": {
+        "newBest": "Новий рекорд"
       }
     },
     "TrainerHistoryPage": {
