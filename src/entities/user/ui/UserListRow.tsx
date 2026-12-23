@@ -53,7 +53,7 @@ export function UserListRow({ user, presence, meta, actions, stackActions = fals
       className={cn(
         'flex gap-2 px-4 py-3.5 border-b border-border/40 last:border-b-0',
         'transition-colors duration-150 hover:bg-muted/40 has-[a:active]:bg-muted/60',
-        stackActions ? 'flex-col sm:flex-row sm:items-center' : 'items-center'
+        stackActions ? 'flex-col gap-3 sm:flex-row sm:items-center' : 'items-center'
       )}
     >
       <Link
@@ -95,7 +95,7 @@ export function UserListRow({ user, presence, meta, actions, stackActions = fals
             </span>
           )}
 
-          {footer && <span className="truncate text-xs text-muted-foreground">{footer}</span>}
+          {footer && <span className="truncate text-[13px] text-muted-foreground">{footer}</span>}
         </div>
       </Link>
 
