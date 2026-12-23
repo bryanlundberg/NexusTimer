@@ -11,11 +11,11 @@ export function InboxListSkeleton({ rows = 6, compact = false }: { rows?: number
         <div
           key={i}
           className={cn(
-            'flex items-center gap-3 border-b border-b-border/40 px-3',
-            compact ? 'py-2.5 last:border-b-0' : 'py-3'
+            'flex items-center gap-3 border-b border-b-border/60 px-4 py-3',
+            compact ? 'last:border-b-0' : 'min-h-19'
           )}
         >
-          <Skeleton className="size-10 shrink-0" />
+          <Skeleton className="size-12 shrink-0 rounded-full" />
 
           <div className="flex min-w-0 flex-1 flex-col gap-2">
             <div className="flex items-baseline justify-between gap-2">
@@ -33,7 +33,7 @@ export function InboxListSkeleton({ rows = 6, compact = false }: { rows?: number
 export function ConversationPeerSkeleton() {
   return (
     <span aria-hidden className="flex min-w-0 items-center gap-2.5">
-      <Skeleton className="size-9 shrink-0" />
+      <Skeleton className="size-10 shrink-0 rounded-full" />
       <span className="flex flex-col gap-1.5">
         <Skeleton className="h-3.5 w-28" />
         <Skeleton className="h-2.5 w-16" />
