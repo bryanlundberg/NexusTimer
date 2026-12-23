@@ -80,7 +80,7 @@ export function ProfileLinkRow({ id, control, index, count, onRemove, onMove, on
             autoComplete="url"
             autoCapitalize="none"
             spellCheck={false}
-            className={cn('peer h-11 pl-9 sm:h-10', info?.handle && 'pr-32')}
+            className={cn('peer pl-9', info?.handle && 'pr-32')}
           />
           {info ? (
             <PlatformIcon
