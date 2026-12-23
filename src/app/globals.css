@@ -925,6 +925,9 @@
   --surface-border-color: color-mix(in oklab, var(--foreground) 25%, var(--border));
   --surface-fill: color-mix(in oklab, var(--card) 80%, var(--background));
 }
+button.surface:not(.surface-panel, .surface-well):active {
+  --surface-fill: color-mix(in oklab, var(--foreground) 14%, var(--background));
+}
 .surface:is([data-record='true'], [data-favorite='true']) {
   --surface-border-color: color-mix(in oklab, var(--record) 45%, var(--border));
   --surface-fill: color-mix(in oklab, var(--record) 7%, var(--background));
