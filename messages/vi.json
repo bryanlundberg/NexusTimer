@@ -1069,7 +1069,8 @@
         "puzzle": "Khối",
         "clear": "Xóa bộ lọc",
         "results": "{sets} bộ · {algorithms, number} thuật toán",
-        "group": "Lọc theo nhóm"
+        "group": "Lọc theo nhóm",
+        "all": "Tất cả"
       },
       "learned-toggle": {
         "learned": "Đã học",
@@ -1285,7 +1286,8 @@
       "play": "Phát",
       "algorithm-label": "Thuật toán",
       "alt": "Cách {index}",
-      "algs-unit": "thuật toán"
+      "algs-unit": "thuật toán",
+      "more-algs": "+{count} khác"
     },
     "TrainerPage": {
       "breadcrumb": "Trình luyện tập",
@@ -1343,7 +1345,8 @@
         "applyWithCount": "Áp dụng ({count})"
       },
       "cta": {
-        "practiceNow": "Luyện tập ngay"
+        "practiceNow": "Luyện tập ngay",
+        "practiceGroup": "Luyện {group}"
       },
       "smart": {
         "smartCube": "Smart Cube",
