@@ -126,7 +126,13 @@ export default function RoomChatPanel({ selfId, className }: RoomChatPanelProps)
           aria-label={t('placeholder')}
           className="h-9 min-w-0 text-sm"
         />
-        <Button type="submit" size="icon" disabled={!canSend} aria-label={t('send')} className="size-9 shrink-0">
+        <Button
+          type="submit"
+          size="icon"
+          disabled={!canSend}
+          aria-label={t('send')}
+          className="size-9 shrink-0 pointer-coarse:size-11"
+        >
           <SendGlyph className="size-4" />
         </Button>
       </form>
