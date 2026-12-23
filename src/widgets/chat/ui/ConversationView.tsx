@@ -22,34 +22,36 @@ export function ConversationView({ chatId }: { chatId: string }) {
 
   return (
     <>
-      <header className="flex items-center gap-3 border-b border-border/60 px-3 py-2.5">
+      <header className="flex items-center min-h-16 shrink-0 gap-1 border-b border-border/60 px-2 md:px-4">
         <button
           type="button"
           onClick={clearActiveChat}
           aria-label={t('back')}
-          className="-ml-1 flex size-8 items-center justify-center text-muted-foreground hover:text-foreground md:hidden"
+          className="flex size-11 shrink-0 cursor-pointer items-center justify-center transition-colors active:bg-foreground/10 md:hidden"
         >
-          <ArrowLeftGlyph className="size-4" />
+          <ArrowLeftGlyph className="size-5" />
         </button>
 
         {peer ? (
           <Link
             href={profilePath(peer._id, peer.username)}
-            className="flex min-w-0 items-center gap-2.5 hover:opacity-80"
+            className="flex min-w-0 items-center gap-3 py-2 hover:opacity-80"
           >
             <div className="relative shrink-0">
-              <ChatAvatar peer={peer} className="size-9" />
+              <ChatAvatar peer={peer} className="size-10" />
               <span className="absolute -right-0.5 -bottom-0.5 rounded-full bg-background p-px">
                 <PresenceDot state={resolvePresenceDisplay(presence)} className="size-2.5" />
               </span>
             </div>
             <span className="flex min-w-0 flex-col leading-tight">
               <span className="flex min-w-0 items-baseline gap-1.5">
-                <span title={peer.name} className="truncate text-sm font-bold">
+                <span title={peer.name} className="truncate text-base font-semibold">
                   {peer.name}
                 </span>
                 {peer.username && (
-                  <span className="min-w-0 truncate text-xs text-muted-foreground">@{peer.username}</span>
+                  <span className="min-w-0 truncate text-[13px] text-muted-foreground max-sm:hidden">
+                    @{peer.username}
+                  </span>
                 )}
               </span>
               <ChatPeerStatus chatId={chatId} presence={presence} />
@@ -59,7 +61,7 @@ export function ConversationView({ chatId }: { chatId: string }) {
           <ConversationPeerSkeleton />
         )}
 
-        <ChatMenu chatId={chatId} onDeleted={clearActiveChat} className="ml-auto" />
+        <ChatMenu chatId={chatId} onDeleted={clearActiveChat} className="ml-auto size-10 pointer-coarse:size-11" />
       </header>
 
       <ConversationBody chatId={chatId} peer={peer} />
