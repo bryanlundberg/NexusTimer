@@ -1337,7 +1337,8 @@
         "hideSolveInfo": "솔브 정보 숨기기",
         "showSolveInfo": "솔브 정보 표시",
         "undoLast": "실행 취소",
-        "viewAlgorithms": "알고리즘 보기"
+        "viewAlgorithms": "알고리즘 보기",
+        "viewSolution": "해법 보기"
       },
       "editTargetModal": {
         "title": "목표 시간 편집",
@@ -1369,6 +1370,10 @@
       },
       "algorithmsModal": {
         "title": "알고리즘"
+      },
+      "casesPicked": "{total}개 중 {picked}개 케이스",
+      "result": {
+        "newBest": "새 최고 기록"
       }
     },
     "TrainerHistoryPage": {
