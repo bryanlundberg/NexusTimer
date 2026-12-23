@@ -192,9 +192,9 @@ export default function DisplayTime({
               </div>
               {!lastSolve && timerStatus === TimerStatus.IDLE ? (
                 <motion.div
-                  className="text-xs text-center"
+                  className="text-sm text-center"
                   initial={{ opacity: 0, y: 5 }}
-                  animate={{ opacity: [0.5, 1, 0.5], y: 0 }}
+                  animate={{ opacity: [0.5, 1, 0.85], y: 0 }}
                   exit={{ opacity: 0, y: -5 }}
                 >
                   {timerMode === TimerMode.NORMAL && startHint}
