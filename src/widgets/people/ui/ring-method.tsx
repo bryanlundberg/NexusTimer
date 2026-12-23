@@ -48,10 +48,10 @@ export default function RingMethod({
         </svg>
         <span className="absolute inset-0 flex flex-col items-center justify-center leading-none">
           <span className="text-lg font-bold tabular-nums">{learnedCount}</span>
-          <span className="text-[10px] tabular-nums text-muted-foreground">/{total}</span>
+          <span className="text-[11px] tabular-nums text-muted-foreground">/{total}</span>
         </span>
       </div>
-      <span className="max-w-full truncate text-xs font-semibold">{set.title}</span>
+      <span className="max-w-full truncate text-[13px] font-semibold">{set.title}</span>
     </button>
   )
 }
