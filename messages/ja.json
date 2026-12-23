@@ -1337,7 +1337,8 @@
         "hideSolveInfo": "ソルブ情報を隠す",
         "showSolveInfo": "ソルブ情報を表示",
         "undoLast": "元に戻す",
-        "viewAlgorithms": "アルゴリズムを見る"
+        "viewAlgorithms": "アルゴリズムを見る",
+        "viewSolution": "解法を見る"
       },
       "editTargetModal": {
         "title": "目標タイムを編集",
@@ -1369,6 +1370,10 @@
       },
       "algorithmsModal": {
         "title": "アルゴリズム"
+      },
+      "casesPicked": "{total} ケース中 {picked} 件",
+      "result": {
+        "newBest": "自己ベスト更新"
       }
     },
     "TrainerHistoryPage": {
