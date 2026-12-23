@@ -1320,7 +1320,8 @@
         "history": "History",
         "showSolveInfo": "Ipakita ang solve info",
         "hideSolveInfo": "Itago ang solve info",
-        "viewAlgorithms": "Tingnan ang algorithms"
+        "viewAlgorithms": "Tingnan ang algorithms",
+        "viewSolution": "Tingnan ang solusyon"
       },
       "algorithmsModal": {
         "title": "Mga Algorithm"
@@ -1352,6 +1353,10 @@
         "solved": "Na-solve",
         "resync": "I-reset ang estado",
         "exit": "Lumabas sa smart mode"
+      },
+      "casesPicked": "{picked} sa {total} na cases",
+      "result": {
+        "newBest": "Bagong best"
       }
     },
     "TrainerHistoryPage": {
