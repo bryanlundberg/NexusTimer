@@ -681,7 +681,10 @@
         "error": "Não foi possível carregar o ranking. Tente novamente em instantes.",
         "source-hint": "Os tempos vêm do último backup de cada cubista, então novos recordes aparecem depois que o próximo backup for salvo.",
         "categories-label": "Categorias"
-      }
+      },
+      "scope-global": "Global",
+      "scope-label": "Classificação",
+      "you": "Você"
     },
     "NavMain": {
       "platform": "Plataforma",
