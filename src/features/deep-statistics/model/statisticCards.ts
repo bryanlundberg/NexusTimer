@@ -26,6 +26,7 @@ export interface StatisticCardDef {
   highlight?: boolean
   raw: (scope: StatisticScope) => number | null
   format: (scope: StatisticScope) => string
+  needs?: (scope: StatisticScope) => number | null
 }
 
 export interface StatisticCardGroup {
@@ -59,7 +60,8 @@ export function useStatisticCardGroups(statistics: DeepStatistics): StatisticCar
           loadingKey: 'stats',
           comparison: 'record',
           raw: (scope) => positive(statistics.stats[scope][key] ?? 0),
-          format: (scope) => time(statistics.stats[scope][key] ?? 0)
+          format: (scope) => time(statistics.stats[scope][key] ?? 0),
+          needs: (scope) => (statistics.counter[scope] < size ? size : null)
         }
       })
     },
