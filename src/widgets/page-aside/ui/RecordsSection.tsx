@@ -56,10 +56,8 @@ export default function RecordsSection({ records, scope, onScopeChange }: Record
           }
           return (
             <div key={size} className="flex items-center gap-3 px-2 py-2">
-              <span className="w-12 shrink-0 font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground/60">
-                {label}
-              </span>
-              <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground/60">
+              <span className="w-13 shrink-0 truncate text-xs font-semibold text-muted-foreground">{label}</span>
+              <span className="min-w-0 flex-1 truncate text-xs text-muted-foreground">
                 {t('needs-solves', { count: size })}
               </span>
               <span className="font-mono text-sm tabular-nums text-muted-foreground/60">--</span>
