@@ -42,7 +42,7 @@ export default function StatisticCard({ card, mainScope, sessionScope, isLoading
 
       <span
         className={cn(
-          'truncate font-mono text-2xl font-semibold leading-none tabular-nums',
+          'truncate font-mono text-xl font-semibold leading-none md:text-2xl tabular-nums',
           isEmpty ? 'text-muted-foreground/60' : card.highlight ? 'text-record' : 'text-foreground'
         )}
       >
