@@ -1062,7 +1062,8 @@
         "puzzle": "パズル",
         "clear": "フィルターをクリア",
         "results": "{sets} セット · {algorithms, number} アルゴリズム",
-        "group": "グループで絞り込み"
+        "group": "グループで絞り込み",
+        "all": "すべて"
       },
       "learned-toggle": {
         "learned": "習得済み",
@@ -1278,7 +1279,8 @@
       "play": "再生",
       "algorithm-label": "アルゴリズム",
       "alt": "別解 {index}",
-      "algs-unit": "algs"
+      "algs-unit": "algs",
+      "more-algs": "他 {count} 件"
     },
     "Metadata": {
       "title": "Nexus Timer - ルービックキューブ専用プロタイマー",
@@ -1357,7 +1359,8 @@
         "applyWithCount": "適用 ({count})"
       },
       "cta": {
-        "practiceNow": "今すぐ練習"
+        "practiceNow": "今すぐ練習",
+        "practiceGroup": "{group} を練習"
       },
       "smart": {
         "smartCube": "Smart Cube",
