@@ -25,11 +25,11 @@ export function BlockUserMenu({ userId, name }: Props) {
           <Button
             size="icon"
             variant="ghost"
-            className="size-9 pointer-coarse:size-10"
+            className="size-10 pointer-coarse:size-11"
             aria-label={t('more-actions')}
             disabled={pendingId === userId}
           >
-            <EllipsisGlyph className="size-4" />
+            <EllipsisGlyph className="size-5" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
