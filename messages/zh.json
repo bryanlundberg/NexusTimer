@@ -1337,7 +1337,8 @@
         "hideSolveInfo": "隐藏复原信息",
         "showSolveInfo": "显示复原信息",
         "undoLast": "撤销",
-        "viewAlgorithms": "查看公式"
+        "viewAlgorithms": "查看公式",
+        "viewSolution": "查看解法"
       },
       "editTargetModal": {
         "title": "编辑目标时间",
@@ -1369,6 +1370,10 @@
       },
       "algorithmsModal": {
         "title": "公式"
+      },
+      "casesPicked": "{picked} / {total} 个案例",
+      "result": {
+        "newBest": "新纪录"
       }
     },
     "TrainerHistoryPage": {
