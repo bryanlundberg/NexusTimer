@@ -681,7 +681,10 @@
         "error": "无法加载排行，请稍后再试。",
         "source-hint": "成绩来自每位魔友最近一次备份，所以新纪录会在下一次备份后显示。",
         "categories-label": "项目"
-      }
+      },
+      "scope-global": "全球",
+      "scope-label": "排行榜",
+      "you": "你"
     },
     "NavMain": {
       "platform": "平台",
