@@ -1069,7 +1069,8 @@
         "puzzle": "Puzzle",
         "clear": "I-clear ang mga filter",
         "results": "{sets} set · {algorithms, number} algorithm",
-        "group": "I-filter ayon sa grupo"
+        "group": "I-filter ayon sa grupo",
+        "all": "Lahat"
       },
       "learned-toggle": {
         "learned": "Natutunan",
@@ -1285,7 +1286,8 @@
       "play": "I-play",
       "algorithm-label": "Algorithm",
       "alt": "Alt {index}",
-      "algs-unit": "algs"
+      "algs-unit": "algs",
+      "more-algs": "+{count} pa"
     },
     "TrainerPage": {
       "breadcrumb": "Trainer",
@@ -1343,7 +1345,8 @@
         "applyWithCount": "I-apply ({count})"
       },
       "cta": {
-        "practiceNow": "Mag-practice ngayon"
+        "practiceNow": "Mag-practice ngayon",
+        "practiceGroup": "Sanayin ang {group}"
       },
       "smart": {
         "smartCube": "Smart Cube",
