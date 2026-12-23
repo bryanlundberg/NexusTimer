@@ -47,10 +47,10 @@ export default function SharedTabContent({ user, isCurrentUser, shared }: Props)
 
   return (
     <div className="flex flex-col gap-4 pb-4">
-      <div className="border border-border/60 bg-card/40">
+      <div className="surface surface-panel">
         {groupByMonth(items).map((group) => (
           <section key={group.key} className="flex flex-col border-b border-border/60 last:border-b-0">
-            <h3 className="border-b border-border/40 bg-muted/30 px-3 py-2 font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+            <h3 className="border-b border-border/40 bg-muted/30 px-3.5 py-2.5 text-sm font-semibold first-letter:uppercase">
               {dayjs(`${group.key}-01`).locale(locale).format('MMMM YYYY')}
             </h3>
             {group.items.map((item) => (
@@ -61,7 +61,13 @@ export default function SharedTabContent({ user, isCurrentUser, shared }: Props)
       </div>
 
       {!reachedEnd && (
-        <Button variant="ghost" size="sm" className="self-center" disabled={isLoadingMore} onClick={loadMore}>
+        <Button
+          variant="outline"
+          size="sm"
+          className="h-11 w-full sm:w-auto sm:self-center"
+          disabled={isLoadingMore}
+          onClick={loadMore}
+        >
           {isLoadingMore && <SpinnerGlyph className="size-3.5 animate-spin" />}
           {t('load-more')}
         </Button>
