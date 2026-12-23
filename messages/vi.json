@@ -1823,12 +1823,6 @@
     "bento": {
       "title": "Hơn cả một đồng hồ bấm giờ",
       "subtitle": "Mỗi lần giải bạn bấm giờ đều được đưa vào thống kê, hồ sơ và quá trình luyện tập của bạn.",
-      "smart-title": "Sẵn sàng cho smart cube",
-      "smart-desc": "Kết nối smart cube GAN, MoYu hoặc QiYi qua Bluetooth. Mọi bước xoay được ghi lại trực tiếp.",
-      "stats-title": "Thống kê chuyên sâu",
-      "stats-desc": "Đường xu hướng và phân tích theo từng cube cho thấy thời gian của bạn đang giảm.",
-      "algs-title": "Công thức",
-      "algs-desc": "Bộ công thức đầy đủ cho mọi trường hợp, sẵn sàng để học và luyện tập.",
       "stats-benefit": "Xem bạn có thật sự tiến bộ không",
       "stats-story": "Một lần single may mắn không nói lên nhiều. Chọn bất kỳ tháng nào, đường xu hướng và phân bố lần giải sẽ cho thấy trung bình của bạn có thật sự giảm không, theo từng khối.",
       "smart-benefit": "Tìm ra chỗ bạn mất thời gian",
@@ -1849,7 +1843,8 @@
       "google-play": "Tải xuống trên Google Play"
     },
     "testimonials": {
-      "label": "Mọi người nói gì"
+      "label": "Mọi người nói gì",
+      "more": "Xem thêm đánh giá"
     },
     "cta": {
       "title": "Bắt đầu lượt giải đầu tiên của bạn.",
