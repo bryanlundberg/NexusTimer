@@ -642,7 +642,10 @@
         "error": "No se pudo cargar la clasificación. Inténtalo de nuevo en un momento.",
         "source-hint": "Los tiempos salen del último respaldo de cada cubero, así que los récords nuevos aparecen cuando se guarda el siguiente respaldo.",
         "categories-label": "Categorías"
-      }
+      },
+      "scope-global": "Global",
+      "scope-label": "Clasificación",
+      "you": "Tú"
     },
     "Settings-menu": {
       "analytics": "Google Analytics",
