@@ -1320,7 +1320,8 @@
         "history": "Historia",
         "showSolveInfo": "Pokaż info o ułożeniu",
         "hideSolveInfo": "Ukryj info o ułożeniu",
-        "viewAlgorithms": "Zobacz algorytmy"
+        "viewAlgorithms": "Zobacz algorytmy",
+        "viewSolution": "Zobacz rozwiązanie"
       },
       "algorithmsModal": {
         "title": "Algorytmy"
@@ -1352,6 +1353,10 @@
         "solved": "Ułożono",
         "resync": "Zresetuj stan",
         "exit": "Wyjdź z trybu smart"
+      },
+      "casesPicked": "{picked} z {total} przypadków",
+      "result": {
+        "newBest": "Nowy rekord"
       }
     },
     "TrainerHistoryPage": {
