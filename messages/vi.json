@@ -548,8 +548,6 @@
       "requests": "Lời mời kết bạn",
       "sent": "Đã gửi",
       "empty": "Bạn chưa có bạn bè nào.",
-      "no-requests": "Bạn không có lời mời nào đang chờ.",
-      "no-sent": "Bạn chưa gửi lời mời nào.",
       "find-cubers": "Tìm cuber",
       "mutual": "{count, plural, other {# bạn chung}}",
       "mutual-one": "<accent>{name}</accent> là bạn chung",
@@ -630,7 +628,8 @@
       "mute-chat": "Tắt tiếng cuộc trò chuyện",
       "unmute-chat": "Bật tiếng",
       "muted": "Đã tắt tiếng",
-      "block-user": "Chặn người dùng"
+      "block-user": "Chặn người dùng",
+      "new-message": "Tin nhắn mới"
     },
     "LeaderboardsPage": {
       "title": "Lượt giải nhanh nhất",
