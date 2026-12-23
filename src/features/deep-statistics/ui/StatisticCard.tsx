@@ -19,6 +19,7 @@ export default function StatisticCard({ card, mainScope, sessionScope, isLoading
   const mainLabel = isLoading ? '--' : card.format(mainScope)
   const sessionLabel = isLoading ? '--' : card.format(sessionScope)
   const isEmpty = mainLabel === '--'
+  const needs = isLoading ? null : (card.needs?.(mainScope) ?? null)
 
   const delta =
     !isLoading && main !== null && session !== null && session !== main
@@ -30,54 +31,49 @@ export default function StatisticCard({ card, mainScope, sessionScope, isLoading
       : null
 
   return (
-    <div
-      className={cn(
-        'group relative flex min-w-0 flex-col gap-1 bg-foreground/[0.04] px-3 py-2.5 transition-colors hover:bg-foreground/[0.07]'
-      )}
-    >
+    <div className={cn('group relative flex min-w-0 flex-col gap-1.5 bg-foreground/[0.05] px-3.5 py-3')}>
       <span className="flex min-w-0 items-center gap-1.5">
         <Icon
           aria-hidden
-          className={cn(
-            'size-3 shrink-0',
-            card.highlight ? 'text-record' : 'text-muted-foreground/60 group-hover:text-primary'
-          )}
+          className={cn('size-3.5 shrink-0', card.highlight ? 'text-record' : 'text-muted-foreground')}
         />
-        <span className="truncate font-display text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-          {card.label}
-        </span>
+        <span className="truncate text-xs font-medium text-muted-foreground">{card.label}</span>
       </span>
 
       <span
         className={cn(
-          'truncate font-mono text-lg font-semibold leading-tight tabular-nums',
-          isEmpty ? 'text-muted-foreground/40' : card.highlight ? 'text-record' : 'text-foreground'
+          'truncate font-mono text-2xl font-semibold leading-none tabular-nums',
+          isEmpty ? 'text-muted-foreground/60' : card.highlight ? 'text-record' : 'text-foreground'
         )}
       >
         {mainLabel}
       </span>
 
-      <span className="flex min-w-0 items-baseline gap-1.5 text-[11px]">
-        <span className="shrink-0 text-muted-foreground">{t('SolvesRail.session')}</span>
-        <span
-          className={cn(
-            'truncate font-mono tabular-nums',
-            sessionLabel === '--' ? 'text-muted-foreground/40' : 'text-foreground/80'
-          )}
-        >
-          {sessionLabel}
-        </span>
-        {delta && (
+      {needs !== null ? (
+        <span className="truncate text-xs text-muted-foreground">{t('PageAside.needs-solves', { count: needs })}</span>
+      ) : (
+        <span className="flex min-w-0 items-baseline gap-1.5 text-xs">
+          <span className="shrink-0 text-muted-foreground">{t('SolvesRail.session')}</span>
           <span
             className={cn(
-              'ml-auto shrink-0 font-mono text-[10px] tabular-nums',
-              delta.improved ? 'text-faster' : 'text-slower'
+              'truncate font-mono tabular-nums',
+              sessionLabel === '--' ? 'text-muted-foreground/60' : 'text-foreground/85'
             )}
           >
-            {(card.comparison === 'lower-better') === delta.improved ? '▼' : '▲'} {delta.text}
+            {sessionLabel}
           </span>
-        )}
-      </span>
+          {delta && (
+            <span
+              className={cn(
+                'ml-auto shrink-0 font-mono text-[11px] tabular-nums',
+                delta.improved ? 'text-faster' : 'text-slower'
+              )}
+            >
+              {(card.comparison === 'lower-better') === delta.improved ? '▼' : '▲'} {delta.text}
+            </span>
+          )}
+        </span>
+      )}
     </div>
   )
 }
