@@ -5,8 +5,10 @@ import { useLocale, useTranslations } from 'next-intl'
 import { SpinnerGlyph } from '@/components/ui/glyph-icons'
 import { Button } from '@/components/ui/button'
 import dayjs from '@/shared/lib/dayjs'
+import LoadError from '@/shared/ui/load-error/LoadError'
 import { cn } from '@/shared/lib/utils'
 import type { ChatMessage, ChatPeer, DeleteScope, Receipts } from '@/entities/chat/model/types'
+import { dayLabel } from '@/entities/chat/lib/chat-dates'
 import { messageStatus } from '@/entities/chat/lib/message-status'
 import { ChatAvatar } from '@/entities/chat/ui/ChatAvatar'
 import { MessageBubble } from '@/entities/chat/ui/MessageBubble'
@@ -21,11 +23,13 @@ interface Props {
   peer?: ChatPeer
   hasMore: boolean
   isLoading: boolean
+  isError: boolean
   isLoadingOlder: boolean
   receipts: Receipts
   isOtherTyping: boolean
   compact?: boolean
   onLoadOlder: () => void
+  onReload: () => void
   onRetry: (message: ChatMessage) => void
   onReact: (messageId: string, emoji: string) => void
   onEdit: (message: ChatMessage) => void
@@ -38,11 +42,13 @@ export function MessageList({
   peer,
   hasMore,
   isLoading,
+  isError,
   isLoadingOlder,
   receipts,
   isOtherTyping,
   compact = false,
   onLoadOlder,
+  onReload,
   onRetry,
   onReact,
   onEdit,
@@ -81,6 +87,14 @@ export function MessageList({
 
   if (isLoading) return <div className={cn('min-h-0 flex-1', compact ? 'p-3' : 'p-4')} />
 
+  if (isError && messages.length === 0) {
+    return (
+      <div className="min-h-0 flex-1">
+        <LoadError onRetry={onReload} />
+      </div>
+    )
+  }
+
   const avatarSlot = (visible: boolean) =>
     peer && (visible ? <ChatAvatar peer={peer} className="size-6 shrink-0" /> : <span className="w-6 shrink-0" />)
 
@@ -93,15 +107,21 @@ export function MessageList({
       {messages.length > 0 && <div aria-hidden className="grow" />}
 
       {hasMore && (
-        <Button variant="ghost" size="sm" className="mb-3 self-center" disabled={isLoadingOlder} onClick={onLoadOlder}>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="mb-3 self-center pointer-coarse:h-11"
+          disabled={isLoadingOlder}
+          onClick={onLoadOlder}
+        >
           {isLoadingOlder && <SpinnerGlyph className="size-3.5 animate-spin" />}
           {t('load-older')}
         </Button>
       )}
 
       {messages.length === 0 && (
-        <div className="m-auto flex flex-col items-center gap-2 text-center text-sm text-muted-foreground">
-          {peer && <ChatAvatar peer={peer} className="size-12" />}
+        <div className="m-auto flex flex-col items-center gap-3 text-center text-base">
+          {peer && <ChatAvatar peer={peer} className="size-16" />}
           <p>{t('no-messages')}</p>
         </div>
       )}
@@ -126,9 +146,9 @@ export function MessageList({
         return (
           <Fragment key={message.clientKey ?? message._id}>
             {newDay && (
-              <div className="my-3 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <div className="my-4 flex items-center gap-3 text-[13px] font-medium text-muted-foreground">
                 <span className="h-px flex-1 bg-border/60" />
-                {time.locale(locale).format('LL')}
+                {dayLabel(message.createdAt, locale)}
                 <span className="h-px flex-1 bg-border/60" />
               </div>
             )}
