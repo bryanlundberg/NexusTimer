@@ -49,9 +49,9 @@ export default function AlgorithmsTabContent({ methods }: { methods?: LearnedMet
       {selected && (
         <section className="flex flex-col gap-3">
           <div className="flex min-w-0 items-baseline gap-2">
-            <h3 className="shrink-0 text-sm font-semibold">{selected.set.title}</h3>
-            <span className="truncate text-xs text-muted-foreground">{selected.set.subtitle}</span>
-            <span className="ml-auto shrink-0 text-xs tabular-nums text-muted-foreground">
+            <h3 className="shrink-0 text-base font-semibold">{selected.set.title}</h3>
+            <span className="truncate text-[13px] text-muted-foreground">{selected.set.subtitle}</span>
+            <span className="ml-auto shrink-0 text-[13px] tabular-nums text-muted-foreground">
               {selected.learnedCount}/{selected.total}
             </span>
           </div>
