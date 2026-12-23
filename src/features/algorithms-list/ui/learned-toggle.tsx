@@ -26,13 +26,9 @@ export default function LearnedToggle({ learned, onClick, className }: LearnedTo
         e.stopPropagation()
         onClick()
       }}
-      className={cn(
-        'h-7 gap-1.5 px-2 text-xs font-medium pointer-coarse:h-10 pointer-coarse:min-w-10',
-        learned ? 'text-foreground' : 'text-muted-foreground',
-        className
-      )}
+      className={cn('size-11 px-0 sm:h-9 sm:w-auto sm:px-3 pointer-coarse:h-11', className)}
     >
-      {learned ? <CheckGlyph className="size-3.5 text-primary" /> : <CircleGlyph className="size-3.5" />}
+      {learned ? <CheckGlyph className="size-4 text-success" /> : <CircleGlyph className="size-4" />}
       <span className="hidden sm:inline">{label}</span>
     </Button>
   )
