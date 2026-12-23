@@ -37,7 +37,7 @@ export default function HeroPanel() {
     <section ref={ref} className="pt-2">
       <m.div
         style={reduce ? undefined : { scale: panelScale }}
-        className="lp-panel relative isolate flex min-h-[calc(100dvh-104px-var(--lp-notice,0px))] origin-top items-center justify-center overflow-hidden rounded-[16px]"
+        className="lp-panel relative isolate flex min-h-[calc(100dvh-104px-var(--lp-notice))] origin-top items-center justify-center overflow-hidden rounded-[16px]"
       >
         <div aria-hidden className="lp-glow" />
         <StickerField />
