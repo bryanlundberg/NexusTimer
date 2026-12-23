@@ -26,11 +26,11 @@ export function TimelineSolveList({ solves, totalSolves, className }: TimelineSo
       initial="hidden"
       animate="show"
       variants={{ hidden: {}, show: { transition: { staggerChildren: 0.03 } } }}
-      className={cn('border border-border/60 bg-card/40', className)}
+      className={cn('surface surface-panel', className)}
     >
       {days.map((day) => (
         <section key={day.key} className="border-b border-border/60 last:border-b-0">
-          <h3 className="border-b border-border/40 bg-muted/30 px-3 py-2 font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          <h3 className="border-b border-border/40 bg-muted/30 px-3.5 py-2.5 text-sm font-semibold first-letter:uppercase">
             {day.label}
           </h3>
           {day.entries.map(({ solve, solveNumber }) => (
