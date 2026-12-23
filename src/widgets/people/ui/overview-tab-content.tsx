@@ -11,12 +11,7 @@ export default function OverviewTabContent({ categories }: { categories: Categor
   }
 
   return (
-    <motion.div
-      initial="hidden"
-      animate="show"
-      variants={STAGGER}
-      className="flex flex-col border border-border/60 bg-card/40"
-    >
+    <motion.div initial="hidden" animate="show" variants={STAGGER} className="flex flex-col">
       {categories.map((stats) => (
         <CategoryStatsCard key={stats.category} stats={stats} />
       ))}
