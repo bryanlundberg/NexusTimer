@@ -75,13 +75,13 @@ export function ChatMenu({ chatId, onDeleted, className }: Props) {
         <DropdownMenuTrigger
           aria-label={t('chat-actions')}
           className={cn(
-            'flex size-8 items-center justify-center text-muted-foreground transition-colors hover:text-foreground',
+            'flex size-8 shrink-0 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-foreground',
             className
           )}
         >
-          <EllipsisVerticalGlyph className="size-4" />
+          <EllipsisVerticalGlyph className="size-5" />
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="min-w-44">
+        <DropdownMenuContent align="end" className="min-w-48 pointer-coarse:[&_[role=menuitem]]:min-h-11">
           <DropdownMenuItem disabled={!chat} onSelect={toggleMuted}>
             {chat?.muted ? <BellGlyph className="size-4" /> : <BellOffGlyph className="size-4" />}
             {t(chat?.muted ? 'unmute-chat' : 'mute-chat')}
