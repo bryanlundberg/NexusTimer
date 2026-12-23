@@ -1934,6 +1934,11 @@
       "a6": "Tak. Podłącz Stackmat kablem do wejścia audio swojego urządzenia, a NexusTimer odczyta czas bezpośrednio z niego.",
       "q7": "Jakie konkurencje i scramble są dostępne?",
       "a7": "Wszystkie łamigłówki WCA: od 2x2 do 7x7, 3x3 jedną ręką i na ślepo, 4x4 na ślepo, Pyraminx, Megaminx, Skewb, Square-1 i Clock, a do tego FTO. Scramble pochodzą z portu TNoodle, oficjalnego generatora WCA."
+    },
+    "announcement": {
+      "new": "Nowość",
+      "text": "Statystyki ze wszystkich zawodów",
+      "close": "Zamknij"
     }
   },
   "Cookies": {
