@@ -34,7 +34,7 @@ export function MobileBottomNavItem({ url, icon: Icon, label, active }: Props) {
         />
         <span
           className={cn(
-            'text-[10px] font-medium transition-colors',
+            'text-[11px] font-medium transition-colors',
             active ? 'text-foreground' : 'text-muted-foreground'
           )}
         >
