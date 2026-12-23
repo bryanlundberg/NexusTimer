@@ -1320,7 +1320,8 @@
         "history": "ประวัติ",
         "showSolveInfo": "แสดงข้อมูลการต่อ",
         "hideSolveInfo": "ซ่อนข้อมูลการต่อ",
-        "viewAlgorithms": "ดูอัลกอริทึม"
+        "viewAlgorithms": "ดูอัลกอริทึม",
+        "viewSolution": "ดูวิธีแก้"
       },
       "algorithmsModal": {
         "title": "อัลกอริทึม"
@@ -1352,6 +1353,10 @@
         "solved": "แก้เสร็จแล้ว",
         "resync": "รีเซ็ตสถานะ",
         "exit": "ออกจากโหมดสมาร์ท"
+      },
+      "casesPicked": "{picked} จาก {total} กรณี",
+      "result": {
+        "newBest": "สถิติใหม่"
       }
     },
     "TrainerHistoryPage": {
