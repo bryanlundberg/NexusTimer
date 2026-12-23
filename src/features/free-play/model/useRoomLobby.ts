@@ -8,10 +8,10 @@ import { useRealtimeEvent } from '@/features/realtime/model/useRealtimeEvent'
 import { nextRid } from '@/features/free-play-room/model/room-requests'
 
 // Signed-in players get the list over HTTP first, then follow it live over the socket.
-export function useRoomLobby(): RoomSummary[] {
+export function useRoomLobby(): { rooms: RoomSummary[]; isLoading: boolean } {
   const { data: session, status } = useSession()
   const signedIn = Boolean(session?.user?.id)
-  const { data } = useSWR<RoomSummary[]>(status === 'unauthenticated' ? null : '/api/v1/rooms', fetcher)
+  const { data, isLoading } = useSWR<RoomSummary[]>(status === 'unauthenticated' ? null : '/api/v1/rooms', fetcher)
   const [live, setLive] = useState<RoomSummary[] | null>(null)
 
   useEffect(() => {
@@ -29,5 +29,5 @@ export function useRoomLobby(): RoomSummary[] {
     if (event.type === 'rooms:lobby') setLive(event.rooms)
   })
 
-  return live ?? (Array.isArray(data) ? data : [])
+  return { rooms: live ?? (Array.isArray(data) ? data : []), isLoading: !live && (isLoading || status === 'loading') }
 }
