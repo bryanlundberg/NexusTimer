@@ -1,114 +1,88 @@
-import { ClockGlyph, TimerGlyph, UsersGlyph, ArrowRightGlyph, LockGlyph } from '@/components/ui/glyph-icons'
-import formatTime from '@/shared/lib/formatTime'
-import { Link } from '@/shared/config/i18n/navigation'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { useCountdown } from '@/shared/model/useCountdown'
-import { useLocale, useTranslations } from 'next-intl'
-import dayjs from '@/shared/lib/dayjs'
 import type { RoomSummary } from '@nexustimer/contracts'
+import { useLocale, useTranslations } from 'next-intl'
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { ChevronRightGlyph, LockGlyph, TimerGlyph } from '@/components/ui/glyph-icons'
+import { Link } from '@/shared/config/i18n/navigation'
+import dayjs from '@/shared/lib/dayjs'
+import { useCountdown } from '@/shared/model/useCountdown'
+import { CubeCategoryIcon } from '@/shared/ui/cube-category-icon/CubeCategoryIcon'
 
 interface RoomCardProps {
   room: RoomSummary
   onJoinPrivate?: () => void
 }
 
-export default function RoomCard({ room, onJoinPrivate }: RoomCardProps) {
-  const t = useTranslations('Multiplayer.room-card')
-  const tMultiplayer = useTranslations('Multiplayer')
-  const { mmss, isFinished } = useCountdown(room.roundDeadline || undefined)
-  const usersPresence = room.players
-  const locale = useLocale()
-  const isPrivate = room.private
+const VISIBLE_AVATARS = 3
 
-  const cardContent = (
-    <div className="surface p-4 h-full flex flex-col gap-3">
-      {/* Header row */}
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 min-w-0">
-          {usersPresence.length > 0 && (
-            <span className="relative flex size-2 shrink-0" aria-hidden>
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-75 motion-reduce:hidden" />
-              <span className="relative inline-flex size-2 rounded-full bg-success" />
+const ROW =
+  '-mx-2 flex min-w-0 cursor-pointer items-center gap-3.5 px-2 py-4 text-left transition-colors outline-none hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring/60 active:bg-muted/70'
+
+export default function RoomCard({ room, onJoinPrivate }: RoomCardProps) {
+  const t = useTranslations('Multiplayer')
+  const locale = useLocale()
+  const { mmss, isFinished } = useCountdown(room.roundDeadline || undefined)
+  const { players } = room
+  const extra = players.length - VISIBLE_AVATARS
+
+  const content = (
+    <>
+      <span aria-hidden className="size-9 shrink-0 text-foreground/80">
+        <CubeCategoryIcon category={room.event} />
+      </span>
+
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="flex min-w-0 items-center gap-1.5 text-base font-semibold">
+          {room.private && <LockGlyph className="size-3.5 shrink-0 text-muted-foreground" />}
+          <span className="truncate">{room.name}</span>
+        </span>
+        <span className="flex min-w-0 flex-wrap items-center gap-x-2 text-[13px] text-muted-foreground tabular-nums">
+          <span>{room.event}</span>
+          <span>{t('room-card.players-online', { count: players.length })}</span>
+          <span className="hidden sm:inline">{dayjs(room.createdAt).locale(locale).fromNow()}</span>
+        </span>
+      </span>
+
+      <span className="flex shrink-0 flex-col items-end gap-1 sm:flex-row-reverse sm:items-center sm:gap-5">
+        <span
+          title={t('create-room.max-round-time')}
+          className="flex w-16 items-center justify-end gap-1 text-[13px] text-muted-foreground tabular-nums"
+        >
+          <TimerGlyph aria-hidden className="size-3.5" />
+          {room.roundDeadline > 0 && !isFinished ? mmss : `${room.maxRoundTime / 60}:00`}
+        </span>
+        <span className="flex -space-x-2">
+          {players.slice(0, VISIBLE_AVATARS).map((player) => (
+            <Avatar key={player.userId} title={player.name} className="size-7 rounded-full ring-2 ring-background">
+              <AvatarImage
+                className="object-cover"
+                src={player.image ?? undefined}
+                alt={player.name || t('anonymous')}
+              />
+              <AvatarFallback className="rounded-full text-xs">{player.name?.[0]?.toUpperCase() ?? '?'}</AvatarFallback>
+            </Avatar>
+          ))}
+          {extra > 0 && (
+            <span className="grid size-7 place-items-center rounded-full bg-muted text-[11px] font-medium ring-2 ring-background">
+              +{extra}
             </span>
           )}
-          {isPrivate && <LockGlyph className="size-3 text-muted-foreground shrink-0" />}
-          <h3 className="text-sm font-semibold truncate transition-colors group-hover:text-primary">{room.name}</h3>
-        </div>
-        <span className="flex-shrink-0 bg-muted px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-          {room.event}
         </span>
-      </div>
-
-      {/* Users & timer */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="flex -space-x-1.5">
-            {usersPresence.length > 0 ? (
-              usersPresence.slice(0, 3).map((user) => (
-                <Tooltip key={user.userId}>
-                  <TooltipTrigger asChild>
-                    <Avatar className="size-6 border-2 border-background ring-0">
-                      <AvatarImage className="object-cover" src={user.image ?? undefined} alt={user.name || 'User'} />
-                      <AvatarFallback className="text-[9px] bg-muted">
-                        {user?.name?.charAt(0)?.toUpperCase() || '?'}
-                      </AvatarFallback>
-                    </Avatar>
-                  </TooltipTrigger>
-                  <TooltipContent>
-                    <p>{user?.name || tMultiplayer('anonymous')}</p>
-                  </TooltipContent>
-                </Tooltip>
-              ))
-            ) : (
-              <div className="size-6 rounded-full bg-muted flex items-center justify-center">
-                <UsersGlyph className="size-3 text-muted-foreground" />
-              </div>
-            )}
-            {usersPresence.length > 3 && (
-              <div className="size-6 rounded-full bg-muted border-2 border-background flex items-center justify-center text-[9px] font-medium text-muted-foreground">
-                +{usersPresence.length - 3}
-              </div>
-            )}
-          </div>
-          <span className="text-xs text-muted-foreground tabular-nums">
-            {t('players-online', { count: usersPresence.length })}
-          </span>
-        </div>
-
-        {room.roundDeadline > 0 && !isFinished && (
-          <div className="flex items-center gap-1 text-xs text-muted-foreground">
-            <TimerGlyph className="size-3 animate-pulse motion-reduce:animate-none" />
-            <span className="font-mono tabular-nums">{mmss}</span>
-          </div>
-        )}
-      </div>
-
-      {/* Meta row */}
-      <div className="flex items-center justify-between pt-2 border-t border-border/60">
-        <div className="flex items-center gap-3 text-xs text-muted-foreground">
-          <span className="flex items-center gap-1 tabular-nums">
-            <ClockGlyph className="size-3" />
-            {formatTime(room.maxRoundTime * 1000)}
-          </span>
-          <span>{dayjs(room.createdAt).locale(locale).fromNow()}</span>
-        </div>
-        <ArrowRightGlyph className="size-3.5 -translate-x-1 text-primary opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 motion-reduce:translate-x-0" />
-      </div>
-    </div>
+      </span>
+      <ChevronRightGlyph aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+    </>
   )
 
-  if (isPrivate && onJoinPrivate) {
+  if (room.private && onJoinPrivate) {
     return (
-      <button className="no-underline group block w-full text-left cursor-pointer" onClick={onJoinPrivate}>
-        {cardContent}
+      <button type="button" className={`${ROW} w-[calc(100%+1rem)]`} onClick={onJoinPrivate}>
+        {content}
       </button>
     )
   }
 
   return (
-    <Link href={`/free-play/${room.roomId}`} className="no-underline group block">
-      {cardContent}
+    <Link href={`/free-play/${room.roomId}`} className={ROW}>
+      {content}
     </Link>
   )
 }
