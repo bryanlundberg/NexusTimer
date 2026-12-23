@@ -42,7 +42,7 @@ export default function LineGraphStatistics({ solves }: { solves: Solve[] }) {
             onChange={(value) => setRange(value === 'all' ? 'all' : (Number(value) as ChartRange))}
             options={ranges}
             layoutId="stats-chart-range"
-            className="[&>button]:px-2.5 [&>button]:text-xs"
+            className="max-md:w-full max-md:[&>button]:flex-1 max-md:[&>button]:justify-center [&>button]:px-2.5 [&>button]:text-xs pointer-coarse:[&>button]:min-h-9"
           />
         )}
       </div>
