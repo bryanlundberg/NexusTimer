@@ -39,7 +39,7 @@ export default function SolvesSummarySection({ title, summary }: SolvesSummarySe
             <span className="bg-warning transition-[width] duration-300" style={{ width: share(summary.plus2) }} />
             <span className="bg-destructive transition-[width] duration-300" style={{ width: share(summary.dnf) }} />
           </div>
-          <div className="mt-1.5 flex items-center gap-3 text-[10px] text-muted-foreground">
+          <div className="mt-1.5 flex items-center gap-3 text-[11px] text-muted-foreground">
             <span className="flex items-center gap-1">
               <span aria-hidden className="size-1.5 bg-muted-foreground/40" />
               {t('clean')} {Math.round((clean / summary.count) * 100)}%
