@@ -681,7 +681,10 @@
         "error": "Die Rangliste konnte nicht geladen werden. Versuche es gleich noch einmal.",
         "source-hint": "Die Zeiten stammen aus dem letzten Backup jedes Cubers, neue Rekorde erscheinen also nach dem nächsten Backup.",
         "categories-label": "Kategorien"
-      }
+      },
+      "scope-global": "Global",
+      "scope-label": "Rangliste",
+      "you": "Du"
     },
     "NavMain": {
       "platform": "Plattform",
