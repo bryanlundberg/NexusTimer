@@ -18,10 +18,8 @@ export function ProfileSharedPanel({ items, total }: { items: SharedSolveItem[];
   return (
     <section className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="font-display text-[10px] leading-none font-semibold tracking-[0.14em] uppercase">
-          {t('tabs.shared')}
-        </h2>
-        <span className="text-[11px] tabular-nums text-muted-foreground">{total}</span>
+        <h2 className="text-[15px] leading-none font-semibold">{t('tabs.shared')}</h2>
+        <span className="text-[13px] tabular-nums text-muted-foreground">{total}</span>
       </div>
       <div className="flex flex-col">
         {items.slice(0, MAX_VISIBLE).map((item) => (
@@ -31,7 +29,7 @@ export function ProfileSharedPanel({ items, total }: { items: SharedSolveItem[];
       <button
         type="button"
         onClick={() => set(PeopleTabs.SHARED)}
-        className="inline-flex cursor-pointer items-center gap-0.5 self-start text-xs font-medium text-primary hover:underline"
+        className="inline-flex cursor-pointer items-center gap-0.5 self-start py-1 text-[13px] font-medium text-primary hover:underline"
       >
         {t('badges.view-all')}
         <ChevronRightGlyph aria-hidden className="size-3.5" />
