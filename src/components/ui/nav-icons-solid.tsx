@@ -171,3 +171,11 @@ export function VersusNavIcon(props: IconProps) {
     </Svg>
   )
 }
+
+export function MoreNavIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M2.5 9.75H7v4.5H2.5zM9.75 9.75h4.5v4.5h-4.5zM17 9.75h4.5v4.5H17z" />
+    </Svg>
+  )
+}
