@@ -688,7 +688,10 @@
         "error": "Peringkat gagal dimuat. Coba lagi sebentar lagi.",
         "source-hint": "Waktu diambil dari backup terbaru setiap cuber, jadi rekor baru muncul setelah backup berikutnya disimpan.",
         "categories-label": "Kategori"
-      }
+      },
+      "scope-global": "Global",
+      "scope-label": "Papan peringkat",
+      "you": "Kamu"
     },
     "NavMain": {
       "platform": "Platform",
