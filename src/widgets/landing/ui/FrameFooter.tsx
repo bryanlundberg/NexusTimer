@@ -19,7 +19,7 @@ export default async function FrameFooter() {
   const tLanding = await getTranslations({ locale, namespace: 'LandingPage' })
   const tAbout = await getTranslations({ locale, namespace: 'LandingPage.about' })
 
-  const columns: { title: string; links: FooterLink[] }[] = [
+  const columns: { title: string; links: FooterLink[]; className?: string }[] = [
     {
       title: t('product'),
       links: [
@@ -42,6 +42,7 @@ export default async function FrameFooter() {
     },
     {
       title: t('language'),
+      className: 'max-sm:hidden',
       links: languages.map((language) => ({ href: '/', label: language.name, locale: language.code }))
     },
     {
@@ -81,23 +82,23 @@ export default async function FrameFooter() {
   ]
 
   return (
-    <footer className="relative mt-2 flex min-h-dvh flex-col">
+    <footer className="relative mt-2 flex flex-col md:min-h-dvh">
       <div aria-hidden className="lp-rail-x-long absolute left-1/2 top-0 hidden w-[100dvw] -translate-x-1/2 md:block" />
       <div aria-hidden className="lp-rail-y pointer-events-none absolute inset-y-0 left-0 hidden md:block" />
       <div aria-hidden className="lp-rail-y pointer-events-none absolute inset-y-0 right-0 hidden md:block" />
 
       <div className={cn(frameColumns, 'flex-1')}>
         <div aria-hidden className="hidden md:block" />
-        <div className="grid gap-x-8 gap-y-12 px-4 pb-16 pt-14 sm:grid-cols-2 md:grid-cols-3 md:px-0 xl:grid-cols-6">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 px-4 pb-12 pt-12 md:gap-x-8 md:gap-y-12 md:pb-16 md:pt-14 md:grid-cols-3 md:px-0 xl:grid-cols-6">
           {columns.map((column) => (
-            <div key={column.title}>
-              <h3 className="mb-5 text-sm text-muted-foreground">{column.title}</h3>
-              <ul className="space-y-3">
+            <div key={column.title} className={column.className}>
+              <h3 className="mb-3 text-sm md:mb-5 text-muted-foreground">{column.title}</h3>
+              <ul className="md:space-y-3">
                 {column.links.map((link) => (
                   <li key={`${link.href}-${link.locale ?? ''}`}>
                     <FooterAnchor
                       link={link}
-                      className="text-base text-foreground transition-colors duration-200 hover:text-muted-foreground"
+                      className="block py-2 text-base text-foreground md:inline md:py-0 transition-colors duration-200 hover:text-muted-foreground"
                     />
                   </li>
                 ))}
