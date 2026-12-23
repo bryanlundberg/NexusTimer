@@ -24,7 +24,7 @@ function swatch(entry: LegendEntry) {
 
 export default function LineGraphLegend({ entries }: LineGraphLegendProps) {
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
+    <div className="-mx-3 flex items-center gap-1.5 overflow-x-auto px-3 scrollbar-hide md:mx-0 md:flex-wrap md:px-0">
       {entries.map((entry) => (
         <button
           key={entry.key}
@@ -32,10 +32,10 @@ export default function LineGraphLegend({ entries }: LineGraphLegendProps) {
           aria-pressed={entry.active}
           onClick={entry.onToggle}
           className={cn(
-            'flex cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-[11px] font-medium transition-colors',
+            'flex shrink-0 cursor-pointer items-center gap-1.5 border px-2.5 py-1 text-xs active:bg-foreground/10 pointer-coarse:min-h-10 pointer-coarse:px-3.5 font-medium transition-colors',
             entry.active
               ? 'border-border/60 bg-foreground/[0.04] text-foreground hover:bg-foreground/[0.08]'
-              : 'border-dashed border-border/50 text-muted-foreground/60 hover:text-muted-foreground'
+              : 'border-dashed border-border/50 text-muted-foreground hover:text-muted-foreground'
           )}
         >
           <span
