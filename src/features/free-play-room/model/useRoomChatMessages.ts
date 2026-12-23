@@ -11,7 +11,7 @@ export function useRoomChatMessages(selfId: string | undefined) {
   const { data: blocks } = useBlocks()
 
   const messages = useMemo(() => {
-    const blocked = new Set(blocks?.blocked.map((entry) => entry.user._id))
+    const blocked = new Set(blocks?.blocked?.map((entry) => entry.user._id))
     return blocked.size ? chat.filter((message) => !blocked.has(message.userId)) : chat
   }, [chat, blocks])
 
