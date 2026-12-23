@@ -688,7 +688,10 @@
         "error": "Không tải được bảng xếp hạng. Hãy thử lại sau giây lát.",
         "source-hint": "Thời gian lấy từ bản sao lưu mới nhất của mỗi cuber, nên kỷ lục mới sẽ hiện sau khi lưu bản sao lưu tiếp theo.",
         "categories-label": "Hạng mục"
-      }
+      },
+      "scope-global": "Toàn cầu",
+      "scope-label": "Bảng xếp hạng",
+      "you": "Bạn"
     },
     "NavMain": {
       "platform": "Nền tảng",
