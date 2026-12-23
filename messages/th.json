@@ -1069,7 +1069,8 @@
         "puzzle": "พัซเซิล",
         "clear": "ล้างตัวกรอง",
         "results": "{sets} ชุด · {algorithms, number} อัลกอริทึม",
-        "group": "กรองตามกลุ่ม"
+        "group": "กรองตามกลุ่ม",
+        "all": "ทั้งหมด"
       },
       "learned-toggle": {
         "learned": "เรียนแล้ว",
@@ -1285,7 +1286,8 @@
       "play": "เล่น",
       "algorithm-label": "อัลกอริทึม",
       "alt": "ทางเลือก {index}",
-      "algs-unit": "อัลก."
+      "algs-unit": "อัลก.",
+      "more-algs": "อีก {count} แบบ"
     },
     "TrainerPage": {
       "breadcrumb": "ตัวฝึก",
@@ -1343,7 +1345,8 @@
         "applyWithCount": "ใช้ ({count})"
       },
       "cta": {
-        "practiceNow": "ฝึกซ้อมตอนนี้"
+        "practiceNow": "ฝึกซ้อมตอนนี้",
+        "practiceGroup": "ฝึก {group}"
       },
       "smart": {
         "smartCube": "Smart Cube",
