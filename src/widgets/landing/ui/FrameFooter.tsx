@@ -6,6 +6,7 @@ import { languages } from '@/shared/const/languages'
 import { frameColumns } from '../lib/rails'
 import LandingLanguageSelect from './LandingLanguageSelect'
 import AboutBlock from './AboutBlock'
+import { wcaAnalysisUrl } from '../lib/wcaAnalysis'
 import FooterAnchor, { type FooterLink } from './FooterAnchor'
 
 const REPO_URL = 'https://github.com/bryanlundberg/NexusTimer'
@@ -30,7 +31,8 @@ export default async function FrameFooter() {
         { href: '/algorithms', label: t('algorithms') },
         { href: '/algorithms/trainer', label: tPages('trainer.title') },
         { href: '/leaderboards', label: tPages('leaderboards.title') },
-        { href: '/people', label: tPages('community.title') }
+        { href: '/people', label: tPages('community.title') },
+        { href: wcaAnalysisUrl(locale), label: 'WCA Analysis', external: true, badge: tLanding('announcement.new') }
       ]
     },
     {
