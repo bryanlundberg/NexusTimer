@@ -1323,7 +1323,8 @@
         "markedAsLearned": "Marcado como aprendido",
         "markAsLearned": "Marcar como aprendido",
         "skip": "Saltar",
-        "history": "Historial"
+        "history": "Historial",
+        "viewSolution": "Ver solución"
       },
       "editTargetModal": {
         "title": "Editar tiempo objetivo",
@@ -1352,6 +1353,10 @@
         "solved": "Resuelto",
         "resync": "Reiniciar estado",
         "exit": "Salir del modo smart"
+      },
+      "casesPicked": "{picked} de {total} casos",
+      "result": {
+        "newBest": "Nuevo mejor tiempo"
       }
     },
     "TrainerHistoryPage": {
