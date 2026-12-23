@@ -1062,7 +1062,8 @@
         "puzzle": "魔方",
         "clear": "清除筛选",
         "results": "{sets} 个公式组 · {algorithms, number} 个公式",
-        "group": "按组筛选"
+        "group": "按组筛选",
+        "all": "全部"
       },
       "learned-toggle": {
         "learned": "已掌握",
@@ -1278,7 +1279,8 @@
       "play": "播放",
       "algorithm-label": "公式",
       "alt": "备选 {index}",
-      "algs-unit": "algs"
+      "algs-unit": "algs",
+      "more-algs": "另有 {count} 个"
     },
     "Metadata": {
       "title": "Nexus Timer - 专业魔方计时器",
@@ -1357,7 +1359,8 @@
         "applyWithCount": "应用 ({count})"
       },
       "cta": {
-        "practiceNow": "立即练习"
+        "practiceNow": "立即练习",
+        "practiceGroup": "练习 {group}"
       },
       "smart": {
         "smartCube": "Smart Cube",
