@@ -548,8 +548,6 @@
       "requests": "Requests",
       "sent": "Sent",
       "empty": "You have no friends yet.",
-      "no-requests": "You have no pending friend requests.",
-      "no-sent": "You have not sent any requests.",
       "find-cubers": "Find cubers",
       "mutual": "{count, plural, one {# mutual friend} other {# mutual friends}}",
       "mutual-one": "<accent>{name}</accent> is a mutual friend",
@@ -630,7 +628,8 @@
       "mute-chat": "Mute chat",
       "unmute-chat": "Unmute chat",
       "muted": "Muted",
-      "block-user": "Block user"
+      "block-user": "Block user",
+      "new-message": "New message"
     },
     "LeaderboardsPage": {
       "title": "Fastest solves",
