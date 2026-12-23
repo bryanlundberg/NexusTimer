@@ -9,15 +9,10 @@ interface TrainerSolveTimeCellProps {
 }
 
 export default function TrainerSolveTimeCell({ timeMs, targetMs }: TrainerSolveTimeCellProps) {
-  const [main, decimal] = formatMs(timeMs).split('.')
-
   return (
-    <div className="flex items-center gap-1.5">
-      <span className={cn('size-1.5 rounded-full shrink-0', timeDotClass(timeMs, targetMs))} />
-      <div className="flex items-baseline gap-0.5 tabular-nums">
-        <span className="text-sm font-semibold">{main}</span>
-        {decimal && <span className="text-xs text-muted-foreground">.{decimal}</span>}
-      </div>
+    <div className="flex items-center gap-2.5">
+      <span className={cn('size-2 shrink-0', timeDotClass(timeMs, targetMs))} />
+      <span className="font-display text-xl font-semibold leading-none tabular-nums">{formatMs(timeMs)}</span>
     </div>
   )
 }
