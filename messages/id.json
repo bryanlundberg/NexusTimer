@@ -1934,6 +1934,11 @@
       "a6": "Bisa. Hubungkan Stackmat ke input audio perangkatmu dengan kabel dan NexusTimer membaca waktunya langsung.",
       "q7": "Event dan scramble apa saja yang tersedia?",
       "a7": "Semua puzzle WCA: 2x2 sampai 7x7, 3x3 satu tangan dan blindfold, 4x4 blindfold, Pyraminx, Megaminx, Skewb, Square-1 dan Clock, ditambah FTO. Scramble berasal dari port TNoodle, scrambler resmi WCA."
+    },
+    "announcement": {
+      "new": "Baru",
+      "text": "Statistik setiap kompetisi",
+      "close": "Tutup"
     }
   },
   "Cookies": {
