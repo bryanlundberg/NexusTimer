@@ -12,7 +12,7 @@ export function EditProfileButton({ className }: { className?: string }) {
 
   return (
     <Button
-      variant="ghost"
+      variant="outline"
       size="sm"
       className={cn('gap-1.5 pointer-coarse:h-10', className)}
       onClick={() => router.push('/account')}
