@@ -1062,7 +1062,8 @@
         "puzzle": "퍼즐",
         "clear": "필터 지우기",
         "results": "{sets}개 세트 · {algorithms, number}개 알고리즘",
-        "group": "그룹별 필터"
+        "group": "그룹별 필터",
+        "all": "전체"
       },
       "learned-toggle": {
         "learned": "학습 완료",
@@ -1278,7 +1279,8 @@
       "play": "재생",
       "algorithm-label": "알고리즘",
       "alt": "대안 {index}",
-      "algs-unit": "algs"
+      "algs-unit": "algs",
+      "more-algs": "+{count}개 더"
     },
     "Metadata": {
       "title": "Nexus Timer - 전문 루빅스 큐브 타이머",
@@ -1357,7 +1359,8 @@
         "applyWithCount": "적용 ({count})"
       },
       "cta": {
-        "practiceNow": "지금 연습"
+        "practiceNow": "지금 연습",
+        "practiceGroup": "{group} 연습"
       },
       "smart": {
         "smartCube": "Smart Cube",
