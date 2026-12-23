@@ -3,7 +3,7 @@
 import type { CubeCategory, FriendsLeaderboardMetric } from '@nexustimer/contracts'
 import { useTranslations } from 'next-intl'
 import Segmented from '@/shared/ui/segmented/Segmented'
-import { PageHeader } from '@/shared/ui/page-header/PageHeader'
+import LeaderboardHeader from '@/features/leaderboards/ui/LeaderboardHeader'
 import FriendsCategoryChips from '@/features/friends-leaderboard/ui/FriendsCategoryChips'
 
 interface FriendsLeaderboardHeroProps {
@@ -29,30 +29,25 @@ export default function FriendsLeaderboardHero({
   ]
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-3 pt-4">
-      <PageHeader
-        title={t('title')}
-        description={t('description')}
-        actions={
-          <Segmented
-            value={metric}
-            onChange={onMetricChange}
-            options={metricOptions}
-            layoutId="friends-leaderboard-metric"
-            aria-label={t('metric-label')}
+    <LeaderboardHeader scope="friends" title={t('title')} description={t('description')}>
+      <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-3">
+        {categories.length > 0 && (
+          <FriendsCategoryChips
+            categories={categories}
+            selected={category}
+            onSelect={onCategoryChange}
+            label={t('categories-label')}
           />
-        }
-        className="mb-4"
-      />
-
-      {categories.length > 0 && (
-        <FriendsCategoryChips
-          categories={categories}
-          selected={category}
-          onSelect={onCategoryChange}
-          label={t('categories-label')}
+        )}
+        <Segmented
+          value={metric}
+          onChange={onMetricChange}
+          options={metricOptions}
+          layoutId="friends-leaderboard-metric"
+          aria-label={t('metric-label')}
+          className="w-full [&>button]:min-h-9 [&>button]:flex-1 [&>button]:justify-center md:ml-auto md:w-auto md:[&>button]:flex-none"
         />
-      )}
-    </div>
+      </div>
+    </LeaderboardHeader>
   )
 }
