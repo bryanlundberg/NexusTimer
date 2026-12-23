@@ -2,13 +2,14 @@ import { cn } from '@/shared/lib/utils'
 
 interface RecordTimeValueProps {
   value: string
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'sm' | 'md' | 'lg' | 'xl'
+  record?: boolean
 }
 
-const MAIN_CLASS = { sm: 'text-sm', md: 'text-lg', lg: 'text-xl' }
-const DECIMAL_CLASS = { sm: 'text-xs', md: 'text-xs', lg: 'text-sm' }
+const MAIN_CLASS = { sm: 'text-sm', md: 'text-lg', lg: 'text-xl', xl: 'text-3xl leading-tight' }
+const DECIMAL_CLASS = { sm: 'text-xs', md: 'text-xs', lg: 'text-sm', xl: 'text-lg' }
 
-export function RecordTimeValue({ value, size = 'sm' }: RecordTimeValueProps) {
+export function RecordTimeValue({ value, size = 'sm', record = false }: RecordTimeValueProps) {
   const [main, decimal] = value !== '--' && value.includes('.') ? value.split('.') : [value, null]
   const mainClass = MAIN_CLASS[size]
   const decimalClass = DECIMAL_CLASS[size]
@@ -19,8 +20,12 @@ export function RecordTimeValue({ value, size = 'sm' }: RecordTimeValueProps) {
 
   return (
     <span className="flex items-baseline gap-0.5">
-      <span className={cn(mainClass, 'font-bold tabular-nums')}>{main}</span>
-      {decimal && <span className={cn(decimalClass, 'text-muted-foreground tabular-nums')}>.{decimal}</span>}
+      <span className={cn(mainClass, 'font-bold tabular-nums', record && 'text-record')}>{main}</span>
+      {decimal && (
+        <span className={cn(decimalClass, 'tabular-nums', record ? 'text-record/75' : 'text-muted-foreground')}>
+          .{decimal}
+        </span>
+      )}
     </span>
   )
 }
