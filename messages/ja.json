@@ -541,8 +541,6 @@
       "requests": "フレンド申請",
       "sent": "送信済み",
       "empty": "まだフレンドがいません。",
-      "no-requests": "保留中のフレンド申請はありません。",
-      "no-sent": "送信した申請はありません。",
       "find-cubers": "キューバーを探す",
       "mutual": "{count, plural, other {共通のフレンド#人}}",
       "mutual-one": "<accent>{name}</accent>さんは共通のフレンドです",
@@ -623,7 +621,8 @@
       "mute-chat": "チャットをミュート",
       "unmute-chat": "ミュートを解除",
       "muted": "ミュート中",
-      "block-user": "ユーザーをブロック"
+      "block-user": "ユーザーをブロック",
+      "new-message": "新しいメッセージ"
     },
     "LeaderboardsPage": {
       "title": "最速の記録",
