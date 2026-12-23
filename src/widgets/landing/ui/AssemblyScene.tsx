@@ -45,18 +45,18 @@ export default function AssemblyScene() {
   const slice = (TEXT_RANGE[1] - TEXT_RANGE[0]) / words.length
 
   return (
-    <section ref={ref} className={cn('relative', reduce ? 'h-auto' : 'h-[320vh]')}>
+    <section ref={ref} className={cn('relative', reduce ? 'h-auto' : 'h-[160vh]')}>
       <div
         className={cn(
           'sticky top-0 grid grid-rows-[minmax(0,1fr)_auto] items-center overflow-hidden md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:grid-rows-1',
           reduce ? 'min-h-[80dvh] py-16' : 'h-dvh'
         )}
       >
-        <div className="relative h-full min-h-[40dvh]">
+        <div className="relative h-full min-h-0 md:min-h-[40dvh]">
           <AssemblyCube progress={progress} />
         </div>
 
-        <div className="relative px-6 pb-12 md:px-10 md:pb-0">
+        <div className="relative px-6 pb-24 md:px-10 md:pb-0">
           <m.span
             aria-hidden
             style={{ scaleY: rail }}
@@ -75,8 +75,8 @@ export default function AssemblyScene() {
             ))}
           </p>
 
-          <div aria-hidden className="mt-8 flex flex-wrap items-end justify-between gap-6 md:mt-12">
-            <div className="flex flex-wrap gap-2">
+          <div aria-hidden className="mt-5 flex flex-wrap items-end justify-between gap-4 md:mt-12 md:gap-6">
+            <div className="flex flex-wrap gap-1.5 md:gap-2">
               {SOLUTION.map((move, i) => (
                 <MoveChip key={i} move={move} progress={progress} range={moveWindow(i)} />
               ))}
