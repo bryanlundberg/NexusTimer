@@ -688,7 +688,10 @@
         "error": "Could not load the ranking. Try again in a moment.",
         "source-hint": "Times come from each cuber's latest backup, so new records show up after the next backup is saved.",
         "categories-label": "Categories"
-      }
+      },
+      "scope-global": "Global",
+      "scope-label": "Leaderboard",
+      "you": "You"
     },
     "NavMain": {
       "platform": "Platform",
