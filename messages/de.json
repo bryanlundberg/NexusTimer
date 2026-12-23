@@ -541,8 +541,6 @@
       "requests": "Anfragen",
       "sent": "Gesendet",
       "empty": "Du hast noch keine Freunde.",
-      "no-requests": "Du hast keine offenen Anfragen.",
-      "no-sent": "Du hast keine Anfragen gesendet.",
       "find-cubers": "Cuber finden",
       "mutual": "{count, plural, one {# gemeinsamer Freund} other {# gemeinsame Freunde}}",
       "mutual-one": "<accent>{name}</accent> ist ein gemeinsamer Freund",
@@ -623,7 +621,8 @@
       "mute-chat": "Chat stummschalten",
       "unmute-chat": "Stummschaltung aufheben",
       "muted": "Stummgeschaltet",
-      "block-user": "Person blockieren"
+      "block-user": "Person blockieren",
+      "new-message": "Neue Nachricht"
     },
     "LeaderboardsPage": {
       "title": "Schnellste Lösungen",
