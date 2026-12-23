@@ -13,7 +13,7 @@
   "dependencies": {
     "@nexustimer/contracts": "workspace:*",
     "dayjs": "^1.11.23",
-    "es-toolkit": "^1.53.0"
+    "es-toolkit": "^1.53.1"
   },
   "devDependencies": {
     "typescript": "7.0.2"

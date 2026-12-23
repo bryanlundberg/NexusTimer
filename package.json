@@ -47,7 +47,7 @@
     "country-flag-icons": "^1.6.20",
     "cube-state-engine": "^1.10.0",
     "dayjs": "^1.11.23",
-    "es-toolkit": "^1.53.0",
+    "es-toolkit": "^1.53.1",
     "frimousse": "^0.4.0",
     "idb": "^8.0.4",
     "lightweight-charts": "^5.2.1",
