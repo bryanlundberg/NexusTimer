@@ -1899,6 +1899,11 @@
       "a6": "Ja. Verbinde den Stackmat per Kabel mit dem Audioeingang deines Geräts, und NexusTimer liest die Zeit direkt aus.",
       "q7": "Welche Disziplinen und Scrambles gibt es?",
       "a7": "Alle WCA-Puzzles: 2x2 bis 7x7, 3x3 einhändig und blind, 4x4 blind, Pyraminx, Megaminx, Skewb, Square-1 und Clock, dazu FTO. Die Scrambles stammen aus einer Portierung von TNoodle, dem offiziellen Scrambler der WCA."
+    },
+    "announcement": {
+      "new": "Neu",
+      "text": "Statistiken zu allen Wettkämpfen",
+      "close": "Schließen"
     }
   },
   "Cookies": {
