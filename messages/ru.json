@@ -1062,7 +1062,8 @@
         "puzzle": "Головоломка",
         "clear": "Сбросить фильтры",
         "results": "{sets} наборов · {algorithms, number} алгоритмов",
-        "group": "Фильтр по группе"
+        "group": "Фильтр по группе",
+        "all": "Все"
       },
       "learned-toggle": {
         "learned": "Изучен",
@@ -1278,7 +1279,8 @@
       "play": "Воспроизвести",
       "algorithm-label": "Алгоритм",
       "alt": "Вар. {index}",
-      "algs-unit": "algs"
+      "algs-unit": "algs",
+      "more-algs": "ещё {count}"
     },
     "Metadata": {
       "title": "Nexus Timer — Профессиональный таймер для кубика Рубика",
@@ -1357,7 +1359,8 @@
         "applyWithCount": "Применить ({count})"
       },
       "cta": {
-        "practiceNow": "Практиковать сейчас"
+        "practiceNow": "Практиковать сейчас",
+        "practiceGroup": "Тренировать {group}"
       },
       "smart": {
         "smartCube": "Smart Cube",
