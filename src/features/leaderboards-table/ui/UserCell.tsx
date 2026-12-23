@@ -8,9 +8,10 @@ import { getCountryName } from '@/shared/lib/getCountryName'
 
 interface UserCellProps {
   user: LeaderboardSolve['user']
+  meta?: string
 }
 
-export function UserCell({ user }: UserCellProps) {
+export function UserCell({ user, meta }: UserCellProps) {
   const locale = useLocale()
 
   return (
@@ -19,13 +20,18 @@ export function UserCell({ user }: UserCellProps) {
         <Link
           href={profilePath(user._id)}
           onClick={(e) => e.stopPropagation()}
-          className="flex w-fit min-w-0 max-w-full flex-row items-center gap-2 outline-none hover:underline focus-visible:underline"
+          className="group/user flex w-fit min-w-0 max-w-full flex-row items-center gap-3 outline-none"
         >
-          <Avatar className="size-7 shrink-0">
+          <Avatar className="size-10 shrink-0">
             <AvatarImage className="object-cover" src={user.image} />
-            <AvatarFallback className="text-[10px]">{user.name.slice(0, 2)}</AvatarFallback>
+            <AvatarFallback className="text-xs">{user.name.slice(0, 2)}</AvatarFallback>
           </Avatar>
-          <span className="text-sm font-medium truncate">{user.name}</span>
+          <span className="flex min-w-0 flex-col">
+            <span className="truncate text-base font-semibold group-hover/user:underline group-focus-visible/user:underline">
+              {user.name}
+            </span>
+            {meta && <span className="truncate text-[13px] text-muted-foreground tabular-nums sm:hidden">{meta}</span>}
+          </span>
         </Link>
       </TooltipTrigger>
       <TooltipContent className="p-0 max-w-56">
