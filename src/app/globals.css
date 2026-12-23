@@ -368,8 +368,8 @@
       linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat
         no-clip;
     animation:
-      scroll-fade-start linear both,
-      scroll-fade-end linear both;
+      scroll-fade-start 1ms linear both,
+      scroll-fade-end 1ms linear both;
     animation-timeline: scroll(self inline);
     animation-range:
       0 var(--fade-size),
