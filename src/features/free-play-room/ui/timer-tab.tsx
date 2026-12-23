@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { FreePlayEvent } from '@nexustimer/contracts'
 import { useSession } from '@/shared/model/useSession'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
@@ -15,32 +16,34 @@ import { type PendingSolve, useFreePlaySolveSubmit } from '@/features/free-play-
 import { useScrambleSoundCue } from '@/features/free-play-room/model/useScrambleSoundCue'
 import { useRoomStore } from '@/features/free-play-room/model/useRoomStore'
 import { forgetReportedStatus, reportRoomStatus } from '@/features/free-play-room/model/room-actions'
-import { type RoomPresence, toLocalTime, toSolvesByUser } from '@/features/free-play-room/model/room-view'
+import { toLocalTime } from '@/features/free-play-room/model/room-view'
 import { maxManualTime } from '@/features/free-play-room/model/manual-time'
+import ScrambleDisplay from '@/shared/ui/scramble-display/ui/ScrambleDisplay'
+import { FitHeight } from '@/shared/ui/fit-height/FitHeight'
+import { cn } from '@/shared/lib/utils'
 import DisplayTime from '@/features/timer/ui/display-time'
 import ManualModeForm from '@/features/timer/ui/ManualModeForm'
 import ConfirmSolveModal from '@/features/free-play-room/ui/confirm-solve-modal'
-import LivePlayersPanel from '@/features/free-play-room/ui/live-players-panel'
-import RoomChatPanel from '@/features/free-play-room/ui/room-chat-panel'
 import FreePlayStackmatListener from '@/features/free-play-room/ui/free-play-stackmat-listener'
-import InspectionToggleButton from '@/features/free-play-room/ui/inspection-toggle-button'
-import ModeDropdown from '@/features/free-play-room/ui/mode-dropdown'
+
+const LONG_SCRAMBLE = 80
+
+const LONG_TEXT =
+  'text-base leading-normal [@media(min-height:700px)]:text-lg md:text-xl [@media(min-height:800px)]:lg:text-2xl [@media(max-height:480px)]:text-[15px] [@media(max-height:480px)]:leading-snug'
 
 interface TimerTabProps {
-  maxRoundTime: number | null
-  event: string
-  onlineUsers: RoomPresence[]
+  event: FreePlayEvent
+  inspectionEnabled: boolean
+  onInspectionChange: (enabled: boolean) => void
 }
 
-export default function TimerTab({ event, onlineUsers }: TimerTabProps) {
+export default function TimerTab({ event, inspectionEnabled, onInspectionChange }: TimerTabProps) {
   const t = useTranslations('Multiplayer')
 
   const room = useRoomStore((state) => state.room)
   const clockOffset = useRoomStore((state) => state.clockOffset)
-  const knownPlayers = useRoomStore((state) => state.knownPlayers)
   const scramble = room?.round.scramble ?? ''
   const currentRound = room?.round.index ?? 0
-  const solves = useMemo(() => toSolvesByUser(room, knownPlayers), [room, knownPlayers])
   const { data: session } = useSession()
   const userId = session?.user?.id
 
@@ -49,11 +52,10 @@ export default function TimerTab({ event, onlineUsers }: TimerTabProps) {
   const lastSolve = useTimerStore((state) => state.lastSolve)
   const timerStatus = useTimerStore((state) => state.timerStatus)
   const timerMode = useTimerStore((state) => state.timerMode)
-  const { setTimerStatus, setIsSolving, setSolvingTime, setTimerMode, setLastSolve, reset } = useTimerStore.getState()
+  const { setTimerStatus, setIsSolving, setSolvingTime, setLastSolve, reset } = useTimerStore.getState()
 
   const [pending, setPending] = useState<PendingSolve | null>(null)
   const [hasSolvedCurrentScramble, setHasSolvedCurrentScramble] = useState(false)
-  const [inspectionEnabled, setInspectionEnabled] = useState(false)
 
   const isMobile = useIsMobile()
   const shouldPlaySound = useScrambleSoundCue(scramble)
@@ -70,6 +72,8 @@ export default function TimerTab({ event, onlineUsers }: TimerTabProps) {
     : null
   const modalOpen = pending !== null && pending.round === currentRound && pendingSolve?.penalty == null
   const disableTimer = Boolean(mySolve) || hasSolvedCurrentScramble || !scramble
+
+  const isLong = scramble.length > LONG_SCRAMBLE
 
   const { sendTime, confirm, showResult, submitManual } = useFreePlaySolveSubmit()
 
@@ -167,97 +171,98 @@ export default function TimerTab({ event, onlineUsers }: TimerTabProps) {
       const elapsed = Math.max(0, Date.now() - (me.statusAt - latest.clockOffset))
       if (me.status === 'solving') resumeSolve(elapsed)
       else if (me.status === 'inspecting') {
-        setInspectionEnabled(true)
+        onInspectionChange(true)
         resumeInspection(elapsed)
       }
     }, 0)
     return () => clearTimeout(timer)
-  }, [room, userId, scramble, currentRound, resumeSolve, resumeInspection])
+  }, [room, userId, scramble, currentRound, resumeSolve, resumeInspection, onInspectionChange])
 
   return (
-    <div className="flex h-full" id="touch">
-      <div className="relative flex-1 flex flex-col justify-center items-center p-4 md:p-8 bg-background/50">
-        <InspectionToggleButton enabled={inspectionEnabled} onToggle={() => setInspectionEnabled((p) => !p)} />
-        <ModeDropdown value={timerMode} onChange={setTimerMode} />
-
-        <AnimatePresence mode="wait">
-          {!isSolving && !disableTimer && scramble && (
-            <motion.div
-              key={scramble}
-              className="text-center text-base md:text-xl font-mono leading-relaxed text-muted-foreground px-4 mb-12 md:mb-16 max-w-2xl"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              transition={{ duration: 0.25 }}
-            >
-              {scramble}
-            </motion.div>
+    <div className="flex h-full flex-col">
+      <div
+        id="touch"
+        className="@container-[size] flex min-h-64 flex-1 flex-col items-center gap-3 px-4 py-3 md:px-6 [@media(max-height:480px)]:min-h-32 [@media(max-height:480px)]:flex-row"
+      >
+        <p
+          aria-live="polite"
+          className={cn(
+            'shrink-0 text-center transition-opacity [@media(max-height:480px)]:max-h-full [@media(max-height:480px)]:basis-1/2 [@media(max-height:480px)]:overflow-y-auto',
+            isLong ? 'max-w-5xl grow content-center' : 'max-w-3xl text-balance',
+            disableTimer
+              ? 'text-base text-balance text-muted-foreground'
+              : cn('font-mono', isLong ? LONG_TEXT : 'text-lg leading-relaxed md:text-2xl'),
+            isSolving && 'opacity-0'
           )}
-        </AnimatePresence>
+        >
+          {disableTimer ? t(scramble ? 'already-submitted' : 'waiting-scramble') : scramble}
+        </p>
 
-        <AnimatePresence mode="wait">
-          {timerMode === TimerMode.MANUAL && !disableTimer ? (
-            <motion.div
-              key="manual"
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.2 }}
-            >
-              <ManualModeForm onSubmit={handleManualSubmit} />
-            </motion.div>
-          ) : (
-            <motion.div
-              key="display"
-              className="w-full"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-            >
-              <DisplayTime
-                isSolving={isSolving}
-                timerStatus={timerStatus}
-                lastSolve={lastSolve}
-                isMobile={isMobile}
-                inspectionTime={inspectionTime}
-                hideWhileSolving={settings.features.hideWhileSolving}
-                className="text-center"
-                inspectionRequired={inspectionEnabled}
-              />
-            </motion.div>
+        <div
+          className={cn(
+            'flex min-h-24 w-full min-w-0 items-center gap-3',
+            isLong
+              ? 'shrink basis-[45cqh] flex-row-reverse md:gap-6 [@media(max-height:480px)]:basis-1/2'
+              : 'flex-1 flex-col'
           )}
-        </AnimatePresence>
+        >
+          <FitHeight className={cn('min-h-20 min-w-0 flex-1', isLong && 'self-stretch')}>
+            <AnimatePresence mode="wait">
+              {timerMode === TimerMode.MANUAL && !disableTimer ? (
+                <motion.div
+                  key="manual"
+                  className="mx-auto w-fit"
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <ManualModeForm onSubmit={handleManualSubmit} />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="display"
+                  className="w-full"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <DisplayTime
+                    isSolving={isSolving}
+                    timerStatus={timerStatus}
+                    lastSolve={lastSolve}
+                    isMobile={isMobile}
+                    inspectionTime={inspectionTime}
+                    hideWhileSolving={settings.features.hideWhileSolving}
+                    className="text-center"
+                    inspectionRequired={inspectionEnabled}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </FitHeight>
 
-        {timerMode === TimerMode.STACKMAT && (
-          <FreePlayStackmatListener onFinish={handleManualSubmit} disabled={disableTimer} />
-        )}
-
-        <AnimatePresence>
-          {disableTimer && (
-            <motion.div
-              className="mt-6 px-4 py-2.5 bg-muted text-muted-foreground text-sm text-center max-w-xs"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 10 }}
-              transition={{ duration: 0.25 }}
-            >
-              {scramble ? t('already-submitted') : t('waiting-scramble')}
-            </motion.div>
+          {timerMode === TimerMode.STACKMAT && (
+            <FreePlayStackmatListener onFinish={handleManualSubmit} disabled={disableTimer} />
           )}
-        </AnimatePresence>
-      </div>
 
-      <div className="hidden sm:flex w-72 shrink-0 flex-col gap-3 border-l border-border p-3 bg-sidebar">
-        <div className="max-h-[45%] shrink-0 overflow-y-auto">
-          <LivePlayersPanel
-            onlineUsers={onlineUsers}
-            solves={solves}
-            currentRound={currentRound}
-            sessionUserId={userId}
-          />
+          <div
+            aria-hidden
+            className={cn(
+              'pointer-events-none hidden max-h-full shrink-0 transition-opacity [@container(min-height:22rem)]:block',
+              isLong ? 'aspect-4/3 w-[38cqw] max-w-72' : 'h-[26cqh] w-52',
+              (isSolving || disableTimer) && 'opacity-0'
+            )}
+          >
+            <ScrambleDisplay
+              className="size-full"
+              show={settings.features.scrambleImage && Boolean(scramble)}
+              scramble={scramble}
+              event={event}
+            />
+          </div>
         </div>
-        {userId && <RoomChatPanel selfId={userId} className="flex-1" />}
       </div>
 
       <ConfirmSolveModal
