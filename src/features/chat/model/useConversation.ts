@@ -2,9 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { useSession } from '@/shared/model/useSession'
 import { useSWRConfig } from 'swr'
 import useSWRInfinite from 'swr/infinite'
-import { fetcher } from '@/shared/lib/fetcher'
 import { playSound } from '@/shared/lib/play-sound'
-import { apiDelete, apiPatch, apiPost } from '@/shared/api/client'
+import { apiDelete, apiPatch, apiPost, apiRequest } from '@/shared/api/client'
 import {
   NO_RECEIPTS,
   type ChatMessage,
@@ -46,10 +45,14 @@ export function useConversation(chatId: string, peerId?: string) {
     return `${messagesKey(chatId)}?before=${previous.messages[0]._id}`
   }
 
-  const { data, mutate, size, setSize, isLoading } = useSWRInfinite<MessagesPage>(getKey, fetcher, {
-    // Refetching the newest page while loading older ones would drop optimistic messages
-    revalidateFirstPage: false
-  })
+  const { data, mutate, size, setSize, isLoading, error } = useSWRInfinite<MessagesPage>(
+    getKey,
+    (url: string) => apiRequest<MessagesPage>(url),
+    {
+      // Refetching the newest page while loading older ones would drop optimistic messages
+      revalidateFirstPage: false
+    }
+  )
 
   const update = (change: (pages?: MessagesPage[]) => MessagesPage[]) => mutate(change, { revalidate: false })
 
@@ -188,6 +191,8 @@ export function useConversation(chatId: string, peerId?: string) {
     messages,
     hasMore: data?.at(-1)?.hasMore ?? false,
     isLoading,
+    isError: Boolean(error),
+    reload: () => void mutate(),
     isLoadingOlder: !!data && data.length < size,
     receipts: mergeReceipts(data?.[0]?.receipts ?? NO_RECEIPTS, liveReceipts),
     isOtherTyping,
