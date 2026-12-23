@@ -1,6 +1,6 @@
 import useSWR from 'swr'
 import { useSession } from '@/shared/model/useSession'
-import { fetcher } from '@/shared/lib/fetcher'
+import { apiRequest } from '@/shared/api/client'
 import type { InboxResponse } from '@/entities/chat/model/types'
 
 export const INBOX_KEY = '/api/v1/chats'
@@ -13,7 +13,10 @@ export const DELIVERED_KEY = `${INBOX_KEY}/delivered`
 
 export const useInbox = () => {
   const { data: session } = useSession()
-  const { data, error, isLoading, mutate } = useSWR<InboxResponse>(session?.user?.id ? INBOX_KEY : null, fetcher)
+  const { data, error, isLoading, mutate } = useSWR<InboxResponse>(
+    session?.user?.id ? INBOX_KEY : null,
+    (url: string) => apiRequest<InboxResponse>(url)
+  )
 
   return { data, isLoading, isError: error, mutate }
 }
