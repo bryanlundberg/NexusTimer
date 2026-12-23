@@ -1899,6 +1899,11 @@
       "a6": "Sim. Conecte o Stackmat à entrada de áudio do seu dispositivo com um cabo e o NexusTimer lê o tempo diretamente.",
       "q7": "Quais modalidades e embaralhamentos ele tem?",
       "a7": "Todos os puzzles da WCA: do 2x2 ao 7x7, 3x3 com uma mão e às cegas, 4x4 às cegas, Pyraminx, Megaminx, Skewb, Square-1 e Clock, além do FTO. Os embaralhamentos vêm de um port do TNoodle, o gerador oficial da WCA."
+    },
+    "announcement": {
+      "new": "Novo",
+      "text": "Estatísticas das competições",
+      "close": "Fechar"
     }
   },
   "Cookies": {
