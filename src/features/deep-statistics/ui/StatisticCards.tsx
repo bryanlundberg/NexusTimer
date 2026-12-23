@@ -25,16 +25,14 @@ export default function StatisticCards({ statistics, loadingProps, activeGroup }
       {groups.map((group) => (
         <section key={group.key} className="flex flex-col gap-2">
           <div className="flex min-h-7 items-center gap-1">
-            <h3 className="font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-              {group.title}
-            </h3>
+            <h3 className="text-base font-semibold text-foreground">{group.title}</h3>
             {group.key === 'averages' && (
               <button
                 type="button"
                 onClick={() => open({ id: 'custom-averages', component: <CustomAveragesModal target="stats" /> })}
                 aria-label={t('averages-title')}
                 title={t('averages-title')}
-                className="flex size-7 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="flex size-7 pointer-coarse:size-11 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 <SlidersGlyph aria-hidden className="size-3.5" />
               </button>
