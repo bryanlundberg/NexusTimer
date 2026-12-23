@@ -2,22 +2,13 @@
 
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
-import { BluetoothGlyph, BookGlyph, LineChartGlyph } from '@/components/ui/glyph-icons'
 import { Link } from '@/shared/config/i18n/navigation'
 import SplitReveal from './SplitReveal'
 import Reveal from './Reveal'
-import CornerHandles from './CornerHandles'
 import ScrollTiltFrame from './ScrollTiltFrame'
-import SpotlightCard from './SpotlightCard'
 
 export default function PlatformSection() {
   const t = useTranslations('LandingPage')
-
-  const features = [
-    { icon: BluetoothGlyph, title: t('bento.smart-title'), desc: t('bento.smart-desc') },
-    { icon: BookGlyph, title: t('bento.algs-title'), desc: t('bento.algs-desc') },
-    { icon: LineChartGlyph, title: t('bento.stats-title'), desc: t('bento.stats-desc') }
-  ]
 
   return (
     <section className="px-4 pt-20 md:px-0 md:pt-28">
@@ -30,22 +21,45 @@ export default function PlatformSection() {
         </Reveal>
       </div>
 
-      <div className="relative mt-14 md:mt-20 md:px-10">
-        <ScrollTiltFrame>
-          <div className="overflow-hidden rounded-[12px] border border-border [mask-image:linear-gradient(to_bottom,black_70%,transparent)]">
+      <div className="relative mt-10 pb-16 md:mt-20 md:px-10 md:pb-20">
+        <div className="mx-auto w-[min(17rem,72vw)] overflow-hidden rounded-[28px] border-4 border-foreground/15 md:hidden">
+          <Image
+            src="/landing/timer-phone.webp"
+            alt="NexusTimer mobile view"
+            width={780}
+            height={1688}
+            sizes="272px"
+            className="block h-auto w-full"
+          />
+        </div>
+
+        <div className="relative hidden pr-[9%] md:block">
+          <ScrollTiltFrame>
+            <div className="overflow-hidden rounded-[12px] border border-border">
+              <Image
+                src="/landing/timer-desktop.webp"
+                alt="NexusTimer desktop view"
+                width={2560}
+                height={1600}
+                sizes="(min-width: 1200px) 1100px, 90vw"
+                className="block h-auto w-full"
+              />
+            </div>
+          </ScrollTiltFrame>
+          <div className="absolute -bottom-6 right-0 w-[21%] overflow-hidden rounded-[22px] border-4 border-[oklch(0.32_0.01_265)] shadow-[0_24px_60px_oklch(0_0_0/60%)]">
             <Image
-              src="/landing/desk2.webp"
-              alt="NexusTimer desktop view"
-              width={2558}
-              height={1331}
-              sizes="(min-width: 1200px) 1152px, 100vw"
+              src="/landing/timer-phone.webp"
+              alt="NexusTimer mobile view"
+              width={780}
+              height={1688}
+              sizes="260px"
               className="block h-auto w-full"
             />
           </div>
-        </ScrollTiltFrame>
+        </div>
 
-        <div className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:absolute lg:right-4 lg:top-[14%] lg:mt-0 lg:w-72 lg:flex-col lg:items-start lg:gap-3 lg:border lg:border-primary lg:bg-background/95 lg:p-5 lg:backdrop-blur-sm">
-          <p className="text-sm text-muted-foreground">{t('cross-platform.android-note')}</p>
+        <div className="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center md:mt-16">
+          <p className="text-base text-muted-foreground">{t('cross-platform.android-note')}</p>
           <Link
             href="https://play.google.com/store/apps/details?id=com.nexustimer"
             target="_blank"
@@ -63,17 +77,6 @@ export default function PlatformSection() {
             />
           </Link>
         </div>
-      </div>
-
-      <div className="relative mx-auto mt-10 grid gap-px border border-border bg-border md:mt-0 md:border-x-0 md:grid-cols-3">
-        <CornerHandles />
-        {features.map(({ icon: Icon, title, desc }, i) => (
-          <SpotlightCard key={title} index={i} className="bg-background p-6 md:p-8">
-            <Icon className="size-5 text-foreground" aria-hidden />
-            <h3 className="mt-4 text-base font-medium text-foreground">{title}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground text-pretty">{desc}</p>
-          </SpotlightCard>
-        ))}
       </div>
     </section>
   )
