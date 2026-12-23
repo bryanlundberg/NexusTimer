@@ -44,7 +44,6 @@ export function ProductSearchInput({
 }: ProductSearchInputProps) {
   const t = useTranslations('Index.Inputs')
   const [open, setOpen] = useState(false)
-  const [focused, setFocused] = useState(false)
   const [highlight, setHighlight] = useState(-1)
   const containerRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -103,10 +102,7 @@ export function ProductSearchInput({
   return (
     <div ref={containerRef} className="relative">
       {/* Field */}
-      <div className={cn('field flex items-center gap-2 px-2.5 transition-colors duration-150')}>
-        <SearchGlyph
-          className={cn('size-4 shrink-0 transition-colors', focused ? 'text-primary' : 'text-muted-foreground')}
-        />
+      <div className="field flex items-center gap-2 px-3">
         <input
           ref={inputRef}
           id={id}
@@ -122,13 +118,9 @@ export function ProductSearchInput({
             onValueChange(event.target.value)
             setOpen(true)
           }}
-          onFocus={() => {
-            setFocused(true)
-            setOpen(true)
-          }}
-          onBlur={() => setFocused(false)}
+          onFocus={() => setOpen(true)}
           onKeyDown={onKeyDown}
-          className="placeholder:text-muted-foreground h-9 w-full bg-transparent text-base outline-none pointer-coarse:h-11 sm:text-sm"
+          className="placeholder:text-muted-foreground h-10 w-full bg-transparent text-base outline-none pointer-coarse:h-11 pointer-fine:text-[15px]"
         />
         {isLoading && <Spinner className="text-muted-foreground size-4 shrink-0" />}
         {!isLoading && value.length > 0 && (
