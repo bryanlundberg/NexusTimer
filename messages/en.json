@@ -1823,12 +1823,6 @@
     "bento": {
       "title": "More than a timer",
       "subtitle": "Every solve you time feeds your statistics, your profile and your training.",
-      "smart-title": "Smart cube ready",
-      "smart-desc": "Pair GAN, MoYu or QiYi smart cubes over Bluetooth. Every turn is tracked live, move by move.",
-      "stats-title": "Deep statistics",
-      "stats-desc": "Trend lines and per-cube analytics that show your times dropping.",
-      "algs-title": "Algorithms",
-      "algs-desc": "Full algorithm sets for every case, ready to study and train.",
       "stats-benefit": "See if you are really improving",
       "stats-story": "A lucky single says little. Pick any month and your trend line and solve distribution show whether your average actually dropped, cube by cube.",
       "smart-benefit": "Find where your solve loses time",
@@ -1849,7 +1843,8 @@
       "google-play": "Get it on Google Play"
     },
     "testimonials": {
-      "label": "What people are saying"
+      "label": "What people are saying",
+      "more": "More reviews"
     },
     "cta": {
       "title": "Start your first solve.",
