@@ -1934,6 +1934,11 @@
       "a6": "Có. Nối Stackmat vào cổng âm thanh vào của thiết bị bằng dây cáp và NexusTimer sẽ đọc thời gian trực tiếp.",
       "q7": "Có những nội dung và scramble nào?",
       "a7": "Tất cả puzzle của WCA: từ 2x2 đến 7x7, 3x3 một tay và bịt mắt, 4x4 bịt mắt, Pyraminx, Megaminx, Skewb, Square-1 và Clock, thêm cả FTO. Scramble được tạo từ bản port của TNoodle, trình tạo scramble chính thức của WCA."
+    },
+    "announcement": {
+      "new": "Mới",
+      "text": "Thống kê mọi giải đấu",
+      "close": "Đóng"
     }
   },
   "Cookies": {
