@@ -1320,7 +1320,8 @@
         "history": "Cronologia",
         "showSolveInfo": "Mostra info solve",
         "hideSolveInfo": "Nascondi info solve",
-        "viewAlgorithms": "Vedi algoritmi"
+        "viewAlgorithms": "Vedi algoritmi",
+        "viewSolution": "Vedi soluzione"
       },
       "algorithmsModal": {
         "title": "Algoritmi"
@@ -1352,6 +1353,10 @@
         "solved": "Risolto",
         "resync": "Reimposta stato",
         "exit": "Esci dalla modalità smart"
+      },
+      "casesPicked": "{picked} casi su {total}",
+      "result": {
+        "newBest": "Nuovo record"
       }
     },
     "TrainerHistoryPage": {
