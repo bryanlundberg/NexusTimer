@@ -33,7 +33,7 @@ export default function MenuSelectOption({
     <div>
       <MenuRow label={label} description={description} className="pointer-coarse:hidden">
         <Select value={value} onValueChange={handleValueChange} disabled={disabled}>
-          <SelectTrigger className={cn('w-[140px] sm:w-[180px] shrink-0 bg-background', triggerClassName)}>
+          <SelectTrigger className={cn('w-[140px] sm:w-[180px] shrink-0', triggerClassName)}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
