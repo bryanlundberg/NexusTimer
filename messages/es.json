@@ -1069,7 +1069,8 @@
         "puzzle": "Puzzle",
         "clear": "Limpiar filtros",
         "results": "{sets} sets · {algorithms, number} algoritmos",
-        "group": "Filtrar por grupo"
+        "group": "Filtrar por grupo",
+        "all": "Todos"
       },
       "learned-toggle": {
         "learned": "Aprendido",
@@ -1285,7 +1286,8 @@
       "play": "Reproducir",
       "algorithm-label": "Algoritmo",
       "alt": "Alt {index}",
-      "algs-unit": "algs"
+      "algs-unit": "algs",
+      "more-algs": "+{count} más"
     },
     "TrainerPage": {
       "algorithmsModal": {
@@ -1343,7 +1345,8 @@
         "applyWithCount": "Aplicar ({count})"
       },
       "cta": {
-        "practiceNow": "Practicar ahora"
+        "practiceNow": "Practicar ahora",
+        "practiceGroup": "Practicar {group}"
       },
       "smart": {
         "smartCube": "Smart Cube",
