@@ -39,7 +39,7 @@ export default function MenuSelectActivationKey() {
       <Button
         variant="outline"
         onClick={() => setRecording((value) => !value)}
-        className="w-35 sm:w-45 shrink-0 bg-background font-mono"
+        className="w-35 sm:w-45 shrink-0 font-mono"
       >
         {recording ? t('Settings-menu.activation-key-listening') : formatKeyCode(activationKey)}
       </Button>
