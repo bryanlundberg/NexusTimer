@@ -17,7 +17,7 @@ import {
 const LEVEL_CLASS = ['bg-muted-foreground/5', 'bg-primary/30', 'bg-primary/55', 'bg-primary/80', 'bg-primary'] as const
 
 const NAV_BUTTON =
-  'grid size-5 place-items-center text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-30'
+  'grid size-8 place-items-center text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-30'
 
 const SUNDAY = new Date(2024, 0, 7)
 
@@ -59,9 +59,7 @@ export function ProfileMonthActivity({ dailySolves, timezone, className }: Props
   return (
     <div className={cn('flex w-fit flex-col gap-2.5', className)}>
       <div className="flex items-center justify-between gap-3">
-        <span className="font-display text-[10px] leading-none font-semibold tracking-[0.14em] uppercase">
-          {monthLabel}
-        </span>
+        <span className="text-[15px] leading-none font-semibold first-letter:uppercase">{monthLabel}</span>
         <div className="-mr-1 flex items-center">
           <button
             type="button"
@@ -71,7 +69,7 @@ export function ProfileMonthActivity({ dailySolves, timezone, className }: Props
             onClick={() => setViewed((month) => shiftMonth(month, -1))}
             className={NAV_BUTTON}
           >
-            <ChevronLeftGlyph className="size-3.5" />
+            <ChevronLeftGlyph className="size-4" />
           </button>
           <button
             type="button"
@@ -81,7 +79,7 @@ export function ProfileMonthActivity({ dailySolves, timezone, className }: Props
             onClick={() => setViewed((month) => shiftMonth(month, 1))}
             className={NAV_BUTTON}
           >
-            <ChevronRightGlyph className="size-3.5" />
+            <ChevronRightGlyph className="size-4" />
           </button>
         </div>
       </div>
@@ -89,7 +87,7 @@ export function ProfileMonthActivity({ dailySolves, timezone, className }: Props
       <div role="group" aria-label={t('NavMain.activity-calendar')} className="flex gap-[3px]">
         <div aria-hidden className="mr-0.5 grid grid-rows-7 gap-[3px]">
           {weekdays.map((weekday, i) => (
-            <span key={i} className="flex h-4 items-center text-[8px] leading-none text-muted-foreground/60 uppercase">
+            <span key={i} className="flex h-4 items-center text-[10px] leading-none text-muted-foreground/60 uppercase">
               {weekday}
             </span>
           ))}
