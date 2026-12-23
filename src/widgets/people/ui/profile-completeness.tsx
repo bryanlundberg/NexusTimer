@@ -30,7 +30,7 @@ export function ProfileCompletenessBar({ user }: { user: UserDocument }) {
   return (
     <section
       aria-label={t('title', { percent })}
-      className="w-full px-4 md:px-6 py-3 flex flex-col sm:flex-row sm:items-center gap-3 border-b border-border/40"
+      className="w-full px-4 md:px-6 pt-4 flex flex-col sm:flex-row sm:items-center gap-3"
     >
       <div className="flex items-center gap-3 shrink-0">
         <div
@@ -64,9 +64,9 @@ export function ProfileCompletenessBar({ user }: { user: UserDocument }) {
           <li key={key}>
             <Link
               href={href}
-              className="inline-flex h-6 items-center gap-1 bg-muted px-2 text-[11px] font-medium text-muted-foreground outline-none transition-colors hover:bg-primary/15 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+              className="inline-flex h-8 items-center gap-1.5 bg-muted px-3 text-[13px] active:bg-primary/20 pointer-coarse:h-10 font-medium text-muted-foreground outline-none transition-colors hover:bg-primary/15 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
             >
-              <PlusGlyph className="size-3" aria-hidden />
+              <PlusGlyph className="size-3.5" aria-hidden />
               {labels[key]}
             </Link>
           </li>
