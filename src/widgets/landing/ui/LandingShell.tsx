@@ -51,7 +51,7 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
             <div
               ref={containerRef}
               onScroll={onScroll}
-              className="relative h-full overflow-y-auto overflow-x-hidden has-data-announcement:[--lp-notice:60px] md:has-data-announcement:[--lp-notice:48px]"
+              className="relative h-full overflow-y-auto overflow-x-hidden [--lp-notice:60px] md:[--lp-notice:48px]"
             >
               <AnnouncementBar />
               <div className="flex min-h-full flex-col">
