@@ -21,7 +21,7 @@ export default function FloatButton() {
       type="button"
       size="lg"
       onClick={handleOpen}
-      className="fixed bottom-5 right-5 z-40 px-4"
+      className="fixed bottom-5 right-5 z-40 px-4 max-md:bottom-[calc(5rem+env(safe-area-inset-bottom))]"
     >
       <CompareGlyph className="size-4.5" strokeWidth={2} />
       <span>{t('compare')}</span>
