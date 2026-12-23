@@ -688,7 +688,10 @@
         "error": "Nie udało się wczytać rankingu. Spróbuj ponownie za chwilę.",
         "source-hint": "Czasy pochodzą z ostatniej kopii zapasowej każdego cubera, więc nowe rekordy pojawią się po zapisaniu kolejnej kopii.",
         "categories-label": "Kategorie"
-      }
+      },
+      "scope-global": "Globalny",
+      "scope-label": "Ranking",
+      "you": "Ty"
     },
     "NavMain": {
       "platform": "Platforma",
