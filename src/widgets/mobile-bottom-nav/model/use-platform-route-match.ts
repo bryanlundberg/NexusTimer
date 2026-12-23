@@ -2,7 +2,7 @@
 
 import { usePathname } from '@/shared/config/i18n/navigation'
 import { useMemo } from 'react'
-import { PLATFORM_ROUTES, isPathActive } from './platform-routes'
+import { isPathActive } from './platform-routes'
 
 export function usePlatformRouteMatch() {
   const pathname = usePathname() ?? ''
@@ -10,7 +10,6 @@ export function usePlatformRouteMatch() {
   return useMemo(
     () => ({
       pathname,
-      isOnPlatformRoute: PLATFORM_ROUTES.some(({ url }) => isPathActive(pathname, url)),
       isActive: (url: string) => isPathActive(pathname, url)
     }),
     [pathname]
