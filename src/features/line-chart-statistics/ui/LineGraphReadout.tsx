@@ -45,7 +45,7 @@ export default function LineGraphReadout({ point, isHovering }: LineGraphReadout
         <span className="flex items-baseline gap-2">
           <span
             className={cn(
-              'font-mono text-3xl font-semibold leading-none tabular-nums',
+              'font-display text-3xl font-semibold leading-none tabular-nums',
               solve.dnf ? 'text-destructive' : point.pb === solve.time ? 'text-record' : 'text-foreground'
             )}
           >
@@ -59,7 +59,7 @@ export default function LineGraphReadout({ point, isHovering }: LineGraphReadout
           <span key={metric.label} className="flex items-baseline gap-1.5 text-xs">
             <span aria-hidden className="size-1.5 shrink-0 self-center" style={{ background: metric.color }} />
             <span className="text-muted-foreground">{metric.label}</span>
-            <span className="font-mono font-medium tabular-nums text-foreground">
+            <span className="font-display font-medium tabular-nums text-foreground">
               {metric.value === null ? '--' : formatTime(metric.value)}
             </span>
           </span>
