@@ -94,7 +94,6 @@ export default function CreateRoomModal() {
               placeholder={t('room-name-placeholder')}
               enterKeyHint="done"
               aria-invalid={!!errors.name}
-              className="h-11"
             />
             {errors.name && (
               <p className="text-[13px] font-medium text-destructive sm:text-xs">{errors.name.message}</p>
@@ -111,7 +110,7 @@ export default function CreateRoomModal() {
                 control={control}
                 render={({ field: { onChange, value } }) => (
                   <Select value={value} onValueChange={onChange}>
-                    <SelectTrigger id="room-event" className="h-11 w-full">
+                    <SelectTrigger id="room-event" className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -143,7 +142,7 @@ export default function CreateRoomModal() {
                 control={control}
                 render={({ field: { onChange, value } }) => (
                   <Select value={value} onValueChange={onChange}>
-                    <SelectTrigger id="room-max-time" className="h-11 w-full">
+                    <SelectTrigger id="room-max-time" className="w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
