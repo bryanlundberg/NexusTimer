@@ -6,7 +6,6 @@ import Suggestions from '@/shared/ui/suggestions/suggestions'
 import SuggestAlgorithmButton from '@/features/suggest-algorithm/ui/SuggestAlgorithmButton'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import SetGuide from '@/features/algorithms-list/ui/set-guide'
-import TrainerCTA from '@/features/algorithms-list/ui/trainer-cta'
 import { ALGORITHMS_GITHUB_URL } from '@/shared/const/algorithms-github-url'
 import { cubeCollection } from '@/shared/const/cube-collection'
 import { getLocale, getTranslations } from 'next-intl/server'
@@ -69,6 +68,7 @@ export default async function AlgorithmsMethodPage({ params }: Props) {
   const { title } = collection
   const puzzle = cubeCollection.find((cube) => cube.displayId === collection.puzzle)?.name ?? collection.puzzle
   const guideItems = [
+    { question: t('guide.what', { title }), answer: pageDescription },
     { question: t('guide.when', { title }), answer: t(`guides.${collection.slug}.when`) },
     {
       question: t('guide.count', { title }),
@@ -108,7 +108,7 @@ export default async function AlgorithmsMethodPage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     inLanguage: locale,
-    mainEntity: [{ question: t('guide.what', { title }), answer: pageDescription }, ...guideItems].map((item) => ({
+    mainEntity: guideItems.map((item) => ({
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: {
@@ -144,13 +144,13 @@ export default async function AlgorithmsMethodPage({ params }: Props) {
 
       <PageBody
         variant="hero"
-        className="px-3 pb-3 sm:px-4 sm:pb-4 md:px-8 md:pb-8 lg:px-12 lg:pb-12 max-w-4xl mx-auto"
+        className="pt-5 md:pt-8 px-3 pb-3 sm:px-4 sm:pb-4 md:px-8 md:pb-8 lg:px-12 lg:pb-12 max-w-4xl mx-auto"
       >
         <PageHeader
           title={`${collection.title} - ${t('title')}`}
-          description={t(`descriptions.${collection.slug}`)}
+          description={<span className="line-clamp-2 sm:line-clamp-none">{pageDescription}</span>}
           meta={`${collection.algorithms.length} ${t('algs-unit')}`}
-          actions={<TrainerCTA methodSlug={collection.slug} />}
+          className="mb-3 md:mb-6"
         />
         <AlgorithmsList
           algorithms={collection.algorithms}
