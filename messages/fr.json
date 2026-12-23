@@ -1062,7 +1062,8 @@
         "puzzle": "Puzzle",
         "clear": "Effacer les filtres",
         "results": "{sets} sets · {algorithms, number} algorithmes",
-        "group": "Filtrer par groupe"
+        "group": "Filtrer par groupe",
+        "all": "Tous"
       },
       "learned-toggle": {
         "learned": "Appris",
@@ -1278,7 +1279,8 @@
       "play": "Lire",
       "algorithm-label": "Algorithme",
       "alt": "Alt {index}",
-      "algs-unit": "algs"
+      "algs-unit": "algs",
+      "more-algs": "+{count} de plus"
     },
     "Metadata": {
       "title": "Nexus Timer - Chronomètre Professionnel pour Rubik's Cube",
@@ -1357,7 +1359,8 @@
         "applyWithCount": "Appliquer ({count})"
       },
       "cta": {
-        "practiceNow": "Pratiquer maintenant"
+        "practiceNow": "Pratiquer maintenant",
+        "practiceGroup": "S'entraîner : {group}"
       },
       "smart": {
         "smartCube": "Smart Cube",
