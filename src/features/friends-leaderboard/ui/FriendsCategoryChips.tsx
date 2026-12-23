@@ -14,10 +14,10 @@ export default function FriendsCategoryChips({ categories, selected, onSelect, l
     value: category,
     label: (
       <>
-        <span className="size-3.5 shrink-0">
+        <span className="size-4 shrink-0">
           <CubeCategoryIcon category={category} />
         </span>
-        <span className="font-mono">{category}</span>
+        {category}
       </>
     )
   }))
