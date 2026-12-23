@@ -1069,7 +1069,8 @@
         "puzzle": "Головоломка",
         "clear": "Очистити фільтри",
         "results": "{sets} наборів · {algorithms, number} алгоритмів",
-        "group": "Фільтр за групою"
+        "group": "Фільтр за групою",
+        "all": "Усі"
       },
       "learned-toggle": {
         "learned": "Вивчено",
@@ -1285,7 +1286,8 @@
       "play": "Відтворити",
       "algorithm-label": "Алгоритм",
       "alt": "Вар. {index}",
-      "algs-unit": "алг."
+      "algs-unit": "алг.",
+      "more-algs": "ще {count}"
     },
     "TrainerPage": {
       "breadcrumb": "Тренажер",
@@ -1343,7 +1345,8 @@
         "applyWithCount": "Застосувати ({count})"
       },
       "cta": {
-        "practiceNow": "Тренуватися зараз"
+        "practiceNow": "Тренуватися зараз",
+        "practiceGroup": "Тренувати {group}"
       },
       "smart": {
         "smartCube": "Smart Cube",
