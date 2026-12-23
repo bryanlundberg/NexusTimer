@@ -1337,7 +1337,8 @@
         "hideSolveInfo": "सॉल्व जानकारी छिपाएँ",
         "showSolveInfo": "सॉल्व जानकारी दिखाएँ",
         "undoLast": "पूर्ववत करें",
-        "viewAlgorithms": "एल्गोरिद्म देखें"
+        "viewAlgorithms": "एल्गोरिद्म देखें",
+        "viewSolution": "हल देखें"
       },
       "editTargetModal": {
         "title": "लक्ष्य समय संपादित करें",
@@ -1369,6 +1370,10 @@
       },
       "algorithmsModal": {
         "title": "एल्गोरिद्म"
+      },
+      "casesPicked": "{total} में से {picked} केस",
+      "result": {
+        "newBest": "नया सर्वश्रेष्ठ"
       }
     },
     "TrainerHistoryPage": {
