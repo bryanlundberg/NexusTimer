@@ -681,7 +681,10 @@
         "error": "Impossible de charger le classement. Réessaie dans un instant.",
         "source-hint": "Les temps viennent de la dernière sauvegarde de chaque cubeur : les nouveaux records apparaissent après la prochaine sauvegarde.",
         "categories-label": "Catégories"
-      }
+      },
+      "scope-global": "Mondial",
+      "scope-label": "Classement",
+      "you": "Toi"
     },
     "NavMain": {
       "platform": "Plateforme",
