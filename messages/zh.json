@@ -541,8 +541,6 @@
       "requests": "好友请求",
       "sent": "已发送",
       "empty": "你还没有好友。",
-      "no-requests": "你没有待处理的好友请求。",
-      "no-sent": "你还没有发送任何请求。",
       "find-cubers": "寻找魔友",
       "mutual": "{count, plural, other {# 位共同好友}}",
       "mutual-one": "<accent>{name}</accent> 是共同好友",
@@ -623,7 +621,8 @@
       "mute-chat": "静音聊天",
       "unmute-chat": "取消静音",
       "muted": "已静音",
-      "block-user": "屏蔽用户"
+      "block-user": "屏蔽用户",
+      "new-message": "新消息"
     },
     "LeaderboardsPage": {
       "title": "最快还原",
