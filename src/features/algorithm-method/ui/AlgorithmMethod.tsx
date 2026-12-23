@@ -1,67 +1,46 @@
 import { memo } from 'react'
-import { Link } from '@/shared/config/i18n/navigation'
-import { CategoryBadge } from '@/shared/ui/category-badge/CategoryBadge'
-import { PUZZLE_LABELS } from '@/features/algorithm-method/model/method-filters'
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { ALGORITHM_SET } from '@/shared/const/algorithms-sets'
 import { useTranslations } from 'next-intl'
+import { Link } from '@/shared/config/i18n/navigation'
+import type { ALGORITHM_SET } from '@/shared/const/algorithms-sets'
+import DifficultyBars from '@/features/algorithm-method/ui/DifficultyBars'
 import MethodThumbnail from '@/features/algorithm-method/ui/MethodThumbnail'
 
-const DIFFICULTY_FILL = ['bg-success', 'bg-warning', 'bg-destructive'] as const
+interface AlgorithmMethodProps {
+  set: ALGORITHM_SET
+  learned?: number
+}
 
-function AlgorithmMethod({ set }: { set: ALGORITHM_SET }) {
-  const t = useTranslations('Index.AlgorithmsPage')
-  const { slug, title, subtitle, puzzle, difficulty, algorithms } = set
-
-  const difficultyLabel =
-    difficulty === 1 ? t('casual-enthusiast') : difficulty === 2 ? t('dedicated-learner') : t('algorithm-master')
-
-  const fill = DIFFICULTY_FILL[difficulty - 1] ?? DIFFICULTY_FILL[0]
+function AlgorithmMethod({ set, learned = 0 }: AlgorithmMethodProps) {
+  const t = useTranslations('Index')
+  const { slug, title, subtitle, difficulty, algorithms } = set
+  const total = algorithms.length
 
   return (
-    <Link href={`/algorithms/${slug}`} className="group focus:outline-none">
-      <div className="surface flex h-full flex-col gap-5 p-4 text-card-foreground">
-        <div className="flex items-start gap-4">
-          <MethodThumbnail set={set} />
+    <Link
+      href={`/algorithms/${slug}`}
+      className="group -mx-2 flex items-center gap-4 border-b border-border/60 px-2 py-3 outline-none transition-colors hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring active:bg-foreground/10"
+    >
+      <MethodThumbnail set={set} />
 
-          <div className="min-w-0 flex-1">
-            <h3 className="font-display text-lg font-bold leading-tight tracking-tight">{title}</h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{subtitle}</p>
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <h3 className="font-display text-lg font-bold leading-tight tracking-tight">{title}</h3>
+        <p className="text-[13px] leading-snug text-muted-foreground">{subtitle}</p>
+        {learned > 0 && (
+          <div className="mt-1 h-1.5 overflow-hidden bg-foreground/10" aria-hidden>
+            <div className="h-full bg-success" style={{ width: `${(learned / total) * 100}%` }} />
           </div>
-        </div>
+        )}
+      </div>
 
-        <div className="mt-auto space-y-3">
-          <div className="h-px bg-border/70" />
-
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5">
-              <CategoryBadge
-                category={PUZZLE_LABELS[puzzle]}
-                className="border-transparent bg-foreground/[0.07] px-2 font-semibold uppercase tracking-[0.08em] text-foreground/75"
-              />
-              <span className="flex items-baseline gap-1">
-                <span className="text-sm font-bold tabular-nums">{algorithms.length}</span>
-                <span className="text-[11px] text-muted-foreground">{t('algs-unit')}</span>
-              </span>
-            </div>
-
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <span role="img" className="flex shrink-0 items-center gap-1" aria-label={difficultyLabel}>
-                  {[1, 2, 3].map((level) => (
-                    <span
-                      key={level}
-                      className={`diag-bar h-1.5 w-4 transition-colors ${level <= difficulty ? fill : 'bg-muted'}`}
-                    />
-                  ))}
-                </span>
-              </TooltipTrigger>
-              <TooltipContent side="top" sideOffset={6}>
-                {difficultyLabel}
-              </TooltipContent>
-            </Tooltip>
-          </div>
-        </div>
+      <div className="flex shrink-0 flex-col items-end gap-2">
+        <span className="text-sm tabular-nums">
+          {learned > 0 && <span className="sr-only">{t('TrainerPage.learned')} </span>}
+          <span className="font-display text-lg font-semibold leading-none">
+            {learned > 0 ? `${learned}/${total}` : total}
+          </span>{' '}
+          {learned === 0 && <span className="text-muted-foreground">{t('AlgorithmsPage.algs-unit')}</span>}
+        </span>
+        <DifficultyBars difficulty={difficulty} />
       </div>
     </Link>
   )
