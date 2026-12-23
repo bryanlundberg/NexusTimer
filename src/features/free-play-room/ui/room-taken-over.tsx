@@ -20,10 +20,10 @@ export default function RoomTakenOver({ movedToAnotherRoom, onPlayHere, onLeave 
         <h2 className="max-w-xs text-lg font-semibold">{movedToAnotherRoom ? t('moved') : t('replaced')}</h2>
       </div>
       <div className="flex w-full max-w-xs gap-2">
-        <Button variant="outline" className="flex-1 pointer-coarse:h-11" onClick={onLeave}>
+        <Button variant="outline" className="flex-1 h-11 pointer-coarse:h-12" onClick={onLeave}>
           {t('back-to-lobby')}
         </Button>
-        <Button className="flex-1 pointer-coarse:h-11" onClick={onPlayHere}>
+        <Button className="flex-1 h-11 pointer-coarse:h-12" onClick={onPlayHere}>
           {t('play-here')}
         </Button>
       </div>
