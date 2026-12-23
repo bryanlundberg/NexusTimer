@@ -59,24 +59,25 @@ export default function RoomCodeGate({ error, submitting, onSubmit, onCancel }: 
           aria-label={t('join-private-room.title')}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? 'room-code-error' : undefined}
-          className="h-12 text-center font-mono text-lg tracking-[0.3em] uppercase"
+          className="h-14 text-center font-mono text-2xl tracking-[0.3em] uppercase"
           maxLength={ROOM_CODE_LENGTH}
         />
         {error && (
-          <p
-            id="room-code-error"
-            role="alert"
-            className="text-center text-[13px] font-medium text-destructive sm:text-xs"
-          >
+          <p id="room-code-error" role="alert" className="text-center text-sm font-medium text-destructive">
             {error}
           </p>
         )}
         <div className="flex gap-2">
-          <Button variant="outline" className="flex-1 pointer-coarse:h-11" onClick={onCancel} disabled={submitting}>
+          <Button
+            variant="outline"
+            className="flex-1 h-11 pointer-coarse:h-12"
+            onClick={onCancel}
+            disabled={submitting}
+          >
             {t('join-private-room.cancel')}
           </Button>
           <Button
-            className="flex-1 pointer-coarse:h-11"
+            className="flex-1 h-11 pointer-coarse:h-12"
             onClick={submit}
             disabled={code.length !== ROOM_CODE_LENGTH || submitting}
           >
