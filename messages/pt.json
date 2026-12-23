@@ -1788,12 +1788,6 @@
     "bento": {
       "title": "Mais que um cronômetro",
       "subtitle": "Cada resolução que você cronometra alimenta suas estatísticas, seu perfil e seu treino.",
-      "smart-title": "Pronto para smart cubes",
-      "smart-desc": "Conecte smart cubes GAN, MoYu ou QiYi por Bluetooth. Cada giro é registrado ao vivo, movimento a movimento.",
-      "stats-title": "Estatísticas profundas",
-      "stats-desc": "Linhas de tendência e análises por cubo que mostram seus tempos caindo.",
-      "algs-title": "Algoritmos",
-      "algs-desc": "Conjuntos completos de algoritmos para cada caso, prontos para estudar e treinar.",
       "stats-benefit": "Veja se você está mesmo melhorando",
       "stats-story": "Um single de sorte diz pouco. Escolha qualquer mês e sua linha de tendência e a distribuição das resoluções mostram se sua média caiu de verdade, cubo por cubo.",
       "smart-benefit": "Descubra onde você perde tempo",
@@ -1814,7 +1808,8 @@
       "google-play": "Disponível no Google Play"
     },
     "testimonials": {
-      "label": "O que as pessoas dizem"
+      "label": "O que as pessoas dizem",
+      "more": "Ver mais opiniões"
     },
     "cta": {
       "title": "Faça sua primeira resolução.",
