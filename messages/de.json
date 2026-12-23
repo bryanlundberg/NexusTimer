@@ -1062,7 +1062,8 @@
         "puzzle": "Puzzle",
         "clear": "Filter zurücksetzen",
         "results": "{sets} Sets · {algorithms, number} Algorithmen",
-        "group": "Nach Gruppe filtern"
+        "group": "Nach Gruppe filtern",
+        "all": "Alle"
       },
       "learned-toggle": {
         "learned": "Gelernt",
@@ -1278,7 +1279,8 @@
       "play": "Abspielen",
       "algorithm-label": "Algorithmus",
       "alt": "Alt {index}",
-      "algs-unit": "Algs"
+      "algs-unit": "Algs",
+      "more-algs": "+{count} weitere"
     },
     "Metadata": {
       "title": "Nexus Timer - Professioneller Zauberwürfel Timer",
@@ -1357,7 +1359,8 @@
         "applyWithCount": "Anwenden ({count})"
       },
       "cta": {
-        "practiceNow": "Jetzt üben"
+        "practiceNow": "Jetzt üben",
+        "practiceGroup": "{group} üben"
       },
       "smart": {
         "smartCube": "Smart Cube",
