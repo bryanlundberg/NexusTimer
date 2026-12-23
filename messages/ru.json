@@ -1337,7 +1337,8 @@
         "hideSolveInfo": "Скрыть информацию о сборке",
         "showSolveInfo": "Показать информацию о сборке",
         "undoLast": "Отменить",
-        "viewAlgorithms": "Показать алгоритмы"
+        "viewAlgorithms": "Показать алгоритмы",
+        "viewSolution": "Показать решение"
       },
       "editTargetModal": {
         "title": "Изменить целевое время",
@@ -1369,6 +1370,10 @@
       },
       "algorithmsModal": {
         "title": "Алгоритмы"
+      },
+      "casesPicked": "{picked} из {total} случаев",
+      "result": {
+        "newBest": "Новый рекорд"
       }
     },
     "TrainerHistoryPage": {
