@@ -61,12 +61,7 @@ export function NavMain({ items, label }: { items: SidebarNavItem[]; label?: str
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:mt-1 group-data-[collapsible=icon]:border-t group-data-[collapsible=icon]:border-sidebar-border/60 group-data-[collapsible=icon]:pt-2 group-data-[collapsible=icon]:first:mt-0 group-data-[collapsible=icon]:first:border-t-0">
       {label && (
-        <SidebarGroupLabel
-          className={cn(
-            'font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-sidebar-foreground/40',
-            isMobile && 'text-[11px] text-sidebar-foreground/60'
-          )}
-        >
+        <SidebarGroupLabel className="font-display text-[11px] font-semibold uppercase tracking-[0.1em] text-sidebar-foreground/70">
           <span className="truncate">{label}</span>
         </SidebarGroupLabel>
       )}
@@ -87,9 +82,9 @@ export function NavMain({ items, label }: { items: SidebarNavItem[]; label?: str
                   tooltip={item.badge ? `${item.title} (${item.badge})` : item.title}
                   isActive={itemActive}
                   className={cn(
-                    'nav-item transition-[width,height,padding,color] text-sidebar-foreground hover:text-sidebar-foreground data-[active=true]:text-sidebar-foreground [&>svg]:text-sidebar-foreground/50 data-[active=true]:font-normal',
+                    'nav-item transition-[width,height,padding,color] text-sidebar-foreground hover:text-sidebar-foreground data-[active=true]:text-sidebar-foreground [&>svg]:text-sidebar-foreground/70 active:bg-foreground/10 data-[active=true]:font-normal',
                     isMobile
-                      ? 'h-11 gap-3 text-[15px] [&>svg]:size-5 [&>svg]:text-sidebar-foreground/70 data-[active=true]:text-(--sidebar-sheet-accent-text) data-[active=true]:[&>svg]:text-sidebar-mark'
+                      ? 'h-11 gap-3 text-[15px] [&>svg]:size-5 data-[active=true]:text-(--sidebar-sheet-accent-text) data-[active=true]:[&>svg]:text-sidebar-mark'
                       : 'h-10 gap-3 text-[15px] [&>svg]:size-5 group-data-[collapsible=icon]:[&>svg]:size-4'
                   )}
                 >
