@@ -548,8 +548,6 @@
       "requests": "Zaproszenia",
       "sent": "Wysłane",
       "empty": "Nie masz jeszcze znajomych.",
-      "no-requests": "Nie masz oczekujących zaproszeń.",
-      "no-sent": "Nie wysłano żadnych zaproszeń.",
       "find-cubers": "Znajdź cuberów",
       "mutual": "{count, plural, one {# wspólny znajomy} few {# wspólnych znajomych} many {# wspólnych znajomych} other {# wspólnego znajomego}}",
       "mutual-one": "<accent>{name}</accent> to wspólny znajomy",
@@ -630,7 +628,8 @@
       "mute-chat": "Wycisz czat",
       "unmute-chat": "Wyłącz wyciszenie",
       "muted": "Wyciszony",
-      "block-user": "Zablokuj użytkownika"
+      "block-user": "Zablokuj użytkownika",
+      "new-message": "Nowa wiadomość"
     },
     "LeaderboardsPage": {
       "title": "Najszybsze ułożenia",
