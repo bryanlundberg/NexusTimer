@@ -1,25 +1,20 @@
 import { type ComponentType } from 'react'
 import { Button } from '@/components/ui/button'
-import { cn } from '@/shared/lib/utils'
 
 interface ActionButtonProps {
   icon: ComponentType<{ className?: string }>
   label: string
   onClick: () => void
-  active?: boolean
 }
 
-export default function ActionButton({ icon: Icon, label, onClick, active }: ActionButtonProps) {
+export default function ActionButton({ icon: Icon, label, onClick }: ActionButtonProps) {
   return (
     <Button
       type="button"
-      variant={active ? 'outline' : 'default'}
+      variant="outline"
       size="sm"
       haptic
-      className={cn(
-        'h-7 gap-1.5 px-2 text-xs font-medium pointer-coarse:h-10 pointer-coarse:min-w-10',
-        active && 'border-primary/40 text-primary'
-      )}
+      className="size-11 px-0 sm:h-9 sm:w-auto sm:px-3 pointer-coarse:h-11"
       onClick={(e) => {
         e.stopPropagation()
         onClick()
@@ -27,7 +22,7 @@ export default function ActionButton({ icon: Icon, label, onClick, active }: Act
       aria-label={label}
       title={label}
     >
-      <Icon className="size-3.5" />
+      <Icon className="size-4" />
       <span className="hidden sm:inline">{label}</span>
     </Button>
   )
