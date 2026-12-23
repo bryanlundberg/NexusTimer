@@ -9,23 +9,26 @@ import { useTrainerStore } from '@/features/trainer/model/useTrainerStore'
 
 interface TrainerCTAProps {
   methodSlug: string
+  group?: { name: string; caseIds: string[] } | null
   className?: string
 }
 
-export default function TrainerCTA({ methodSlug, className }: TrainerCTAProps) {
+export default function TrainerCTA({ methodSlug, group, className }: TrainerCTAProps) {
   const t = useTranslations('Index.TrainerPage.cta')
   const router = useRouter()
   const setMethod = useTrainerStore((s) => s.setMethod)
+  const setPickedIds = useTrainerStore((s) => s.setPickedIds)
 
   const handleStart = () => {
     setMethod(methodSlug)
+    if (group) setPickedIds(new Set(group.caseIds))
     router.push('/algorithms/trainer')
   }
 
   return (
-    <Button size="sm" variant="default" onClick={handleStart} className={cn('pointer-coarse:h-10', className)}>
-      <DumbbellGlyph className="size-3.5" />
-      {t('practiceNow')}
+    <Button size="xl" onClick={handleStart} className={cn('min-w-0 text-base', className)}>
+      <DumbbellGlyph className="size-5" />
+      <span className="truncate">{group ? t('practiceGroup', { group: group.name }) : t('practiceNow')}</span>
     </Button>
   )
 }
