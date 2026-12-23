@@ -548,8 +548,6 @@
       "requests": "Richieste",
       "sent": "Inviate",
       "empty": "Non hai ancora amici.",
-      "no-requests": "Non hai richieste in sospeso.",
-      "no-sent": "Non hai inviato nessuna richiesta.",
       "find-cubers": "Trova cuber",
       "mutual": "{count, plural, one {# amico in comune} other {# amici in comune}}",
       "mutual-one": "<accent>{name}</accent> è un amico in comune",
@@ -630,7 +628,8 @@
       "mute-chat": "Silenzia chat",
       "unmute-chat": "Riattiva audio",
       "muted": "Silenziata",
-      "block-user": "Blocca utente"
+      "block-user": "Blocca utente",
+      "new-message": "Nuovo messaggio"
     },
     "LeaderboardsPage": {
       "title": "Solve più veloci",
