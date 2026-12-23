@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { Badge } from '@/components/ui/badge'
 import { cn } from '@/shared/lib/utils'
+import { triggerHaptic } from '@/shared/model/useHaptics'
 
 export interface ChipOption<T extends string> {
   value: T
@@ -17,23 +17,33 @@ interface ChipGroupProps<T extends string> {
 
 export default function ChipGroup<T extends string>({ value, onChange, options, label, className }: ChipGroupProps<T>) {
   return (
-    <div role="radiogroup" aria-label={label} className={cn('flex flex-wrap items-center gap-1.5', className)}>
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className={cn(
+        '-mx-3 flex items-center gap-1.5 overflow-x-auto px-3 scrollbar-hide md:mx-0 md:flex-wrap md:px-0',
+        className
+      )}
+    >
       {options.map((option) => {
         const active = option.value === value
         return (
-          <Badge
+          <button
             key={option.value}
-            asChild
-            variant={active ? 'default' : 'outline'}
+            type="button"
+            role="radio"
+            aria-checked={active}
+            onClick={() => {
+              triggerHaptic()
+              onChange(option.value)
+            }}
             className={cn(
-              'cursor-pointer select-none gap-1.5 px-2 py-1 text-xs transition-colors pointer-coarse:px-3 pointer-coarse:py-2 pointer-coarse:text-[13px]',
-              active ? 'hover:bg-primary/90' : 'hover:border-primary/40 hover:bg-primary/10'
+              'flex h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap px-3 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring active:bg-foreground/15 pointer-coarse:h-11',
+              active ? 'bg-foreground text-background' : 'bg-foreground/5 hover:bg-foreground/10'
             )}
           >
-            <button type="button" role="radio" aria-checked={active} onClick={() => onChange(option.value)}>
-              {option.label}
-            </button>
-          </Badge>
+            {option.label}
+          </button>
         )
       })}
     </div>
