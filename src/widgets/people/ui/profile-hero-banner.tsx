@@ -1,7 +1,6 @@
 'use client'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Badge } from '@/components/ui/badge'
 import { UserDocument } from '@/entities/user/model/user'
 import { useLocale, useTranslations } from 'next-intl'
 import dayjs from '@/shared/lib/dayjs'
@@ -18,10 +17,11 @@ import { ProfileContactInfo } from '@/widgets/people/ui/profile-contact-info'
 interface Props {
   user: UserDocument
   aside?: React.ReactNode
+  corner?: React.ReactNode
   children?: React.ReactNode
 }
 
-export function ProfileHeroBanner({ user, aside, children }: Props) {
+export function ProfileHeroBanner({ user, aside, corner, children }: Props) {
   const locale = useLocale()
   const t = useTranslations('Index.PeoplePage.hero')
 
@@ -30,64 +30,63 @@ export function ProfileHeroBanner({ user, aside, children }: Props) {
   const { status } = useSession()
   const isSignedIn = status === 'authenticated'
   const presence = usePresence(isSignedIn ? user._id : null)
+  const presenceDisplay = resolvePresenceDisplay(presence)
   const hasContactInfo = (user.links ?? []).some((link) => parseProfileLink(link) !== null)
 
   return (
-    <div className="w-full px-4 md:px-6 py-6 flex flex-col gap-6 border-b border-border/40">
-      <div className="flex flex-row items-start justify-between gap-6">
-        <div className="flex min-w-0 flex-1 flex-row items-start gap-4">
+    <div className="relative w-full px-4 pt-8 pb-5 md:px-6 @2xl/profile:pt-10">
+      {corner && <div className="absolute top-2 right-2 z-10 flex items-center md:right-4">{corner}</div>}
+
+      <div className="flex items-start justify-between gap-8">
+        <div className="flex min-w-0 flex-1 flex-col items-center gap-4 text-center @2xl/profile:flex-row @2xl/profile:items-start @2xl/profile:gap-6 @2xl/profile:text-left">
           <div className="relative shrink-0">
-            <Avatar className="size-20 sm:size-28 md:size-32 rounded-full ring-2 ring-border/40">
+            <Avatar className="size-28 rounded-full @2xl/profile:size-36">
               <AvatarImage className="object-cover" src={user.image} alt={user.name} />
-              <AvatarFallback>{user.name.substring(0, 2).toUpperCase()}</AvatarFallback>
+              <AvatarFallback className="rounded-full text-3xl font-bold">
+                {user.name.substring(0, 2).toUpperCase()}
+              </AvatarFallback>
             </Avatar>
-            {isSignedIn && (
+            {isSignedIn && presenceDisplay !== 'offline' && presenceDisplay !== 'unknown' && (
               <PresenceIndicator
-                state={resolvePresenceDisplay(presence)}
-                className="absolute -bottom-0.5 -right-0.5 rounded-full bg-background p-0.5"
-                dotClassName="size-3"
+                state={presenceDisplay}
+                className="absolute right-1.5 bottom-1.5 rounded-full bg-background p-1"
+                dotClassName="size-3.5"
               />
             )}
           </div>
 
-          <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5 text-left">
-            {user.goal && (
-              <div className="flex items-center gap-2 flex-wrap">
-                <Badge variant="default" className="text-[10px] font-bold uppercase px-1.5 py-0 h-4">
-                  {user.goal}
-                </Badge>
-              </div>
-            )}
-            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-none flex items-baseline gap-2 min-w-0 max-w-full">
-              <span className="min-w-0 truncate">{user.name}</span>
-              {user.pronoun && (
-                <span className="text-base font-normal text-muted-foreground shrink-0">{user.pronoun}</span>
+          <div className="flex w-full min-w-0 flex-1 flex-col items-center gap-2 @2xl/profile:items-start">
+            <div className="flex max-w-full flex-col gap-1">
+              <h1 className="max-w-full font-display text-[1.75rem] leading-tight font-bold tracking-tight wrap-break-word @2xl/profile:text-4xl">
+                {user.name}
+              </h1>
+              {(user.username || user.pronoun) && (
+                <p className="flex max-w-full min-w-0 items-baseline justify-center gap-2 text-[15px] text-muted-foreground @2xl/profile:justify-start">
+                  {user.username && <span className="truncate font-medium">@{user.username}</span>}
+                  {user.pronoun && <span className="shrink-0">{user.pronoun}</span>}
+                </p>
               )}
-            </h1>
-            {user.username && (
-              <p className="max-w-full truncate text-sm font-medium text-muted-foreground">@{user.username}</p>
-            )}
-            <div className="flex items-center gap-1.5 text-sm text-muted-foreground flex-wrap">
+            </div>
+
+            <div className="flex max-w-full flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-sm @2xl/profile:justify-start">
+              {user.goal && (
+                <span className="bg-primary/15 px-2.5 py-1 text-[13px] leading-none font-semibold">{user.goal}</span>
+              )}
               {user.country && (
-                <>
-                  <span className="flex items-center gap-1.5">
-                    <CountryFlag code={user.country} className="shrink-0" />
-                    {getCountryName(user.country, locale)}
-                  </span>
-                  <span className="opacity-50">·</span>
-                </>
+                <span className="flex items-center gap-1.5">
+                  <CountryFlag code={user.country} className="shrink-0" />
+                  {getCountryName(user.country, locale)}
+                </span>
               )}
               {user.wcaId && (
-                <>
-                  <WcaBadge
-                    wcaId={user.wcaId}
-                    showCode
-                    className="text-sm font-normal shrink-0"
-                    iconClassName="size-4"
-                  />
-                  <span className="opacity-50">·</span>
-                </>
+                <WcaBadge wcaId={user.wcaId} showCode className="shrink-0 text-sm font-normal" iconClassName="size-4" />
               )}
+              <ProfileTraits method={user.method} mainColors={user.mainColors} />
+            </div>
+
+            {user.bio && <p className="max-w-prose text-[15px] leading-relaxed wrap-break-word">{user.bio}</p>}
+
+            <p className="flex flex-wrap items-center justify-center gap-x-2 text-[13px] text-muted-foreground @2xl/profile:justify-start">
               <span>{t('member-since', { date: memberSince })}</span>
               {hasContactInfo && (
                 <>
@@ -95,9 +94,8 @@ export function ProfileHeroBanner({ user, aside, children }: Props) {
                   <ProfileContactInfo name={user.name} links={user.links ?? []} />
                 </>
               )}
-            </div>
-            <ProfileTraits method={user.method} mainColors={user.mainColors} />
-            {user.bio && <p className="max-w-prose text-sm text-muted-foreground wrap-break-word">{user.bio}</p>}
+            </p>
+
             {children}
           </div>
         </div>
