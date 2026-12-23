@@ -548,8 +548,6 @@
       "requests": "Mga Request",
       "sent": "Naipadala",
       "empty": "Wala ka pang kaibigan.",
-      "no-requests": "Wala kang nakabinbing request.",
-      "no-sent": "Wala kang naipadalang request.",
       "find-cubers": "Maghanap ng mga cuber",
       "mutual": "{count, plural, one {# mutual na kaibigan} other {# mutual na kaibigan}}",
       "mutual-one": "<accent>{name}</accent> ay mutual na kaibigan",
@@ -630,7 +628,8 @@
       "mute-chat": "I-mute ang chat",
       "unmute-chat": "I-unmute ang chat",
       "muted": "Naka-mute",
-      "block-user": "I-block ang user"
+      "block-user": "I-block ang user",
+      "new-message": "Bagong mensahe"
     },
     "LeaderboardsPage": {
       "title": "Pinakamabilis na Solve",
