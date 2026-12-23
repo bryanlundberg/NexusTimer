@@ -31,6 +31,10 @@ function skip(delta: number) {
   window.history.go(delta)
 }
 
+function closeAbove(depth: number) {
+  while (stack.length > depth) stack.pop()?.close()
+}
+
 function handlePopState() {
   const previous = lastDepth
   const current = historyDepth()
@@ -38,11 +42,12 @@ function handlePopState() {
 
   if (skipping) {
     skipping = false
+    closeAbove(current)
     return
   }
 
   const openBefore = stack.length
-  while (stack.length > current) stack.pop()?.close()
+  closeAbove(current)
 
   if (current < previous && previous > openBefore) {
     skip(stack.length - current - 1)
@@ -70,9 +75,7 @@ function install() {
   window.history.replaceState = function (this: History, data: unknown, unused: string, url?: string | URL | null) {
     const depth = historyDepth()
     const keepDepth = depth > 0 && typeof data === 'object' && data !== null && !(DEPTH_KEY in data)
-    const result = replace.call(this, keepDepth ? { ...data, [DEPTH_KEY]: depth } : data, unused, url)
-    lastDepth = historyDepth()
-    return result
+    return replace.call(this, keepDepth ? { ...data, [DEPTH_KEY]: depth } : data, unused, url)
   }
 
   window.addEventListener('popstate', handlePopState)
