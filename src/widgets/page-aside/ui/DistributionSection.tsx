@@ -56,7 +56,7 @@ export default function DistributionSection({ solves }: DistributionSectionProps
               </span>
             ))}
           </div>
-          <div className="mt-1.5 flex justify-between font-mono text-[10px] tabular-nums text-muted-foreground">
+          <div className="mt-1.5 flex justify-between font-mono text-[11px] tabular-nums text-muted-foreground">
             <span>{formatTime(distribution.min)}</span>
             <span className="flex items-center gap-1 font-sans">
               <span aria-hidden className="size-1.5 bg-primary" />
