@@ -1062,7 +1062,8 @@
         "puzzle": "पज़ल",
         "clear": "फ़िल्टर साफ़ करें",
         "results": "{sets} सेट · {algorithms, number} एल्गोरिदम",
-        "group": "समूह के अनुसार फ़िल्टर करें"
+        "group": "समूह के अनुसार फ़िल्टर करें",
+        "all": "सभी"
       },
       "learned-toggle": {
         "learned": "सीखा हुआ",
@@ -1278,7 +1279,8 @@
       "play": "चलाएँ",
       "algorithm-label": "एल्गोरिदम",
       "alt": "विकल्प {index}",
-      "algs-unit": "algs"
+      "algs-unit": "algs",
+      "more-algs": "+{count} और"
     },
     "Metadata": {
       "title": "क्या आप हल करने के लिए तैयार हैं?",
@@ -1357,7 +1359,8 @@
         "applyWithCount": "लागू करें ({count})"
       },
       "cta": {
-        "practiceNow": "अभी अभ्यास करें"
+        "practiceNow": "अभी अभ्यास करें",
+        "practiceGroup": "{group} का अभ्यास करें"
       },
       "smart": {
         "smartCube": "Smart Cube",
