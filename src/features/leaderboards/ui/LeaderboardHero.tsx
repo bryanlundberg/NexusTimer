@@ -7,7 +7,7 @@ import { CubeCategoryIcon } from '@/shared/ui/cube-category-icon/CubeCategoryIco
 import Segmented from '@/shared/ui/segmented/Segmented'
 import LeaderboardRefreshBadge from '@/features/leaderboards/ui/LeaderboardRefreshBadge'
 import { useTranslations } from 'next-intl'
-import { PageHeader } from '@/shared/ui/page-header/PageHeader'
+import LeaderboardHeader from '@/features/leaderboards/ui/LeaderboardHeader'
 
 interface LeaderboardHeroProps {
   value: string
@@ -24,11 +24,10 @@ export default function LeaderboardHero({ value, onChange, view, onViewChange, r
     value: option.value,
     label: (
       <>
-        <span className="size-3.5 shrink-0">
+        <span className="size-4 shrink-0">
           <CubeCategoryIcon category={option.label} />
         </span>
-        <span className="font-mono">{option.label}</span>
-        <span className="text-[9px] font-medium uppercase tracking-wider opacity-70">{option.mode}</span>
+        {option.label} {option.mode}
       </>
     )
   }))
@@ -39,32 +38,19 @@ export default function LeaderboardHero({ value, onChange, view, onViewChange, r
   ]
 
   return (
-    <div className="mx-auto w-full max-w-4xl px-3 pt-4">
-      <PageHeader
-        title={t('title')}
-        description={t('description')}
-        actions={<LeaderboardRefreshBadge remainingMs={remainingMs} />}
-        className="mb-5"
-      />
-
-      <div className="flex flex-col gap-2 md:flex-row md:items-center md:gap-3">
-        <ChipGroup
-          value={value}
-          onChange={onChange}
-          options={items}
-          label={t('table.category')}
-          className="min-w-0 md:flex-1"
-        />
-
+    <LeaderboardHeader scope="global" title={t('title')} description={t('description')}>
+      <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between md:gap-3">
+        <ChipGroup value={value} onChange={onChange} options={items} label={t('table.category')} />
         <Segmented
           value={view}
           onChange={onViewChange}
           options={viewOptions}
           layoutId="leaderboard-view"
           aria-label={t('view-label')}
-          className="w-full [&>button]:flex-1 [&>button]:justify-center md:w-auto md:[&>button]:flex-none"
+          className="w-full [&>button]:min-h-9 [&>button]:flex-1 [&>button]:justify-center md:w-auto md:[&>button]:flex-none"
         />
       </div>
-    </div>
+      <LeaderboardRefreshBadge remainingMs={remainingMs} />
+    </LeaderboardHeader>
   )
 }
