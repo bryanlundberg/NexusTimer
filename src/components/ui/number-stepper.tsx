@@ -65,7 +65,7 @@ function NumberStepper({
   }
 
   const buttonClassName =
-    'relative z-[1] flex w-11 shrink-0 cursor-pointer items-center justify-center text-muted-foreground outline-none transition-colors [-webkit-tap-highlight-color:transparent] hover:text-foreground focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring active:text-primary disabled:pointer-events-none disabled:opacity-30 sm:w-9 [&_svg]:size-4 [&_svg]:transition-transform active:[&_svg]:scale-75'
+    'relative z-[1] flex w-11 shrink-0 cursor-pointer items-center justify-center border-border bg-muted text-muted-foreground outline-none transition-colors [-webkit-tap-highlight-color:transparent] hover:text-foreground focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring active:text-primary disabled:pointer-events-none disabled:opacity-30 sm:w-9 [&_svg]:size-4 [&_svg]:transition-transform active:[&_svg]:scale-75'
 
   return (
     <div
@@ -78,7 +78,7 @@ function NumberStepper({
         disabled={disabled || current <= min}
         onPointerDown={(e) => e.preventDefault()}
         onClick={() => nudge(-1)}
-        className={buttonClassName}
+        className={cn(buttonClassName, 'border-r')}
       >
         <MinusGlyph />
       </button>
@@ -117,7 +117,7 @@ function NumberStepper({
         disabled={disabled || current >= max}
         onPointerDown={(e) => e.preventDefault()}
         onClick={() => nudge(1)}
-        className={buttonClassName}
+        className={cn(buttonClassName, 'border-l')}
       >
         <PlusGlyph />
       </button>
