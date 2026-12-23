@@ -688,7 +688,10 @@
         "error": "Hindi ma-load ang ranking. Subukang muli mamaya.",
         "source-hint": "Galing ang mga oras sa pinakabagong backup ng bawat cuber, kaya lalabas ang mga bagong record pagkatapos ma-save ang susunod na backup.",
         "categories-label": "Mga kategorya"
-      }
+      },
+      "scope-global": "Global",
+      "scope-label": "Leaderboard",
+      "you": "Ikaw"
     },
     "NavMain": {
       "platform": "Platform",
