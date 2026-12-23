@@ -1899,6 +1899,11 @@
       "a6": "Oui. Branchez le Stackmat sur l'entrée audio de votre appareil avec un câble et NexusTimer lit le temps directement.",
       "q7": "Quelles épreuves et quels mélanges propose-t-il ?",
       "a7": "Tous les puzzles WCA : du 2x2 au 7x7, le 3x3 à une main et à l'aveugle, le 4x4 à l'aveugle, Pyraminx, Megaminx, Skewb, Square-1 et Clock, plus le FTO. Les mélanges viennent d'un portage de TNoodle, le générateur officiel de la WCA."
+    },
+    "announcement": {
+      "new": "Nouveau",
+      "text": "Les stats des compétitions",
+      "close": "Fermer"
     }
   },
   "Cookies": {
