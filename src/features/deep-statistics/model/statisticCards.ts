@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/stats-icons'
 import { DeepStatistics, StatisticScope } from '@/shared/types/statistics'
 import formatTime from '@/shared/lib/formatTime'
+import getWorstTime from '@/shared/lib/statistics/getWorstTime'
 import { resolveAverages } from '@/shared/lib/statistics/averageSizes'
 import { useSettingsStore } from '@/shared/model/settings/useSettingsStore'
 
@@ -96,6 +97,15 @@ export function useStatisticCardGroups(statistics: DeepStatistics): StatisticCar
           comparison: 'lower-better',
           raw: (scope) => positive(statistics.deviation[scope]),
           format: (scope) => time(statistics.deviation[scope])
+        },
+        {
+          key: 'worst',
+          label: t('StatsPage.worst-time'),
+          icon: DeviationStatIcon,
+          loadingKey: 'data',
+          comparison: 'none',
+          raw: () => null,
+          format: (scope) => time(getWorstTime(statistics.data[scope]))
         }
       ]
     },
