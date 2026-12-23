@@ -1320,7 +1320,8 @@
         "history": "Riwayat",
         "showSolveInfo": "Tampilkan info solve",
         "hideSolveInfo": "Sembunyikan info solve",
-        "viewAlgorithms": "Lihat algoritma"
+        "viewAlgorithms": "Lihat algoritma",
+        "viewSolution": "Lihat solusi"
       },
       "algorithmsModal": {
         "title": "Algoritma"
@@ -1352,6 +1353,10 @@
         "solved": "Selesai",
         "resync": "Setel ulang status",
         "exit": "Keluar dari mode smart"
+      },
+      "casesPicked": "{picked} dari {total} kasus",
+      "result": {
+        "newBest": "Rekor baru"
       }
     },
     "TrainerHistoryPage": {
