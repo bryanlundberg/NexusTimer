@@ -681,7 +681,10 @@
         "error": "순위를 불러오지 못했습니다. 잠시 후 다시 시도하세요.",
         "source-hint": "기록은 각 큐버의 최신 백업에서 가져오므로, 새 기록은 다음 백업 후에 반영됩니다.",
         "categories-label": "종목"
-      }
+      },
+      "scope-global": "전체",
+      "scope-label": "순위표",
+      "you": "나"
     },
     "NavMain": {
       "platform": "플랫폼",
