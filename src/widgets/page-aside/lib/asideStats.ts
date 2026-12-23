@@ -84,10 +84,10 @@ export function buildDistribution(solves: Solve[], binCount = 16, minSolves = 5)
   return { bins, min, max, meanBin: binOf(mean) }
 }
 
-export function findRecords(solves: Solve[]): AsideRecord[] {
+export function findRecords(solves: Solve[], sizes: readonly number[] = RECORD_SIZES): AsideRecord[] {
   const records: AsideRecord[] = []
 
-  for (const size of RECORD_SIZES) {
+  for (const size of sizes) {
     if (size === 1) {
       let best: Solve | null = null
       for (const solve of solves) {
