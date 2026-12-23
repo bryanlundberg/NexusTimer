@@ -1788,12 +1788,6 @@
     "bento": {
       "title": "Mehr als ein Timer",
       "subtitle": "Jeder Solve, den du stoppst, fließt in deine Statistiken, dein Profil und dein Training.",
-      "smart-title": "Bereit für Smart Cubes",
-      "smart-desc": "Verbinde GAN, MoYu oder QiYi Smart Cubes per Bluetooth. Jeder Zug wird live erfasst, Move für Move.",
-      "stats-title": "Tiefe Statistiken",
-      "stats-desc": "Trendlinien und Analysen pro Cube zeigen, wie deine Zeiten sinken.",
-      "algs-title": "Algorithmen",
-      "algs-desc": "Komplette Algorithmus-Sets für jeden Fall, bereit zum Lernen und Trainieren.",
       "stats-benefit": "Sieh, ob du wirklich besser wirst",
       "stats-story": "Ein Glücks-Single sagt wenig. Wähle einen beliebigen Monat, und deine Trendlinie und Solve-Verteilung zeigen, ob dein Average wirklich gesunken ist, Würfel für Würfel.",
       "smart-benefit": "Finde heraus, wo du Zeit verlierst",
@@ -1814,7 +1808,8 @@
       "google-play": "Jetzt bei Google Play"
     },
     "testimonials": {
-      "label": "Was die Leute sagen"
+      "label": "Was die Leute sagen",
+      "more": "Mehr Stimmen"
     },
     "cta": {
       "title": "Starte deine erste Lösung.",
