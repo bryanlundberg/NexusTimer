@@ -1,3 +1,9 @@
+@media (max-width: 1023.98px) {
+  .list section {
+    scroll-margin-top: 8rem;
+  }
+}
+
 @media (max-width: 639.98px) {
   .list section > :global(.surface-panel) {
     margin-inline: -0.75rem;
