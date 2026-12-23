@@ -1310,7 +1310,8 @@
         "history": "History",
         "showSolveInfo": "Show solve info",
         "hideSolveInfo": "Hide solve info",
-        "viewAlgorithms": "View algorithms"
+        "viewAlgorithms": "View algorithms",
+        "viewSolution": "View solution"
       },
       "algorithmsModal": {
         "title": "Algorithms"
@@ -1342,6 +1343,10 @@
         "solved": "Solved",
         "resync": "Reset state",
         "exit": "Exit smart mode"
+      },
+      "casesPicked": "{picked} of {total} cases",
+      "result": {
+        "newBest": "New best"
       }
     },
     "TrainerHistoryPage": {
