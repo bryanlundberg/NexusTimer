@@ -14,7 +14,7 @@ export default function LineGraphReadout({ point, isHovering }: LineGraphReadout
   const locale = useLocale()
   const cubes = useTimerStore((state) => state.cubes)
 
-  if (!point) return <div className="h-14" />
+  if (!point) return <div className="h-16" />
 
   const { solve } = point
   const cubeName = cubes?.find((cube) => cube.id === solve.cubeId)?.name
@@ -26,7 +26,7 @@ export default function LineGraphReadout({ point, isHovering }: LineGraphReadout
 
   return (
     <div className="flex min-w-0 flex-col gap-1">
-      <div className="flex min-w-0 items-center gap-1.5 text-[11px] text-muted-foreground">
+      <div className="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
         <span
           aria-hidden
           className={cn('size-1.5 shrink-0 transition-colors', isHovering ? 'bg-muted-foreground' : 'bg-primary')}
@@ -45,7 +45,7 @@ export default function LineGraphReadout({ point, isHovering }: LineGraphReadout
         <span className="flex items-baseline gap-2">
           <span
             className={cn(
-              'font-mono text-2xl font-semibold leading-none tabular-nums',
+              'font-mono text-3xl font-semibold leading-none tabular-nums',
               solve.dnf ? 'text-destructive' : point.pb === solve.time ? 'text-record' : 'text-foreground'
             )}
           >
