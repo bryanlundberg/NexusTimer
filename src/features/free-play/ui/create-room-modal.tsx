@@ -5,17 +5,23 @@ import { DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTit
 import { GlobeGlyph, LockGlyph } from '@/components/ui/glyph-icons'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import Segmented from '@/shared/ui/segmented/Segmented'
+import EventPicker from '@/features/free-play/ui/event-picker'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { useTranslations } from 'next-intl'
-import { createRoomSchema, ROOM_NAME_MAX_LENGTH } from '@nexustimer/contracts'
+import { createRoomSchema, type FreePlayEvent, ROOM_NAME_MAX_LENGTH, ROOM_ROUND_SECONDS } from '@nexustimer/contracts'
 import { nextRid, requestRoom } from '@/features/free-play-room/model/room-requests'
 import { useState } from 'react'
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import { toast } from 'sonner'
 
-export default function CreateRoomModal() {
+const ROUND_OPTIONS = ROOM_ROUND_SECONDS.map((seconds) => ({
+  value: String(seconds),
+  label: `${seconds / 60}:00`
+}))
+
+export default function CreateRoomModal({ initialEvent = '3x3' }: { initialEvent?: FreePlayEvent }) {
   const t = useTranslations('Multiplayer.create-room')
   const tMultiplayer = useTranslations('Multiplayer')
   const { data: session } = useSession()
@@ -30,8 +36,8 @@ export default function CreateRoomModal() {
     register
   } = useForm({
     defaultValues: {
-      name: '',
-      event: '3x3',
+      name: session?.user?.name?.trim().slice(0, ROOM_NAME_MAX_LENGTH) ?? '',
+      event: initialEvent as string,
       maxRoundTime: '60'
     }
   })
@@ -100,59 +106,34 @@ export default function CreateRoomModal() {
             )}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
-              <Label htmlFor="room-event" className="text-sm font-medium">
+              <Label id="room-event" className="text-sm font-medium">
                 {t('event')}
               </Label>
               <Controller
                 name={'event'}
                 control={control}
                 render={({ field: { onChange, value } }) => (
-                  <Select value={value} onValueChange={onChange}>
-                    <SelectTrigger id="room-event" className="w-full">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="2x2">2x2</SelectItem>
-                      <SelectItem value="3x3">3x3</SelectItem>
-                      <SelectItem value="4x4">4x4</SelectItem>
-                      <SelectItem value="5x5">5x5</SelectItem>
-                      <SelectItem value="6x6">6x6</SelectItem>
-                      <SelectItem value="7x7">7x7</SelectItem>
-                      <SelectItem value="3x3 OH">3x3 OH</SelectItem>
-                      <SelectItem value="Clock">Clock</SelectItem>
-                      <SelectItem value="Megaminx">Megaminx</SelectItem>
-                      <SelectItem value="Pyraminx">Pyraminx</SelectItem>
-                      <SelectItem value="Skewb">Skewb</SelectItem>
-                      <SelectItem value="FTO">FTO</SelectItem>
-                      <SelectItem value="SQ1">Square-1</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <EventPicker value={value} onChange={onChange} labelledBy="room-event" />
                 )}
               />
             </div>
 
             <div className="grid gap-2">
-              <Label htmlFor="room-max-time" className="text-sm font-medium">
-                {t('max-round-time')}
-              </Label>
+              <Label className="text-sm font-medium">{t('max-round-time')}</Label>
               <Controller
                 name={'maxRoundTime'}
                 control={control}
                 render={({ field: { onChange, value } }) => (
-                  <Select value={value} onValueChange={onChange}>
-                    <SelectTrigger id="room-max-time" className="w-full">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="60">1:00 min</SelectItem>
-                      <SelectItem value="120">2:00 min</SelectItem>
-                      <SelectItem value="180">3:00 min</SelectItem>
-                      <SelectItem value="300">5:00 min</SelectItem>
-                      <SelectItem value="600">10:00 min</SelectItem>
-                    </SelectContent>
-                  </Select>
+                  <Segmented
+                    value={value}
+                    onChange={onChange}
+                    options={ROUND_OPTIONS}
+                    layoutId="room-max-time"
+                    aria-label={t('max-round-time')}
+                    className="flex w-full *:h-10 *:flex-1 *:justify-center *:px-0"
+                  />
                 )}
               />
               <p className="text-[13px] leading-snug text-muted-foreground sm:text-xs">
@@ -178,17 +159,17 @@ export default function CreateRoomModal() {
             <Switch id="room-private" checked={isPrivate} onCheckedChange={setIsPrivate} />
           </label>
         </div>
-
-        <DialogFooter className="mt-6 shrink-0">
-          <Button
-            className="w-full pointer-coarse:h-11 md:w-auto"
-            onClick={handleSubmit(submitForm)}
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? t('creating') : t('continue')}
-          </Button>
-        </DialogFooter>
       </div>
+
+      <DialogFooter className="shrink-0">
+        <Button
+          className="h-12 w-full text-base sm:h-10 sm:w-auto sm:text-sm"
+          onClick={handleSubmit(submitForm)}
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? t('creating') : t('continue')}
+        </Button>
+      </DialogFooter>
     </DialogContent>
   )
 }
