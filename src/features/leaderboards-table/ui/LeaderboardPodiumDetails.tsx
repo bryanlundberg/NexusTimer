@@ -21,38 +21,35 @@ export default function LeaderboardPodiumDetails({ solve, isFirst }: { solve: Le
   const date = dayjs(solve.createdAt).locale(locale).format('ll')
 
   return (
-    <>
+    <div className="flex flex-col items-center gap-1.5 pb-1">
       <span className="flex items-center gap-1.5">
         {startColor && (
           <span role="img" aria-label={tColors(startColor)} title={tColors(startColor)} className="inline-flex">
-            <FaceGlyph color={startColor} className="size-3 sm:size-3.5" />
+            <FaceGlyph color={startColor} className="size-3.5 sm:size-4" />
           </span>
         )}
         <span
           className={cn(
-            'font-mono font-bold tabular-nums leading-none',
-            isFirst ? 'text-base sm:text-xl' : 'text-sm sm:text-base'
+            'font-display font-semibold tabular-nums leading-none',
+            isFirst ? 'text-3xl text-record sm:text-5xl' : 'text-2xl sm:text-3xl'
           )}
         >
           {formatTime(solve.time)}
         </span>
       </span>
-      {(tps || moveCount != null) && (
-        <span className="flex flex-wrap items-baseline justify-center gap-x-2 font-mono text-[10px] tabular-nums text-muted-foreground sm:text-[11px]">
-          {tps && (
-            <span>
-              {tps} <span className="font-display uppercase tracking-wider text-muted-foreground/70">{t('tps')}</span>
-            </span>
-          )}
-          {moveCount != null && (
-            <span>
-              {moveCount}{' '}
-              <span className="font-display uppercase tracking-wider text-muted-foreground/70">{t('moves')}</span>
-            </span>
-          )}
-        </span>
-      )}
-      <span className="text-[10px] text-muted-foreground tabular-nums sm:text-xs">{date}</span>
-    </>
+      <span className="flex flex-wrap justify-center gap-x-2 text-[13px] text-muted-foreground tabular-nums">
+        {tps && (
+          <span>
+            {tps} {t('tps')}
+          </span>
+        )}
+        {moveCount != null && (
+          <span>
+            {moveCount} {t('moves')}
+          </span>
+        )}
+        <span>{date}</span>
+      </span>
+    </div>
   )
 }
