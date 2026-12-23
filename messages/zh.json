@@ -1788,12 +1788,6 @@
     "bento": {
       "title": "不只是计时器",
       "subtitle": "你记录的每一次还原，都会汇入你的数据、个人主页和训练。",
-      "smart-title": "智能魔方支持",
-      "smart-desc": "通过蓝牙连接 GAN、MoYu 或 QiYi 智能魔方,每一次转动都实时记录。",
-      "stats-title": "深度统计",
-      "stats-desc": "趋势线和按魔方划分的分析,让你看到成绩不断进步。",
-      "algs-title": "公式库",
-      "algs-desc": "覆盖每种情况的完整公式集,随时学习和练习。",
       "stats-benefit": "看看自己是否真的在进步",
       "stats-story": "一次幸运的单次说明不了什么。选择任意月份，趋势线和还原分布会按每个魔方告诉你，平均成绩是否真的下降了。",
       "smart-benefit": "找出你在哪里浪费了时间",
@@ -1814,7 +1808,8 @@
       "google-play": "在 Google Play 上获取"
     },
     "testimonials": {
-      "label": "大家怎么说"
+      "label": "大家怎么说",
+      "more": "查看更多评价"
     },
     "cta": {
       "title": "开始你的第一次还原。",
