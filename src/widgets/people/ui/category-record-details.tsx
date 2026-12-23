@@ -18,7 +18,7 @@ export function CategoryRecordDetails({ stats, className }: CategoryRecordDetail
   return (
     <div className={cn('flex flex-col gap-3', className)}>
       {ao5Window && ao5Edges && !bestAo5?.solves && (
-        <span className="text-[11px] text-muted-foreground tabular-nums">{formatAo5Window(ao5Window, ao5Edges)}</span>
+        <span className="text-[13px] text-muted-foreground tabular-nums">{formatAo5Window(ao5Window, ao5Edges)}</span>
       )}
       {hasSolves && (
         <RecordSolvesStrip single={best?.solve} ao5={bestAo5?.solves} ao5Edges={ao5Edges} category={category} />
