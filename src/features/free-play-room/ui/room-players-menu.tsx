@@ -38,8 +38,8 @@ export default function RoomPlayersMenu({ players, selfId }: RoomPlayersMenuProp
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button size="icon" variant="ghost" aria-label={t('kick')} className="size-7 shrink-0 pointer-coarse:size-10">
-          <UserXGlyph className="size-3.5" />
+        <Button size="icon" variant="ghost" aria-label={t('kick')} className="size-10 shrink-0 pointer-coarse:size-11">
+          <UserXGlyph className="size-4.5" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-52">
