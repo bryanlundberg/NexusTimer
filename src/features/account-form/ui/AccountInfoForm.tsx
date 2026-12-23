@@ -155,7 +155,7 @@ export default function AccountInfoForm({ user, mutate, onPreviewChange }: Accou
             render={({ field }) => (
               <div className="relative">
                 <Select value={field.value ?? ''} onValueChange={field.onChange}>
-                  <SelectTrigger id="account-pronoun" className="h-11 w-full sm:h-10">
+                  <SelectTrigger id="account-pronoun" className="w-full">
                     <span className="flex flex-1 items-center gap-2 min-w-0">
                       {!field.value && <VenusMarsGlyph className="size-4 shrink-0 text-muted-foreground" />}
                       <SelectValue placeholder={t('select-pronoun')} />
@@ -202,7 +202,7 @@ export default function AccountInfoForm({ user, mutate, onPreviewChange }: Accou
                   placeholder={t('select-country')}
                   searchPlaceholder={t('search-country')}
                   emptyText={t('no-country-found')}
-                  className="h-11 w-full sm:h-10"
+                  className="w-full"
                   reserveClearSlot={!!field.value}
                 />
                 {field.value && <FieldClearButton label={clearLabel} onClear={() => field.onChange('')} />}
