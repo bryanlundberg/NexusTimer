@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 import SplitReveal from './SplitReveal'
 import Reveal from './Reveal'
+import SnapRow from './SnapRow'
 import CornerHandles from './CornerHandles'
 import FeatureCard from './FeatureCard'
 import CompareVisual from './CompareVisual'
@@ -26,8 +27,10 @@ export default function FeatureGrid() {
         </Reveal>
       </div>
 
-      <div className="relative mt-14 grid gap-px border border-border bg-border md:mt-20 md:border-x-0 md:grid-cols-3">
-        <CornerHandles />
+      <SnapRow>
+        <div aria-hidden className="hidden md:contents">
+          <CornerHandles />
+        </div>
         <FeatureCard
           index={0}
           title={t('stats-benefit')}
@@ -53,7 +56,7 @@ export default function FeatureGrid() {
           wide
           className="md:col-span-3"
         />
-      </div>
+      </SnapRow>
     </section>
   )
 }
