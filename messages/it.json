@@ -1934,6 +1934,11 @@
       "a6": "Sì. Collega lo Stackmat all'ingresso audio del tuo dispositivo con un cavo e NexusTimer legge il tempo direttamente.",
       "q7": "Quali specialità e scramble ci sono?",
       "a7": "Tutti i puzzle WCA: dal 2x2 al 7x7, 3x3 a una mano e alla cieca, 4x4 alla cieca, Pyraminx, Megaminx, Skewb, Square-1 e Clock, più l'FTO. Gli scramble vengono da un port di TNoodle, lo scrambler ufficiale della WCA."
+    },
+    "announcement": {
+      "new": "Novità",
+      "text": "Le statistiche delle gare",
+      "close": "Chiudi"
     }
   },
   "Cookies": {
