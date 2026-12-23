@@ -22,6 +22,7 @@ import ScrollProgress from './ScrollProgress'
 import VelocityMarquee from './VelocityMarquee'
 import AssemblyScene from './AssemblyScene'
 import StartBar from './StartBar'
+import AnnouncementBar from './AnnouncementBar'
 
 const loadMotionFeatures = () => import('../model/motionFeatures').then((mod) => mod.default)
 
@@ -47,7 +48,12 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
         <LandingScrollContext value={containerRef}>
           <div className="lp-root lp-night relative h-dvh w-dvw overflow-hidden text-foreground">
             <ScrollProgress />
-            <div ref={containerRef} onScroll={onScroll} className="relative h-full overflow-y-auto overflow-x-hidden">
+            <div
+              ref={containerRef}
+              onScroll={onScroll}
+              className="relative h-full overflow-y-auto overflow-x-hidden has-data-announcement:[--lp-notice:60px] md:has-data-announcement:[--lp-notice:48px]"
+            >
+              <AnnouncementBar />
               <div className="flex min-h-full flex-col">
                 <div className={frame}>
                   <PinnedBar showAction={pastHero} />
