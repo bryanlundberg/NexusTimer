@@ -1337,7 +1337,8 @@
         "hideSolveInfo": "Solve-Infos ausblenden",
         "showSolveInfo": "Solve-Infos anzeigen",
         "undoLast": "Rückgängig",
-        "viewAlgorithms": "Algorithmen ansehen"
+        "viewAlgorithms": "Algorithmen ansehen",
+        "viewSolution": "Lösung ansehen"
       },
       "editTargetModal": {
         "title": "Zielzeit bearbeiten",
@@ -1369,6 +1370,10 @@
       },
       "algorithmsModal": {
         "title": "Algorithmen"
+      },
+      "casesPicked": "{picked} von {total} Fällen",
+      "result": {
+        "newBest": "Neue Bestzeit"
       }
     },
     "TrainerHistoryPage": {
