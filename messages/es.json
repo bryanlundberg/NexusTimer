@@ -424,7 +424,27 @@
         "filter-locked": "Por desbloquear",
         "all-unlocked": "Todos los logros desbloqueados.",
         "view-all": "Ver todos",
-        "rarity": "{pct}% de los usuarios"
+        "rarity": "{pct}% de los usuarios",
+        "level-of": "Nivel {level} de {total}",
+        "shelf-count": "{count} de {total}",
+        "ladder": "Niveles",
+        "earned": "Conseguido",
+        "kinds": {
+          "special": "Especiales",
+          "speed": "Velocidad",
+          "volume": "Volumen",
+          "dedication": "Constancia",
+          "explorer": "Exploración"
+        },
+        "materials": {
+          "special": "Especial",
+          "uv": "UV",
+          "gold": "Oro",
+          "silver": "Plata",
+          "bronze": "Bronce"
+        },
+        "not-earned": "Por conseguir",
+        "next-level": "Para el nivel {level}"
       },
       "title": "Personas",
       "search-placeholder": "Buscar por nombre o WCA ID",
@@ -1665,6 +1685,61 @@
       "title": "Esta página se mezcló",
       "description": "La buscamos en todas las capas y no la encontramos. Quizá cambió de lugar o nunca existió.",
       "home": "Ir a la página de inicio"
+    },
+    "ProfileStyle": {
+      "title": "Estilo del perfil",
+      "description": "Viste tu tarjeta, tu perfil y tu fila en los rankings. Hay {count} combinaciones.",
+      "edit": "Editar estilo",
+      "scramble": "Mezclar",
+      "cancel": "Cancelar",
+      "save": "Guardar",
+      "saved": "Estilo guardado",
+      "remove": "Quitar estilo",
+      "removed": "Estilo quitado",
+      "preview": "Vista previa",
+      "views": {
+        "card": "Tarjeta",
+        "profile": "Perfil",
+        "ranking": "Ranking"
+      },
+      "tabs": {
+        "sets": "Sets",
+        "color": "Color",
+        "plate": "Fondo",
+        "frame": "Marco",
+        "name": "Nombre",
+        "emblem": "Insignia",
+        "finish": "Acabado"
+      },
+      "plastic": "Plástico",
+      "plastics": {
+        "black": "Negro",
+        "white": "Blanco",
+        "stickerless": "Stickerless"
+      },
+      "colorway": "Color",
+      "none": "Ninguno",
+      "names": {
+        "plain": "Liso",
+        "duo": "Dos tonos",
+        "layers": "Capas",
+        "foil": "Foil",
+        "glow": "Neón",
+        "sticker": "Sticker"
+      },
+      "finishes": {
+        "matte": "Mate",
+        "frosted": "Esmerilado",
+        "gloss": "Brillante",
+        "uv": "Capa UV",
+        "led": "LED"
+      },
+      "emblem-growth": "Tu insignia se resuelve con el tiempo",
+      "emblem-growth-description": "Cada etapa se enciende cuanto más tiempo sigas suscrito. Toca una para verla.",
+      "emblem-label": "Suscripción de {count, plural, one {# mes} other {# meses}}: {tier}",
+      "months": "{count, plural, one {# mes} other {# meses}}",
+      "community": "Ver a todos con estilo",
+      "community-description": "Le da un estilo de muestra a cada persona en la comunidad y los rankings. Solo lo ves tú, en este dispositivo."
     }
   },
   "Metadata": {
