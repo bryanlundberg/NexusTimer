@@ -184,7 +184,9 @@
       "close": "Close",
       "personal-note": "We read every message, so yours won't get lost.",
       "thanks-note": "It reached us. Thanks for taking the time.",
-      "error": "Couldn't send your feedback. Try again."
+      "error": "Couldn't send your feedback. Try again.",
+      "pick-rating": "Choose how it has been for you.",
+      "write-comment": "Write a comment to send it."
     },
     "HomePage": {
       "title": "Timer",
@@ -881,15 +883,15 @@
       "title": "Transfer Solves",
       "collection-origin": "Source cube",
       "collection-destination": "Destination cube",
-      "transfer": "Transfer",
-      "transferring": "Transferring...",
-      "solves-selected": "Solves: ({count} selected)",
       "select-all": "Select All",
       "deselect-all": "Deselect All",
       "failed-transfer": "Failed to transfer solves. Please try again.",
       "no-solves": "No solves available",
       "empty-vault": "Your history is currently empty.",
-      "cubes-unavailable": "Cubes data is not available"
+      "transfer-to": "Transfer {count} to {name}",
+      "pick-destination": "Choose the destination cube",
+      "no-destination": "You have no other cube for this puzzle.",
+      "transferred": "{count, plural, one {# solve} other {# solves}} moved to {name}"
     },
     "MainColors": {
       "label": "Main colors",
@@ -1657,6 +1659,11 @@
       "claim-error": "Couldn't check in. Try again.",
       "reminder": "Today's check-in is open",
       "open": "Open"
+    },
+    "NotFound": {
+      "title": "This page got scrambled",
+      "description": "We looked in every layer and couldn't find it. It may have moved or never existed.",
+      "home": "Go to the home page"
     }
   },
   "Metadata": {
