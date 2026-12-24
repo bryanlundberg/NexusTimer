@@ -176,7 +176,12 @@ export function EventModal() {
                         </motion.p>
                       )}
 
-                      <EventBadgeStage icon={badge.icon} unlocked={unlocked} celebrate={phase === 'celebrate'} />
+                      <EventBadgeStage
+                        event={event}
+                        claimed={claimed}
+                        unlocked={unlocked}
+                        celebrate={phase === 'celebrate'}
+                      />
 
                       <motion.div className="-mt-4 flex flex-col gap-2" {...rise(0.3)}>
                         <DialogPrimitive.Title className="font-display text-2xl font-semibold tracking-tight">
