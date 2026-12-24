@@ -135,6 +135,16 @@ export function LeaderboardsNavIcon(props: IconProps) {
   )
 }
 
+export function WcaAnalysisNavIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <circle cx={10.5} cy={10.5} r={7.5} fill="none" stroke="currentColor" strokeWidth={2} />
+      <path d="M6.75 10.5h2v3.5h-2zM9.5 6.5h2V14h-2zM12.25 8.75h2V14h-2z" />
+      <path d="M15.25 17.1l1.85-1.85 4.4 4.4-1.85 1.85z" />
+    </Svg>
+  )
+}
+
 export function FriendsLeaderboardNavIcon(props: IconProps) {
   return (
     <Svg {...props}>
