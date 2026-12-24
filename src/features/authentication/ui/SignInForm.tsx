@@ -2,15 +2,20 @@
 
 import { useMemo, useState } from 'react'
 import { Link, useRouter } from '@/shared/config/i18n/navigation'
+import { readReturnPath } from '@/shared/lib/returnPath'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useTranslations } from 'next-intl'
-import { Button } from '@/components/ui/button'
 import { createSignInSchema, type SignInValues } from '@/features/authentication/model/schemas'
 import { useAuthSchemaMessages } from '@/features/authentication/model/use-auth-schema-messages'
 import { useCredentialsLogin } from '@/features/authentication/model/hooks/use-credentials-login'
+import { useAuthEmail } from '@/features/authentication/model/use-auth-email'
 import AuthField from '@/features/authentication/ui/AuthField'
 import AuthFieldGroup from '@/features/authentication/ui/AuthFieldGroup'
+import PasswordField from '@/features/authentication/ui/PasswordField'
+import AuthFormError from '@/features/authentication/ui/AuthFormError'
+import AuthSubmit from '@/features/authentication/ui/AuthSubmit'
+import type { AuthFailure } from '@/features/authentication/model/auth-failure'
 
 export default function SignInForm() {
   const router = useRouter()
@@ -18,26 +23,28 @@ export default function SignInForm() {
   const messages = useAuthSchemaMessages()
   const schema = useMemo(() => createSignInSchema(messages), [messages])
 
+  const { email, setEmail } = useAuthEmail()
   const { login, isLoading } = useCredentialsLogin()
-  const [formError, setFormError] = useState('')
+  const [formError, setFormError] = useState<AuthFailure | null>(null)
 
   const {
     register,
     handleSubmit,
+    getValues,
     formState: { errors }
   } = useForm<SignInValues>({
     resolver: zodResolver(schema),
-    defaultValues: { email: '', password: '' }
+    defaultValues: { email, password: '' }
   })
 
   const onSubmit = async (values: SignInValues) => {
-    setFormError('')
+    setFormError(null)
     const result = await login(values)
     if (!result.ok) {
-      setFormError(result.message)
+      setFormError(result.error)
       return
     }
-    router.push('/app')
+    router.replace(readReturnPath())
     router.refresh()
   }
 
@@ -54,10 +61,9 @@ export default function SignInForm() {
           error={errors.email?.message}
           {...register('email')}
         />
-        <AuthField
+        <PasswordField
           id="password"
           label={t('password')}
-          type="password"
           autoComplete="current-password"
           placeholder="••••••••"
           error={errors.password?.message}
@@ -67,16 +73,15 @@ export default function SignInForm() {
 
       <Link
         href="/forgot-password"
-        className="self-end text-xs text-muted-foreground hover:text-foreground hover:underline"
+        onClick={() => setEmail(getValues('email'))}
+        className="-my-2 inline-flex min-h-11 items-center self-end text-[15px] underline-offset-4 hover:underline active:opacity-70"
       >
         {t('forgot-password')}
       </Link>
 
-      {formError && <p className="text-sm text-destructive">{formError}</p>}
+      <AuthFormError error={formError} />
 
-      <Button type="submit" disabled={isLoading} className="w-full h-11 font-semibold tracking-wide">
-        {isLoading ? t('loading') : t('sign-in')}
-      </Button>
+      <AuthSubmit label={t('sign-in')} isLoading={isLoading} />
     </form>
   )
 }
