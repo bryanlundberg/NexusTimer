@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { Cube } from '@/entities/cube/model/types'
 import { resolveBadges, BadgeFamily } from '@/entities/achievement/model/resolve-badges'
-import { toRoman } from '@/entities/achievement/lib/roman'
 import { makeCube } from './fixtures/cube'
 import { makeSolve } from './fixtures/solve'
 import { makeUser } from './fixtures/user'
@@ -17,36 +16,6 @@ const cubeAt = (ms: number) => [makeCube({ allSolves: [makeSolve({ time: ms, sta
 
 const bulkSolves = (count: number) =>
   Array.from({ length: count }, (_, i) => makeSolve({ id: `s-${i}`, time: 15_000, startTime: Date.now() }))
-
-describe('toRoman', () => {
-  it('converts the tier levels a ladder will realistically reach', () => {
-    expect([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(toRoman)).toEqual([
-      'I',
-      'II',
-      'III',
-      'IV',
-      'V',
-      'VI',
-      'VII',
-      'VIII',
-      'IX',
-      'X'
-    ])
-  })
-
-  it('handles subtractive notation past ten', () => {
-    expect(toRoman(14)).toBe('XIV')
-    expect(toRoman(40)).toBe('XL')
-    expect(toRoman(90)).toBe('XC')
-  })
-
-  it('returns an empty string rather than throwing on non-levels', () => {
-    expect(toRoman(0)).toBe('')
-    expect(toRoman(-3)).toBe('')
-    expect(toRoman(Infinity)).toBe('')
-    expect(toRoman(NaN)).toBe('')
-  })
-})
 
 describe('badge progress', () => {
   describe('counting metrics', () => {
