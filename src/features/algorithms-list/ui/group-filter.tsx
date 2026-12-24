@@ -31,7 +31,7 @@ export default function GroupFilter({ groups, total, value, onChange }: GroupFil
   const options = [{ name: null, label: t('all'), count: total }, ...groups.map((g) => ({ ...g, label: g.name }))]
 
   return (
-    <div className="-mx-3 max-md:sticky max-md:top-14 max-md:z-40 max-md:border-b max-md:glass-60 max-md:backdrop-blur-md sm:-mx-4 md:mx-0 md:mb-5">
+    <div className="-mx-3 max-md:sticky max-md:top-0 max-md:z-40 max-md:border-b max-md:glass-60 max-md:backdrop-blur-md sm:-mx-4 md:mx-0 md:mb-5">
       <div
         ref={scrollerRef}
         role="group"
