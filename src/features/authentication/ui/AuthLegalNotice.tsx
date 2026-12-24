@@ -7,7 +7,7 @@ export default async function AuthLegalNotice() {
   const t = await getTranslations('Index.Auth')
 
   return (
-    <p className="text-center text-xs leading-relaxed text-muted-foreground text-pretty">
+    <p className="text-center text-[13px] leading-relaxed text-muted-foreground text-pretty">
       {t.rich('legal-notice', {
         terms: (chunks) => (
           <Link href="/terms-of-service" target="_blank" className={linkClass}>
