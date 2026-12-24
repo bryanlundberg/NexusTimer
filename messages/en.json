@@ -498,7 +498,27 @@
         "filter-locked": "Locked",
         "all-unlocked": "All achievements unlocked.",
         "view-all": "View all",
-        "rarity": "{pct}% of users"
+        "rarity": "{pct}% of users",
+        "level-of": "Level {level} of {total}",
+        "shelf-count": "{count} of {total}",
+        "ladder": "Levels",
+        "earned": "Earned",
+        "kinds": {
+          "special": "Special",
+          "speed": "Speed",
+          "volume": "Volume",
+          "dedication": "Consistency",
+          "explorer": "Exploration"
+        },
+        "materials": {
+          "special": "Special",
+          "uv": "UV",
+          "gold": "Gold",
+          "silver": "Silver",
+          "bronze": "Bronze"
+        },
+        "not-earned": "Not earned yet",
+        "next-level": "To reach level {level}"
       },
       "edit-profile": "Edit profile",
       "no-backup-data": "This user hasn't created a backup of their data yet, so there's nothing to display.",
@@ -1665,6 +1685,61 @@
       "title": "This page got scrambled",
       "description": "We looked in every layer and couldn't find it. It may have moved or never existed.",
       "home": "Go to the home page"
+    },
+    "ProfileStyle": {
+      "title": "Profile style",
+      "description": "Dress up your card, your profile and your row in the rankings. There are {count} combinations.",
+      "edit": "Edit style",
+      "scramble": "Scramble",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "Style saved",
+      "remove": "Remove style",
+      "removed": "Style removed",
+      "preview": "Preview",
+      "views": {
+        "card": "Card",
+        "profile": "Profile",
+        "ranking": "Ranking"
+      },
+      "tabs": {
+        "sets": "Sets",
+        "color": "Color",
+        "plate": "Background",
+        "frame": "Frame",
+        "name": "Name",
+        "emblem": "Emblem",
+        "finish": "Finish"
+      },
+      "plastic": "Plastic",
+      "plastics": {
+        "black": "Black",
+        "white": "White",
+        "stickerless": "Stickerless"
+      },
+      "colorway": "Color",
+      "none": "None",
+      "names": {
+        "plain": "Plain",
+        "duo": "Two-tone",
+        "layers": "Layers",
+        "foil": "Foil",
+        "glow": "Neon",
+        "sticker": "Sticker"
+      },
+      "finishes": {
+        "matte": "Matte",
+        "frosted": "Frosted",
+        "gloss": "Glossy",
+        "uv": "UV coated",
+        "led": "LED"
+      },
+      "emblem-growth": "Your emblem gets solved over time",
+      "emblem-growth-description": "Each stage lights up the longer you stay subscribed. Tap one to preview it.",
+      "emblem-label": "Subscribed for {count, plural, one {# month} other {# months}}: {tier}",
+      "months": "{count, plural, one {# month} other {# months}}",
+      "community": "Show everyone with a style",
+      "community-description": "Gives each person a sample style in the community and the rankings. Only you see it, on this device."
     }
   },
   "Metadata": {
