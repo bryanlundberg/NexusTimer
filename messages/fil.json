@@ -184,7 +184,9 @@
       "close": "Isara",
       "personal-note": "Binabasa namin ang bawat mensahe, kaya hindi mawawala ang sa iyo.",
       "thanks-note": "Natanggap na namin. Salamat sa paglaan ng oras.",
-      "error": "Hindi naipadala ang feedback mo. Subukan ulit."
+      "error": "Hindi naipadala ang feedback mo. Subukan ulit.",
+      "pick-rating": "Piliin kung kumusta ang karanasan mo.",
+      "write-comment": "Magsulat ng komento para maipadala."
     },
     "HomePage": {
       "title": "Timer",
@@ -891,15 +893,15 @@
       "title": "Ilipat ang mga Solve",
       "collection-origin": "Pinagmulang Cube",
       "collection-destination": "Patutunguhang Cube",
-      "transfer": "Ilipat",
-      "transferring": "Inililipat...",
-      "solves-selected": "Mga Solve: ({count} ang napili)",
       "select-all": "Piliin Lahat",
       "deselect-all": "Alisin sa Pagkapili Lahat",
       "failed-transfer": "Nabigo sa paglipat ng mga solve. Subukang muli.",
       "no-solves": "Walang available na solve",
       "empty-vault": "Walang laman ang history mo sa ngayon.",
-      "cubes-unavailable": "Hindi available ang data ng mga cube"
+      "transfer-to": "Ilipat ang {count} sa {name}",
+      "pick-destination": "Piliin ang destinasyong cube",
+      "no-destination": "Wala kang ibang cube para sa puzzle na ito.",
+      "transferred": "Nailipat ang {count} sa {name}"
     },
     "MainColors": {
       "label": "Mga pangunahing kulay",
@@ -1657,6 +1659,11 @@
       "claim-error": "Hindi makapag-check in. Subukang muli.",
       "reminder": "Bukas na ang check-in ngayong araw",
       "open": "Buksan"
+    },
+    "NotFound": {
+      "title": "Nagulo ang page na ito",
+      "description": "Hinanap namin sa bawat layer pero wala. Baka nalipat o hindi talaga umiral.",
+      "home": "Pumunta sa home page"
     }
   },
   "Metadata": {
