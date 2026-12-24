@@ -6,7 +6,7 @@ import { orderBy } from 'es-toolkit'
 import { toast } from 'sonner'
 import { useTransferSolvesStore } from '@/widgets/transfer-solves/model/useTransferSolvesStore'
 import { STATES } from '@/shared/const/states'
-import { Solve } from '@/entities/solve/model/types'
+import { canTransfer, transferSolves } from '@/widgets/transfer-solves/lib/transferSolves'
 import { cubesDB } from '@/entities/cube/api/indexdb'
 
 export default function useTransferSolves() {
@@ -24,7 +24,10 @@ export default function useTransferSolves() {
   const setSelectedSolves = useTransferSolvesStore((s) => s.setSelectedSolves)
   const clearSelectedSolves = useTransferSolvesStore((s) => s.clearSelectedSolves)
   const [isTransferring, setIsTransferring] = useState<boolean>(false)
-  const setSelectedCube = useTimerStore((state) => state.setSelectedCube)
+
+  const sourceCube = cubes?.find((cube) => cube.id === sourceCollection)
+  const destinations = sourceCube ? (cubes ?? []).filter((cube) => canTransfer(sourceCube, cube)) : []
+  const destinationCube = destinations.find((cube) => cube.id === destinationCollection)
 
   const displaySolves = useMemo(() => {
     const session = cubes?.find((cube) => cube.id === sourceCollection)?.solves.session || []
@@ -41,73 +44,24 @@ export default function useTransferSolves() {
     }
   }, [clearSelectedSolves])
 
-  const handleToggleAll = (type: 'select' | 'deselect') => {
-    if (type === 'select') setSelectedSolves(displaySolves.map((solve) => solve.id))
-    if (type === 'deselect') setSelectedSolves([])
+  const changeSource = (id: string) => {
+    void setSourceCollection(id)
+    void setDestinationCollection('')
+    clearSelectedSolves()
   }
 
   const handleTransfer = async () => {
-    if (
-      !sourceCollection ||
-      !destinationCollection ||
-      sourceCollection === destinationCollection ||
-      isTransferring ||
-      selectedSolves.length === 0
-    )
-      return
-    if (!cubes) throw new Error(t('cubes-unavailable'))
+    if (!sourceCube || !destinationCube || isTransferring || selectedSolves.length === 0) return
     setIsTransferring(true)
 
     try {
-      await new Promise((resolve) => setTimeout(resolve, 2000))
+      const next = transferSolves(sourceCube, destinationCube, selectedSolves, Date.now())
+      const liveDestination = await cubesDB.update(next.destination)
+      const liveSource = await cubesDB.update(next.source)
 
-      const sourceCube = cubes.find((cube) => cube.id === sourceCollection)
-      const destinationCube = cubes.find((cube) => cube.id === destinationCollection)
-
-      if (sourceCube && destinationCube) {
-        const now = Date.now()
-
-        const updatedSourceSession = sourceCube.solves.session.map((solve) =>
-          selectedSolves.includes(solve.id) ? { ...solve, isDeleted: true, updatedAt: now } : solve
-        )
-        const updatedSourceAll = sourceCube.solves.all.map((solve) =>
-          selectedSolves.includes(solve.id) ? { ...solve, isDeleted: true, updatedAt: now } : solve
-        )
-
-        const mostRecentDate = Date.now() + 1
-
-        const solvesToTransfer = sourceCube.solves.session
-          .filter((solve) => selectedSolves.includes(solve.id))
-          .map((solve) => ({ ...solve, cubeId: destinationCube.id, isDeleted: false, updatedAt: mostRecentDate }))
-
-        const mergedDestinationSession = (() => {
-          const map = new Map<string, Solve>()
-          for (const s of destinationCube.solves.session) map.set(s.id, s)
-          for (const s of solvesToTransfer) map.set(s.id, s)
-          return Array.from(map.values())
-        })()
-
-        const updatedSourceCube = {
-          ...sourceCube,
-          updatedAt: now,
-          solves: { ...sourceCube.solves, session: updatedSourceSession, all: updatedSourceAll }
-        }
-
-        const updatedDestinationCube = {
-          ...destinationCube,
-          updatedAt: now,
-          solves: { ...destinationCube.solves, session: mergedDestinationSession }
-        }
-
-        const liveSource = await cubesDB.update(updatedSourceCube)
-        const liveDestination = await cubesDB.update(updatedDestinationCube)
-
-        patchCubes([liveSource, liveDestination])
-        setSelectedCube(liveSource)
-
-        toast.success('Transfer successful')
-        clearSelectedSolves()
-      }
+      patchCubes([liveSource, liveDestination])
+      toast.success(t('transferred', { count: selectedSolves.length, name: destinationCube.name }))
+      clearSelectedSolves()
     } catch (error) {
       console.error('Error transferring solves:', error)
       toast.error(t('failed-transfer'))
@@ -117,17 +71,16 @@ export default function useTransferSolves() {
   }
 
   return {
-    cubes,
-    sourceCollection,
-    setSourceCollection,
-    destinationCollection,
-    setDestinationCollection,
+    cubes: cubes ?? [],
+    sourceCube,
+    destinations,
+    destinationCube,
+    changeSource,
+    changeDestination: setDestinationCollection,
     selectedSolves,
     setSelectedSolves,
     isTransferring,
     displaySolves,
-    handleToggleAll,
-    handleTransfer,
-    t
+    handleTransfer
   }
 }
