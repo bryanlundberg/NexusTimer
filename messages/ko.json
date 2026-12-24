@@ -94,17 +94,14 @@
       "forgot-password-subtitle": "이메일을 입력하면 재설정 링크를 보내드립니다.",
       "forgot-password-title": "비밀번호 재설정",
       "have-account": "이미 계정이 있으신가요?",
-      "invalid-token": "이 재설정 링크는 유효하지 않거나 만료되었습니다.",
       "loading": "로딩 중...",
       "name": "이름",
       "name-placeholder": "이름을 입력하세요",
       "new-password": "새 비밀번호",
       "no-account": "계정이 없으신가요?",
-      "or-continue-with": "또는 다음으로 계속",
       "password": "비밀번호",
       "reset-password-for": "{email}의 비밀번호 재설정 중",
       "reset-password-submit": "비밀번호 재설정",
-      "reset-password-subtitle": "계속하려면 새 비밀번호를 두 번 입력하세요.",
       "reset-password-title": "새 비밀번호 선택",
       "sign-in-subtitle": "로그인하고 솔브 기록을 이어가세요.",
       "sign-up": "회원가입",
@@ -128,7 +125,25 @@
       "verify-title": "이메일을 확인하세요",
       "welcome-back": "다시 오신 것을 환영합니다, 큐버님",
       "oauth-account-not-linked": "이 이메일로 된 계정이 이미 있습니다. 이전에 사용한 방법으로 로그인하세요.",
-      "oauth-error": "로그인하지 못했습니다. 다시 시도해 주세요."
+      "oauth-error": "로그인하지 못했습니다. 다시 시도해 주세요.",
+      "or-use-email": "또는 이메일 사용",
+      "show-password": "비밀번호 표시",
+      "hide-password": "비밀번호 숨기기",
+      "password-hint": "8자 이상",
+      "change-email": "이메일 변경",
+      "resend-in": "{seconds}초 후 다시 보내기",
+      "account-ready": "계정이 준비됐어요. 계속하려면 로그인하세요.",
+      "errors": {
+        "invalid-credentials": "이메일 또는 비밀번호가 맞지 않아요.",
+        "email-in-use": "이미 계정이 있는 이메일이에요.",
+        "invalid-or-expired-code": "코드가 맞지 않거나 만료됐어요.",
+        "code-expired": "코드가 만료됐어요. 새 코드를 받아 주세요.",
+        "too-many-attempts": "이 코드로 너무 많이 시도했어요. 새 코드를 받아 주세요.",
+        "rate-limited": "너무 많이 시도했어요. 잠시 후 다시 해 주세요.",
+        "network": "연결하지 못했어요. 인터넷을 확인하고 다시 해 주세요.",
+        "unknown": "문제가 생겼어요. 다시 해 주세요.",
+        "invalid-or-expired-token": "이 재설정 링크는 유효하지 않거나 만료되었습니다."
+      }
     },
     "CoreHeader": {
       "give-feedback": "피드백 보내기"
@@ -814,7 +829,6 @@
     },
     "SettingsPage": {
       "title": "설정",
-      "not-authenticated": "액세스를 위해 로그인하세요",
       "unlink-account": "계정 연결 해제",
       "unlink-account-para1": "계정에서 로그아웃하시겠습니까?",
       "unlink-account-para2": "연결을 해제하면 기기의 로컬 데이터가 삭제될 수 있습니다.",
