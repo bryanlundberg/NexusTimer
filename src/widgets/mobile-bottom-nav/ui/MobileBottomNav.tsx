@@ -8,6 +8,7 @@ import { usePlatformRouteMatch } from '@/widgets/mobile-bottom-nav/model/use-pla
 import { useIsImmersiveRoute } from '@/widgets/mobile-bottom-nav/model/useIsImmersiveRoute'
 import { MobileBottomNavItem } from '@/widgets/mobile-bottom-nav/ui/MobileBottomNavItem'
 import { MobileMoreMenu } from '@/widgets/mobile-bottom-nav/ui/MobileMoreMenu'
+import { usePwaInstall } from '@/shared/model/usePwaInstall'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
 import { TimerStatus } from '@/features/timer/model/enums'
 import { useFocusModeStore } from '@/features/focus-mode/model/useFocusModeStore'
@@ -19,6 +20,7 @@ export function MobileBottomNav() {
   const isSolving = useTimerStore((store) => store.isSolving)
   const timerStatus = useTimerStore((store) => store.timerStatus)
   const isFocusMode = useFocusModeStore((store) => store.isFocusMode)
+  const { isInstallable, install } = usePwaInstall()
 
   if (isImmersive || isFocusMode) return null
 
@@ -53,7 +55,7 @@ export function MobileBottomNav() {
                 </li>
               ))}
               <li className="flex w-full">
-                <MobileMoreMenu />
+                <MobileMoreMenu onInstall={isInstallable ? install : undefined} />
               </li>
             </ul>
           </LayoutGroup>
