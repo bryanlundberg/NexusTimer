@@ -27,6 +27,9 @@ import { FieldClearButton } from '@/features/account-form/ui/FieldClearButton'
 import { FieldClearSlot } from '@/features/account-form/ui/FieldClearSlot'
 import { useScrollToHash } from '@/features/account-form/model/useScrollToHash'
 import { FormSaveActions } from '@/features/account-form/ui/FormSaveActions'
+import { saveProfileDraft, takeProfileDraft } from '@/features/account-form/model/profileDraft'
+import { useLeaveGuard } from '@/shared/model/useLeaveGuard'
+import useAlert from '@/shared/model/useAlert'
 import { MarsGlyph, VenusGlyph, VenusMarsGlyph } from '@/components/ui/glyph-icons'
 import { normalizeProfileLink } from '@/shared/lib/profile-links'
 import { MenuSection } from '@/features/settings/ui/MenuSection'
@@ -60,6 +63,9 @@ export default function AccountInfoForm({ user, mutate, onPreviewChange }: Accou
   const tColors = useTranslations('Index.MainColors')
   const tMethod = useTranslations('Index.CubingMethod')
   const tLinks = useTranslations('Index.ProfileLinks')
+  const tInputs = useTranslations('Index.Inputs')
+  const alert = useAlert()
+  const userId = session?.user?.id
 
   // Reset with explicit values: a bare reset() runs the native form.reset() and blanks registered inputs.
   const savedValues = React.useRef<IAccountInfoForm>(toFormValues(user))
@@ -69,6 +75,7 @@ export default function AccountInfoForm({ user, mutate, onPreviewChange }: Accou
     handleSubmit,
     reset,
     setValue,
+    getValues,
     formState: { errors, isSubmitting, isDirty, isValid },
     control
   } = useForm<IAccountInfoForm>({
@@ -84,6 +91,35 @@ export default function AccountInfoForm({ user, mutate, onPreviewChange }: Accou
   }, [watched, isDirty, onPreviewChange])
 
   React.useEffect(() => () => onPreviewChange?.(null), [onPreviewChange])
+
+  const unsaved = React.useRef<IAccountInfoForm | null>(null)
+
+  React.useEffect(() => {
+    unsaved.current = isDirty ? getValues() : null
+  }, [watched, isDirty, getValues])
+
+  React.useEffect(() => {
+    if (!userId) return
+    const draft = takeProfileDraft(userId)
+    if (draft) reset(draft, { keepDefaultValues: true })
+    return () => {
+      if (unsaved.current) saveProfileDraft(userId, unsaved.current)
+    }
+  }, [userId, reset])
+
+  useLeaveGuard(isDirty, async () => {
+    const confirmed = await alert({
+      title: t('leave-title'),
+      subtitle: t('leave-subtitle'),
+      confirmText: t('leave-confirm'),
+      cancelText: tInputs('cancel')
+    })
+    if (confirmed) {
+      unsaved.current = null
+      reset(savedValues.current)
+    }
+    return confirmed
+  })
 
   const handleSaveChanges = async (form: IAccountInfoForm) => {
     const payload = {
