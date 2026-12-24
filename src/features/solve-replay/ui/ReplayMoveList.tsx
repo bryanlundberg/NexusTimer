@@ -2,6 +2,7 @@
 
 import type { ReactNode } from 'react'
 import { cn } from '@/shared/lib/utils'
+import ReplayPhaseRow from '@/features/solve-replay/ui/ReplayPhaseRow'
 import type { MoveSpan, PhaseRange } from '@/features/solve-replay/lib/replayTimeline'
 
 interface ReplayMoveListProps {
@@ -10,6 +11,7 @@ interface ReplayMoveListProps {
   index: number
   onSelect: (index: number) => void
   lines?: readonly PhaseRange[]
+  activeLine?: number
   groups?: readonly MoveSpan[]
 }
 
@@ -19,6 +21,7 @@ export default function ReplayMoveList({
   index,
   onSelect,
   lines = [],
+  activeLine = -1,
   groups = []
 }: ReplayMoveListProps) {
   const current = index - 1
@@ -29,12 +32,12 @@ export default function ReplayMoveList({
       type="button"
       onClick={() => onSelect(i + 1)}
       className={cn(
-        'px-[0.2em] transition-colors duration-[var(--dur-fast)] hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
+        'px-[0.3em] py-0.5 transition-colors duration-[var(--dur-fast)] hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring',
         i === current
           ? 'bg-foreground text-background hover:text-background'
           : i < current
             ? 'text-foreground'
-            : 'text-muted-foreground/70'
+            : 'text-muted-foreground'
       )}
     >
       {moves[i]}
@@ -67,33 +70,18 @@ export default function ReplayMoveList({
   }
 
   return (
-    <div className="surface surface-panel w-full p-3 text-foreground sm:p-4">
-      <span className="mb-2 block text-center text-[10px] font-medium uppercase tracking-wider text-muted-foreground">
-        {label}
-      </span>
-      <div className="font-display text-sm font-medium leading-relaxed">
-        {lines.length > 0 ? (
-          <ol className="flex flex-col gap-1">
-            {lines.map((line) => (
-              <li key={line.key} className="grid grid-cols-[4.5rem_1fr] items-baseline gap-2">
-                <span className="flex items-center gap-1.5 truncate text-[11px] text-muted-foreground">
-                  <span className={cn('size-1.5 shrink-0', line.lineClass)} />
-                  {line.name}
-                </span>
-                <span className="flex flex-wrap gap-x-0.5">
-                  {line.end > line.start ? (
-                    tokens(line.start, line.end)
-                  ) : (
-                    <span className="text-muted-foreground">-</span>
-                  )}
-                </span>
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <div className="flex flex-wrap justify-center gap-x-1 gap-y-1">{tokens(0, moves.length)}</div>
-        )}
-      </div>
-    </div>
+    <section aria-label={label} className="w-full font-display text-lg leading-snug font-medium pointer-coarse:text-xl">
+      {lines.length > 0 ? (
+        <ol className="flex flex-col">
+          {lines.map((line, i) => (
+            <ReplayPhaseRow key={line.key} range={line} active={i === activeLine} onSelect={onSelect}>
+              {tokens(line.start, line.end)}
+            </ReplayPhaseRow>
+          ))}
+        </ol>
+      ) : (
+        <div className="flex flex-wrap justify-center gap-1">{tokens(0, moves.length)}</div>
+      )}
+    </section>
   )
 }
