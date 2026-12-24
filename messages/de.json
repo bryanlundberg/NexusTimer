@@ -536,7 +536,27 @@
         "filter-locked": "Gesperrt",
         "all-unlocked": "Alle Erfolge freigeschaltet.",
         "view-all": "Alle ansehen",
-        "rarity": "{pct} % der Nutzer"
+        "rarity": "{pct} % der Nutzer",
+        "level-of": "Stufe {level} von {total}",
+        "shelf-count": "{count} von {total}",
+        "ladder": "Stufen",
+        "earned": "Erreicht",
+        "not-earned": "Noch nicht erreicht",
+        "next-level": "Für Stufe {level}",
+        "kinds": {
+          "special": "Besondere",
+          "speed": "Tempo",
+          "volume": "Umfang",
+          "dedication": "Ausdauer",
+          "explorer": "Entdeckung"
+        },
+        "materials": {
+          "special": "Spezial",
+          "uv": "UV",
+          "gold": "Gold",
+          "silver": "Silber",
+          "bronze": "Bronze"
+        }
       },
       "stats-hidden": "Die Statistiken und Algorithmen von {name} sind privat.",
       "clear-filters": "Filter zurücksetzen",
@@ -1689,6 +1709,61 @@
       "title": "Diese Seite wurde verdreht",
       "description": "Wir haben jede Ebene durchsucht und sie nicht gefunden. Vielleicht wurde sie verschoben oder gab es nie.",
       "home": "Zur Startseite"
+    },
+    "ProfileStyle": {
+      "title": "Profilstil",
+      "description": "Gestalte deine Karte, dein Profil und deine Zeile in den Ranglisten. Es gibt {count} Kombinationen.",
+      "edit": "Stil bearbeiten",
+      "scramble": "Mischen",
+      "cancel": "Abbrechen",
+      "save": "Speichern",
+      "saved": "Stil gespeichert",
+      "remove": "Stil entfernen",
+      "removed": "Stil entfernt",
+      "preview": "Vorschau",
+      "views": {
+        "card": "Karte",
+        "profile": "Profil",
+        "ranking": "Rangliste"
+      },
+      "tabs": {
+        "sets": "Sets",
+        "color": "Farbe",
+        "plate": "Hintergrund",
+        "frame": "Rahmen",
+        "name": "Name",
+        "emblem": "Emblem",
+        "finish": "Finish"
+      },
+      "plastic": "Plastik",
+      "plastics": {
+        "black": "Schwarz",
+        "white": "Weiß",
+        "stickerless": "Stickerless"
+      },
+      "colorway": "Farbe",
+      "none": "Ohne",
+      "names": {
+        "plain": "Schlicht",
+        "duo": "Zweifarbig",
+        "layers": "Ebenen",
+        "foil": "Folie",
+        "glow": "Neon",
+        "sticker": "Sticker"
+      },
+      "finishes": {
+        "matte": "Matt",
+        "frosted": "Satiniert",
+        "gloss": "Glänzend",
+        "uv": "UV-beschichtet",
+        "led": "LED"
+      },
+      "emblem-growth": "Dein Emblem wird mit der Zeit gelöst",
+      "emblem-growth-description": "Je länger dein Abo läuft, desto mehr Stufen leuchten auf. Tippe auf eine, um sie anzusehen.",
+      "emblem-label": "Seit {count, plural, one {# Monat} other {# Monaten}} abonniert: {tier}",
+      "months": "{count, plural, one {# Monat} other {# Monate}}",
+      "community": "Alle mit Stil anzeigen",
+      "community-description": "Gibt jeder Person in der Community und in den Ranglisten einen Beispielstil. Nur du siehst das, auf diesem Gerät."
     }
   },
   "Multiplayer": {
