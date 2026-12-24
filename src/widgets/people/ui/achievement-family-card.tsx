@@ -1,65 +1,36 @@
 import { useLocale, useTranslations } from 'next-intl'
-import { AchievementItem } from '@/entities/achievement/ui/achievement-item'
-import { BadgeFamily } from '@/entities/achievement/model/useUserBadges'
-import { cn } from '@/shared/lib/utils'
+import { formatProgress } from '@/entities/achievement/lib/format-progress'
+import { formatRarity } from '@/entities/achievement/lib/format-rarity'
+import type { BadgeFamily } from '@/entities/achievement/model/useUserBadges'
+import { AchievementMedal } from '@/entities/achievement/ui/AchievementMedal'
 
 interface AchievementFamilyCardProps {
   family: BadgeFamily
   rarityPct?: number
+  onSelect: (family: BadgeFamily) => void
 }
 
-export function AchievementFamilyCard({ family, rarityPct }: AchievementFamilyCardProps) {
+export function AchievementFamilyCard({ family, rarityPct, onSelect }: AchievementFamilyCardProps) {
   const t = useTranslations('Index.PeoplePage.badges')
   const locale = useLocale()
-  const locked = !family.unlocked
-  const { progress } = family
-  const rarity = rarityPct === undefined ? null : t('rarity', { pct: formatRarity(rarityPct, locale) })
-  const footer = [progress?.label, rarity].filter(Boolean).join(' · ')
+  const { title, description, progress } = family
 
   return (
-    <div className="surface surface-panel flex items-start gap-3.5 p-3.5">
-      <div className="shrink-0">
-        <AchievementItem
-          achievement={family}
-          locked={locked}
-          level={family.level}
-          maxLevel={family.maxLevel}
-          disableTooltip
-        />
-      </div>
+    <button
+      type="button"
+      onClick={() => onSelect(family)}
+      className="surface flex cursor-pointer items-center gap-4 p-3.5 text-left outline-none transition-transform duration-150 active:scale-[0.98]"
+    >
+      <AchievementMedal {...family} progress={progress?.ratio} className="w-16" />
 
-      <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <div className="flex min-w-0 items-center gap-2">
-          <p className={cn('truncate text-[15px] font-semibold leading-tight', locked && 'text-muted-foreground')}>
-            {family.title}
-          </p>
-          {family.maxLevel > 1 && (
-            <span className="ml-auto shrink-0 text-xs tabular-nums text-muted-foreground">
-              {family.level}/{family.maxLevel}
-            </span>
-          )}
-        </div>
-        <p className="line-clamp-2 text-[13px] leading-snug text-muted-foreground">{family.description}</p>
-
-        {(progress?.ratio !== undefined || footer) && (
-          <div className="mt-0.5 flex flex-col gap-1">
-            {progress?.ratio !== undefined && (
-              <div className="h-1.5 w-full overflow-hidden bg-border/60">
-                <div
-                  className="h-full bg-primary transition-[width] duration-500"
-                  style={{ width: `${Math.round(progress.ratio * 100)}%` }}
-                />
-              </div>
-            )}
-            {footer && <span className="text-xs tabular-nums text-muted-foreground">{footer}</span>}
-          </div>
-        )}
-      </div>
-    </div>
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="truncate text-[15px] leading-tight font-semibold">{title}</span>
+        <span className="line-clamp-2 text-[13px] leading-snug text-muted-foreground">{description}</span>
+        <span className="flex flex-wrap gap-x-4 text-[13px] leading-snug tabular-nums text-muted-foreground">
+          {!!progress?.ratio && <span className="text-foreground">{formatProgress(progress.label)}</span>}
+          {rarityPct !== undefined && <span>{t('rarity', { pct: formatRarity(rarityPct, locale) })}</span>}
+        </span>
+      </span>
+    </button>
   )
-}
-
-function formatRarity(pct: number, locale: string): string {
-  if (pct > 0 && pct < 0.1) return `<${(0.1).toLocaleString(locale)}`
-  return pct.toLocaleString(locale, { maximumFractionDigits: pct < 10 ? 1 : 0 })
 }
