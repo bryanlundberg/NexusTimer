@@ -91,7 +91,6 @@
       "welcome-back": "Selamat datang kembali, cuber",
       "sign-in-subtitle": "Masuk untuk terus melacak solve-mu.",
       "sign-up-subtitle": "Simpan solve-mu, naiki papan peringkat, pelajari algoritma.",
-      "or-continue-with": "Atau lanjutkan dengan",
       "create-account": "Buat Akun",
       "name": "Nama",
       "name-placeholder": "Namamu",
@@ -115,12 +114,10 @@
       "forgot-password-sent-title": "Periksa kotak masukmu",
       "forgot-password-sent-description": "Jika akun untuk {email} ada, kami telah mengirim tautan untuk mengatur ulang kata sandimu.",
       "reset-password-title": "Pilih kata sandi baru",
-      "reset-password-subtitle": "Masukkan kata sandi barumu dua kali untuk melanjutkan.",
       "reset-password-for": "Mengatur ulang kata sandi untuk {email}",
       "new-password": "Kata sandi baru",
       "confirm-password": "Konfirmasi kata sandi",
       "reset-password-submit": "Atur ulang kata sandi",
-      "invalid-token": "Tautan atur ulang ini tidak valid atau telah kedaluwarsa.",
       "back-to-sign-in": "Kembali ke halaman masuk",
       "legal-notice": "Dengan melanjutkan, kamu menyetujui <terms>Ketentuan Layanan</terms> dan <privacy>Kebijakan Privasi</privacy> kami, serta menyatakan bahwa kamu berusia minimal 13 tahun.",
       "validation": {
@@ -135,7 +132,25 @@
         "passwords-dont-match": "Kata sandi tidak cocok"
       },
       "oauth-account-not-linked": "Email ini sudah terdaftar di sebuah akun. Masuk dengan metode yang kamu gunakan sebelumnya.",
-      "oauth-error": "Kami tidak bisa memasukkanmu. Silakan coba lagi."
+      "oauth-error": "Kami tidak bisa memasukkanmu. Silakan coba lagi.",
+      "or-use-email": "Atau pakai emailmu",
+      "show-password": "Tampilkan kata sandi",
+      "hide-password": "Sembunyikan kata sandi",
+      "password-hint": "Minimal 8 karakter",
+      "change-email": "Ubah email",
+      "resend-in": "Kirim ulang dalam {seconds} dtk",
+      "account-ready": "Akunmu sudah siap. Masuk untuk melanjutkan.",
+      "errors": {
+        "invalid-credentials": "Email atau kata sandi salah.",
+        "email-in-use": "Email ini sudah punya akun.",
+        "invalid-or-expired-code": "Kode itu salah atau sudah kedaluwarsa.",
+        "code-expired": "Kode itu sudah kedaluwarsa. Minta yang baru.",
+        "too-many-attempts": "Terlalu banyak percobaan dengan kode ini. Minta yang baru.",
+        "rate-limited": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
+        "network": "Tidak bisa terhubung. Periksa internetmu lalu coba lagi.",
+        "unknown": "Ada yang salah. Coba lagi.",
+        "invalid-or-expired-token": "Tautan atur ulang ini tidak valid atau telah kedaluwarsa."
+      }
     },
     "CoreHeader": {
       "give-feedback": "Beri Masukan"
@@ -821,7 +836,6 @@
     },
     "SettingsPage": {
       "title": "Pengaturan",
-      "not-authenticated": "Autentikasi untuk mendapatkan akses",
       "unlink-account": "Putuskan tautan akun",
       "unlink-account-para1": "Apakah kamu yakin ingin memutuskan tautan dari akun",
       "unlink-account-para2": "Memutuskan tautan akan menghapus semua data dari perangkat ini.",
