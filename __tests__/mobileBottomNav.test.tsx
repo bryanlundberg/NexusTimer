@@ -73,6 +73,7 @@ describe('MobileBottomNav', () => {
       '/people',
       '/friends',
       '/messages',
+      'https://wcaanalysis.xyz/',
       '/leaderboards',
       '/friends-leaderboard',
       '/free-play',
