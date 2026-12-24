@@ -177,7 +177,9 @@
       "close": "Fermer",
       "personal-note": "On lit chaque message, le tien ne sera pas perdu.",
       "thanks-note": "Bien reçu. Merci d'avoir pris le temps.",
-      "error": "Impossible d'envoyer ton avis. Réessaie."
+      "error": "Impossible d'envoyer ton avis. Réessaie.",
+      "pick-rating": "Choisis comment s’est passée ton expérience.",
+      "write-comment": "Écris un commentaire pour l’envoyer."
     },
     "HomePage": {
       "title": "Chronomètre",
@@ -884,15 +886,15 @@
       "title": "Transférer les temps",
       "collection-origin": "Origine",
       "collection-destination": "Destination",
-      "transfer": "Transférer",
-      "transferring": "Transfert...",
-      "solves-selected": "Temps : ({count} sélectionnés)",
       "select-all": "Tout sélectionner",
       "deselect-all": "Tout désélectionner",
       "failed-transfer": "Échec du transfert. Veuillez réessayer.",
       "no-solves": "Aucun temps disponible",
       "empty-vault": "Votre historique est vide.",
-      "cubes-unavailable": "Données des cubes indisponibles"
+      "transfer-to": "Transférer {count} vers {name}",
+      "pick-destination": "Choisis le cube de destination",
+      "no-destination": "Tu n’as pas d’autre cube pour ce puzzle.",
+      "transferred": "{count, plural, one {# temps transféré} other {# temps transférés}} vers {name}"
     },
     "MainColors": {
       "label": "Couleurs principales",
@@ -1681,6 +1683,11 @@
       "claim-error": "Impossible de marquer ta présence. Réessaie.",
       "reminder": "Tu peux marquer ta présence aujourd'hui",
       "open": "Ouvrir"
+    },
+    "NotFound": {
+      "title": "Cette page est mélangée",
+      "description": "On a cherché dans chaque étage sans la trouver. Elle a peut-être été déplacée ou n’a jamais existé.",
+      "home": "Aller à la page d’accueil"
     }
   },
   "Multiplayer": {
