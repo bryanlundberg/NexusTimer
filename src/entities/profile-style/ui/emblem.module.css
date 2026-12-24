@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) .facet {
+    animation: light-up 420ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+}
+
+@keyframes light-up {
+  from {
+    opacity: 0.15;
+  }
+}
