@@ -4,10 +4,17 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { UserDocument } from '@/entities/user/model/user'
 import { useLocale, useTranslations } from 'next-intl'
 import dayjs from '@/shared/lib/dayjs'
+import { BackButton } from '@/shared/ui/back-bar/BackButton'
 import { WcaBadge } from '@/shared/ui/wca-badge/WcaBadge'
 import { CountryFlag } from '@/shared/ui/country-flag/CountryFlag'
 import { getCountryName } from '@/shared/lib/getCountryName'
 import { ProfileTraits } from '@/entities/user/ui/ProfileTraits'
+import { useProfileStyle } from '@/entities/profile-style/model/useProfileStyle'
+import { FramedAvatar } from '@/entities/profile-style/ui/FramedAvatar'
+import { ProfileHeroSurface } from '@/entities/profile-style/ui/ProfileHeroSurface'
+import { StyledName } from '@/entities/profile-style/ui/StyledName'
+import { StyleEmblem } from '@/entities/profile-style/ui/StyleEmblem'
+import { cn } from '@/shared/lib/utils'
 import { parseProfileLink } from '@/shared/lib/profile-links'
 import { PresenceIndicator } from '@/features/presence/ui/PresenceIndicator'
 import { usePresence, resolvePresenceDisplay } from '@/features/presence/model/usePresence'
@@ -21,12 +28,15 @@ interface Props {
   children?: React.ReactNode
 }
 
+const CHIP = 'notch-bl-tr overflow-clip bg-background/75 [--notch-cut:9px] [&_:focus-visible]:ring-inset'
+
 export function ProfileHeroBanner({ user, aside, corner, children }: Props) {
   const locale = useLocale()
   const t = useTranslations('Index.PeoplePage.hero')
 
   const memberSince = dayjs(user.createdAt).locale(locale).format('MMM YYYY')
 
+  const styled = useProfileStyle(user._id)
   const { status } = useSession()
   const isSignedIn = status === 'authenticated'
   const presence = usePresence(isSignedIn ? user._id : null)
@@ -34,31 +44,56 @@ export function ProfileHeroBanner({ user, aside, corner, children }: Props) {
   const hasContactInfo = (user.links ?? []).some((link) => parseProfileLink(link) !== null)
 
   return (
-    <div className="relative w-full px-4 pt-8 pb-5 md:px-6 @2xl/profile:pt-10">
-      {corner && <div className="absolute top-2 right-2 z-10 flex items-center md:right-4">{corner}</div>}
+    <ProfileHeroSurface profileStyle={styled?.style ?? null} seed={user._id}>
+      {corner && (
+        <>
+          <div className={cn('absolute top-2 left-2 z-10 md:hidden', styled && CHIP)}>
+            <BackButton href="/people" />
+          </div>
+          <div className={cn('absolute top-2 right-2 z-10 flex items-center md:right-4', styled && CHIP)}>{corner}</div>
+        </>
+      )}
 
       <div className="flex items-start justify-between gap-8">
         <div className="flex min-w-0 flex-1 flex-col items-center gap-4 text-center @2xl/profile:flex-row @2xl/profile:items-start @2xl/profile:gap-6 @2xl/profile:text-left">
-          <div className="relative shrink-0">
-            <Avatar className="size-28 rounded-full @2xl/profile:size-36">
-              <AvatarImage className="object-cover" src={user.image} alt={user.name} />
-              <AvatarFallback className="rounded-full text-3xl font-bold">
-                {user.name.substring(0, 2).toUpperCase()}
-              </AvatarFallback>
-            </Avatar>
+          <div className={cn('relative shrink-0', styled && '@2xl/profile:mx-6')}>
+            <FramedAvatar frame={styled?.style.frame ?? 'none'} seed={user._id}>
+              <Avatar className="size-28 rounded-full @2xl/profile:size-36">
+                <AvatarImage className="object-cover" src={user.image} alt={user.name} />
+                <AvatarFallback className="rounded-full text-3xl font-bold">
+                  {user.name.substring(0, 2).toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+            </FramedAvatar>
             {isSignedIn && presenceDisplay !== 'offline' && presenceDisplay !== 'unknown' && (
               <PresenceIndicator
                 state={presenceDisplay}
-                className="absolute right-1.5 bottom-1.5 rounded-full bg-background p-1"
+                className="absolute right-1.5 bottom-1.5 z-20 rounded-full bg-background p-1"
                 dotClassName="size-3.5"
               />
             )}
           </div>
 
-          <div className="flex w-full min-w-0 flex-1 flex-col items-center gap-2 @2xl/profile:items-start">
+          <div
+            className={cn(
+              'flex w-full min-w-0 flex-1 flex-col items-center gap-2 @2xl/profile:items-start',
+              styled && 'mt-4 @2xl/profile:mt-26'
+            )}
+          >
             <div className="flex max-w-full flex-col gap-1">
               <h1 className="max-w-full font-display text-[1.75rem] leading-tight font-bold tracking-tight wrap-break-word @2xl/profile:text-4xl">
-                {user.name}
+                {styled ? (
+                  <span className="flex items-center justify-center gap-2.5 @2xl/profile:justify-start">
+                    <StyledName variant={styled.style.name}>{user.name}</StyledName>
+                    <StyleEmblem
+                      shape={styled.style.emblem}
+                      months={styled.months}
+                      className="size-7 @2xl/profile:size-8"
+                    />
+                  </span>
+                ) : (
+                  user.name
+                )}
               </h1>
               {(user.username || user.pronoun) && (
                 <p className="flex max-w-full min-w-0 items-baseline justify-center gap-2 text-[15px] text-muted-foreground @2xl/profile:justify-start">
@@ -84,7 +119,9 @@ export function ProfileHeroBanner({ user, aside, corner, children }: Props) {
               <ProfileTraits method={user.method} mainColors={user.mainColors} />
             </div>
 
-            {user.bio && <p className="max-w-prose text-[15px] leading-relaxed wrap-break-word">{user.bio}</p>}
+            {user.bio && (
+              <p className="max-w-prose text-[15px] leading-relaxed text-pretty wrap-break-word">{user.bio}</p>
+            )}
 
             <p className="flex flex-wrap items-center justify-center gap-x-2 text-[13px] text-muted-foreground @2xl/profile:justify-start">
               <span>{t('member-since', { date: memberSince })}</span>
@@ -102,6 +139,6 @@ export function ProfileHeroBanner({ user, aside, corner, children }: Props) {
 
         {aside}
       </div>
-    </div>
+    </ProfileHeroSurface>
   )
 }
