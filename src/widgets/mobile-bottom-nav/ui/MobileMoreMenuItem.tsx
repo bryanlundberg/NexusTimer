@@ -1,5 +1,6 @@
 'use client'
 
+import { ExternalGlyph } from '@/components/ui/glyph-icons'
 import { Link } from '@/shared/config/i18n/navigation'
 import { cn } from '@/shared/lib/utils'
 import { triggerHaptic } from '@/shared/model/useHaptics'
@@ -15,6 +16,7 @@ export function MobileMoreMenuItem({ item, active, onSelect }: Props) {
   return (
     <Link
       href={item.url}
+      {...(item.external && { target: '_blank', rel: 'noreferrer' })}
       onClick={() => {
         triggerHaptic()
         onSelect()
@@ -29,6 +31,7 @@ export function MobileMoreMenuItem({ item, active, onSelect }: Props) {
     >
       <item.icon className="size-7" aria-hidden="true" />
       <span className="max-w-full text-[13px] leading-tight font-medium text-balance break-words">{item.title}</span>
+      {item.external && <ExternalGlyph className="absolute top-2 left-2 size-4" aria-hidden />}
       {item.badge && (
         <span className="absolute top-2 right-2 bg-cube-red px-1.5 py-0.5 text-[11px] leading-none font-semibold text-white tabular-nums">
           {item.badge}
