@@ -1,0 +1,67 @@
+.name {
+  min-width: 0;
+  padding-block: 0.12em;
+  margin-block: -0.12em;
+}
+
+.duo,
+.layers,
+.foil {
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.duo {
+  background-image: linear-gradient(95deg in oklab, var(--st-text-a) 12%, var(--st-text-b) 88%);
+}
+.layers {
+  background-image: linear-gradient(var(--st-ink) 42%, var(--st-text-a) 60%);
+}
+.foil {
+  background-image: linear-gradient(
+    102deg in oklab,
+    var(--st-text-a),
+    var(--st-text-b) 18%,
+    var(--st-ink) 30%,
+    var(--st-text-a) 44%,
+    var(--st-text-b) 62%,
+    var(--st-ink) 74%,
+    var(--st-text-a)
+  );
+  background-size: 200% 100%;
+}
+.glow {
+  color: color-mix(in oklab, var(--st-ink) 88%, var(--st-text-a));
+  text-shadow:
+    0 0 0.4em color-mix(in oklab, var(--st-a) 22%, transparent),
+    0 0 0.9em color-mix(in oklab, var(--st-a) 70%, transparent);
+  padding-inline: 0.4em;
+  margin-inline: -0.4em;
+}
+.sticker {
+  color: var(--st-on-a);
+  -webkit-text-stroke: 0.3em var(--st-a);
+  paint-order: stroke fill;
+  padding-inline: 0.2em;
+  margin-inline: -0.2em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) .foil {
+    animation: foil 1.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+}
+
+@media (forced-colors: active) {
+  .duo,
+  .layers,
+  .foil {
+    background-image: none;
+    -webkit-text-fill-color: currentcolor;
+  }
+}
+
+@keyframes foil {
+  to {
+    background-position: -200% 0;
+  }
+}
