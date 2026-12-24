@@ -18,9 +18,9 @@ export default function LegalLayout({ children }: { children: React.ReactNode })
           </Link>
           <Link
             href="/"
-            className="group inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground"
+            className="group inline-flex min-h-11 items-center gap-2 text-base underline-offset-4 hover:underline active:opacity-70"
           >
-            <ArrowLeftGlyph className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
+            <ArrowLeftGlyph className="size-4 transition-transform group-hover:-translate-x-0.5" />
             Back to home
           </Link>
         </header>
