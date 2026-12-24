@@ -94,17 +94,14 @@
       "forgot-password-subtitle": "Saisis ton e-mail et nous t’enverrons un lien de réinitialisation.",
       "forgot-password-title": "Réinitialiser ton mot de passe",
       "have-account": "Déjà un compte ?",
-      "invalid-token": "Ce lien de réinitialisation est invalide ou a expiré.",
       "loading": "Chargement...",
       "name": "Nom",
       "name-placeholder": "Ton nom",
       "new-password": "Nouveau mot de passe",
       "no-account": "Pas encore de compte ?",
-      "or-continue-with": "Ou continuer avec",
       "password": "Mot de passe",
       "reset-password-for": "Réinitialisation du mot de passe pour {email}",
       "reset-password-submit": "Réinitialiser le mot de passe",
-      "reset-password-subtitle": "Saisis ton nouveau mot de passe deux fois pour continuer.",
       "reset-password-title": "Choisis un nouveau mot de passe",
       "sign-in-subtitle": "Connecte-toi pour continuer à suivre tes solves.",
       "sign-up": "S’inscrire",
@@ -128,7 +125,25 @@
       "verify-title": "Vérifie tes e-mails",
       "welcome-back": "Content de te revoir, cubeur",
       "oauth-account-not-linked": "Cet e-mail appartient déjà à un compte. Connecte-toi avec la méthode que tu as utilisée auparavant.",
-      "oauth-error": "Impossible de te connecter. Réessaie."
+      "oauth-error": "Impossible de te connecter. Réessaie.",
+      "or-use-email": "Ou utilise ton e-mail",
+      "show-password": "Afficher le mot de passe",
+      "hide-password": "Masquer le mot de passe",
+      "password-hint": "Au moins 8 caractères",
+      "change-email": "Changer d’e-mail",
+      "resend-in": "Renvoyer dans {seconds} s",
+      "account-ready": "Ton compte est prêt. Connecte-toi pour continuer.",
+      "errors": {
+        "invalid-credentials": "E-mail ou mot de passe incorrect.",
+        "email-in-use": "Cet e-mail a déjà un compte.",
+        "invalid-or-expired-code": "Ce code est incorrect ou a expiré.",
+        "code-expired": "Ce code a expiré. Demandes-en un nouveau.",
+        "too-many-attempts": "Trop d’essais avec ce code. Demandes-en un nouveau.",
+        "rate-limited": "Trop d’essais. Attends un peu et réessaie.",
+        "network": "Connexion impossible. Vérifie ton internet et réessaie.",
+        "unknown": "Un problème est survenu. Réessaie.",
+        "invalid-or-expired-token": "Ce lien de réinitialisation est invalide ou a expiré."
+      }
     },
     "CoreHeader": {
       "give-feedback": "Donner un avis"
@@ -814,7 +829,6 @@
     },
     "SettingsPage": {
       "title": "Paramètres",
-      "not-authenticated": "S'authentifier pour accorder l'accès",
       "unlink-account": "Dissocier le compte",
       "unlink-account-para1": "Êtes-vous sûr de vouloir vous dissocier du compte ?",
       "unlink-account-para2": "La dissociation supprimera toutes les données de cet appareil.",
