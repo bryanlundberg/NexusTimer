@@ -177,7 +177,9 @@
       "close": "关闭",
       "personal-note": "每条留言我们都会阅读，你的反馈不会被忽略。",
       "thanks-note": "我们已经收到啦，感谢你抽出时间。",
-      "error": "反馈发送失败，请重试。"
+      "error": "反馈发送失败，请重试。",
+      "pick-rating": "请选择你的使用感受。",
+      "write-comment": "请写下评论后再发送。"
     },
     "HomePage": {
       "title": "计时器",
@@ -884,15 +886,15 @@
       "title": "转移还原纪录",
       "collection-origin": "来源魔方",
       "collection-destination": "目标魔方",
-      "transfer": "转移",
-      "transferring": "转移中...",
-      "solves-selected": "记录：（已选 {count} 个）",
       "select-all": "全选",
       "deselect-all": "取消全选",
       "failed-transfer": "还原纪录转移失败。请重试。",
       "no-solves": "无可用记录",
       "empty-vault": "你的历史记录目前为空。",
-      "cubes-unavailable": "魔方数据不可用"
+      "transfer-to": "将 {count} 个转移到 {name}",
+      "pick-destination": "选择目标魔方",
+      "no-destination": "你没有其他适用于该项目的魔方。",
+      "transferred": "已将 {count} 个成绩转移到 {name}"
     },
     "MainColors": {
       "label": "主色",
@@ -1681,6 +1683,11 @@
       "claim-error": "签到失败，请重试。",
       "reminder": "今天可以签到了",
       "open": "打开"
+    },
+    "NotFound": {
+      "title": "这个页面被打乱了",
+      "description": "我们找遍了每一层都没有找到。它可能已被移动，或者从未存在过。",
+      "home": "前往首页"
     }
   },
   "Multiplayer": {
