@@ -36,7 +36,7 @@ export default function SettingsSectionsBar({ observeKey }: SettingsSectionsBarP
   return (
     <nav
       aria-label={t('SettingsPage.options')}
-      className="sticky top-14 z-40 border-b glass-60 backdrop-blur-md lg:hidden"
+      className="sticky top-0 z-40 border-b glass-60 backdrop-blur-md md:top-14 lg:hidden"
     >
       <div ref={scrollerRef} className="relative flex gap-1.5 overflow-x-auto px-3 py-1.5 scrollbar-hide">
         {SETTINGS_SECTIONS.map(({ id, icon: Icon, titleKey }) => {
