@@ -184,7 +184,9 @@
       "close": "Zamknij",
       "personal-note": "Czytamy każdą wiadomość, twoja nie zginie.",
       "thanks-note": "Dotarło do nas. Dzięki za poświęcony czas.",
-      "error": "Nie udało się wysłać opinii. Spróbuj ponownie."
+      "error": "Nie udało się wysłać opinii. Spróbuj ponownie.",
+      "pick-rating": "Wybierz, jak oceniasz swoje wrażenia.",
+      "write-comment": "Napisz komentarz, aby wysłać."
     },
     "HomePage": {
       "title": "Stoper",
@@ -891,15 +893,15 @@
       "title": "Przenoszenie ułożeń",
       "collection-origin": "Kostka źródłowa",
       "collection-destination": "Kostka docelowa",
-      "transfer": "Przenieś",
-      "transferring": "Przenoszenie...",
-      "solves-selected": "Ułożenia: (zaznaczono {count})",
       "select-all": "Zaznacz wszystko",
       "deselect-all": "Odznacz wszystko",
       "failed-transfer": "Nie udało się przenieść ułożeń. Spróbuj ponownie.",
       "no-solves": "Brak dostępnych ułożeń",
       "empty-vault": "Twoja historia jest obecnie pusta.",
-      "cubes-unavailable": "Dane kostek są niedostępne"
+      "transfer-to": "Przenieś {count} do {name}",
+      "pick-destination": "Wybierz kostkę docelową",
+      "no-destination": "Nie masz innej kostki do tej układanki.",
+      "transferred": "Przeniesiono do {name}: {count}"
     },
     "MainColors": {
       "label": "Główne kolory",
@@ -1657,6 +1659,11 @@
       "claim-error": "Nie udało się zaznaczyć obecności. Spróbuj ponownie.",
       "reminder": "Możesz już zaznaczyć dzisiejszą obecność",
       "open": "Otwórz"
+    },
+    "NotFound": {
+      "title": "Ta strona się pomieszała",
+      "description": "Szukaliśmy na każdej warstwie i nie ma jej. Mogła zostać przeniesiona albo nigdy nie istniała.",
+      "home": "Przejdź do strony głównej"
     }
   },
   "Metadata": {
