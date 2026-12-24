@@ -177,7 +177,9 @@
       "close": "Schliessen",
       "personal-note": "Wir lesen jede Nachricht, deine geht nicht verloren.",
       "thanks-note": "Sie ist bei uns angekommen. Danke, dass du dir die Zeit nimmst.",
-      "error": "Dein Feedback konnte nicht gesendet werden. Versuch es noch einmal."
+      "error": "Dein Feedback konnte nicht gesendet werden. Versuch es noch einmal.",
+      "pick-rating": "Wähle aus, wie es für dich war.",
+      "write-comment": "Schreibe einen Kommentar, um es zu senden."
     },
     "HomePage": {
       "title": "Timer",
@@ -884,15 +886,15 @@
       "title": "Zeiten übertragen",
       "collection-origin": "Ursprung",
       "collection-destination": "Ziel",
-      "transfer": "Übertragen",
-      "transferring": "Übertragung...",
-      "solves-selected": "Zeiten: ({count} ausgewählt)",
       "select-all": "Alle wählen",
       "deselect-all": "Alle abwählen",
       "failed-transfer": "Übertragung fehlgeschlagen.",
       "no-solves": "Keine Zeiten vorhanden",
       "empty-vault": "Dein Verlauf ist leer.",
-      "cubes-unavailable": "Würfeldaten nicht verfügbar"
+      "transfer-to": "{count} zu {name} übertragen",
+      "pick-destination": "Wähle den Zielwürfel",
+      "no-destination": "Du hast keinen anderen Würfel für dieses Puzzle.",
+      "transferred": "{count, plural, one {# Zeit} other {# Zeiten}} zu {name} übertragen"
     },
     "MainColors": {
       "label": "Hauptfarben",
@@ -1681,6 +1683,11 @@
       "claim-error": "Check-in fehlgeschlagen. Versuch es erneut.",
       "reminder": "Der heutige Check-in ist offen",
       "open": "Öffnen"
+    },
+    "NotFound": {
+      "title": "Diese Seite wurde verdreht",
+      "description": "Wir haben jede Ebene durchsucht und sie nicht gefunden. Vielleicht wurde sie verschoben oder gab es nie.",
+      "home": "Zur Startseite"
     }
   },
   "Multiplayer": {
