@@ -94,17 +94,14 @@
       "forgot-password-subtitle": "Digite seu e-mail e enviaremos um link de redefinição.",
       "forgot-password-title": "Redefinir sua senha",
       "have-account": "Já tem uma conta?",
-      "invalid-token": "Este link de redefinição é inválido ou expirou.",
       "loading": "Carregando...",
       "name": "Nome",
       "name-placeholder": "Seu nome",
       "new-password": "Nova senha",
       "no-account": "Não tem uma conta?",
-      "or-continue-with": "Ou continue com",
       "password": "Senha",
       "reset-password-for": "Redefinindo a senha de {email}",
       "reset-password-submit": "Redefinir senha",
-      "reset-password-subtitle": "Digite sua nova senha duas vezes para continuar.",
       "reset-password-title": "Escolha uma nova senha",
       "sign-in-subtitle": "Entre para continuar registrando seus solves.",
       "sign-up": "Cadastrar-se",
@@ -128,7 +125,25 @@
       "verify-title": "Verifique seu e-mail",
       "welcome-back": "Bem-vindo de volta, cuber",
       "oauth-account-not-linked": "Já existe uma conta com este e-mail. Entre com o método que você usou antes.",
-      "oauth-error": "Não conseguimos fazer seu login. Tente novamente."
+      "oauth-error": "Não conseguimos fazer seu login. Tente novamente.",
+      "or-use-email": "Ou use seu e-mail",
+      "show-password": "Mostrar senha",
+      "hide-password": "Ocultar senha",
+      "password-hint": "Pelo menos 8 caracteres",
+      "change-email": "Mudar e-mail",
+      "resend-in": "Reenviar em {seconds} s",
+      "account-ready": "Sua conta está pronta. Entre para continuar.",
+      "errors": {
+        "invalid-credentials": "E-mail ou senha incorretos.",
+        "email-in-use": "Este e-mail já tem uma conta.",
+        "invalid-or-expired-code": "Esse código está errado ou expirou.",
+        "code-expired": "Esse código expirou. Peça um novo.",
+        "too-many-attempts": "Muitas tentativas com este código. Peça um novo.",
+        "rate-limited": "Muitas tentativas. Espere um pouco e tente de novo.",
+        "network": "Não foi possível conectar. Confira sua internet e tente de novo.",
+        "unknown": "Algo deu errado. Tente de novo.",
+        "invalid-or-expired-token": "Este link de redefinição é inválido ou expirou."
+      }
     },
     "CoreHeader": {
       "give-feedback": "Dar Feedback"
@@ -814,7 +829,6 @@
     },
     "SettingsPage": {
       "title": "Configurações",
-      "not-authenticated": "Autenticar para conceder acesso",
       "unlink-account": "Desvincular conta",
       "unlink-account-para1": "Tem certeza que deseja desvincular a conta?",
       "unlink-account-para2": "Desvincular excluirá todos os dados deste dispositivo.",
