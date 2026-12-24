@@ -536,7 +536,27 @@
         "filter-locked": "लॉक",
         "all-unlocked": "सभी उपलब्धियाँ अनलॉक हो गईं।",
         "view-all": "सभी देखें",
-        "rarity": "{pct}% उपयोगकर्ता"
+        "rarity": "{pct}% उपयोगकर्ता",
+        "level-of": "स्तर {level} / {total}",
+        "shelf-count": "{total} में से {count}",
+        "ladder": "स्तर",
+        "earned": "हासिल",
+        "not-earned": "अभी बाकी",
+        "next-level": "स्तर {level} के लिए",
+        "kinds": {
+          "special": "विशेष",
+          "speed": "गति",
+          "volume": "मात्रा",
+          "dedication": "निरंतरता",
+          "explorer": "खोज"
+        },
+        "materials": {
+          "special": "विशेष",
+          "uv": "UV",
+          "gold": "स्वर्ण",
+          "silver": "रजत",
+          "bronze": "कांस्य"
+        }
       },
       "stats-hidden": "{name} के आँकड़े और एल्गोरिदम निजी हैं।",
       "clear-filters": "फ़िल्टर हटाएँ",
@@ -1689,6 +1709,61 @@
       "title": "यह पेज उलझ गया",
       "description": "हमने हर परत में खोजा पर यह नहीं मिला। शायद इसे हटा दिया गया या यह कभी था ही नहीं।",
       "home": "होम पेज पर जाएँ"
+    },
+    "ProfileStyle": {
+      "title": "प्रोफ़ाइल स्टाइल",
+      "description": "अपने कार्ड, प्रोफ़ाइल और रैंकिंग में अपनी पंक्ति को सजाएँ। {count} संयोजन उपलब्ध हैं।",
+      "edit": "स्टाइल बदलें",
+      "scramble": "मिलाएँ",
+      "cancel": "रद्द करें",
+      "save": "सेव करें",
+      "saved": "स्टाइल सेव हो गया",
+      "remove": "स्टाइल हटाएँ",
+      "removed": "स्टाइल हटा दिया गया",
+      "preview": "पूर्वावलोकन",
+      "views": {
+        "card": "कार्ड",
+        "profile": "प्रोफ़ाइल",
+        "ranking": "रैंकिंग"
+      },
+      "tabs": {
+        "sets": "सेट",
+        "color": "रंग",
+        "plate": "पृष्ठभूमि",
+        "frame": "फ़्रेम",
+        "name": "नाम",
+        "emblem": "प्रतीक",
+        "finish": "फ़िनिश"
+      },
+      "plastic": "प्लास्टिक",
+      "plastics": {
+        "black": "काला",
+        "white": "सफ़ेद",
+        "stickerless": "स्टिकरलेस"
+      },
+      "colorway": "रंग",
+      "none": "कोई नहीं",
+      "names": {
+        "plain": "सादा",
+        "duo": "दो रंग",
+        "layers": "परतें",
+        "foil": "फ़ॉइल",
+        "glow": "नियॉन",
+        "sticker": "स्टिकर"
+      },
+      "finishes": {
+        "matte": "मैट",
+        "frosted": "फ़्रॉस्टेड",
+        "gloss": "चमकदार",
+        "uv": "UV कोटेड",
+        "led": "LED"
+      },
+      "emblem-growth": "आपका प्रतीक समय के साथ सॉल्व होता है",
+      "emblem-growth-description": "आपकी सदस्यता जितनी लंबी चलेगी, उतने चरण जगमगाएँगे। देखने के लिए किसी एक पर टैप करें।",
+      "emblem-label": "{count, plural, one {# महीने} other {# महीनों}} से सदस्य: {tier}",
+      "months": "{count, plural, one {# महीना} other {# महीने}}",
+      "community": "सबको स्टाइल के साथ दिखाएँ",
+      "community-description": "कम्युनिटी और रैंकिंग में हर व्यक्ति को एक नमूना स्टाइल देता है। यह केवल आपको, इसी डिवाइस पर दिखता है।"
     }
   },
   "Multiplayer": {
