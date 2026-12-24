@@ -536,7 +536,27 @@
         "filter-locked": "Bloqueadas",
         "all-unlocked": "Todas as conquistas desbloqueadas.",
         "view-all": "Ver todas",
-        "rarity": "{pct}% dos usuários"
+        "rarity": "{pct}% dos usuários",
+        "level-of": "Nível {level} de {total}",
+        "shelf-count": "{count} de {total}",
+        "ladder": "Níveis",
+        "earned": "Conquistado",
+        "not-earned": "A conquistar",
+        "next-level": "Para o nível {level}",
+        "kinds": {
+          "special": "Especiais",
+          "speed": "Velocidade",
+          "volume": "Volume",
+          "dedication": "Constância",
+          "explorer": "Exploração"
+        },
+        "materials": {
+          "special": "Especial",
+          "uv": "UV",
+          "gold": "Ouro",
+          "silver": "Prata",
+          "bronze": "Bronze"
+        }
       },
       "stats-hidden": "As estatísticas e algoritmos de {name} são privados.",
       "clear-filters": "Limpar filtros",
@@ -1689,6 +1709,61 @@
       "title": "Esta página se embaralhou",
       "description": "Procuramos em todas as camadas e não encontramos. Ela pode ter mudado de lugar ou nunca ter existido.",
       "home": "Ir para a página inicial"
+    },
+    "ProfileStyle": {
+      "title": "Estilo do perfil",
+      "description": "Vista seu cartão, seu perfil e sua linha nos rankings. São {count} combinações.",
+      "edit": "Editar estilo",
+      "scramble": "Misturar",
+      "cancel": "Cancelar",
+      "save": "Salvar",
+      "saved": "Estilo salvo",
+      "remove": "Remover estilo",
+      "removed": "Estilo removido",
+      "preview": "Prévia",
+      "views": {
+        "card": "Cartão",
+        "profile": "Perfil",
+        "ranking": "Ranking"
+      },
+      "tabs": {
+        "sets": "Sets",
+        "color": "Cor",
+        "plate": "Fundo",
+        "frame": "Moldura",
+        "name": "Nome",
+        "emblem": "Emblema",
+        "finish": "Acabamento"
+      },
+      "plastic": "Plástico",
+      "plastics": {
+        "black": "Preto",
+        "white": "Branco",
+        "stickerless": "Stickerless"
+      },
+      "colorway": "Cor",
+      "none": "Nenhum",
+      "names": {
+        "plain": "Liso",
+        "duo": "Dois tons",
+        "layers": "Camadas",
+        "foil": "Foil",
+        "glow": "Neon",
+        "sticker": "Adesivo"
+      },
+      "finishes": {
+        "matte": "Fosco",
+        "frosted": "Jateado",
+        "gloss": "Brilhante",
+        "uv": "Revestimento UV",
+        "led": "LED"
+      },
+      "emblem-growth": "Seu emblema se resolve com o tempo",
+      "emblem-growth-description": "Cada etapa acende quanto mais tempo você continua assinando. Toque em uma para ver.",
+      "emblem-label": "Assinatura de {count, plural, one {# mês} other {# meses}}: {tier}",
+      "months": "{count, plural, one {# mês} other {# meses}}",
+      "community": "Ver todos com estilo",
+      "community-description": "Dá um estilo de exemplo a cada pessoa na comunidade e nos rankings. Só você vê, neste dispositivo."
     }
   },
   "Multiplayer": {
