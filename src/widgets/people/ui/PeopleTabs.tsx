@@ -131,7 +131,7 @@ export function PeopleTabs({ user, stats, isLoadingStats = false }: PeopleTabsPr
           )}
 
           <Tabs value={value} onValueChange={(e) => set(e as PTabs)} className="w-full mb-5">
-            <div className="sticky top-14 z-30 mt-3 border-b border-border/60 bg-background/90 px-4 py-2 backdrop-blur-md md:px-6">
+            <div className="sticky top-0 z-30 mt-3 border-b border-border/60 bg-background/90 px-4 py-2 backdrop-blur-md md:top-14 md:px-6">
               <ProfileTabBar
                 items={tabs.map((tab) => ({
                   value: tab,
