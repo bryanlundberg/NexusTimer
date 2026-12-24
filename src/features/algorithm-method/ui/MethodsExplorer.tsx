@@ -45,7 +45,7 @@ export default function MethodsExplorer() {
         <CubeSearchInput value={query} onChange={setQuery} />
       </div>
 
-      <div className="-mx-4 mt-2 max-md:sticky max-md:top-14 max-md:z-40 max-md:border-b max-md:glass-60 max-md:backdrop-blur-md md:mx-0 md:mt-3">
+      <div className="-mx-4 mt-2 max-md:sticky max-md:top-0 max-md:z-40 max-md:border-b max-md:glass-60 max-md:backdrop-blur-md md:mx-0 md:mt-3">
         <PuzzleFilter value={selected} onChange={setSelected} />
       </div>
 
