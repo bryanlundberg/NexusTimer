@@ -91,7 +91,6 @@
       "welcome-back": "Bentornato, cuber",
       "sign-in-subtitle": "Accedi per continuare a tracciare i tuoi solve.",
       "sign-up-subtitle": "Salva i tuoi solve, scala le classifiche, impara gli algoritmi.",
-      "or-continue-with": "Oppure continua con",
       "create-account": "Crea account",
       "name": "Nome",
       "name-placeholder": "Il tuo nome",
@@ -115,12 +114,10 @@
       "forgot-password-sent-title": "Controlla la tua posta",
       "forgot-password-sent-description": "Se esiste un account per {email}, abbiamo inviato un link per reimpostare la password.",
       "reset-password-title": "Scegli una nuova password",
-      "reset-password-subtitle": "Inserisci due volte la nuova password per continuare.",
       "reset-password-for": "Reimpostazione password per {email}",
       "new-password": "Nuova password",
       "confirm-password": "Conferma password",
       "reset-password-submit": "Reimposta password",
-      "invalid-token": "Questo link di reset non è valido o è scaduto.",
       "back-to-sign-in": "Torna all'accesso",
       "legal-notice": "Continuando, accetti i nostri <terms>Termini di servizio</terms> e la nostra <privacy>Informativa sulla privacy</privacy>, e confermi di avere almeno 13 anni.",
       "validation": {
@@ -135,7 +132,25 @@
         "passwords-dont-match": "Le password non corrispondono"
       },
       "oauth-account-not-linked": "Questa email appartiene già a un account. Accedi con il metodo che hai usato in precedenza.",
-      "oauth-error": "Non siamo riusciti a farti accedere. Riprova."
+      "oauth-error": "Non siamo riusciti a farti accedere. Riprova.",
+      "or-use-email": "Oppure usa la tua email",
+      "show-password": "Mostra password",
+      "hide-password": "Nascondi password",
+      "password-hint": "Almeno 8 caratteri",
+      "change-email": "Cambia email",
+      "resend-in": "Invia di nuovo tra {seconds} s",
+      "account-ready": "Il tuo account è pronto. Accedi per continuare.",
+      "errors": {
+        "invalid-credentials": "Email o password errati.",
+        "email-in-use": "Questa email ha già un account.",
+        "invalid-or-expired-code": "Il codice è errato o scaduto.",
+        "code-expired": "Il codice è scaduto. Chiedine uno nuovo.",
+        "too-many-attempts": "Troppi tentativi con questo codice. Chiedine uno nuovo.",
+        "rate-limited": "Troppi tentativi. Aspetta un po’ e riprova.",
+        "network": "Connessione non riuscita. Controlla internet e riprova.",
+        "unknown": "Qualcosa è andato storto. Riprova.",
+        "invalid-or-expired-token": "Questo link di reset non è valido o è scaduto."
+      }
     },
     "CoreHeader": {
       "give-feedback": "Lascia un feedback"
@@ -821,7 +836,6 @@
     },
     "SettingsPage": {
       "title": "Impostazioni",
-      "not-authenticated": "Autenticati per ottenere l'accesso",
       "unlink-account": "Scollega account",
       "unlink-account-para1": "Sei sicuro di voler scollegare l'account",
       "unlink-account-para2": "Scollegando verranno eliminati tutti i dati da questo dispositivo.",
