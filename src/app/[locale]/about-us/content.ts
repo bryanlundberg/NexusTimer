@@ -8,14 +8,12 @@ export const ABOUT = {
   metaDescription:
     'How Nexus Timer started, the philosophy behind it, the team that builds it, and the technology and open source libraries that power it.',
   back: 'Back to home',
-  label: 'About us',
   title: 'About Nexus Timer',
   intro:
     'Nexus Timer is a free, open source speedcubing timer. It has been in development since January 2023, is maintained by Bryan Lundberg and has received contributions from more than 25 developers.'
 } as const
 
 export const ORIGIN = {
-  label: 'Origin',
   title: 'How the project started',
   paragraphs: [
     'Development started in January 2023 under the name CubeStats, an Express and MongoDB app for recording solve times and statistics. It required an account to save any data and every page was rendered from server templates, which made new features slow to build. Work stopped in March 2023.',
@@ -26,7 +24,6 @@ export const ORIGIN = {
 } as const
 
 export const MOTIVATION = {
-  label: 'Philosophy',
   title: 'Our philosophy',
   intro: 'Four principles guide every decision we make about Nexus Timer.',
   items: [
@@ -54,7 +51,6 @@ export const MOTIVATION = {
 } as const
 
 export const TEAM = {
-  label: 'Team',
   title: 'The people behind Nexus Timer',
   maintainer: {
     name: 'Bryan Lundberg',
@@ -104,7 +100,6 @@ export const TEAM = {
 } as const
 
 export const LIBRARIES_SECTION = {
-  label: 'Open source',
   title: 'Ecosystem libraries',
   text: 'Core components of Nexus Timer, maintained as standalone libraries that other projects can use.'
 } as const
@@ -122,13 +117,13 @@ export interface GrowthPoint {
 }
 
 export const GROWTH = {
-  label: 'Growth',
   title: 'Registered accounts',
-  text: 'Accounts were introduced in late 2024 and are optional, so this chart only counts users who created one. Registered accounts grew from 129 at the end of 2025 to 1,427 in November 2026.',
+  text: 'The chart starts in January 2023 with a single user, the creator of the project. Today’s accounts were introduced in late 2024 and are optional, so it only counts users who created one. Registered accounts grew from 129 at the end of 2025 to 2,790 in December 2026.',
   seriesLabel: 'Registered accounts',
   monthLabel: 'Month',
   tableLabel: 'Show the data',
   months: [
+    { month: '2023-01', total: 1 },
     { month: '2024-10', total: 3 },
     { month: '2024-11', total: 14 },
     { month: '2024-12', total: 18 },
@@ -154,7 +149,8 @@ export const GROWTH = {
     { month: '2026-08', total: 493 },
     { month: '2026-09', total: 581 },
     { month: '2026-10', total: 941 },
-    { month: '2026-11', total: 1427 }
+    { month: '2026-11', total: 1754 },
+    { month: '2026-12', total: 2790 }
   ] as GrowthPoint[]
 }
 
