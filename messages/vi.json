@@ -498,7 +498,27 @@
         "filter-locked": "Chưa mở khóa",
         "all-unlocked": "Đã mở khóa tất cả thành tích.",
         "view-all": "Xem tất cả",
-        "rarity": "{pct}% người dùng"
+        "rarity": "{pct}% người dùng",
+        "level-of": "Cấp {level}/{total}",
+        "shelf-count": "{count}/{total}",
+        "ladder": "Các cấp",
+        "earned": "Đã đạt",
+        "not-earned": "Chưa đạt",
+        "next-level": "Để lên cấp {level}",
+        "kinds": {
+          "special": "Đặc biệt",
+          "speed": "Tốc độ",
+          "volume": "Số lượng",
+          "dedication": "Bền bỉ",
+          "explorer": "Khám phá"
+        },
+        "materials": {
+          "special": "Đặc biệt",
+          "uv": "UV",
+          "gold": "Vàng",
+          "silver": "Bạc",
+          "bronze": "Đồng"
+        }
       },
       "edit-profile": "Chỉnh sửa hồ sơ",
       "no-backup-data": "Người dùng này chưa tạo bản sao lưu dữ liệu của mình, nên không có gì để hiển thị.",
@@ -1665,6 +1685,61 @@
       "title": "Trang này bị xáo trộn rồi",
       "description": "Chúng tôi đã tìm ở mọi tầng nhưng không thấy. Có thể trang đã được chuyển đi hoặc chưa từng tồn tại.",
       "home": "Về trang chủ"
+    },
+    "ProfileStyle": {
+      "title": "Phong cách hồ sơ",
+      "description": "Trang trí thẻ, hồ sơ và hàng của bạn trong bảng xếp hạng. Có {count} cách kết hợp.",
+      "edit": "Chỉnh phong cách",
+      "scramble": "Xáo trộn",
+      "cancel": "Hủy",
+      "save": "Lưu",
+      "saved": "Đã lưu phong cách",
+      "remove": "Gỡ phong cách",
+      "removed": "Đã gỡ phong cách",
+      "preview": "Xem trước",
+      "views": {
+        "card": "Thẻ",
+        "profile": "Hồ sơ",
+        "ranking": "Xếp hạng"
+      },
+      "tabs": {
+        "sets": "Bộ",
+        "color": "Màu",
+        "plate": "Nền",
+        "frame": "Khung",
+        "name": "Tên",
+        "emblem": "Huy hiệu",
+        "finish": "Bề mặt"
+      },
+      "plastic": "Nhựa",
+      "plastics": {
+        "black": "Đen",
+        "white": "Trắng",
+        "stickerless": "Stickerless"
+      },
+      "colorway": "Màu",
+      "none": "Không có",
+      "names": {
+        "plain": "Trơn",
+        "duo": "Hai màu",
+        "layers": "Lớp",
+        "foil": "Ánh kim",
+        "glow": "Neon",
+        "sticker": "Nhãn dán"
+      },
+      "finishes": {
+        "matte": "Nhám",
+        "frosted": "Mờ",
+        "gloss": "Bóng",
+        "uv": "Phủ UV",
+        "led": "LED"
+      },
+      "emblem-growth": "Huy hiệu của bạn được giải dần theo thời gian",
+      "emblem-growth-description": "Đăng ký càng lâu, càng nhiều giai đoạn sáng lên. Chạm vào một giai đoạn để xem.",
+      "emblem-label": "Đã đăng ký {count} tháng: {tier}",
+      "months": "{count} tháng",
+      "community": "Hiện mọi người với phong cách",
+      "community-description": "Gán một phong cách mẫu cho mỗi người trong cộng đồng và bảng xếp hạng. Chỉ bạn thấy, trên thiết bị này."
     }
   },
   "Metadata": {
