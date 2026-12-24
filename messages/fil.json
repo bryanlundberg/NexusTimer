@@ -498,7 +498,27 @@
         "filter-locked": "Naka-lock",
         "all-unlocked": "Na-unlock na ang lahat ng achievement.",
         "view-all": "Tingnan lahat",
-        "rarity": "{pct}% ng mga user"
+        "rarity": "{pct}% ng mga user",
+        "level-of": "Level {level} sa {total}",
+        "shelf-count": "{count} sa {total}",
+        "ladder": "Mga level",
+        "earned": "Nakuha na",
+        "not-earned": "Hindi pa nakukuha",
+        "next-level": "Para sa level {level}",
+        "kinds": {
+          "special": "Espesyal",
+          "speed": "Bilis",
+          "volume": "Dami",
+          "dedication": "Tiyaga",
+          "explorer": "Paggalugad"
+        },
+        "materials": {
+          "special": "Espesyal",
+          "uv": "UV",
+          "gold": "Ginto",
+          "silver": "Pilak",
+          "bronze": "Tanso"
+        }
       },
       "edit-profile": "I-edit ang profile",
       "no-backup-data": "Hindi pa gumagawa ng backup ng kanyang data ang user na ito, kaya walang maipapakita.",
@@ -1665,6 +1685,61 @@
       "title": "Nagulo ang page na ito",
       "description": "Hinanap namin sa bawat layer pero wala. Baka nalipat o hindi talaga umiral.",
       "home": "Pumunta sa home page"
+    },
+    "ProfileStyle": {
+      "title": "Estilo ng profile",
+      "description": "Bihisan ang iyong card, profile at hanay sa mga ranking. May {count} kombinasyon.",
+      "edit": "I-edit ang estilo",
+      "scramble": "Haluin",
+      "cancel": "Kanselahin",
+      "save": "I-save",
+      "saved": "Na-save ang estilo",
+      "remove": "Alisin ang estilo",
+      "removed": "Naalis ang estilo",
+      "preview": "Preview",
+      "views": {
+        "card": "Card",
+        "profile": "Profile",
+        "ranking": "Ranking"
+      },
+      "tabs": {
+        "sets": "Mga set",
+        "color": "Kulay",
+        "plate": "Background",
+        "frame": "Frame",
+        "name": "Pangalan",
+        "emblem": "Emblem",
+        "finish": "Finish"
+      },
+      "plastic": "Plastik",
+      "plastics": {
+        "black": "Itim",
+        "white": "Puti",
+        "stickerless": "Stickerless"
+      },
+      "colorway": "Kulay",
+      "none": "Wala",
+      "names": {
+        "plain": "Simple",
+        "duo": "Dalawang kulay",
+        "layers": "Mga layer",
+        "foil": "Foil",
+        "glow": "Neon",
+        "sticker": "Sticker"
+      },
+      "finishes": {
+        "matte": "Matte",
+        "frosted": "Frosted",
+        "gloss": "Makintab",
+        "uv": "UV coated",
+        "led": "LED"
+      },
+      "emblem-growth": "Nasosolve ang emblem mo sa paglipas ng panahon",
+      "emblem-growth-description": "Umiilaw ang bawat yugto habang tumatagal ang iyong subscription. I-tap ang isa para makita.",
+      "emblem-label": "Naka-subscribe nang {count, plural, one {# buwan} other {# buwan}}: {tier}",
+      "months": "{count, plural, one {# buwan} other {# buwan}}",
+      "community": "Ipakita ang lahat nang may estilo",
+      "community-description": "Binibigyan ng sample na estilo ang bawat tao sa komunidad at sa mga ranking. Ikaw lang ang makakakita nito, sa device na ito."
     }
   },
   "Metadata": {
