@@ -94,17 +94,14 @@
       "forgot-password-subtitle": "Gib deine E-Mail ein und wir senden dir einen Link zum Zurücksetzen.",
       "forgot-password-title": "Passwort zurücksetzen",
       "have-account": "Du hast bereits ein Konto?",
-      "invalid-token": "Dieser Link ist ungültig oder abgelaufen.",
       "loading": "Wird geladen...",
       "name": "Name",
       "name-placeholder": "Dein Name",
       "new-password": "Neues Passwort",
       "no-account": "Noch kein Konto?",
-      "or-continue-with": "Oder fortfahren mit",
       "password": "Passwort",
       "reset-password-for": "Passwort zurücksetzen für {email}",
       "reset-password-submit": "Passwort zurücksetzen",
-      "reset-password-subtitle": "Gib dein neues Passwort zweimal ein, um fortzufahren.",
       "reset-password-title": "Wähle ein neues Passwort",
       "sign-in-subtitle": "Melde dich an, um deine Solves weiter zu tracken.",
       "sign-up": "Registrieren",
@@ -128,7 +125,25 @@
       "verify-title": "Prüfe deine E-Mails",
       "welcome-back": "Willkommen zurück, Cuber",
       "oauth-account-not-linked": "Diese E-Mail gehört bereits zu einem Konto. Melde dich mit der Methode an, die du vorher verwendet hast.",
-      "oauth-error": "Die Anmeldung ist fehlgeschlagen. Bitte versuche es erneut."
+      "oauth-error": "Die Anmeldung ist fehlgeschlagen. Bitte versuche es erneut.",
+      "or-use-email": "Oder mit deiner E-Mail",
+      "show-password": "Passwort anzeigen",
+      "hide-password": "Passwort verbergen",
+      "password-hint": "Mindestens 8 Zeichen",
+      "change-email": "E-Mail ändern",
+      "resend-in": "Erneut senden in {seconds} s",
+      "account-ready": "Dein Konto ist bereit. Melde dich an, um fortzufahren.",
+      "errors": {
+        "invalid-credentials": "E-Mail oder Passwort ist falsch.",
+        "email-in-use": "Für diese E-Mail gibt es schon ein Konto.",
+        "invalid-or-expired-code": "Dieser Code ist falsch oder abgelaufen.",
+        "code-expired": "Dieser Code ist abgelaufen. Fordere einen neuen an.",
+        "too-many-attempts": "Zu viele Versuche mit diesem Code. Fordere einen neuen an.",
+        "rate-limited": "Zu viele Versuche. Warte etwas und versuche es noch einmal.",
+        "network": "Keine Verbindung. Prüfe dein Internet und versuche es noch einmal.",
+        "unknown": "Etwas ist schiefgelaufen. Versuche es noch einmal.",
+        "invalid-or-expired-token": "Dieser Link ist ungültig oder abgelaufen."
+      }
     },
     "CoreHeader": {
       "give-feedback": "Feedback geben"
@@ -814,7 +829,6 @@
     },
     "SettingsPage": {
       "title": "Einstellungen",
-      "not-authenticated": "Anmelden für Zugriff",
       "unlink-account": "Konto trennen",
       "unlink-account-para1": "Möchtest du die Verknüpfung wirklich aufheben?",
       "unlink-account-para2": "Dies löscht alle Daten von diesem Gerät.",
