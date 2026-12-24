@@ -184,7 +184,9 @@
       "close": "Tutup",
       "personal-note": "Kami membaca setiap pesan, jadi pesanmu tidak akan hilang.",
       "thanks-note": "Sudah kami terima. Terima kasih sudah meluangkan waktu.",
-      "error": "Masukanmu gagal dikirim. Coba lagi."
+      "error": "Masukanmu gagal dikirim. Coba lagi.",
+      "pick-rating": "Pilih bagaimana pengalamanmu.",
+      "write-comment": "Tulis komentar untuk mengirim."
     },
     "HomePage": {
       "title": "Timer",
@@ -891,15 +893,15 @@
       "title": "Transfer Solve",
       "collection-origin": "Cube Asal",
       "collection-destination": "Cube Tujuan",
-      "transfer": "Transfer",
-      "transferring": "Mentransfer...",
-      "solves-selected": "Solve: ({count} dipilih)",
       "select-all": "Pilih Semua",
       "deselect-all": "Batal Pilih Semua",
       "failed-transfer": "Gagal mentransfer solve. Silakan coba lagi.",
       "no-solves": "Tidak ada solve tersedia",
       "empty-vault": "Riwayatmu saat ini kosong.",
-      "cubes-unavailable": "Data kubus tidak tersedia"
+      "transfer-to": "Pindahkan {count} ke {name}",
+      "pick-destination": "Pilih kubus tujuan",
+      "no-destination": "Kamu tidak punya kubus lain untuk puzzle ini.",
+      "transferred": "{count} waktu dipindahkan ke {name}"
     },
     "MainColors": {
       "label": "Warna utama",
@@ -1657,6 +1659,11 @@
       "claim-error": "Gagal mencatat kehadiran. Coba lagi.",
       "reminder": "Kamu sudah bisa absen hari ini",
       "open": "Buka"
+    },
+    "NotFound": {
+      "title": "Halaman ini teracak",
+      "description": "Kami mencari di setiap lapisan tapi tidak menemukannya. Mungkin sudah dipindah atau memang tidak pernah ada.",
+      "home": "Ke halaman utama"
     }
   },
   "Metadata": {
