@@ -177,7 +177,9 @@
       "close": "Fechar",
       "personal-note": "Lemos todas as mensagens, a sua não vai se perder.",
       "thanks-note": "Chegou até nós. Obrigado por dedicar seu tempo.",
-      "error": "Não foi possível enviar seu feedback. Tente novamente."
+      "error": "Não foi possível enviar seu feedback. Tente novamente.",
+      "pick-rating": "Escolha como foi sua experiência.",
+      "write-comment": "Escreva um comentário para enviar."
     },
     "HomePage": {
       "title": "Cronômetro",
@@ -884,15 +886,15 @@
       "title": "Transferir tempos",
       "collection-origin": "Origem",
       "collection-destination": "Destino",
-      "transfer": "Transferir",
-      "transferring": "Transferindo...",
-      "solves-selected": "Tempos: ({count} selecionados)",
       "select-all": "Selecionar tudo",
       "deselect-all": "Deseleccionar tudo",
       "failed-transfer": "Falha na transferência. Tente novamente.",
       "no-solves": "Sem tempos disponíveis",
       "empty-vault": "Seu histórico está vazio.",
-      "cubes-unavailable": "Dados dos cubos indisponíveis"
+      "transfer-to": "Transferir {count} para {name}",
+      "pick-destination": "Escolha o cubo de destino",
+      "no-destination": "Você não tem outro cubo para este puzzle.",
+      "transferred": "{count, plural, one {# tempo transferido} other {# tempos transferidos}} para {name}"
     },
     "MainColors": {
       "label": "Cores principais",
@@ -1681,6 +1683,11 @@
       "claim-error": "Não foi possível marcar presença. Tente novamente.",
       "reminder": "Você já pode marcar presença hoje",
       "open": "Abrir"
+    },
+    "NotFound": {
+      "title": "Esta página se embaralhou",
+      "description": "Procuramos em todas as camadas e não encontramos. Ela pode ter mudado de lugar ou nunca ter existido.",
+      "home": "Ir para a página inicial"
     }
   },
   "Multiplayer": {
