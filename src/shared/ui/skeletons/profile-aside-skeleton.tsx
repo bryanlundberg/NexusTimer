@@ -16,7 +16,10 @@ export function ProfileAsideSkeleton({ className }: { className?: string }) {
         <Skeleton className="h-2.5 w-24" />
         <div className="grid grid-cols-4 gap-2">
           {Array.from({ length: 8 }, (_, i) => (
-            <Skeleton key={i} className="mx-auto size-12 rounded-full" />
+            <Skeleton
+              key={i}
+              className="mx-auto size-15 [clip-path:polygon(50%_0,93%_25%,93%_75%,50%_100%,7%_75%,7%_25%)]"
+            />
           ))}
         </div>
       </div>
