@@ -7,6 +7,7 @@ const LANDING = ['LandingPage', 'Metadata.pages']
 
 const SERVER_ONLY = [
   'OpenGraphImage',
+  'Index.NotFound',
   'Metadata.keywords',
   'Metadata.algorithm-set',
   'Index.AlgorithmsPage.guides',
