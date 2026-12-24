@@ -3,6 +3,8 @@ import { NextIntlClientProvider } from 'next-intl'
 import messages from '../messages/en.json'
 import AccountInfoForm from '@/features/account-form/ui/AccountInfoForm'
 
+vi.mock('@/shared/model/useAlert', () => ({ default: () => vi.fn(async () => true) }))
+vi.mock('@/shared/model/useLeaveGuard', () => ({ useLeaveGuard: vi.fn() }))
 vi.mock('@/shared/model/useSession', () => ({
   useSession: () => ({ data: { user: { id: 'u1', name: 'Mateo' } }, update: vi.fn() })
 }))
