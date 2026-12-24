@@ -16,7 +16,7 @@ import { toPublicUser } from './public-user'
 import { UserStatsModel } from './user-stats.model'
 import { UserModel } from './users.model'
 
-const PUBLIC_USER_FIELDS = 'name username image country pronoun goal'
+const PUBLIC_USER_FIELDS = 'name username image country pronoun goal method mainColors wcaId'
 const FRIEND_CARD_FIELDS = 'name username image country wcaId'
 const FRIEND_PROFILE_FIELDS = `${FRIEND_CARD_FIELDS} pronoun method bio`
 const PROFILE_PROJECTION = '-email -emailVerified -providers -privacy -__v'
