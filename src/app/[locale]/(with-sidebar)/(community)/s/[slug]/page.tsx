@@ -1,22 +1,14 @@
 'use client'
 
 import { profilePath } from '@nexustimer/contracts'
-import { useRef, useState } from 'react'
+import { useRef } from 'react'
 import dynamic from 'next/dynamic'
 import { Link, useRouter } from '@/shared/config/i18n/navigation'
 import { useLocale, useTranslations } from 'next-intl'
-import {
-  CalendarGlyph,
-  CopyGlyph,
-  LayersGlyph,
-  LinkOffGlyph,
-  ReloadGlyph,
-  ShareGlyph,
-  BoltGlyph
-} from '@/components/ui/glyph-icons'
+import { LinkOffGlyph, ShareGlyph } from '@/components/ui/glyph-icons'
 import { toast } from 'sonner'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { QaMoreIcon } from '@/components/ui/quick-action-icons'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -24,23 +16,24 @@ import CoreHeader from '@/shared/ui/core-header/ui/CoreHeader'
 import { PageBody } from '@/shared/ui/page-body/PageBody'
 import { PullToRefresh } from '@/shared/ui/pull-to-refresh/PullToRefresh'
 import { CategoryBadge } from '@/shared/ui/category-badge/CategoryBadge'
-import ScrambleDisplay from '@/shared/ui/scramble-display/ui/ScrambleDisplay'
 import SharedSolveSkeleton from '@/shared/ui/skeletons/shared-solve-skeleton'
 import formatTime from '@/shared/lib/formatTime'
 import { formatTps } from '@/shared/lib/formatTps'
 import dayjs from '@/shared/lib/dayjs'
 import { tryAnalyzeSolution } from '@/shared/lib/tryAnalyzeSolution'
-import { cn } from '@/shared/lib/utils'
 import { useSharedSolve } from '@/entities/shared-solve/model/useSharedSolve'
 import { useRouteSegment } from '@/shared/model/useRouteSegment'
 import { useIsFinePointer } from '@/shared/model/use-fine-pointer'
-import { SolveBreakdown } from '@/features/manage-solves/ui/SolveBreakdown'
 import { phaseMarkers } from '@/features/replay-solve-details/model/useReplaySolveDetails'
-import { Stat } from '@/features/replay-solve-details/ui/Stat'
+import { SolveStats } from '@/features/replay-solve-details/ui/SolveStats'
+import SharedScramble from '@/features/share-solve/ui/SharedScramble'
+import SharedScrambleImage from '@/features/share-solve/ui/SharedScrambleImage'
+import CreateAccountLink from '@/features/share-solve/ui/CreateAccountLink'
+import LoadError from '@/shared/ui/load-error/LoadError'
+import { useIsMobile } from '@/shared/model/use-mobile'
 import { useSharedSolveActions } from '@/features/share-solve/model/useSharedSolveActions'
 import { sharedSolveUrl } from '@/features/share-solve/api/sharedSolvesApi'
 import { PeopleTabs } from '@/widgets/people/model/types'
-import EmptyTabContent from '@/widgets/people/ui/empty-tab-content'
 
 const RealtimeReplayPlayer = dynamic(
   () => import('@/features/solve-replay/ui/RealtimeReplayPlayer').then((m) => m.RealtimeReplayPlayer),
@@ -52,15 +45,15 @@ export default function SharedSolvePage() {
   const t = useTranslations('Index.SharedSolves')
   const tNav = useTranslations('Index.NavMain')
   const tTooltips = useTranslations('Index.tooltips')
+  const tOffline = useTranslations('Index.Offline')
   const tSolves = useTranslations('Index.SolvesPage')
   const locale = useLocale()
   const isFinePointer = useIsFinePointer()
-  const { data: solve, isLoading, mutate } = useSharedSolve(slug)
+  const isMobile = useIsMobile()
+  const { data: solve, isLoading, isError, mutate } = useSharedSolve(slug)
   const { unshare, pending } = useSharedSolveActions()
   const router = useRouter()
   const scrollRef = useRef<HTMLDivElement>(null)
-
-  const [visualization, setVisualization] = useState<'2D' | '3D'>('2D')
 
   if (isLoading) return <SharedSolveSkeleton />
 
@@ -68,7 +61,16 @@ export default function SharedSolvePage() {
     return (
       <div className="flex flex-col">
         <CoreHeader breadcrumbs={[{ label: tNav('people'), href: '/people' }]} />
-        <EmptyTabContent message={t('not-found')} />
+        {isError ? (
+          <LoadError onRetry={() => void mutate()} />
+        ) : (
+          <div className="flex flex-col items-start gap-4 p-4">
+            <p className="text-lg font-semibold">{t('not-found')}</p>
+            <Link href="/app" className={buttonVariants({ size: 'lg' })}>
+              {tOffline('back')}
+            </Link>
+          </div>
+        )}
       </div>
     )
   }
@@ -82,15 +84,6 @@ export default function SharedSolvePage() {
 
   const handleUnshare = async () => {
     if (await unshare(solve.slug)) router.replace(`${profileHref}?tab=${PeopleTabs.SHARED}`)
-  }
-
-  const handleCopyScramble = async () => {
-    try {
-      await navigator.clipboard.writeText(solve.scramble)
-      toast.success(t('scramble-copied'))
-    } catch {
-      toast.error(t('errors.generic'))
-    }
   }
 
   const nativeShare = isFinePointer === false && 'share' in navigator
@@ -116,145 +109,115 @@ export default function SharedSolvePage() {
   return (
     <ScrollArea ref={scrollRef} className="max-h-dvh overflow-auto">
       <CoreHeader
-        breadcrumbs={[
-          { label: tNav('people'), href: '/people' },
-          { label: solve.author.name, href: profileHref },
-          { label: t('breadcrumb'), href: `/s/${solve.slug}` }
-        ]}
+        breadcrumbs={
+          isMobile
+            ? [{ label: t('breadcrumb') }]
+            : [
+                { label: tNav('people'), href: '/people' },
+                { label: solve.author.name, href: profileHref },
+                { label: t('breadcrumb'), href: `/s/${solve.slug}` }
+              ]
+        }
       />
       <PullToRefresh scrollerRef={scrollRef} onRefresh={mutate} />
 
-      <PageBody variant="hero" className="mx-auto flex w-full max-w-2xl flex-col gap-8 px-4 pb-12">
-        <div className="flex items-center justify-between gap-3">
-          <Link href={profileHref} className="flex min-w-0 items-center gap-3">
-            <Avatar className="size-10">
-              <AvatarImage src={solve.author.image} alt={solve.author.name} />
-              <AvatarFallback>{solve.author.name.slice(0, 2).toUpperCase()}</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col">
-              <span className="text-sm font-semibold hover:underline">{solve.author.name}</span>
-              <span className="text-xs text-muted-foreground">
-                {t('shared-ago', { ago: dayjs(solve.sharedAt).locale(locale).fromNow() })}
-              </span>
+      <PageBody
+        variant="data"
+        className="mx-auto grid w-full max-w-6xl gap-x-12 gap-y-6 px-4 pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:pt-8"
+      >
+        <div className="flex flex-col gap-4 lg:col-start-2">
+          <div className="flex items-center justify-between gap-3">
+            <Link href={profileHref} className="flex min-h-11 min-w-0 items-center gap-3 active:opacity-70">
+              <Avatar className="size-11">
+                <AvatarImage src={solve.author.image} alt={solve.author.name} />
+                <AvatarFallback>{solve.author.name.slice(0, 2).toUpperCase()}</AvatarFallback>
+              </Avatar>
+              <div className="flex min-w-0 flex-col">
+                <span className="truncate text-base font-semibold hover:underline">{solve.author.name}</span>
+                <span className="text-sm">
+                  {t('shared-ago', { ago: dayjs(solve.sharedAt).locale(locale).fromNow() })}
+                </span>
+              </div>
+            </Link>
+
+            <div className="flex shrink-0 items-center gap-1">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="size-11 p-0"
+                aria-label={nativeShare ? tSolves('share') : t('copy-link')}
+                onClick={handleShare}
+                data-testid="shared-solve-share-button"
+              >
+                <ShareGlyph className="size-5" />
+              </Button>
+
+              {solve.isOwner && (
+                <DropdownMenu modal={false}>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="size-11 p-0"
+                      aria-label={tTooltips('more-actions')}
+                      data-testid="shared-solve-more-button"
+                    >
+                      <QaMoreIcon className="size-5" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem
+                      data-testid="shared-solve-unshare-button"
+                      disabled={pending}
+                      onSelect={handleUnshare}
+                      className="text-destructive focus:text-destructive"
+                    >
+                      <LinkOffGlyph className="mr-2 size-4" /> {t('unshare')}
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
             </div>
-          </Link>
-
-          <div className="flex shrink-0 items-center gap-1">
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-9 min-w-9 text-muted-foreground"
-              aria-label={nativeShare ? tSolves('share') : t('copy-link')}
-              onClick={handleShare}
-              data-testid="shared-solve-share-button"
-            >
-              <ShareGlyph className="size-4" />
-            </Button>
-
-            {solve.isOwner && (
-              <DropdownMenu modal={false}>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    className="h-9 min-w-9 text-muted-foreground"
-                    aria-label={tTooltips('more-actions')}
-                    data-testid="shared-solve-more-button"
-                  >
-                    <QaMoreIcon className="size-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                  <DropdownMenuItem
-                    data-testid="shared-solve-unshare-button"
-                    disabled={pending}
-                    onSelect={handleUnshare}
-                    className="text-destructive focus:text-destructive"
-                  >
-                    <LinkOffGlyph className="mr-2 size-3" /> {t('unshare')}
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            )}
           </div>
+
+          <div className="flex flex-col gap-2">
+            <h1 className="font-display text-7xl leading-none font-bold tracking-tight tabular-nums">
+              {solve.dnf ? 'DNF' : formatTime(solve.time)}
+              {solve.plus2 && !solve.dnf && <span className="ms-1 align-top text-2xl text-destructive">+2</span>}
+            </h1>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-base">
+              <CategoryBadge category={solve.puzzle} className="h-7 px-2 text-sm text-foreground" />
+              {solvedDate.format('ll')}, {solvedDate.format('LT')}
+            </div>
+          </div>
+
+          {analysis && (
+            <SolveStats
+              items={[
+                { label: t('moves'), value: analysis.turnCount },
+                { label: t('tps'), value: tps ?? '—' },
+                { label: t('method'), value: analysis.method ?? '—' }
+              ]}
+            />
+          )}
         </div>
 
-        <section className="flex flex-col items-center gap-3 text-center">
-          <CategoryBadge category={solve.puzzle} />
-          <h1 className="font-mono text-6xl font-bold tabular-nums tracking-tight sm:text-7xl">
-            {solve.dnf ? 'DNF' : formatTime(solve.time)}
-            {solve.plus2 && !solve.dnf && <span className="align-top text-2xl text-destructive">+2</span>}
-          </h1>
-          <span className="flex items-center gap-1 text-xs text-muted-foreground">
-            <CalendarGlyph className="size-3" />
-            {solvedDate.format('ll')} · {solvedDate.format('HH:mm')}
-          </span>
-        </section>
-
-        {analysis && (
-          <section className="flex flex-col gap-3">
-            <div className="grid grid-cols-3 gap-2">
-              <Stat icon={<ReloadGlyph className="size-3" />} label={t('moves')} value={analysis.turnCount} />
-              <Stat icon={<BoltGlyph className="size-3" />} label={t('tps')} value={tps ?? '—'} />
-              <Stat icon={<LayersGlyph className="size-3" />} label={t('method')} value={analysis.method ?? '—'} />
-            </div>
-            <SolveBreakdown analysis={analysis} totalMs={solve.time} />
-          </section>
+        {replay ? (
+          <RealtimeReplayPlayer
+            split
+            replay={replay}
+            markers={markers}
+            movesLabel={t('moves')}
+            size={isMobile ? 300 : 440}
+          />
+        ) : (
+          <SharedScrambleImage scramble={solve.scramble} puzzle={solve.puzzle} />
         )}
 
-        {replay && (
-          <section className="flex justify-center">
-            <RealtimeReplayPlayer replay={replay} markers={markers} movesLabel={t('moves')} />
-          </section>
-        )}
-
-        <section className="flex flex-col items-center gap-3">
-          <div className="relative w-full px-8">
-            <p className="select-all break-words text-center font-mono text-sm leading-relaxed text-muted-foreground">
-              {solve.scramble}
-            </p>
-            <button
-              type="button"
-              aria-label={t('copy-scramble')}
-              onClick={handleCopyScramble}
-              className="absolute right-0 top-0 border p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-            >
-              <CopyGlyph className="size-3.5" />
-            </button>
-          </div>
-          {!replay && (
-            <>
-              <div className="surface surface-well p-3">
-                <ScrambleDisplay
-                  show
-                  scramble={solve.scramble}
-                  event={solve.puzzle}
-                  visualization={visualization}
-                  className={cn(
-                    'flex items-center justify-center',
-                    visualization === '2D' ? 'h-32 w-44 sm:h-36 sm:w-52' : 'size-36 sm:size-40'
-                  )}
-                />
-              </div>
-              <div className="inline-flex overflow-hidden border text-[10px] font-medium">
-                {(['2D', '3D'] as const).map((v, i) => (
-                  <button
-                    key={v}
-                    type="button"
-                    onClick={() => setVisualization(v)}
-                    className={cn(
-                      'px-4 py-1 transition-colors',
-                      i > 0 && 'border-l',
-                      visualization === v ? 'bg-primary/15 text-primary' : 'text-muted-foreground hover:bg-muted'
-                    )}
-                  >
-                    {v}
-                  </button>
-                ))}
-              </div>
-            </>
-          )}
-        </section>
+        <div className="flex flex-col gap-6 lg:col-start-2">
+          <SharedScramble scramble={solve.scramble} />
+          <CreateAccountLink />
+        </div>
       </PageBody>
     </ScrollArea>
   )
