@@ -91,7 +91,6 @@
       "welcome-back": "Maligayang pagbabalik, cuber",
       "sign-in-subtitle": "Mag-sign in para patuloy na ma-track ang mga solve mo.",
       "sign-up-subtitle": "I-save ang mga solve, umakyat sa leaderboards, mag-aral ng algorithms.",
-      "or-continue-with": "O magpatuloy gamit ang",
       "create-account": "Gumawa ng Account",
       "name": "Pangalan",
       "name-placeholder": "Iyong pangalan",
@@ -115,12 +114,10 @@
       "forgot-password-sent-title": "Tingnan ang inbox mo",
       "forgot-password-sent-description": "Kung may account para sa {email}, nagpadala kami ng link para i-reset ang password mo.",
       "reset-password-title": "Pumili ng bagong password",
-      "reset-password-subtitle": "Ilagay ang bagong password mo nang dalawang beses para magpatuloy.",
       "reset-password-for": "Nire-reset ang password para sa {email}",
       "new-password": "Bagong password",
       "confirm-password": "Kumpirmahin ang password",
       "reset-password-submit": "I-reset ang password",
-      "invalid-token": "Ang reset link na ito ay invalid o nag-expire na.",
       "back-to-sign-in": "Bumalik sa sign in",
       "legal-notice": "Sa pagpapatuloy, sumasang-ayon ka sa aming <terms>Mga Tuntunin ng Serbisyo</terms> at <privacy>Patakaran sa Privacy</privacy>, at kinukumpirma mong ikaw ay hindi bababa sa 13 taong gulang.",
       "validation": {
@@ -135,7 +132,25 @@
         "passwords-dont-match": "Hindi tugma ang mga password"
       },
       "oauth-account-not-linked": "May account na gamit ang email na ito. Mag-sign in gamit ang paraang ginamit mo dati.",
-      "oauth-error": "Hindi ka namin ma-sign in. Pakisubukang muli."
+      "oauth-error": "Hindi ka namin ma-sign in. Pakisubukang muli.",
+      "or-use-email": "O gamitin ang email mo",
+      "show-password": "Ipakita ang password",
+      "hide-password": "Itago ang password",
+      "password-hint": "Hindi bababa sa 8 character",
+      "change-email": "Palitan ang email",
+      "resend-in": "Ipadala muli sa {seconds} s",
+      "account-ready": "Handa na ang account mo. Mag-sign in para magpatuloy.",
+      "errors": {
+        "invalid-credentials": "Mali ang email o password.",
+        "email-in-use": "May account na ang email na ito.",
+        "invalid-or-expired-code": "Mali o expired na ang code.",
+        "code-expired": "Expired na ang code. Humingi ng bago.",
+        "too-many-attempts": "Sobrang daming subok sa code na ito. Humingi ng bago.",
+        "rate-limited": "Sobrang daming subok. Maghintay muna at subukan muli.",
+        "network": "Hindi maka-connect. Tingnan ang internet mo at subukan muli.",
+        "unknown": "May nangyaring mali. Subukan muli.",
+        "invalid-or-expired-token": "Ang reset link na ito ay invalid o nag-expire na."
+      }
     },
     "CoreHeader": {
       "give-feedback": "Magbigay ng Feedback"
@@ -821,7 +836,6 @@
     },
     "SettingsPage": {
       "title": "Mga Setting",
-      "not-authenticated": "Mag-authenticate para mabigyan ng access",
       "unlink-account": "I-unlink ang account",
       "unlink-account-para1": "Sigurado ka bang gusto mong i-unlink mula sa account",
       "unlink-account-para2": "Ang pag-unlink ay magbubura ng lahat ng data mula sa device na ito.",
