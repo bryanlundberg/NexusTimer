@@ -94,17 +94,14 @@
       "forgot-password-subtitle": "输入你的邮箱，我们会发送重置链接。",
       "forgot-password-title": "重置密码",
       "have-account": "已有账号？",
-      "invalid-token": "此重置链接无效或已过期。",
       "loading": "加载中...",
       "name": "名字",
       "name-placeholder": "你的名字",
       "new-password": "新密码",
       "no-account": "还没有账号？",
-      "or-continue-with": "或继续使用",
       "password": "密码",
       "reset-password-for": "正在为 {email} 重置密码",
       "reset-password-submit": "重置密码",
-      "reset-password-subtitle": "输入两次新密码以继续。",
       "reset-password-title": "设置新密码",
       "sign-in-subtitle": "登录以继续记录你的复原。",
       "sign-up": "注册",
@@ -128,7 +125,25 @@
       "verify-title": "请查看你的邮箱",
       "welcome-back": "欢迎回来，魔友",
       "oauth-account-not-linked": "该邮箱已关联一个账号，请使用你之前的方式登录。",
-      "oauth-error": "登录失败，请重试。"
+      "oauth-error": "登录失败，请重试。",
+      "or-use-email": "或使用你的邮箱",
+      "show-password": "显示密码",
+      "hide-password": "隐藏密码",
+      "password-hint": "至少 8 个字符",
+      "change-email": "更换邮箱",
+      "resend-in": "{seconds} 秒后重新发送",
+      "account-ready": "你的账号已准备好，请登录后继续。",
+      "errors": {
+        "invalid-credentials": "邮箱或密码不正确。",
+        "email-in-use": "该邮箱已有账号。",
+        "invalid-or-expired-code": "验证码不正确或已过期。",
+        "code-expired": "验证码已过期，请重新获取。",
+        "too-many-attempts": "该验证码尝试次数过多，请重新获取。",
+        "rate-limited": "尝试次数过多，请稍后再试。",
+        "network": "无法连接，请检查网络后重试。",
+        "unknown": "出了点问题，请重试。",
+        "invalid-or-expired-token": "此重置链接无效或已过期。"
+      }
     },
     "CoreHeader": {
       "give-feedback": "提供反馈"
@@ -814,7 +829,6 @@
     },
     "SettingsPage": {
       "title": "设置",
-      "not-authenticated": "身份验证以获得访问权限",
       "unlink-account": "断开账户连接",
       "unlink-account-para1": "你确定要断开账户连接吗？",
       "unlink-account-para2": "断开连接将删除此设备上的所有数据。",
