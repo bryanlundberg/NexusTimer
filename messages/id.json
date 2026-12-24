@@ -498,7 +498,27 @@
         "filter-locked": "Terkunci",
         "all-unlocked": "Semua pencapaian sudah terbuka.",
         "view-all": "Lihat semua",
-        "rarity": "{pct}% pengguna"
+        "rarity": "{pct}% pengguna",
+        "level-of": "Level {level} dari {total}",
+        "shelf-count": "{count} dari {total}",
+        "ladder": "Level",
+        "earned": "Diraih",
+        "not-earned": "Belum diraih",
+        "next-level": "Menuju level {level}",
+        "kinds": {
+          "special": "Spesial",
+          "speed": "Kecepatan",
+          "volume": "Volume",
+          "dedication": "Konsistensi",
+          "explorer": "Eksplorasi"
+        },
+        "materials": {
+          "special": "Spesial",
+          "uv": "UV",
+          "gold": "Emas",
+          "silver": "Perak",
+          "bronze": "Perunggu"
+        }
       },
       "edit-profile": "Edit profil",
       "no-backup-data": "Pengguna ini belum membuat cadangan datanya, jadi tidak ada yang bisa ditampilkan.",
@@ -1665,6 +1685,61 @@
       "title": "Halaman ini teracak",
       "description": "Kami mencari di setiap lapisan tapi tidak menemukannya. Mungkin sudah dipindah atau memang tidak pernah ada.",
       "home": "Ke halaman utama"
+    },
+    "ProfileStyle": {
+      "title": "Gaya profil",
+      "description": "Hias kartu, profil, dan barismu di peringkat. Ada {count} kombinasi.",
+      "edit": "Edit gaya",
+      "scramble": "Acak",
+      "cancel": "Batal",
+      "save": "Simpan",
+      "saved": "Gaya disimpan",
+      "remove": "Hapus gaya",
+      "removed": "Gaya dihapus",
+      "preview": "Pratinjau",
+      "views": {
+        "card": "Kartu",
+        "profile": "Profil",
+        "ranking": "Peringkat"
+      },
+      "tabs": {
+        "sets": "Set",
+        "color": "Warna",
+        "plate": "Latar",
+        "frame": "Bingkai",
+        "name": "Nama",
+        "emblem": "Emblem",
+        "finish": "Lapisan"
+      },
+      "plastic": "Plastik",
+      "plastics": {
+        "black": "Hitam",
+        "white": "Putih",
+        "stickerless": "Stickerless"
+      },
+      "colorway": "Warna",
+      "none": "Tidak ada",
+      "names": {
+        "plain": "Polos",
+        "duo": "Dua warna",
+        "layers": "Lapis",
+        "foil": "Foil",
+        "glow": "Neon",
+        "sticker": "Stiker"
+      },
+      "finishes": {
+        "matte": "Matte",
+        "frosted": "Frosted",
+        "gloss": "Mengilap",
+        "uv": "Lapisan UV",
+        "led": "LED"
+      },
+      "emblem-growth": "Emblemmu terselesaikan seiring waktu",
+      "emblem-growth-description": "Tiap tahap menyala makin lama kamu berlangganan. Ketuk salah satu untuk melihatnya.",
+      "emblem-label": "Berlangganan {count, plural, other {# bulan}}: {tier}",
+      "months": "{count, plural, other {# bulan}}",
+      "community": "Tampilkan semua orang dengan gaya",
+      "community-description": "Memberi contoh gaya untuk setiap orang di komunitas dan peringkat. Hanya kamu yang melihatnya, di perangkat ini."
     }
   },
   "Metadata": {
