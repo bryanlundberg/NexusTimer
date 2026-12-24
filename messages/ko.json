@@ -536,7 +536,27 @@
         "filter-locked": "미달성",
         "all-unlocked": "모든 업적을 달성했습니다.",
         "view-all": "모두 보기",
-        "rarity": "사용자의 {pct}%"
+        "rarity": "사용자의 {pct}%",
+        "level-of": "레벨 {level} / {total}",
+        "shelf-count": "{total}개 중 {count}개",
+        "ladder": "레벨",
+        "earned": "달성",
+        "not-earned": "미달성",
+        "next-level": "레벨 {level}까지",
+        "kinds": {
+          "special": "특별",
+          "speed": "속도",
+          "volume": "횟수",
+          "dedication": "꾸준함",
+          "explorer": "탐험"
+        },
+        "materials": {
+          "special": "특별",
+          "uv": "UV",
+          "gold": "골드",
+          "silver": "실버",
+          "bronze": "브론즈"
+        }
       },
       "stats-hidden": "{name}님의 통계와 알고리즘은 비공개입니다.",
       "clear-filters": "필터 지우기",
@@ -1689,6 +1709,61 @@
       "title": "이 페이지는 섞여 버렸어요",
       "description": "모든 층을 찾아봤지만 없었어요. 옮겨졌거나 처음부터 없던 페이지일 수 있어요.",
       "home": "홈페이지로 가기"
+    },
+    "ProfileStyle": {
+      "title": "프로필 스타일",
+      "description": "카드, 프로필, 순위표의 내 줄을 꾸며 보세요. 조합은 {count}가지입니다.",
+      "edit": "스타일 편집",
+      "scramble": "섞기",
+      "cancel": "취소",
+      "save": "저장",
+      "saved": "스타일을 저장했습니다",
+      "remove": "스타일 제거",
+      "removed": "스타일을 제거했습니다",
+      "preview": "미리보기",
+      "views": {
+        "card": "카드",
+        "profile": "프로필",
+        "ranking": "순위표"
+      },
+      "tabs": {
+        "sets": "세트",
+        "color": "색상",
+        "plate": "배경",
+        "frame": "프레임",
+        "name": "이름",
+        "emblem": "엠블럼",
+        "finish": "마감"
+      },
+      "plastic": "플라스틱",
+      "plastics": {
+        "black": "블랙",
+        "white": "화이트",
+        "stickerless": "스티커리스"
+      },
+      "colorway": "색상",
+      "none": "없음",
+      "names": {
+        "plain": "기본",
+        "duo": "투톤",
+        "layers": "레이어",
+        "foil": "포일",
+        "glow": "네온",
+        "sticker": "스티커"
+      },
+      "finishes": {
+        "matte": "무광",
+        "frosted": "반투명",
+        "gloss": "유광",
+        "uv": "UV 코팅",
+        "led": "LED"
+      },
+      "emblem-growth": "엠블럼은 시간이 지나며 맞춰집니다",
+      "emblem-growth-description": "구독 기간이 길어질수록 단계가 하나씩 켜집니다. 눌러서 미리 보세요.",
+      "emblem-label": "구독 {count}개월: {tier}",
+      "months": "{count}개월",
+      "community": "모두에게 스타일 적용해 보기",
+      "community-description": "커뮤니티와 순위표의 모든 사람에게 예시 스타일을 입힙니다. 이 기기에서 나에게만 보입니다."
     }
   },
   "Multiplayer": {
