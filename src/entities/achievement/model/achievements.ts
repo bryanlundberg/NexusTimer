@@ -18,7 +18,7 @@ export const ACHIEVEMENTS_CONFIG: Achievement[] = [
     title: 'Project Patron',
     description: 'Sponsored the project to help keep the engine running.',
     icon: 'badge-heart.svg',
-    color: 'rgba(255,105,180,0.8)',
+    color: '#ff5fae',
     type: 'granted'
   },
   {
@@ -26,7 +26,7 @@ export const ACHIEVEMENTS_CONFIG: Achievement[] = [
     title: 'Contributor',
     description: 'Contributed code, translations or assets to the project.',
     icon: 'badge-code-branch.svg',
-    color: 'rgba(34,197,94,0.8)',
+    color: '#22c55e',
     type: 'granted'
   },
   {
@@ -34,7 +34,7 @@ export const ACHIEVEMENTS_CONFIG: Achievement[] = [
     title: 'Bug Hunter',
     description: 'Found and reported a glitch in the Matrix.',
     icon: 'badge-bug.svg',
-    color: 'rgba(239,68,68,0.8)',
+    color: '#ef4444',
     type: 'granted'
   },
   {
@@ -42,7 +42,7 @@ export const ACHIEVEMENTS_CONFIG: Achievement[] = [
     title: 'Play Store Pioneer',
     description: 'Joined the official Play Store beta testing program.',
     icon: 'badge-play-store.svg',
-    color: 'rgb(220 204 61 / 0.8)',
+    color: '#f0b90b',
     type: 'granted'
   },
   {
@@ -50,7 +50,7 @@ export const ACHIEVEMENTS_CONFIG: Achievement[] = [
     title: 'Holiday Spirit 2026',
     description: 'Earned during the winter of 2026. A season that will not come back.',
     icon: 'badge-winter-2026.svg',
-    color: 'rgba(56,189,248,0.8)',
+    color: '#38bdf8',
     type: 'granted'
   },
   {
@@ -58,7 +58,7 @@ export const ACHIEVEMENTS_CONFIG: Achievement[] = [
     title: 'Early User',
     description: 'Joined during the first year after launch.',
     icon: 'badge-pioneer.svg',
-    color: 'rgba(0,191,255,0.8)',
+    color: '#6366f1',
     type: 'computed',
     condition: ({ user }) => dayjs(user.createdAt).isBefore(dayjs('2024-07-11').add(1, 'year'))
   },
