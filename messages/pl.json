@@ -498,7 +498,27 @@
         "filter-locked": "Do zdobycia",
         "all-unlocked": "Wszystkie osiągnięcia odblokowane.",
         "view-all": "Zobacz wszystkie",
-        "rarity": "{pct}% użytkowników"
+        "rarity": "{pct}% użytkowników",
+        "level-of": "Poziom {level} z {total}",
+        "shelf-count": "{count} z {total}",
+        "ladder": "Poziomy",
+        "earned": "Zdobyte",
+        "not-earned": "Jeszcze niezdobyte",
+        "next-level": "Do poziomu {level}",
+        "kinds": {
+          "special": "Specjalne",
+          "speed": "Szybkość",
+          "volume": "Liczba ułożeń",
+          "dedication": "Wytrwałość",
+          "explorer": "Odkrywanie"
+        },
+        "materials": {
+          "special": "Specjalne",
+          "uv": "UV",
+          "gold": "Złoto",
+          "silver": "Srebro",
+          "bronze": "Brąz"
+        }
       },
       "edit-profile": "Edytuj profil",
       "no-backup-data": "Ten użytkownik nie utworzył jeszcze kopii zapasowej swoich danych, więc nie ma nic do wyświetlenia.",
@@ -1665,6 +1685,61 @@
       "title": "Ta strona się pomieszała",
       "description": "Szukaliśmy na każdej warstwie i nie ma jej. Mogła zostać przeniesiona albo nigdy nie istniała.",
       "home": "Przejdź do strony głównej"
+    },
+    "ProfileStyle": {
+      "title": "Styl profilu",
+      "description": "Ozdób swoją kartę, profil i wiersz w rankingach. Dostępnych kombinacji: {count}.",
+      "edit": "Edytuj styl",
+      "scramble": "Pomieszaj",
+      "cancel": "Anuluj",
+      "save": "Zapisz",
+      "saved": "Styl zapisany",
+      "remove": "Usuń styl",
+      "removed": "Styl usunięty",
+      "preview": "Podgląd",
+      "views": {
+        "card": "Karta",
+        "profile": "Profil",
+        "ranking": "Ranking"
+      },
+      "tabs": {
+        "sets": "Zestawy",
+        "color": "Kolor",
+        "plate": "Tło",
+        "frame": "Ramka",
+        "name": "Nazwa",
+        "emblem": "Emblemat",
+        "finish": "Wykończenie"
+      },
+      "plastic": "Plastik",
+      "plastics": {
+        "black": "Czarny",
+        "white": "Biały",
+        "stickerless": "Stickerless"
+      },
+      "colorway": "Kolor",
+      "none": "Brak",
+      "names": {
+        "plain": "Zwykła",
+        "duo": "Dwukolorowa",
+        "layers": "Warstwy",
+        "foil": "Folia",
+        "glow": "Neon",
+        "sticker": "Naklejka"
+      },
+      "finishes": {
+        "matte": "Mat",
+        "frosted": "Szronione",
+        "gloss": "Połysk",
+        "uv": "Powłoka UV",
+        "led": "LED"
+      },
+      "emblem-growth": "Twój emblemat układa się z czasem",
+      "emblem-growth-description": "Kolejne etapy zapalają się wraz z długością subskrypcji. Dotknij jednego, aby go zobaczyć.",
+      "emblem-label": "Subskrypcja od {count, plural, one {# miesiąca} few {# miesięcy} many {# miesięcy} other {# miesiąca}}: {tier}",
+      "months": "{count, plural, one {# miesiąc} few {# miesiące} many {# miesięcy} other {# miesiąca}}",
+      "community": "Pokaż wszystkich ze stylem",
+      "community-description": "Nadaje przykładowy styl każdej osobie w społeczności i rankingach. Widzisz to tylko Ty, na tym urządzeniu."
     }
   },
   "Metadata": {
