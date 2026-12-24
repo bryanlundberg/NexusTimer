@@ -1,4 +1,4 @@
-import type { PublicUser } from '@nexustimer/contracts'
+import { type Layers, type PublicUser, isCubingMethod } from '@nexustimer/contracts'
 
 type ProfileFields = {
   name: string
@@ -7,6 +7,9 @@ type ProfileFields = {
   country?: string | null
   pronoun?: string | null
   goal?: string | null
+  method?: string | null
+  mainColors?: Layers[] | null
+  wcaId?: string | null
 }
 
 const present = <K extends string>(key: K, value: string | null | undefined) =>
@@ -20,6 +23,9 @@ export function toPublicUser(id: string, profile: ProfileFields): PublicUser {
     image: profile.image,
     ...present('country', profile.country),
     ...present('pronoun', profile.pronoun),
-    ...present('goal', profile.goal)
+    ...present('goal', profile.goal),
+    ...(isCubingMethod(profile.method) ? { method: profile.method } : {}),
+    ...(profile.mainColors?.length ? { mainColors: profile.mainColors } : {}),
+    ...present('wcaId', profile.wcaId)
   }
 }
