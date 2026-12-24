@@ -177,7 +177,9 @@
       "close": "閉じる",
       "personal-note": "メッセージはすべて読んでいます。あなたの声が埋もれることはありません。",
       "thanks-note": "ちゃんと届きました。時間を割いてくれてありがとう。",
-      "error": "フィードバックを送信できませんでした。もう一度お試しください。"
+      "error": "フィードバックを送信できませんでした。もう一度お試しください。",
+      "pick-rating": "使ってみた感想を選んでください。",
+      "write-comment": "送信するにはコメントを書いてください。"
     },
     "HomePage": {
       "title": "タイマー",
@@ -884,15 +886,15 @@
       "title": "タイムを移動",
       "collection-origin": "移動元",
       "collection-destination": "移動先",
-      "transfer": "移動",
-      "transferring": "移動中...",
-      "solves-selected": "タイム：({count}個選択中)",
       "select-all": "すべて選択",
       "deselect-all": "選択解除",
       "failed-transfer": "移動に失敗しました。再試行してください。",
       "no-solves": "移動できるタイムがありません",
       "empty-vault": "履歴が空です。",
-      "cubes-unavailable": "キューブデータがありません"
+      "transfer-to": "{count}件を{name}に移す",
+      "pick-destination": "移動先のキューブを選択",
+      "no-destination": "このパズルのキューブはほかにありません。",
+      "transferred": "{count}件を{name}に移しました"
     },
     "MainColors": {
       "label": "メインカラー",
@@ -1681,6 +1683,11 @@
       "claim-error": "チェックインできませんでした。もう一度お試しください。",
       "reminder": "今日のチェックインができます",
       "open": "開く"
+    },
+    "NotFound": {
+      "title": "このページは崩れてしまいました",
+      "description": "すべての層を探しましたが、見つかりませんでした。移動したか、もともと存在しないページかもしれません。",
+      "home": "ホームページへ"
     }
   },
   "Multiplayer": {
