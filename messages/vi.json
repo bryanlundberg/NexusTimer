@@ -91,7 +91,6 @@
       "welcome-back": "Chào mừng trở lại, cuber",
       "sign-in-subtitle": "Đăng nhập để tiếp tục theo dõi các lượt giải của bạn.",
       "sign-up-subtitle": "Lưu lượt giải, leo bảng xếp hạng, học thuật toán.",
-      "or-continue-with": "Hoặc tiếp tục với",
       "create-account": "Tạo tài khoản",
       "name": "Tên",
       "name-placeholder": "Tên của bạn",
@@ -115,12 +114,10 @@
       "forgot-password-sent-title": "Kiểm tra hộp thư của bạn",
       "forgot-password-sent-description": "Nếu có tài khoản cho {email}, chúng tôi đã gửi liên kết để đặt lại mật khẩu của bạn.",
       "reset-password-title": "Chọn mật khẩu mới",
-      "reset-password-subtitle": "Nhập mật khẩu mới hai lần để tiếp tục.",
       "reset-password-for": "Đang đặt lại mật khẩu cho {email}",
       "new-password": "Mật khẩu mới",
       "confirm-password": "Xác nhận mật khẩu",
       "reset-password-submit": "Đặt lại mật khẩu",
-      "invalid-token": "Liên kết đặt lại này không hợp lệ hoặc đã hết hạn.",
       "back-to-sign-in": "Quay lại đăng nhập",
       "legal-notice": "Khi tiếp tục, bạn đồng ý với <terms>Điều khoản dịch vụ</terms> và <privacy>Chính sách quyền riêng tư</privacy> của chúng tôi, đồng thời xác nhận rằng bạn đã đủ 13 tuổi trở lên.",
       "validation": {
@@ -135,7 +132,25 @@
         "passwords-dont-match": "Mật khẩu không khớp"
       },
       "oauth-account-not-linked": "Email này đã thuộc về một tài khoản. Hãy đăng nhập bằng phương thức bạn đã dùng trước đó.",
-      "oauth-error": "Không thể đăng nhập. Vui lòng thử lại."
+      "oauth-error": "Không thể đăng nhập. Vui lòng thử lại.",
+      "or-use-email": "Hoặc dùng email của bạn",
+      "show-password": "Hiện mật khẩu",
+      "hide-password": "Ẩn mật khẩu",
+      "password-hint": "Ít nhất 8 ký tự",
+      "change-email": "Đổi email",
+      "resend-in": "Gửi lại sau {seconds} giây",
+      "account-ready": "Tài khoản của bạn đã sẵn sàng. Đăng nhập để tiếp tục.",
+      "errors": {
+        "invalid-credentials": "Email hoặc mật khẩu không đúng.",
+        "email-in-use": "Email này đã có tài khoản.",
+        "invalid-or-expired-code": "Mã không đúng hoặc đã hết hạn.",
+        "code-expired": "Mã đã hết hạn. Hãy yêu cầu mã mới.",
+        "too-many-attempts": "Thử mã này quá nhiều lần. Hãy yêu cầu mã mới.",
+        "rate-limited": "Thử quá nhiều lần. Hãy đợi một lát rồi thử lại.",
+        "network": "Không thể kết nối. Hãy kiểm tra mạng rồi thử lại.",
+        "unknown": "Đã có lỗi. Hãy thử lại.",
+        "invalid-or-expired-token": "Liên kết đặt lại này không hợp lệ hoặc đã hết hạn."
+      }
     },
     "CoreHeader": {
       "give-feedback": "Gửi phản hồi"
@@ -821,7 +836,6 @@
     },
     "SettingsPage": {
       "title": "Cài đặt",
-      "not-authenticated": "Xác thực để được cấp quyền truy cập",
       "unlink-account": "Hủy liên kết tài khoản",
       "unlink-account-para1": "Bạn có chắc muốn hủy liên kết với tài khoản",
       "unlink-account-para2": "Hủy liên kết sẽ xóa toàn bộ dữ liệu khỏi thiết bị này.",
