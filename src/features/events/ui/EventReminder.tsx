@@ -9,6 +9,7 @@ import { eventNow } from '@/features/events/lib/eventNow'
 import { showEventToast } from '@/features/events/lib/showEventToast'
 import { useEventModalStore } from '@/features/events/model/useEventModalStore'
 import { useEventStatus } from '@/features/events/model/useEventStatus'
+import { LazyEventMedal } from '@/features/events/ui/LazyEventMedal'
 
 const reminderKey = (eventId: string) => `nx-event-reminder:${eventId}`
 
@@ -17,6 +18,7 @@ export function EventReminder() {
   const { event, status } = useEventStatus()
   const isIdle = useTimerStore((store) => !store.isSolving && store.timerStatus === TimerStatus.IDLE)
   const ready = Boolean(event && status && !status.claimedToday && !status.badgeGranted)
+  const claimed = status?.days.length ?? 0
 
   useEffect(() => {
     if (!event || !ready || !isIdle || useEventModalStore.getState().isOpen) return
@@ -30,13 +32,13 @@ export function EventReminder() {
     }
 
     showEventToast({
-      icon: `badge-${event.badgeKey}.svg`,
+      icon: <LazyEventMedal event={event} claimed={claimed} earned={false} className="w-full" />,
       title: t('reminder'),
       description: t(`${event.id}.name`),
       actionLabel: t('open'),
       onAction: () => useEventModalStore.getState().open()
     })
-  }, [event, ready, isIdle, t])
+  }, [event, ready, claimed, isIdle, t])
 
   return null
 }
