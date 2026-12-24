@@ -1,33 +1,18 @@
 'use client'
-import { useEffect, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import type { ClientSession } from '@/shared/config/auth/auth-client'
-import { useQueryState } from 'nuqs'
-import { toast } from 'sonner'
-import { Link } from '@/shared/config/i18n/navigation'
 import { profilePath } from '@nexustimer/contracts'
-import { EyeGlyph, ExternalGlyph, MailGlyph, CloseGlyph } from '@/components/ui/glyph-icons'
-import { KeyedMutator } from 'swr'
-import { Button, buttonVariants } from '@/components/ui/button'
+import type { ClientSession } from '@/shared/config/auth/auth-client'
+import { Link } from '@/shared/config/i18n/navigation'
+import { ExternalGlyph, EyeGlyph } from '@/components/ui/glyph-icons'
+import { buttonVariants } from '@/components/ui/button'
 import { AvatarUploader } from '@/features/update-user-avatar/ui/AvatarUploader'
-import { EditNexiLink } from '@/features/avatar-builder/ui/EditNexiLink'
 import { WcaBadge } from '@/shared/ui/wca-badge/WcaBadge'
 import { CountryFlag } from '@/shared/ui/country-flag/CountryFlag'
 import { getCountryName } from '@/shared/lib/getCountryName'
+import { cn } from '@/shared/lib/utils'
 import { Layers } from '@/shared/types/enums'
 import { ProfileTraits } from '@/entities/user/ui/ProfileTraits'
 import { ProfileLinks } from '@/entities/user/ui/ProfileLinks'
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger
-} from '@/components/ui/alert-dialog'
 
 interface ProfileHeroProps {
   session: ClientSession
@@ -39,7 +24,6 @@ interface ProfileHeroProps {
   method?: string
   mainColors?: Layers[]
   links?: string[]
-  mutate?: KeyedMutator<any>
 }
 
 export default function ProfileHero({
@@ -51,149 +35,55 @@ export default function ProfileHero({
   country,
   method,
   mainColors,
-  links,
-  mutate
+  links
 }: ProfileHeroProps) {
-  const tAccount = useTranslations('Index.AccountPage')
+  const t = useTranslations('Index.AccountPage')
   const locale = useLocale()
-  const [wcaStatus, setWcaStatus] = useQueryState('wca')
-  const [isUnlinking, setIsUnlinking] = useState(false)
-
-  const handleUnlink = async () => {
-    setIsUnlinking(true)
-    try {
-      const response = await fetch('/api/v1/wca', { method: 'DELETE' })
-      if (!response.ok) {
-        toast.error(tAccount('wca-error'))
-        return
-      }
-      await mutate?.()
-      toast.success(tAccount('wca-unlink-success'))
-    } catch (error) {
-      console.error('Error unlinking WCA account:', error)
-      toast.error(tAccount('wca-error'))
-    } finally {
-      setIsUnlinking(false)
-    }
-  }
-
-  useEffect(() => {
-    if (!wcaStatus) return
-
-    switch (wcaStatus) {
-      case 'success':
-        toast.success(tAccount('wca-success'))
-        mutate?.()
-        break
-      case 'no-id':
-        toast.error(tAccount('wca-no-id'))
-        break
-      case 'taken':
-        toast.error(tAccount('wca-taken'))
-        break
-      default:
-        toast.error(tAccount('wca-error'))
-    }
-
-    setWcaStatus(null)
-  }, [wcaStatus])
 
   return (
-    <section className="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-      <div className="flex flex-col items-center gap-2">
+    <section className="flex flex-col gap-4 sm:flex-row sm:gap-6">
+      <div className="flex min-w-0 flex-1 items-center gap-4 sm:items-start sm:gap-6">
         <AvatarUploader />
-        <EditNexiLink />
-      </div>
 
-      <div className="flex flex-col items-center sm:items-start gap-2 min-w-0 flex-1">
-        <div className="flex items-center gap-2 min-w-0 max-w-full">
-          <h1 className="text-2xl font-bold tracking-tight flex items-center gap-2 min-w-0">
-            <span className="truncate">{name || session.user?.name}</span>
-            {wcaId && (
-              <span className="flex items-center gap-1 shrink-0">
-                <WcaBadge wcaId={wcaId} showCode />
-                <AlertDialog>
-                  <AlertDialogTrigger asChild>
-                    <button
-                      type="button"
-                      aria-label={tAccount('wca-unlink')}
-                      className="text-muted-foreground hover:text-destructive transition-colors p-0.5"
-                    >
-                      <CloseGlyph className="size-3.5" />
-                    </button>
-                  </AlertDialogTrigger>
-                  <AlertDialogContent>
-                    <AlertDialogHeader>
-                      <AlertDialogTitle>{tAccount('wca-unlink-title')}</AlertDialogTitle>
-                      <AlertDialogDescription>{tAccount('wca-unlink-description')}</AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                      <AlertDialogCancel>{tAccount('wca-cancel')}</AlertDialogCancel>
-                      <AlertDialogAction
-                        onClick={handleUnlink}
-                        disabled={isUnlinking}
-                        className={buttonVariants({ variant: 'destructive' })}
-                      >
-                        {tAccount('wca-unlink-confirm')}
-                      </AlertDialogAction>
-                    </AlertDialogFooter>
-                  </AlertDialogContent>
-                </AlertDialog>
-              </span>
-            )}
-          </h1>
-          {isPreview && (
-            <span className="inline-flex h-5 shrink-0 items-center gap-1 bg-primary/15 px-1.5 text-[10px] font-bold uppercase tracking-wider text-primary animate-in fade-in zoom-in-95 duration-150">
-              <EyeGlyph className="size-3" aria-hidden />
-              {tAccount('preview')}
-            </span>
-          )}
-        </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2">
+            <h1 className="max-w-full truncate font-display text-2xl leading-tight font-bold tracking-tight">
+              {name || session.user?.name}
+            </h1>
+            {wcaId && <WcaBadge wcaId={wcaId} />}
+          </div>
 
-        <div className="flex items-center gap-2 text-muted-foreground text-sm flex-wrap justify-center sm:justify-start">
-          <span className="flex items-center gap-2 min-w-0">
-            <MailGlyph className="size-3.5 shrink-0" />
-            <span className="truncate">{session.user?.email}</span>
-          </span>
-          {country && (
-            <>
-              <span className="opacity-50">·</span>
-              <span className="flex items-center gap-1.5 shrink-0">
+          <p className="truncate text-[15px] text-muted-foreground sm:text-sm">{session.user?.email}</p>
+
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[15px] sm:text-sm">
+            {country && (
+              <span className="flex items-center gap-1.5">
                 <CountryFlag code={country} />
                 {getCountryName(country, locale)}
               </span>
-            </>
-          )}
+            )}
+            <ProfileTraits method={method} mainColors={mainColors} />
+          </div>
+
+          {bio && <p className="line-clamp-2 text-sm max-sm:hidden">{bio}</p>}
+          <ProfileLinks links={links} className="mt-1 max-sm:hidden" />
         </div>
+      </div>
 
-        <ProfileTraits method={method} mainColors={mainColors} className="justify-center sm:justify-start" />
-
-        {bio && <p className="text-sm text-muted-foreground mt-1 line-clamp-2">{bio}</p>}
-
-        <ProfileLinks links={links} className="mt-1 justify-center sm:justify-start" />
-
-        <div className="flex items-center gap-2 mt-3">
-          <Link href={profilePath(session.user.id)}>
-            <Button variant="outline" size="sm" className="gap-2">
-              {tAccount('go-to-profile')}
-              <ExternalGlyph className="size-3.5" />
-            </Button>
-          </Link>
-
-          {!wcaId && (
-            <Button
-              variant="outline"
-              size="sm"
-              className="gap-2"
-              onClick={() => {
-                window.location.href = '/api/v1/wca/authorize'
-              }}
-            >
-              <img src="/timer-logos/wca.svg" alt="" className="size-4" />
-              {tAccount('wca-connect')}
-            </Button>
-          )}
-        </div>
+      <div className="flex items-center gap-3 sm:flex-col sm:items-end">
+        <Link
+          href={profilePath(session.user.id)}
+          className={cn(buttonVariants({ variant: 'outline' }), 'gap-2 pointer-coarse:h-11 max-sm:flex-1')}
+        >
+          {t('go-to-profile')}
+          <ExternalGlyph className="size-4" />
+        </Link>
+        {isPreview && (
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium">
+            <EyeGlyph className="size-4" aria-hidden />
+            {t('preview')}
+          </span>
+        )}
       </div>
     </section>
   )
