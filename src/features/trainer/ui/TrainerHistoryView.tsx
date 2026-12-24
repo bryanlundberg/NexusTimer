@@ -110,7 +110,12 @@ export default function TrainerHistoryView() {
         <TrainerMethodOverview set={set} overview={overview} targetMs={targetSeconds * 1000} onSelectCase={openCase} />
       )}
 
-      <Tabs id="trainer-history-tabs" value={tab} onValueChange={setTab} className="flex scroll-mt-16 flex-col gap-5">
+      <Tabs
+        id="trainer-history-tabs"
+        value={tab}
+        onValueChange={setTab}
+        className="flex scroll-mt-2 flex-col gap-5 md:scroll-mt-16"
+      >
         <ScrollableUnderlineTabs
           items={[
             { value: 'method', icon: LayersGlyph, label: t('tabs.method') },
