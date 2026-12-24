@@ -1,25 +1,20 @@
-import AuthBackground from '@/features/authentication/ui/AuthBackground'
-
 interface Props {
-  variant: 'signin' | 'signup'
   title: string
-  subtitle: string
-  footer: React.ReactNode
+  subtitle?: string
+  footer?: React.ReactNode
   children: React.ReactNode
 }
 
-export default function AuthScreen({ variant, title, subtitle, footer, children }: Props) {
+export default function AuthScreen({ title, subtitle, footer, children }: Props) {
   return (
-    <div className="relative flex flex-1 items-center justify-center px-5 py-12">
-      <AuthBackground variant={variant} />
-
-      <div className="relative flex w-full max-w-sm flex-col gap-8">
-        <header className="auth-rise flex flex-col gap-2">
-          <h1 className="font-display text-4xl font-bold leading-[1.05] tracking-tight text-balance">{title}</h1>
-          <p className="text-sm text-muted-foreground">{subtitle}</p>
+    <div className="flex flex-1 justify-center px-5 py-8 sm:items-center sm:py-12">
+      <div className="flex w-full max-w-sm flex-col gap-7">
+        <header className="flex flex-col gap-2">
+          <h1 className="font-display text-4xl leading-[1.05] font-bold tracking-tight text-balance">{title}</h1>
+          {subtitle && <p className="text-base leading-snug text-pretty">{subtitle}</p>}
         </header>
-        <div className="auth-rise flex flex-col gap-6 [--d:80ms]">{children}</div>
-        <div className="auth-rise [--d:160ms]">{footer}</div>
+        <div className="flex flex-col gap-6">{children}</div>
+        {footer}
       </div>
     </div>
   )
