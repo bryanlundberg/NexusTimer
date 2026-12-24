@@ -1011,17 +1011,6 @@ button.surface:not(.surface-panel, .surface-well):active {
   }
 }
 
-.auth-rise {
-  animation: auth-rise 600ms var(--ease-solve) both;
-  animation-delay: var(--d, 0ms);
-}
-@keyframes auth-rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
 .auth-flow {
   --flow-border: var(--border);
   position: relative;
@@ -1045,7 +1034,7 @@ button.surface:not(.surface-panel, .surface-well):active {
   border-top: 1px solid var(--border);
 }
 .auth-flow-label {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted-foreground);
   transition: color 200ms var(--ease-solve);
 }
@@ -1084,9 +1073,6 @@ button.surface:not(.surface-panel, .surface-well):active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .auth-rise {
-    animation: none;
-  }
   .auth-flow,
   .auth-flow-highlight {
     transition: none;
