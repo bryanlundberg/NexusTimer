@@ -3,8 +3,6 @@ import { toast } from 'sonner'
 import { useSession } from '@/shared/model/useSession'
 import { useTranslations } from 'next-intl'
 import { useSettingsStore } from '@/shared/model/settings/useSettingsStore'
-import { UserDocument } from '@/entities/user/model/user'
-import { BackupLoadMode } from '@/entities/backup/model/enums'
 import { cubesDB } from '@/entities/cube/api/indexdb'
 import { uploadWithProgress } from '@/shared/lib/backup/uploadWithProgress'
 import { gzipJson } from '@/shared/lib/backup/gzip'
@@ -12,9 +10,6 @@ import { newBackupSuffix } from '@/shared/lib/backup/newBackupSuffix'
 import { showUploadToast, UPLOAD_BACKUP_TOAST_ID } from '@/shared/model/backup/uploadToast'
 import { useBackupUploadStore } from '@/shared/model/backup/useBackupUploadStore'
 import { writeSyncMarker } from '@/shared/model/backup/syncMarker'
-import { forcePull } from '@/shared/model/backup/pullIfBehind'
-
-export type BackupDownloadResult = 'merged' | 'unreachable' | 'unreadable'
 
 export const useSyncBackup = () => {
   const { data: session } = useSession()
@@ -23,11 +18,11 @@ export const useSyncBackup = () => {
   const uploadProgress = useBackupUploadStore((state) => state.progress)
   const updateSetting = useSettingsStore((state) => state.updateSetting)
 
-  const handleUploadBackup = async () => {
+  const handleUploadBackup = async ({ quiet = false }: { quiet?: boolean } = {}) => {
     const upload = useBackupUploadStore.getState()
     if (upload.isUploading) return false
     upload.start()
-    showUploadToast(t('backup-uploading'), t('backup-uploading-hint'))
+    if (!quiet) showUploadToast(t('backup-uploading'), t('backup-uploading-hint'))
 
     try {
       const cubes = await cubesDB.getAllDatabase()
@@ -56,31 +51,7 @@ export const useSyncBackup = () => {
     }
   }
 
-  const handleDownloadData = async (
-    {
-      user
-    }: {
-      mode?: BackupLoadMode
-      user?: UserDocument
-    } = {
-      mode: BackupLoadMode.MERGE,
-      user: undefined
-    }
-  ): Promise<BackupDownloadResult> => {
-    if (!session || !session.user || !session.user.email) return 'unreachable'
-
-    if (!user?.backup?.url) {
-      toast.error(t('backup-not-found'))
-      return 'unreachable'
-    }
-
-    const result = await forcePull(session.user.id, user.backup)
-    if (result.status !== 'merged') toast.error(t('backup-download-error'))
-    return result.status
-  }
-
   return {
-    handleDownloadData,
     handleUploadBackup,
     isUploading,
     uploadProgress
