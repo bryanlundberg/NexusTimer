@@ -1,4 +1,5 @@
 import * as z from 'zod'
+import { Layers, methodSchema } from './profile'
 
 export const publicUserSchema = z.object({
   _id: z.string(),
@@ -7,7 +8,10 @@ export const publicUserSchema = z.object({
   image: z.string(),
   country: z.string().optional(),
   pronoun: z.string().optional(),
-  goal: z.string().optional()
+  goal: z.string().optional(),
+  method: methodSchema.optional(),
+  mainColors: z.array(z.enum(Layers)).optional(),
+  wcaId: z.string().optional()
 })
 
 export type PublicUser = z.infer<typeof publicUserSchema>
