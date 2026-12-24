@@ -12,7 +12,7 @@ export const metadata: Metadata = englishPageMetadata(
 export default function TosPage() {
   return (
     <>
-      <LegalHero label="Legal" title="Terms of Service" intro="Last updated: October 15, 2026" />
+      <LegalHero title="Terms of Service" intro="Last updated: October 15, 2026" />
 
       <LegalBody>
         <Para>
