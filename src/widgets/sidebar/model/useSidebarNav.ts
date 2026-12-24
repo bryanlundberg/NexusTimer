@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, type ElementType } from 'react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { PlusGlyph, type GlyphIcon } from '@/components/ui/glyph-icons'
 import {
   TimerNavIcon,
@@ -16,13 +16,15 @@ import {
   MessagesNavIcon,
   LeaderboardsNavIcon,
   FriendsLeaderboardNavIcon,
-  FreePlayNavIcon
+  FreePlayNavIcon,
+  WcaAnalysisNavIcon
 } from '@/components/ui/nav-icons-solid'
 import { useCubeActions } from '@/features/manage-cubes/model/useCubeActions'
 import { ALGORITHM_SET_CATALOG } from '@nexustimer/algorithms/sets'
 import { formatBadgeCount } from '@/shared/lib/badge-count'
 import { useFriends } from '@/entities/friendship/model/useFriends'
 import { useInbox } from '@/entities/chat/model/useInbox'
+import { wcaAnalysisUrl } from '@/widgets/landing/lib/wcaAnalysis'
 
 export type SectionKey = 'platform' | 'training' | 'social' | 'compete'
 
@@ -31,6 +33,7 @@ export interface SidebarNavItem {
   url: string
   icon: ElementType
   badge?: string
+  external?: boolean
   action?: { icon: GlyphIcon; label: string; onClick: () => void }
   items?: { title: string; url: string }[]
 }
@@ -43,6 +46,7 @@ export interface SidebarNavSection {
 
 export function useSidebarNav(): SidebarNavSection[] {
   const t = useTranslations('Index')
+  const locale = useLocale()
   const { handleCreate } = useCubeActions()
   const { data: friends } = useFriends()
   const { data: inbox } = useInbox()
@@ -90,6 +94,13 @@ export function useSidebarNav(): SidebarNavSection[] {
         key: 'compete',
         label: t('NavMain.compete'),
         items: [
+          {
+            title: 'WCA Analysis',
+            url: wcaAnalysisUrl(locale),
+            icon: WcaAnalysisNavIcon,
+            badge: t('NavMain.new'),
+            external: true
+          },
           { title: t('NavMain.leaderboards'), url: '/leaderboards', icon: LeaderboardsNavIcon },
           { title: t('NavMain.friends-leaderboard'), url: '/friends-leaderboard', icon: FriendsLeaderboardNavIcon },
           { title: t('NavMain.free-play'), url: '/free-play', icon: FreePlayNavIcon }
@@ -112,6 +123,6 @@ export function useSidebarNav(): SidebarNavSection[] {
         ]
       }
     ],
-    [t, handleCreate, incomingRequests, unreadMessages]
+    [t, locale, handleCreate, incomingRequests, unreadMessages]
   )
 }
