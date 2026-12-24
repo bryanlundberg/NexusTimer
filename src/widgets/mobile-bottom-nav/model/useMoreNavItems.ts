@@ -21,6 +21,6 @@ export function useMoreNavItems() {
       .filter((item) => isPathActive(pathname, item.url))
       .reduce<string | null>((longest, { url }) => (url.length > (longest?.length ?? 0) ? url : longest), null)
 
-    return { items, activeUrl, hasBadge: items.some((item) => item.badge) }
+    return { items, activeUrl, hasBadge: items.some((item) => item.badge && !item.external) }
   }, [sections, pathname])
 }
