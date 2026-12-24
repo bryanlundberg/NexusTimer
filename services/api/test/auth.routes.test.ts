@@ -58,7 +58,7 @@ describe('POST /api/v1/auth/register', () => {
     const res = await app.request('/api/v1/auth/register', json(validRegistration))
 
     expect(res.status).toBe(409)
-    expect(await res.json()).toEqual({ message: 'Email already in use' })
+    expect(await res.json()).toEqual({ message: 'Email already in use', code: 'email-in-use' })
   })
 
   it('hides unexpected failures behind a 500', async () => {
@@ -92,7 +92,7 @@ describe('POST /api/v1/auth/verify-code', () => {
     const res = await app.request('/api/v1/auth/verify-code', json({ email: 'a@b.co', code: '123456' }))
 
     expect(res.status).toBe(400)
-    expect(await res.json()).toEqual({ message: 'Code expired, request a new one' })
+    expect(await res.json()).toEqual({ message: 'Code expired, request a new one', code: 'code-expired' })
   })
 })
 
@@ -181,7 +181,7 @@ describe('auth rate limits', () => {
     const res = await app.request('/api/v1/auth/verify-code', json({ email: 'a@b.co', code: '123456' }))
 
     expect(res.status).toBe(429)
-    expect(await res.json()).toEqual({ message: 'Too many attempts, request a new code' })
+    expect(await res.json()).toEqual({ message: 'Too many attempts, request a new code', code: 'too-many-attempts' })
   })
 })
 
@@ -210,7 +210,7 @@ describe('/api/v1/auth/reset-password', () => {
     const res = await app.request('/api/v1/auth/reset-password?oobCode=abc')
 
     expect(res.status).toBe(400)
-    expect(await res.json()).toEqual({ message: 'Invalid or expired reset link' })
+    expect(await res.json()).toEqual({ message: 'Invalid or expired reset link', code: 'invalid-or-expired-token' })
   })
 
   it('resets the password on POST', async () => {
