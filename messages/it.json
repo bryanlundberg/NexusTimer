@@ -184,7 +184,9 @@
       "close": "Chiudi",
       "personal-note": "Leggiamo ogni messaggio, il tuo non andrà perso.",
       "thanks-note": "Ci è arrivato. Grazie per il tempo che ci hai dedicato.",
-      "error": "Impossibile inviare il feedback. Riprova."
+      "error": "Impossibile inviare il feedback. Riprova.",
+      "pick-rating": "Scegli com’è stata la tua esperienza.",
+      "write-comment": "Scrivi un commento per inviarlo."
     },
     "HomePage": {
       "title": "Timer",
@@ -891,15 +893,15 @@
       "title": "Trasferisci solve",
       "collection-origin": "Cubo di origine",
       "collection-destination": "Cubo di destinazione",
-      "transfer": "Trasferisci",
-      "transferring": "Trasferimento...",
-      "solves-selected": "Solve: ({count} selezionati)",
       "select-all": "Seleziona tutto",
       "deselect-all": "Deseleziona tutto",
       "failed-transfer": "Trasferimento dei solve non riuscito. Riprova.",
       "no-solves": "Nessun solve disponibile",
       "empty-vault": "La tua cronologia è attualmente vuota.",
-      "cubes-unavailable": "Dati dei cubi non disponibili"
+      "transfer-to": "Trasferisci {count} in {name}",
+      "pick-destination": "Scegli il cubo di destinazione",
+      "no-destination": "Non hai un altro cubo per questo puzzle.",
+      "transferred": "{count, plural, one {# tempo trasferito} other {# tempi trasferiti}} in {name}"
     },
     "MainColors": {
       "label": "Colori principali",
@@ -1657,6 +1659,11 @@
       "claim-error": "Impossibile segnare la presenza. Riprova.",
       "reminder": "Puoi segnare la presenza di oggi",
       "open": "Apri"
+    },
+    "NotFound": {
+      "title": "Questa pagina si è mescolata",
+      "description": "L’abbiamo cercata in ogni strato senza trovarla. Forse è stata spostata o non è mai esistita.",
+      "home": "Vai alla pagina iniziale"
     }
   },
   "Metadata": {
