@@ -91,7 +91,7 @@ export const AlgorithmsList = ({ algorithms, viz, puzzle, methodSlug }: Algorith
 
       <div
         ref={listRef}
-        className="-mx-1 scroll-mt-32 divide-y divide-border/60 sm:mx-0 md:border-t md:border-border/60"
+        className="-mx-1 scroll-mt-18 divide-y divide-border/60 sm:mx-0 md:scroll-mt-32 md:border-t md:border-border/60"
       >
         {displayedAlgs.map((item) => (
           <AlgorithmCard
