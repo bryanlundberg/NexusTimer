@@ -40,7 +40,7 @@ export default function SyncInfoModal() {
       </div>
 
       <DialogFooter className="gap-2 sm:justify-between">
-        <Link href="/account/backups" onClick={close}>
+        <Link href="/account?tab=backups" onClick={close}>
           <Button variant="ghost" className="w-full">
             {t('modal-backups')}
           </Button>

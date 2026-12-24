@@ -21,7 +21,7 @@ export function ChatPeerStatus({ chatId, presence, className }: Props) {
   if (!label) return null
 
   return (
-    <span className={cn('truncate text-xs', isTyping ? 'text-primary' : 'text-muted-foreground', className)}>
+    <span className={cn('truncate text-[13px]', isTyping ? 'font-medium' : 'text-muted-foreground', className)}>
       {label}
     </span>
   )

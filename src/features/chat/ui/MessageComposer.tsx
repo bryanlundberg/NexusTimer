@@ -99,7 +99,10 @@ export function MessageComposer({
 
   return (
     <form
-      className={cn('flex flex-col border-t border-border/60', compact ? 'p-2' : 'p-3')}
+      className={cn(
+        'flex flex-col border-t border-border/60',
+        compact ? 'p-2' : 'p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]'
+      )}
       onSubmit={(event) => {
         event.preventDefault()
         submit()
@@ -109,16 +112,14 @@ export function MessageComposer({
         <div className="mb-2 flex items-center gap-2 border-l-2 border-[color-mix(in_oklab,var(--primary)_55%,var(--border))] bg-muted/40 px-2 py-1.5">
           <PencilGlyph className="size-3.5 shrink-0 text-muted-foreground" />
           <span className="flex min-w-0 flex-col leading-tight">
-            <span className="font-display text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-              {t('editing')}
-            </span>
-            <span className="truncate text-xs text-muted-foreground">{editing.text}</span>
+            <span className="text-[13px] font-semibold">{t('editing')}</span>
+            <span className="truncate text-[13px] text-muted-foreground">{editing.text}</span>
           </span>
           <button
             type="button"
             onClick={cancelEdit}
             aria-label={t('cancel')}
-            className="ml-auto flex size-6 shrink-0 items-center justify-center text-muted-foreground transition-colors hover:text-foreground"
+            className="ml-auto flex size-9 shrink-0 cursor-pointer items-center justify-center text-muted-foreground transition-colors hover:text-foreground pointer-coarse:size-11"
           >
             <CloseGlyph className="size-4" />
           </button>
@@ -134,9 +135,9 @@ export function MessageComposer({
               size="icon"
               disabled={disabled}
               aria-label={t('emoji')}
-              className={cn('shrink-0 text-muted-foreground', compact && 'size-9')}
+              className={cn('shrink-0 text-muted-foreground', compact ? 'size-9' : 'pointer-coarse:size-11')}
             >
-              <SmileGlyph className="size-4" />
+              <SmileGlyph className="size-5" />
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="start" side="top" className="w-72" innerClassName="p-0">
@@ -168,7 +169,10 @@ export function MessageComposer({
           placeholder={t('placeholder')}
           aria-label={t('placeholder')}
           disabled={disabled}
-          className={cn('min-h-10 min-w-0 overflow-y-auto wrap-anywhere', compact ? 'max-h-28' : 'max-h-40')}
+          className={cn(
+            'min-h-10 min-w-0 overflow-y-auto wrap-anywhere',
+            compact ? 'max-h-28' : 'max-h-40 pointer-coarse:min-h-11'
+          )}
         />
 
         <Button
@@ -176,9 +180,9 @@ export function MessageComposer({
           size="icon"
           disabled={!canSend}
           aria-label={t(editing ? 'save' : 'send')}
-          className={cn('shrink-0', compact && 'size-9')}
+          className={cn('shrink-0', compact ? 'size-9' : 'pointer-coarse:size-11')}
         >
-          {editing ? <CheckGlyph className="size-4" /> : <SendGlyph className="size-4" />}
+          {editing ? <CheckGlyph className="size-5" /> : <SendGlyph className="size-5" />}
         </Button>
       </div>
     </form>

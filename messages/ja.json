@@ -94,17 +94,14 @@
       "forgot-password-subtitle": "メールアドレスを入力すると、リセットリンクをお送りします。",
       "forgot-password-title": "パスワードをリセット",
       "have-account": "すでにアカウントをお持ちですか？",
-      "invalid-token": "このリセットリンクは無効か期限切れです。",
       "loading": "読み込み中...",
       "name": "名前",
       "name-placeholder": "あなたの名前",
       "new-password": "新しいパスワード",
       "no-account": "アカウントをお持ちでないですか？",
-      "or-continue-with": "または次で続行",
       "password": "パスワード",
       "reset-password-for": "{email} のパスワードをリセット中",
       "reset-password-submit": "パスワードをリセット",
-      "reset-password-subtitle": "続行するには新しいパスワードを2回入力してください。",
       "reset-password-title": "新しいパスワードを選択",
       "sign-in-subtitle": "ログインしてソルブの記録を続けましょう。",
       "sign-up": "新規登録",
@@ -128,7 +125,25 @@
       "verify-title": "メールを確認してください",
       "welcome-back": "おかえりなさい、キューバー",
       "oauth-account-not-linked": "このメールアドレスのアカウントは既に存在します。以前と同じ方法でログインしてください。",
-      "oauth-error": "ログインできませんでした。もう一度お試しください。"
+      "oauth-error": "ログインできませんでした。もう一度お試しください。",
+      "or-use-email": "またはメールアドレスを使う",
+      "show-password": "パスワードを表示",
+      "hide-password": "パスワードを隠す",
+      "password-hint": "8文字以上",
+      "change-email": "メールアドレスを変更",
+      "resend-in": "{seconds}秒後に再送信",
+      "account-ready": "アカウントの準備ができました。続けるにはログインしてください。",
+      "errors": {
+        "invalid-credentials": "メールアドレスまたはパスワードが違います。",
+        "email-in-use": "このメールアドレスはすでに登録されています。",
+        "invalid-or-expired-code": "コードが違うか、有効期限が切れています。",
+        "code-expired": "コードの有効期限が切れています。新しいコードを送信してください。",
+        "too-many-attempts": "このコードの試行回数が多すぎます。新しいコードを送信してください。",
+        "rate-limited": "試行回数が多すぎます。しばらくしてからもう一度お試しください。",
+        "network": "接続できませんでした。インターネットを確認してもう一度お試しください。",
+        "unknown": "問題が発生しました。もう一度お試しください。",
+        "invalid-or-expired-token": "このリセットリンクは無効か期限切れです。"
+      }
     },
     "CoreHeader": {
       "give-feedback": "フィードバック"
@@ -162,7 +177,9 @@
       "close": "閉じる",
       "personal-note": "メッセージはすべて読んでいます。あなたの声が埋もれることはありません。",
       "thanks-note": "ちゃんと届きました。時間を割いてくれてありがとう。",
-      "error": "フィードバックを送信できませんでした。もう一度お試しください。"
+      "error": "フィードバックを送信できませんでした。もう一度お試しください。",
+      "pick-rating": "使ってみた感想を選んでください。",
+      "write-comment": "送信するにはコメントを書いてください。"
     },
     "HomePage": {
       "title": "タイマー",
@@ -541,8 +558,6 @@
       "requests": "フレンド申請",
       "sent": "送信済み",
       "empty": "まだフレンドがいません。",
-      "no-requests": "保留中のフレンド申請はありません。",
-      "no-sent": "送信した申請はありません。",
       "find-cubers": "キューバーを探す",
       "mutual": "{count, plural, other {共通のフレンド#人}}",
       "mutual-one": "<accent>{name}</accent>さんは共通のフレンドです",
@@ -623,7 +638,8 @@
       "mute-chat": "チャットをミュート",
       "unmute-chat": "ミュートを解除",
       "muted": "ミュート中",
-      "block-user": "ユーザーをブロック"
+      "block-user": "ユーザーをブロック",
+      "new-message": "新しいメッセージ"
     },
     "LeaderboardsPage": {
       "title": "最速の記録",
@@ -681,7 +697,10 @@
         "error": "ランキングを読み込めませんでした。少し待ってから再試行してください。",
         "source-hint": "記録は各キューバーの最新バックアップから取得されるため、新記録は次のバックアップ後に反映されます。",
         "categories-label": "カテゴリー"
-      }
+      },
+      "scope-global": "グローバル",
+      "scope-label": "ランキング",
+      "you": "あなた"
     },
     "NavMain": {
       "platform": "プラットフォーム",
@@ -701,8 +720,6 @@
       "account": "マイアカウント",
       "adjust-app": "設定",
       "public-profile": "公開プロフィール",
-      "save-data": "バックアップを作成",
-      "download-data": "バックアップを復元",
       "log-out": "ログアウト",
       "streak-days": "{count, plural, other {日連続}}",
       "activity-solves": "{count, plural, other {# ソルブ}}",
@@ -713,7 +730,9 @@
       "toggle-sidebar": "サイドバーの表示を切り替え",
       "friends-leaderboard": "フレンドランキング",
       "social": "ソーシャル",
-      "compete": "競う"
+      "compete": "競う",
+      "more": "その他",
+      "new": "新着"
     },
     "Presence": {
       "online": "オンライン",
@@ -813,7 +832,6 @@
     },
     "SettingsPage": {
       "title": "設定",
-      "not-authenticated": "アクセスするにはログインしてください",
       "unlink-account": "アカウント連携解除",
       "unlink-account-para1": "アカウントからログアウトしますか？",
       "unlink-account-para2": "連携を解除するとこのデバイスのデータが削除される場合があります。",
@@ -822,12 +840,6 @@
       "account": "アカウント",
       "loading": "読み込み中...",
       "no-backup-yet": "バックアップがありません",
-      "backup-tip": "定期的にバックアップして、タイムを失わないようにしましょう",
-      "save-data-title": "データを保存",
-      "save-data-description": "キューブ、記録、設定をクラウドにバックアップします。",
-      "save-data-warning": "このデバイスのデータのバックアップがアップロードされ、現在のバックアップになります。以前のバックアップは履歴に保存されます。",
-      "load-data-title": "データを読込",
-      "load-data-description": "最新のクラウドバックアップからデータを復元します。",
       "load-data-warning": "復元時にクラウドのデータとローカルデータが統合されます。何も置き換えられたり削除されたりしません。",
       "danger-zone": "危険ゾーン",
       "reset-settings": "設定をリセット",
@@ -836,7 +848,6 @@
       "delete-app-data-title": "全データを削除しますか？",
       "delete-app-data-subtitle": "すべてのキューブとタイムデータが完全に削除されます。よろしいですか？",
       "delete-app-data-success": "すべてのデータを削除しました",
-      "cloud-sync": "クラウド同期",
       "backup-applied": "バックアップを適用しました",
       "backup-apply": "バックアップを適用",
       "backup-apply-confirm": "適用",
@@ -849,11 +860,8 @@
       "backup-delete-title": "このバックアップを削除しますか？",
       "backup-deleted": "バックアップを削除しました",
       "backups-tab": "バックアップ",
-      "manage-backups-description": "クラウドに保存されたバックアップを表示・削除します。",
-      "manage-backups-title": "バックアップの管理",
       "no-backups": "保存されたバックアップはまだありません。",
       "save-data-action": "今すぐバックアップ",
-      "load-data-action": "データを復元",
       "backup-uploading": "バックアップを保存しています",
       "backup-uploading-hint": "このまま操作を続けられます。完了するまでアプリを閉じないでください。",
       "backup-upload-error": "バックアップを保存できませんでした。もう一度お試しください。",
@@ -862,12 +870,16 @@
       "load-data-toast": "データを読み込みました",
       "backup-synced": "他のデバイスと同期しました",
       "backup-device-section": "このデバイス",
-      "backup-cloud-section": "クラウド",
       "backup-cubes": "キューブ",
       "backup-solves": "ソルブ",
       "backup-latest": "最新のバックアップ",
-      "backup-size": "サイズ",
-      "backup-history": "履歴"
+      "backup-history": "履歴",
+      "backup-new-solves": "{count, plural, =0 {バックアップ待ちの新しいソルブはありません} other {バックアップ待ちの新しいソルブ: #件}}",
+      "backup-auto": "{count}ソルブごとに自動でバックアップします。",
+      "backup-pull": "クラウドから取得",
+      "backup-history-kept": "直近{count}件のバックアップを保存しています。",
+      "backup-apply-safety": "適用する前に、今のデータを保存します。",
+      "backup-apply-unsaved": "適用しませんでした。今のデータを先に保存できませんでした。ソルブはそのままです。"
     },
     "TransferSolvesPage": {
       "no-source-title": "違うキューブでソルブを記録しましたか？",
@@ -875,15 +887,15 @@
       "title": "タイムを移動",
       "collection-origin": "移動元",
       "collection-destination": "移動先",
-      "transfer": "移動",
-      "transferring": "移動中...",
-      "solves-selected": "タイム：({count}個選択中)",
       "select-all": "すべて選択",
       "deselect-all": "選択解除",
       "failed-transfer": "移動に失敗しました。再試行してください。",
       "no-solves": "移動できるタイムがありません",
       "empty-vault": "履歴が空です。",
-      "cubes-unavailable": "キューブデータがありません"
+      "transfer-to": "{count}件を{name}に移す",
+      "pick-destination": "移動先のキューブを選択",
+      "no-destination": "このパズルのキューブはほかにありません。",
+      "transferred": "{count}件を{name}に移しました"
     },
     "MainColors": {
       "label": "メインカラー",
@@ -967,7 +979,13 @@
       "crop-confirm": "画像を保存",
       "crop-error": "画像を処理できませんでした。もう一度お試しください。",
       "crop-invalid-file": "そのファイルは画像ではありません。別のファイルを選んでください。",
-      "personal-info-description": "ほかのキューバーがあなたのプロフィールで見る内容です"
+      "personal-info-description": "ほかのキューバーがあなたのプロフィールで見る内容です",
+      "change-photo": "写真を変更",
+      "upload-photo": "写真をアップロード",
+      "leave-title": "保存せずに移動しますか？",
+      "leave-subtitle": "プロフィールの変更は失われます。",
+      "leave-confirm": "移動する",
+      "delete-account": "アカウントを削除"
     },
     "UsernameSettings": {
       "label": "ユーザー名",
@@ -1061,7 +1079,8 @@
         "puzzle": "パズル",
         "clear": "フィルターをクリア",
         "results": "{sets} セット · {algorithms, number} アルゴリズム",
-        "group": "グループで絞り込み"
+        "group": "グループで絞り込み",
+        "all": "すべて"
       },
       "learned-toggle": {
         "learned": "習得済み",
@@ -1277,7 +1296,8 @@
       "play": "再生",
       "algorithm-label": "アルゴリズム",
       "alt": "別解 {index}",
-      "algs-unit": "algs"
+      "algs-unit": "algs",
+      "more-algs": "他 {count} 件"
     },
     "Metadata": {
       "title": "Nexus Timer - ルービックキューブ専用プロタイマー",
@@ -1336,7 +1356,8 @@
         "hideSolveInfo": "ソルブ情報を隠す",
         "showSolveInfo": "ソルブ情報を表示",
         "undoLast": "元に戻す",
-        "viewAlgorithms": "アルゴリズムを見る"
+        "viewAlgorithms": "アルゴリズムを見る",
+        "viewSolution": "解法を見る"
       },
       "editTargetModal": {
         "title": "目標タイムを編集",
@@ -1355,7 +1376,8 @@
         "applyWithCount": "適用 ({count})"
       },
       "cta": {
-        "practiceNow": "今すぐ練習"
+        "practiceNow": "今すぐ練習",
+        "practiceGroup": "{group} を練習"
       },
       "smart": {
         "smartCube": "Smart Cube",
@@ -1368,6 +1390,10 @@
       },
       "algorithmsModal": {
         "title": "アルゴリズム"
+      },
+      "casesPicked": "{total} ケース中 {picked} 件",
+      "result": {
+        "newBest": "自己ベスト更新"
       }
     },
     "TrainerHistoryPage": {
@@ -1658,6 +1684,11 @@
       "claim-error": "チェックインできませんでした。もう一度お試しください。",
       "reminder": "今日のチェックインができます",
       "open": "開く"
+    },
+    "NotFound": {
+      "title": "このページは崩れてしまいました",
+      "description": "すべての層を探しましたが、見つかりませんでした。移動したか、もともと存在しないページかもしれません。",
+      "home": "ホームページへ"
     }
   },
   "Multiplayer": {
@@ -1787,12 +1818,6 @@
     "bento": {
       "title": "タイマー以上のもの",
       "subtitle": "計測したすべてのソルブが、統計、プロフィール、練習に反映されます。",
-      "smart-title": "スマートキューブ対応",
-      "smart-desc": "GAN、MoYu、QiYiのスマートキューブをBluetoothで接続。すべての回転をリアルタイムで記録します。",
-      "stats-title": "詳細な統計",
-      "stats-desc": "トレンドラインとキューブごとの分析で、タイムの短縮が見える。",
-      "algs-title": "アルゴリズム",
-      "algs-desc": "すべてのケースのアルゴリズムセットを、学習とトレーニングに。",
       "stats-benefit": "本当に速くなっているか確かめよう",
       "stats-story": "運の良いシングル1回では何もわかりません。好きな月を選べば、トレンドラインとソルブ分布で、平均が本当に下がったかをキューブごとに確認できます。",
       "smart-benefit": "どこでタイムを失っているか見つけよう",
@@ -1813,7 +1838,8 @@
       "google-play": "Google Play で手に入れよう"
     },
     "testimonials": {
-      "label": "みんなの声"
+      "label": "みんなの声",
+      "more": "レビューをもっと見る"
     },
     "cta": {
       "title": "最初のソルブを始めよう。",
@@ -1903,6 +1929,10 @@
       "a6": "はい。Stackmat をケーブルで端末の音声入力につなぐと、NexusTimer がタイムを直接読み取ります。",
       "q7": "どの種目とスクランブルがありますか？",
       "a7": "WCA のすべてのパズルに対応しています。2x2 から 7x7、3x3 片手と目隠し、4x4 目隠し、ピラミンクス、メガミンクス、スキューブ、スクエア1、クロック、さらに FTO も。スクランブルは WCA 公式スクランブラーである TNoodle の移植版から生成されます。"
+    },
+    "announcement": {
+      "new": "新着",
+      "text": "すべての大会の統計"
     }
   },
   "Cookies": {

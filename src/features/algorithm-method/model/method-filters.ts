@@ -24,12 +24,12 @@ function buildPuzzleFacets() {
     counts[set.puzzle] += 1
   }
 
-  return { order, counts }
+  const first: MethodPuzzle = '3x3x3'
+  return { order: [first, ...order.filter((puzzle) => puzzle !== first)], counts }
 }
 
 const facets = buildPuzzleFacets()
 
-/** Puzzles in the order they first appear in ALGORITHM_SETS, so chips follow the grid. */
 export const PUZZLE_ORDER: readonly MethodPuzzle[] = facets.order
 export const PUZZLE_COUNTS: Readonly<Record<MethodPuzzle, number>> = facets.counts
 
@@ -37,9 +37,25 @@ export function togglePuzzle(puzzles: MethodPuzzle[], puzzle: MethodPuzzle): Met
   return puzzles.includes(puzzle) ? puzzles.filter((item) => item !== puzzle) : [...puzzles, puzzle]
 }
 
-export function filterMethods(sets: readonly ALGORITHM_SET[], puzzles: MethodPuzzle[]): ALGORITHM_SET[] {
-  if (puzzles.length === 0) return [...sets]
-  return sets.filter((set) => puzzles.includes(set.puzzle))
+const words = (text: string): string[] =>
+  text
+    .toLowerCase()
+    .split(/[\s-]+/)
+    .filter(Boolean)
+
+function matchesQuery(set: ALGORITHM_SET, query: string): boolean {
+  const haystack = words(`${set.title} ${set.subtitle} ${PUZZLE_LABELS[set.puzzle]} ${set.slug}`).join(' ')
+  return words(query).every((word) => haystack.includes(word))
+}
+
+export function filterMethods(sets: readonly ALGORITHM_SET[], puzzles: MethodPuzzle[], query = ''): ALGORITHM_SET[] {
+  return sets.filter((set) => (puzzles.length === 0 || puzzles.includes(set.puzzle)) && matchesQuery(set, query))
+}
+
+export function groupByPuzzle(sets: readonly ALGORITHM_SET[]): { puzzle: MethodPuzzle; sets: ALGORITHM_SET[] }[] {
+  return PUZZLE_ORDER.map((puzzle) => ({ puzzle, sets: sets.filter((set) => set.puzzle === puzzle) })).filter(
+    (group) => group.sets.length > 0
+  )
 }
 
 export function countAlgorithms(sets: readonly ALGORITHM_SET[]): number {

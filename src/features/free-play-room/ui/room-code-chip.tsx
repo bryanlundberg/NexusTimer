@@ -21,10 +21,14 @@ export default function RoomCodeChip({ code }: { code: string }) {
           type="button"
           onClick={copy}
           aria-label={copied ? t('code-copied') : t('copy-code')}
-          className="flex h-7 shrink-0 items-center gap-1.5 px-2 font-mono text-xs font-semibold tracking-[0.2em] text-muted-foreground transition-colors hover:text-foreground pointer-coarse:h-10"
+          className="flex h-9 shrink-0 cursor-pointer items-center gap-1.5 bg-muted px-2 sm:px-2.5 font-mono text-sm font-semibold tracking-wide transition-colors hover:bg-muted/70 active:opacity-70 pointer-coarse:h-11"
         >
           {code}
-          {copied ? <CheckGlyph className="size-3 text-success" /> : <CopyGlyph className="size-3" />}
+          {copied ? (
+            <CheckGlyph className="size-3.5 text-success" />
+          ) : (
+            <CopyGlyph className="hidden size-3.5 sm:block" />
+          )}
         </button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={8}>

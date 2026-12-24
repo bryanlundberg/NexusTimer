@@ -54,7 +54,7 @@ export default function PuzzleReplayStage({ replay, size, tempoScale, onReady }:
   const flatMoves = flatPosition.scramble === scramble ? flatPosition.moves : []
   const flatAlg = unsupported ? withScramble(scramble, flatMoves) : null
   const flat = useMemo(() => (flatAlg === null ? null : renderPuzzleImage(puzzle, flatAlg, 'net')), [puzzle, flatAlg])
-  const style = { width: size, height: size, maxWidth: '100%' }
+  const style = { width: size, height: 'auto', aspectRatio: '1', maxWidth: '100%' }
 
   return (
     <>

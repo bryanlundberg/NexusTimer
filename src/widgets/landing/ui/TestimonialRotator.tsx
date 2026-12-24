@@ -1,18 +1,24 @@
 'use client'
 
+import { useState } from 'react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import * as m from 'motion/react-m'
 import { Link } from '@/shared/config/i18n/navigation'
 import { cn } from '@/shared/lib/utils'
+import { pillGhost } from '../lib/pill'
 import { REVIEWS } from '../lib/reviews'
 import SplitReveal from './SplitReveal'
 import CornerHandles from './CornerHandles'
 import { useLandingReducedMotion } from '../model/useLandingReducedMotion'
 
+const SHOWN_ON_PHONE = 2
+const SHOWN_ON_DESKTOP = 4
+
 export default function TestimonialRotator() {
   const t = useTranslations('LandingPage.testimonials')
   const reduce = useLandingReducedMotion()
+  const [expanded, setExpanded] = useState(false)
 
   return (
     <section className="px-4 pt-20 md:px-0 md:pt-28">
@@ -31,7 +37,8 @@ export default function TestimonialRotator() {
             transition={{ duration: 0.5, delay: (i % 2) * 0.1, ease: [0.16, 1, 0.3, 1] }}
             className={cn(
               'flex flex-col justify-between gap-8 bg-background p-6 md:p-8',
-              review.wide && 'md:col-span-2'
+              review.wide && 'md:col-span-2',
+              !expanded && i >= SHOWN_ON_PHONE && (i >= SHOWN_ON_DESKTOP ? 'hidden' : 'max-md:hidden')
             )}
           >
             <blockquote
@@ -68,6 +75,13 @@ export default function TestimonialRotator() {
           </m.figure>
         ))}
       </div>
+      {expanded ? null : (
+        <div className="flex justify-center py-8">
+          <button type="button" onClick={() => setExpanded(true)} className={pillGhost}>
+            {t('more')}
+          </button>
+        </div>
+      )}
     </section>
   )
 }

@@ -20,7 +20,7 @@ export function CubeRecentSpark({ solves, bestTime, className }: CubeRecentSpark
   const empty = SLOTS - recent.length
 
   return (
-    <div aria-hidden className={cn('flex h-6 items-end gap-[3px]', className)}>
+    <div aria-hidden className={cn('flex h-7 items-end gap-[3px]', className)}>
       {Array.from({ length: empty }, (_, index) => (
         <span key={`empty-${index}`} className="h-0.5 w-1.5 bg-muted-foreground/15" />
       ))}
@@ -31,7 +31,7 @@ export function CubeRecentSpark({ solves, bestTime, className }: CubeRecentSpark
           style={{ height: `${solve.dnf ? 100 : heightOf(solve.time)}%` }}
           className={cn(
             'w-1.5',
-            solve.dnf ? 'bg-destructive/40' : solve.time === bestTime ? 'bg-foreground/80' : 'bg-muted-foreground/40'
+            solve.dnf ? 'bg-destructive/60' : solve.time === bestTime ? 'bg-record' : 'bg-muted-foreground/60'
           )}
         />
       ))}

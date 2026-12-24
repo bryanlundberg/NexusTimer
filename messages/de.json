@@ -94,17 +94,14 @@
       "forgot-password-subtitle": "Gib deine E-Mail ein und wir senden dir einen Link zum Zurücksetzen.",
       "forgot-password-title": "Passwort zurücksetzen",
       "have-account": "Du hast bereits ein Konto?",
-      "invalid-token": "Dieser Link ist ungültig oder abgelaufen.",
       "loading": "Wird geladen...",
       "name": "Name",
       "name-placeholder": "Dein Name",
       "new-password": "Neues Passwort",
       "no-account": "Noch kein Konto?",
-      "or-continue-with": "Oder fortfahren mit",
       "password": "Passwort",
       "reset-password-for": "Passwort zurücksetzen für {email}",
       "reset-password-submit": "Passwort zurücksetzen",
-      "reset-password-subtitle": "Gib dein neues Passwort zweimal ein, um fortzufahren.",
       "reset-password-title": "Wähle ein neues Passwort",
       "sign-in-subtitle": "Melde dich an, um deine Solves weiter zu tracken.",
       "sign-up": "Registrieren",
@@ -128,7 +125,25 @@
       "verify-title": "Prüfe deine E-Mails",
       "welcome-back": "Willkommen zurück, Cuber",
       "oauth-account-not-linked": "Diese E-Mail gehört bereits zu einem Konto. Melde dich mit der Methode an, die du vorher verwendet hast.",
-      "oauth-error": "Die Anmeldung ist fehlgeschlagen. Bitte versuche es erneut."
+      "oauth-error": "Die Anmeldung ist fehlgeschlagen. Bitte versuche es erneut.",
+      "or-use-email": "Oder mit deiner E-Mail",
+      "show-password": "Passwort anzeigen",
+      "hide-password": "Passwort verbergen",
+      "password-hint": "Mindestens 8 Zeichen",
+      "change-email": "E-Mail ändern",
+      "resend-in": "Erneut senden in {seconds} s",
+      "account-ready": "Dein Konto ist bereit. Melde dich an, um fortzufahren.",
+      "errors": {
+        "invalid-credentials": "E-Mail oder Passwort ist falsch.",
+        "email-in-use": "Für diese E-Mail gibt es schon ein Konto.",
+        "invalid-or-expired-code": "Dieser Code ist falsch oder abgelaufen.",
+        "code-expired": "Dieser Code ist abgelaufen. Fordere einen neuen an.",
+        "too-many-attempts": "Zu viele Versuche mit diesem Code. Fordere einen neuen an.",
+        "rate-limited": "Zu viele Versuche. Warte etwas und versuche es noch einmal.",
+        "network": "Keine Verbindung. Prüfe dein Internet und versuche es noch einmal.",
+        "unknown": "Etwas ist schiefgelaufen. Versuche es noch einmal.",
+        "invalid-or-expired-token": "Dieser Link ist ungültig oder abgelaufen."
+      }
     },
     "CoreHeader": {
       "give-feedback": "Feedback geben"
@@ -162,7 +177,9 @@
       "close": "Schliessen",
       "personal-note": "Wir lesen jede Nachricht, deine geht nicht verloren.",
       "thanks-note": "Sie ist bei uns angekommen. Danke, dass du dir die Zeit nimmst.",
-      "error": "Dein Feedback konnte nicht gesendet werden. Versuch es noch einmal."
+      "error": "Dein Feedback konnte nicht gesendet werden. Versuch es noch einmal.",
+      "pick-rating": "Wähle aus, wie es für dich war.",
+      "write-comment": "Schreibe einen Kommentar, um es zu senden."
     },
     "HomePage": {
       "title": "Timer",
@@ -541,8 +558,6 @@
       "requests": "Anfragen",
       "sent": "Gesendet",
       "empty": "Du hast noch keine Freunde.",
-      "no-requests": "Du hast keine offenen Anfragen.",
-      "no-sent": "Du hast keine Anfragen gesendet.",
       "find-cubers": "Cuber finden",
       "mutual": "{count, plural, one {# gemeinsamer Freund} other {# gemeinsame Freunde}}",
       "mutual-one": "<accent>{name}</accent> ist ein gemeinsamer Freund",
@@ -623,7 +638,8 @@
       "mute-chat": "Chat stummschalten",
       "unmute-chat": "Stummschaltung aufheben",
       "muted": "Stummgeschaltet",
-      "block-user": "Person blockieren"
+      "block-user": "Person blockieren",
+      "new-message": "Neue Nachricht"
     },
     "LeaderboardsPage": {
       "title": "Schnellste Lösungen",
@@ -681,7 +697,10 @@
         "error": "Die Rangliste konnte nicht geladen werden. Versuche es gleich noch einmal.",
         "source-hint": "Die Zeiten stammen aus dem letzten Backup jedes Cubers, neue Rekorde erscheinen also nach dem nächsten Backup.",
         "categories-label": "Kategorien"
-      }
+      },
+      "scope-global": "Global",
+      "scope-label": "Rangliste",
+      "you": "Du"
     },
     "NavMain": {
       "platform": "Plattform",
@@ -701,8 +720,6 @@
       "account": "Mein Konto",
       "adjust-app": "Einstellungen",
       "public-profile": "Öffentliches Profil",
-      "save-data": "Backup erstellen",
-      "download-data": "Backup wiederherstellen",
       "log-out": "Abmelden",
       "streak-days": "{count, plural, one {Tag in Folge} other {Tage in Folge}}",
       "activity-solves": "{count, plural, =1 {# Solve} other {# Solves}}",
@@ -713,7 +730,9 @@
       "toggle-sidebar": "Seitenleiste ein- oder ausblenden",
       "friends-leaderboard": "Freunde-Rangliste",
       "social": "Soziales",
-      "compete": "Wettkampf"
+      "compete": "Wettkampf",
+      "more": "Mehr",
+      "new": "Neu"
     },
     "Presence": {
       "online": "Online",
@@ -813,7 +832,6 @@
     },
     "SettingsPage": {
       "title": "Einstellungen",
-      "not-authenticated": "Anmelden für Zugriff",
       "unlink-account": "Konto trennen",
       "unlink-account-para1": "Möchtest du die Verknüpfung wirklich aufheben?",
       "unlink-account-para2": "Dies löscht alle Daten von diesem Gerät.",
@@ -822,12 +840,6 @@
       "account": "Konto",
       "loading": "Lade...",
       "no-backup-yet": "Noch kein Backup vorhanden",
-      "backup-tip": "Sichere regelmäßig, damit du nie deine Zeiten verlierst",
-      "save-data-title": "Daten speichern",
-      "save-data-description": "Sichere deine Cubes, Zeiten und Einstellungen in der Cloud.",
-      "save-data-warning": "Ein Backup mit den Daten dieses Geräts wird hochgeladen und zu deinem aktuellen Backup. Frühere Backups bleiben in deinem Verlauf erhalten.",
-      "load-data-title": "Daten laden",
-      "load-data-description": "Stelle deine Daten aus deinem letzten Cloud-Backup wieder her.",
       "load-data-warning": "Beim Wiederherstellen werden die Cloud-Daten mit deinen lokalen Daten zusammengeführt. Nichts wird ersetzt oder gelöscht.",
       "danger-zone": "Gefahrenzone",
       "reset-settings": "Einstellungen zurücksetzen",
@@ -836,7 +848,6 @@
       "delete-app-data-title": "Alle Daten löschen?",
       "delete-app-data-subtitle": "Dies löscht alle Würfel und Zeiten dauerhaft. Bist du sicher?",
       "delete-app-data-success": "Alle Daten gelöscht",
-      "cloud-sync": "Cloud-Sync",
       "backup-applied": "Backup angewendet",
       "backup-apply": "Backup anwenden",
       "backup-apply-confirm": "Anwenden",
@@ -849,11 +860,8 @@
       "backup-delete-title": "Dieses Backup löschen?",
       "backup-deleted": "Backup gelöscht",
       "backups-tab": "Backups",
-      "manage-backups-description": "Sieh dir die in der Cloud gespeicherten Backups an und entferne sie.",
-      "manage-backups-title": "Backups verwalten",
       "no-backups": "Du hast noch keine gespeicherten Backups.",
       "save-data-action": "Jetzt sichern",
-      "load-data-action": "Daten wiederherstellen",
       "backup-uploading": "Backup wird gespeichert",
       "backup-uploading-hint": "Du kannst weiter navigieren. Schließ die App nur nicht, bevor es fertig ist.",
       "backup-upload-error": "Backup konnte nicht gespeichert werden. Versuch es erneut.",
@@ -862,12 +870,16 @@
       "load-data-toast": "Daten geladen",
       "backup-synced": "Mit deinem anderen Gerät synchronisiert",
       "backup-device-section": "Auf diesem Gerät",
-      "backup-cloud-section": "In der Cloud",
       "backup-cubes": "Cubes",
       "backup-solves": "Solves",
       "backup-latest": "Letztes Backup",
-      "backup-size": "Größe",
-      "backup-history": "Verlauf"
+      "backup-history": "Verlauf",
+      "backup-new-solves": "{count, plural, =0 {Keine neuen Solves zu sichern} one {# neuer Solve zu sichern} other {# neue Solves zu sichern}}",
+      "backup-auto": "Sichert sich automatisch alle {count} Solves.",
+      "backup-pull": "Aus der Cloud holen",
+      "backup-history-kept": "Deine letzten {count} Backups werden aufbewahrt.",
+      "backup-apply-safety": "Vorher sichern wir, was du jetzt hast.",
+      "backup-apply-unsaved": "Nicht angewendet: Deine aktuellen Daten konnten nicht vorher gesichert werden. Deine Solves sind unverändert."
     },
     "TransferSolvesPage": {
       "no-source-title": "Hast du einen Solve mit dem falschen Würfel aufgenommen?",
@@ -875,15 +887,15 @@
       "title": "Zeiten übertragen",
       "collection-origin": "Ursprung",
       "collection-destination": "Ziel",
-      "transfer": "Übertragen",
-      "transferring": "Übertragung...",
-      "solves-selected": "Zeiten: ({count} ausgewählt)",
       "select-all": "Alle wählen",
       "deselect-all": "Alle abwählen",
       "failed-transfer": "Übertragung fehlgeschlagen.",
       "no-solves": "Keine Zeiten vorhanden",
       "empty-vault": "Dein Verlauf ist leer.",
-      "cubes-unavailable": "Würfeldaten nicht verfügbar"
+      "transfer-to": "{count} zu {name} übertragen",
+      "pick-destination": "Wähle den Zielwürfel",
+      "no-destination": "Du hast keinen anderen Würfel für dieses Puzzle.",
+      "transferred": "{count, plural, one {# Zeit} other {# Zeiten}} zu {name} übertragen"
     },
     "MainColors": {
       "label": "Hauptfarben",
@@ -967,7 +979,13 @@
       "crop-confirm": "Bild speichern",
       "crop-error": "Das Bild konnte nicht verarbeitet werden. Bitte versuche es erneut.",
       "crop-invalid-file": "Diese Datei ist kein Bild. Wähle eine andere Datei.",
-      "personal-info-description": "Das sehen andere Cuber auf deinem Profil"
+      "personal-info-description": "Das sehen andere Cuber auf deinem Profil",
+      "change-photo": "Foto ändern",
+      "upload-photo": "Foto hochladen",
+      "leave-title": "Ohne Speichern verlassen?",
+      "leave-subtitle": "Deine Profiländerungen gehen verloren.",
+      "leave-confirm": "Verlassen",
+      "delete-account": "Konto löschen"
     },
     "UsernameSettings": {
       "label": "Benutzername",
@@ -1061,7 +1079,8 @@
         "puzzle": "Puzzle",
         "clear": "Filter zurücksetzen",
         "results": "{sets} Sets · {algorithms, number} Algorithmen",
-        "group": "Nach Gruppe filtern"
+        "group": "Nach Gruppe filtern",
+        "all": "Alle"
       },
       "learned-toggle": {
         "learned": "Gelernt",
@@ -1277,7 +1296,8 @@
       "play": "Abspielen",
       "algorithm-label": "Algorithmus",
       "alt": "Alt {index}",
-      "algs-unit": "Algs"
+      "algs-unit": "Algs",
+      "more-algs": "+{count} weitere"
     },
     "Metadata": {
       "title": "Nexus Timer - Professioneller Zauberwürfel Timer",
@@ -1336,7 +1356,8 @@
         "hideSolveInfo": "Solve-Infos ausblenden",
         "showSolveInfo": "Solve-Infos anzeigen",
         "undoLast": "Rückgängig",
-        "viewAlgorithms": "Algorithmen ansehen"
+        "viewAlgorithms": "Algorithmen ansehen",
+        "viewSolution": "Lösung ansehen"
       },
       "editTargetModal": {
         "title": "Zielzeit bearbeiten",
@@ -1355,7 +1376,8 @@
         "applyWithCount": "Anwenden ({count})"
       },
       "cta": {
-        "practiceNow": "Jetzt üben"
+        "practiceNow": "Jetzt üben",
+        "practiceGroup": "{group} üben"
       },
       "smart": {
         "smartCube": "Smart Cube",
@@ -1368,6 +1390,10 @@
       },
       "algorithmsModal": {
         "title": "Algorithmen"
+      },
+      "casesPicked": "{picked} von {total} Fällen",
+      "result": {
+        "newBest": "Neue Bestzeit"
       }
     },
     "TrainerHistoryPage": {
@@ -1658,6 +1684,11 @@
       "claim-error": "Check-in fehlgeschlagen. Versuch es erneut.",
       "reminder": "Der heutige Check-in ist offen",
       "open": "Öffnen"
+    },
+    "NotFound": {
+      "title": "Diese Seite wurde verdreht",
+      "description": "Wir haben jede Ebene durchsucht und sie nicht gefunden. Vielleicht wurde sie verschoben oder gab es nie.",
+      "home": "Zur Startseite"
     }
   },
   "Multiplayer": {
@@ -1787,12 +1818,6 @@
     "bento": {
       "title": "Mehr als ein Timer",
       "subtitle": "Jeder Solve, den du stoppst, fließt in deine Statistiken, dein Profil und dein Training.",
-      "smart-title": "Bereit für Smart Cubes",
-      "smart-desc": "Verbinde GAN, MoYu oder QiYi Smart Cubes per Bluetooth. Jeder Zug wird live erfasst, Move für Move.",
-      "stats-title": "Tiefe Statistiken",
-      "stats-desc": "Trendlinien und Analysen pro Cube zeigen, wie deine Zeiten sinken.",
-      "algs-title": "Algorithmen",
-      "algs-desc": "Komplette Algorithmus-Sets für jeden Fall, bereit zum Lernen und Trainieren.",
       "stats-benefit": "Sieh, ob du wirklich besser wirst",
       "stats-story": "Ein Glücks-Single sagt wenig. Wähle einen beliebigen Monat, und deine Trendlinie und Solve-Verteilung zeigen, ob dein Average wirklich gesunken ist, Würfel für Würfel.",
       "smart-benefit": "Finde heraus, wo du Zeit verlierst",
@@ -1813,7 +1838,8 @@
       "google-play": "Jetzt bei Google Play"
     },
     "testimonials": {
-      "label": "Was die Leute sagen"
+      "label": "Was die Leute sagen",
+      "more": "Mehr Stimmen"
     },
     "cta": {
       "title": "Starte deine erste Lösung.",
@@ -1903,6 +1929,10 @@
       "a6": "Ja. Verbinde den Stackmat per Kabel mit dem Audioeingang deines Geräts, und NexusTimer liest die Zeit direkt aus.",
       "q7": "Welche Disziplinen und Scrambles gibt es?",
       "a7": "Alle WCA-Puzzles: 2x2 bis 7x7, 3x3 einhändig und blind, 4x4 blind, Pyraminx, Megaminx, Skewb, Square-1 und Clock, dazu FTO. Die Scrambles stammen aus einer Portierung von TNoodle, dem offiziellen Scrambler der WCA."
+    },
+    "announcement": {
+      "new": "Neu",
+      "text": "Statistiken zu allen Wettkämpfen"
     }
   },
   "Cookies": {

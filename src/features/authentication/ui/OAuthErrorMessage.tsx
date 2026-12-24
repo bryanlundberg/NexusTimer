@@ -9,7 +9,7 @@ export default function OAuthErrorMessage() {
   if (!error) return null
 
   return (
-    <p role="alert" className="text-sm text-destructive">
+    <p role="alert" className="text-[15px] leading-snug text-destructive">
       {t(error === 'account_not_linked' ? 'oauth-account-not-linked' : 'oauth-error')}
     </p>
   )

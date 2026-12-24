@@ -34,14 +34,14 @@ export function RecordSolveCard({
       onClick={onSelect}
       className="surface flex min-w-0 cursor-pointer flex-col items-center gap-1 p-1.5 pb-2 outline-none"
     >
-      <span className={cn('text-[10px] font-medium', isRecord ? 'text-record' : 'text-muted-foreground')}>{label}</span>
+      <span className={cn('text-xs font-medium', isRecord ? 'text-record' : 'text-muted-foreground')}>{label}</span>
       <div
         aria-hidden
         className="pointer-events-none flex aspect-[4/3] w-full items-center justify-center overflow-hidden"
       >
         <ScrambleDisplay className="size-full" show scramble={solve.scramble} event={category} />
       </div>
-      <span className="flex items-baseline gap-1 text-xs font-bold tabular-nums">
+      <span className="flex items-baseline gap-1 text-[13px] font-bold tabular-nums">
         <span className={cn(isTrimmed && 'text-muted-foreground')}>{isTrimmed ? `(${time})` : time}</span>
         {solve.plus2 && <span className="text-[10px] text-warning">+2</span>}
         {solve.dnf && <span className="text-[10px] text-destructive">DNF</span>}

@@ -28,7 +28,7 @@ export default function MoveChip({
   return (
     <m.span
       style={{ color, borderColor }}
-      className="notch-br-sm relative inline-flex h-10 min-w-11 items-center justify-center overflow-hidden border px-3 font-mono text-lg font-bold md:h-12 md:min-w-12 md:text-xl"
+      className="notch-br-sm relative inline-flex h-10 min-w-10 items-center justify-center overflow-hidden border px-2 font-mono text-lg font-bold md:h-12 md:min-w-12 md:px-3 md:text-xl"
     >
       <m.span aria-hidden style={{ scaleX: fill }} className="absolute inset-0 origin-left bg-[var(--lp-accent)]" />
       <span className="relative">{move}</span>

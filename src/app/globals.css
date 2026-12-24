@@ -368,8 +368,8 @@
       linear-gradient(to var(--fade-dir), transparent, black) var(--fade-end-pos) 0 / var(--fade-end) 100% no-repeat
         no-clip;
     animation:
-      scroll-fade-start linear both,
-      scroll-fade-end linear both;
+      scroll-fade-start 1ms linear both,
+      scroll-fade-end 1ms linear both;
     animation-timeline: scroll(self inline);
     animation-range:
       0 var(--fade-size),
@@ -786,15 +786,33 @@
 @layer components {
   .field {
     position: relative;
-    border: 1px solid transparent;
-    background-color: var(--muted);
+    border: 1px solid color-mix(in oklab, var(--muted-foreground) 80%, var(--background));
+    background-color: var(--background);
     transition:
       border-color var(--dur-fast) var(--ease-solve),
       background-color var(--dur-fast) var(--ease-solve),
       box-shadow var(--dur-fast) var(--ease-solve);
   }
+  .dark .field {
+    background-color: color-mix(in oklab, var(--background) 86%, black);
+  }
+  .field:hover {
+    border-color: var(--muted-foreground);
+  }
+  .field-hover,
+  .field-hover:hover {
+    border-color: color-mix(in oklab, var(--foreground) 18%, transparent);
+  }
+  .field-hover,
+  .dark .field-hover {
+    background-color: var(--muted);
+  }
+  .field-hover:hover,
+  .dark .field-hover:hover {
+    background-color: color-mix(in oklab, var(--foreground) 8%, var(--muted));
+  }
   .field:focus-within {
-    border-color: var(--primary);
+    border-color: color-mix(in oklab, var(--primary) 75%, var(--foreground));
   }
   .field:is(:focus-visible, :has(:focus-visible)) {
     box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
@@ -802,15 +820,6 @@
   .field:has([aria-invalid='true']),
   .field[aria-invalid='true'] {
     border-color: var(--destructive);
-  }
-  .dark .field {
-    background-color: color-mix(in oklab, var(--muted) 50%, transparent);
-  }
-  .field-hover:hover {
-    background-color: color-mix(in oklab, var(--foreground) 5%, var(--muted));
-  }
-  .dark .field-hover:hover {
-    background-color: color-mix(in oklab, var(--muted) 80%, transparent);
   }
 }
 
@@ -916,6 +925,9 @@
   --surface-border-color: color-mix(in oklab, var(--foreground) 25%, var(--border));
   --surface-fill: color-mix(in oklab, var(--card) 80%, var(--background));
 }
+button.surface:not(.surface-panel, .surface-well):active {
+  --surface-fill: color-mix(in oklab, var(--foreground) 14%, var(--background));
+}
 .surface:is([data-record='true'], [data-favorite='true']) {
   --surface-border-color: color-mix(in oklab, var(--record) 45%, var(--border));
   --surface-fill: color-mix(in oklab, var(--record) 7%, var(--background));
@@ -999,17 +1011,6 @@
   }
 }
 
-.auth-rise {
-  animation: auth-rise 600ms var(--ease-solve) both;
-  animation-delay: var(--d, 0ms);
-}
-@keyframes auth-rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
 .auth-flow {
   --flow-border: var(--border);
   position: relative;
@@ -1033,7 +1034,7 @@
   border-top: 1px solid var(--border);
 }
 .auth-flow-label {
-  font-size: 12px;
+  font-size: 14px;
   color: var(--muted-foreground);
   transition: color 200ms var(--ease-solve);
 }
@@ -1072,9 +1073,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .auth-rise {
-    animation: none;
-  }
   .auth-flow,
   .auth-flow-highlight {
     transition: none;

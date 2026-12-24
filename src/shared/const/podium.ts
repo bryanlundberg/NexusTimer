@@ -5,3 +5,9 @@ export const PODIUM_CHIP = [
 ] as const
 
 export const PODIUM_COLOR = ['#f59e0b', '#a1a1aa', '#c2410c'] as const
+
+export const PODIUM_TEXT = [
+  'text-record',
+  'text-zinc-600 dark:text-zinc-300',
+  'text-orange-800 dark:text-orange-400'
+] as const

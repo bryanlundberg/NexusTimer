@@ -18,7 +18,7 @@ const CUBELETS: CubeletSpec[] = [
 
 export default function HeroCubelets({ y }: { y?: MotionValue<number> }) {
   return (
-    <m.div aria-hidden style={{ y }} className="pointer-events-none absolute inset-0 z-[-1]">
+    <m.div aria-hidden style={{ y }} className="pointer-events-none absolute inset-0 z-[-1] hidden md:block">
       {CUBELETS.map((spec, i) => (
         <Cubelet key={i} spec={spec} />
       ))}

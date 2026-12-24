@@ -29,8 +29,8 @@ export function MenuSection({
       <h2
         id={titleId}
         className={cn(
-          'px-4 pb-2 text-[13px] font-medium',
-          tone === 'destructive' ? 'text-destructive' : 'text-muted-foreground'
+          'px-4 pb-2 text-base font-semibold',
+          tone === 'destructive' ? 'text-destructive' : 'text-foreground'
         )}
       >
         {title}

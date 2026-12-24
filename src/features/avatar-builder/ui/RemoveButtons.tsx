@@ -14,7 +14,7 @@ export function RemoveButtons({ recipe, onRemove }: RemoveButtonsProps) {
   if (worn.length === 0) return null
 
   return (
-    <div className="flex flex-wrap gap-1.5">
+    <div className="flex gap-1.5 max-lg:scrollbar-hide max-lg:overflow-x-auto lg:flex-wrap">
       {worn.map((slot) => {
         const item = t(`${SLOT_MESSAGES[slot]}.${recipe[slot]}`)
         return (
@@ -23,7 +23,7 @@ export function RemoveButtons({ recipe, onRemove }: RemoveButtonsProps) {
             type="button"
             onClick={() => onRemove(slot)}
             aria-label={t('remove', { item })}
-            className="inline-flex h-7 items-center gap-1 border border-input bg-background px-2 text-xs transition-colors hover:bg-muted/40 active:scale-[0.97] pointer-coarse:h-9"
+            className="inline-flex h-7 shrink-0 items-center gap-1 border border-input bg-background px-2 text-xs transition-colors hover:bg-muted/40 active:scale-[0.97] pointer-coarse:h-9"
           >
             {item}
             <CloseGlyph className="size-3.5 text-muted-foreground" aria-hidden />

@@ -24,8 +24,8 @@ export default function LeaderboardRefreshBadge({ remainingMs }: LeaderboardRefr
   return (
     <Tooltip>
       <TooltipTrigger asChild>
-        <span className="inline-flex shrink-0 items-center gap-1.5 border border-border/60 bg-card/40 px-2 py-1 font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-          <ReloadGlyph className={cn('size-3 shrink-0', isRefreshing && 'animate-spin')} aria-hidden />
+        <span className="inline-flex w-fit items-center gap-1.5 text-[13px] text-muted-foreground">
+          <ReloadGlyph className={cn('size-3.5 shrink-0', isRefreshing && 'animate-spin')} aria-hidden />
           {isRefreshing ? (
             t('refreshing')
           ) : (

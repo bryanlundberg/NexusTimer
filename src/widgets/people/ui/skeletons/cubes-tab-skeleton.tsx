@@ -2,31 +2,25 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 export function CubesTabSkeleton() {
   return (
-    <div className="flex flex-col border border-border/60 bg-card/40">
+    <div className="grid grid-cols-1 gap-2.5 @2xl/tab:grid-cols-2 @3xl/tab:gap-3">
       {Array.from({ length: 4 }, (_, i) => (
-        <div
-          key={i}
-          className="grid grid-cols-1 gap-2.5 border-b border-border/40 p-3 last:border-b-0 @3xl/tab:grid-cols-[15rem_minmax(0,1fr)_7rem] @3xl/tab:items-center @3xl/tab:gap-5 @3xl/tab:py-2.5"
-        >
-          <div className="flex items-center gap-2.5">
-            <Skeleton className="size-9 shrink-0" />
+        <div key={i} className="surface surface-panel flex flex-col gap-3.5 p-3.5">
+          <div className="flex items-center gap-3">
+            <Skeleton className="size-11 shrink-0" />
             <div className="flex flex-col gap-1.5">
-              <Skeleton className="h-3.5 w-28" />
-              <Skeleton className="h-2.5 w-20" />
+              <Skeleton className="h-4 w-32" />
+              <Skeleton className="h-3.5 w-24" />
             </div>
           </div>
-          <div className="grid grid-cols-4 gap-3">
-            {Array.from({ length: 4 }, (_, j) => (
+          <div className="grid grid-cols-3 gap-3">
+            {Array.from({ length: 3 }, (_, j) => (
               <div key={j} className="flex flex-col gap-1.5">
-                <Skeleton className="h-2.5 w-10" />
-                <Skeleton className="h-6 w-14 max-w-full" />
+                <Skeleton className="h-3.5 w-10" />
+                <Skeleton className="h-6 w-16 max-w-full" />
               </div>
             ))}
           </div>
-          <div className="flex flex-col gap-1.5">
-            <Skeleton className="h-2 w-full" />
-            <Skeleton className="h-2.5 w-20" />
-          </div>
+          <Skeleton className="h-6 w-full" />
         </div>
       ))}
     </div>

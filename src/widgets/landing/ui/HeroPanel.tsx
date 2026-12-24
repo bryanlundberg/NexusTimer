@@ -37,7 +37,7 @@ export default function HeroPanel() {
     <section ref={ref} className="pt-2">
       <m.div
         style={reduce ? undefined : { scale: panelScale }}
-        className="lp-panel relative isolate flex min-h-[calc(100dvh-72px)] origin-top items-center justify-center overflow-hidden rounded-[16px]"
+        className="lp-panel relative isolate flex min-h-[calc(100dvh-104px-var(--lp-notice))] origin-top items-center justify-center overflow-hidden rounded-[16px]"
       >
         <div aria-hidden className="lp-glow" />
         <StickerField />
@@ -47,23 +47,23 @@ export default function HeroPanel() {
           style={
             reduce ? undefined : { y: contentY, opacity: contentOpacity, scale: contentScale, filter: contentBlur }
           }
-          className="mx-auto max-w-5xl px-6 pb-[22vh] pt-20 text-center"
+          className="mx-auto max-w-5xl px-6 pb-[22vh] pt-20 text-center [@media(max-height:800px)]:pb-24 [@media(max-height:800px)]:pt-10"
         >
           <h1 className="font-[family-name:var(--font-space-grotesk)] text-balance text-[clamp(2.6rem,7vw,5.75rem)] font-medium leading-[1.05] tracking-[-0.04em]">
             <SplitReveal
               segments={[{ text: t('hero.title-before') }, { text: t('hero.title-highlight'), className: SHIMMER }]}
-              delay={0.3}
+              delay={0.05}
             />
           </h1>
           <p
             className="lp-rise mx-auto mt-7 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground md:text-xl"
-            style={{ animationDelay: '0.8s' }}
+            style={{ animationDelay: '0.25s' }}
           >
             {t('hero.subtitle')}
           </p>
           <div
             className="lp-rise mt-10 flex flex-wrap items-center justify-center gap-3"
-            style={{ animationDelay: '0.95s' }}
+            style={{ animationDelay: '0.35s' }}
           >
             <Magnetic>
               <Link href="/app" className={cn(pillInverse, 'group relative overflow-hidden')}>

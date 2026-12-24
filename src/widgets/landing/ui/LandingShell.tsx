@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, ReactNode, useRef, useState } from 'react'
+import { Fragment, ReactNode, UIEvent, useRef, useState } from 'react'
 import { LazyMotion } from 'motion/react'
 import { ReducedMotionContext, useMotionPreference } from '../model/useLandingReducedMotion'
 import { useSmoothScroll } from '../model/useSmoothScroll'
@@ -21,6 +21,8 @@ import { LandingScrollContext } from '../model/landingScroll'
 import ScrollProgress from './ScrollProgress'
 import VelocityMarquee from './VelocityMarquee'
 import AssemblyScene from './AssemblyScene'
+import StartBar from './StartBar'
+import AnnouncementBar from './AnnouncementBar'
 
 const loadMotionFeatures = () => import('../model/motionFeatures').then((mod) => mod.default)
 
@@ -28,9 +30,17 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
   const reduce = useMotionPreference()
   const motionKey = reduce ? 'static' : 'animated'
   const [pastHero, setPastHero] = useState(false)
+  const [atClosing, setAtClosing] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
+  const closingRef = useRef<HTMLDivElement>(null)
 
   useSmoothScroll(containerRef, reduce)
+
+  const onScroll = (event: UIEvent<HTMLDivElement>) => {
+    const { scrollTop, clientHeight } = event.currentTarget
+    setPastHero(scrollTop > clientHeight - 64)
+    setAtClosing((closingRef.current?.getBoundingClientRect().top ?? Infinity) < clientHeight)
+  }
 
   return (
     <LazyMotion features={loadMotionFeatures} strict>
@@ -40,9 +50,10 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
             <ScrollProgress />
             <div
               ref={containerRef}
-              onScroll={(e) => setPastHero(e.currentTarget.scrollTop > e.currentTarget.clientHeight - 64)}
-              className="relative h-full overflow-y-auto overflow-x-hidden"
+              onScroll={onScroll}
+              className="relative h-full overflow-y-auto overflow-x-hidden [--lp-notice:60px] md:[--lp-notice:48px]"
             >
+              <AnnouncementBar />
               <div className="flex min-h-full flex-col">
                 <div className={frame}>
                   <PinnedBar showAction={pastHero} />
@@ -53,9 +64,9 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
                     <RailFrame>
                       {/* Reset motion styles without remounting the FAQ accordion. */}
                       <Fragment key={motionKey}>
-                        <AssemblyScene />
-                        <SectionBand />
                         <PlatformSection />
+                        <SectionBand />
+                        <AssemblyScene />
                         <SectionBand variant="hatch" />
                         <UnifiedSection />
                         <SectionBand />
@@ -70,13 +81,16 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
                       <FaqSection />
                       <SectionBand />
                     </RailFrame>
-                    <ClosingPanel key={`closing-${motionKey}`} />
+                    <div ref={closingRef}>
+                      <ClosingPanel key={`closing-${motionKey}`} />
+                    </div>
                   </main>
 
                   {footer}
                 </div>
               </div>
             </div>
+            <StartBar visible={pastHero && !atClosing} />
           </div>
         </LandingScrollContext>
       </ReducedMotionContext>

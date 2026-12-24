@@ -28,7 +28,7 @@ const SLOW_DOWN = 'Too many requests, please try again later'
 
 function failure(scope: string, error: unknown) {
   if (error instanceof AuthError) {
-    return Response.json({ message: error.message } satisfies ApiError, { status: error.status })
+    return Response.json({ message: error.message, code: error.code } satisfies ApiError, { status: error.status })
   }
   return serverError(scope, error)
 }

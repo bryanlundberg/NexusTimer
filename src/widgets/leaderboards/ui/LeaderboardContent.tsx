@@ -8,7 +8,10 @@ import LeaderboardPodium from '@/features/leaderboards-table/ui/LeaderboardPodiu
 import LeaderboardHero from '@/features/leaderboards/ui/LeaderboardHero'
 import { LEADERBOARD_PUZZLE_OPTIONS } from '@/features/leaderboards/model/puzzle-options'
 import { LEADERBOARD_VIEWS } from '@/features/leaderboards/model/leaderboard-view'
-import { useDeferredValue, useMemo, useRef } from 'react'
+import LeaderboardNotice from '@/features/leaderboards-table/ui/LeaderboardNotice'
+import LeaderboardViewerBar from '@/features/leaderboards-table/ui/LeaderboardViewerBar'
+import { useSession } from '@/shared/model/useSession'
+import { useDeferredValue, useId, useMemo, useRef } from 'react'
 import { useTranslations } from 'next-intl'
 import CoreHeader from '@/shared/ui/core-header/ui/CoreHeader'
 import { PageBody } from '@/shared/ui/page-body/PageBody'
@@ -33,7 +36,11 @@ export default function LeaderboardContent() {
     [selected]
   )
 
-  const { solves, nextRefreshAt, isLoading, mutate } = useLeaderboards(option.puzzle, option.smart, view === 'persons')
+  const { solves, nextRefreshAt, isLoading, isError, mutate } = useLeaderboards(
+    option.puzzle,
+    option.smart,
+    view === 'persons'
+  )
   const remainingMs = useNextRefresh(nextRefreshAt, () => void mutate())
 
   const deferredSolves = useDeferredValue(solves)
@@ -41,6 +48,12 @@ export default function LeaderboardContent() {
 
   const ranked = useMemo(() => (deferredSolves ?? []).filter((solve) => solve?.user), [deferredSolves])
   const hasPodium = ranked.length >= PODIUM_SIZE
+
+  const { data: session } = useSession()
+  const viewerId = session?.user?.id
+  const viewerRowId = useId()
+  const viewerIndex = viewerId ? ranked.findIndex((solve) => solve.user._id === viewerId) : -1
+  const viewer = { viewerIndex, viewerRowId }
 
   return (
     <ScrollArea ref={scrollRef} className={'max-h-dvh overflow-auto'}>
@@ -55,21 +68,26 @@ export default function LeaderboardContent() {
         remainingMs={remainingMs}
       />
 
-      <PageBody variant="data" className="mx-auto w-full max-w-4xl space-y-6 px-3">
+      <PageBody variant="data" className="mx-auto w-full max-w-4xl px-3 pb-3">
         {isLoading || isRenderingRows ? (
           <LeaderboardTableSkeleton />
+        ) : isError && !solves ? (
+          <LeaderboardNotice message={t('friends.error')} onRetry={() => void mutate()} />
         ) : ranked.length === 0 ? (
-          <p className="mx-auto max-w-4xl border border-border/60 bg-card/40 px-4 py-10 text-center text-sm text-muted-foreground">
-            {t('empty')}
-          </p>
+          <LeaderboardNotice message={t('empty')} />
         ) : (
           <>
-            {hasPodium && <LeaderboardPodium key={`${selected}-${view}`} solves={ranked} />}
+            {hasPodium && <LeaderboardPodium key={`${selected}-${view}`} solves={ranked} {...viewer} />}
             {(!hasPodium || ranked.length > PODIUM_SIZE) && (
               <LeaderboardTable
                 solves={hasPodium ? ranked.slice(PODIUM_SIZE) : ranked}
                 rankOffset={hasPodium ? PODIUM_SIZE : 0}
+                viewerId={viewerId}
+                {...viewer}
               />
+            )}
+            {viewerIndex >= 0 && (
+              <LeaderboardViewerBar rank={viewerIndex + 1} time={ranked[viewerIndex].time} rowId={viewerRowId} />
             )}
           </>
         )}

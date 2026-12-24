@@ -3,21 +3,16 @@
 import { useRef, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { useTranslations } from 'next-intl'
-import { EllipsisGlyph, PencilGlyph, PlusGlyph, SmilePlusGlyph, TrashGlyph } from '@/components/ui/glyph-icons'
-import { buttonVariants } from '@/components/ui/button'
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle
-} from '@/components/ui/alert-dialog'
+  CopyGlyph,
+  EllipsisGlyph,
+  PencilGlyph,
+  PlusGlyph,
+  SmilePlusGlyph,
+  TrashGlyph
+} from '@/components/ui/glyph-icons'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { QUICK_REACTIONS } from '@/entities/chat/lib/reactions'
-import type { DeleteScope } from '@/entities/chat/model/types'
 
 const EmojiPicker = dynamic(() => import('@/shared/ui/emoji-picker/EmojiPicker').then((m) => m.EmojiPicker), {
   ssr: false
@@ -27,23 +22,24 @@ interface Props {
   isOwn: boolean
   canEdit: boolean
   canReact: boolean
-  canDeleteForEveryone: boolean
+  canCopy: boolean
   onReact: (emoji: string) => void
   onEdit: () => void
-  onDelete: (scope: DeleteScope) => void
+  onCopy: () => void
+  onDelete: () => void
 }
 
 const triggerClass =
-  'flex size-7 items-center justify-center rounded-full border border-border/60 bg-background/90 text-muted-foreground transition-colors hover:text-foreground data-[state=open]:text-foreground'
+  'flex size-8 cursor-pointer items-center justify-center rounded-full border border-border/60 bg-background/90 text-muted-foreground transition-colors hover:text-foreground data-[state=open]:text-foreground'
 
 const PICKER_HEIGHT = 300
 
-export function MessageActions({ isOwn, canEdit, canReact, canDeleteForEveryone, onReact, onEdit, onDelete }: Props) {
+export function MessageActions({ isOwn, canEdit, canReact, canCopy, onReact, onEdit, onCopy, onDelete }: Props) {
   const t = useTranslations('Index.ChatPage')
+  const tTooltips = useTranslations('Index.tooltips')
   const [reactOpen, setReactOpen] = useState(false)
   const [showPicker, setShowPicker] = useState(false)
   const [pickerSide, setPickerSide] = useState<'top' | 'bottom'>('bottom')
-  const [confirming, setConfirming] = useState(false)
   const reactTriggerRef = useRef<HTMLButtonElement>(null)
 
   const align = isOwn ? 'end' : 'start'
@@ -60,11 +56,6 @@ export function MessageActions({ isOwn, canEdit, canReact, canDeleteForEveryone,
   const react = (emoji: string) => {
     onReact(emoji)
     setReactOpen(false)
-  }
-
-  const remove = (scope: DeleteScope) => {
-    setConfirming(false)
-    onDelete(scope)
   }
 
   return (
@@ -122,40 +113,24 @@ export function MessageActions({ isOwn, canEdit, canReact, canDeleteForEveryone,
           <EllipsisGlyph className="size-4" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align={align} className="min-w-40">
+          {canCopy && (
+            <DropdownMenuItem onSelect={onCopy}>
+              <CopyGlyph className="size-4" />
+              {tTooltips('copy')}
+            </DropdownMenuItem>
+          )}
           {canEdit && (
             <DropdownMenuItem onSelect={onEdit}>
               <PencilGlyph className="size-4" />
               {t('edit')}
             </DropdownMenuItem>
           )}
-          <DropdownMenuItem variant="destructive" onSelect={() => setConfirming(true)}>
+          <DropdownMenuItem variant="destructive" onSelect={onDelete}>
             <TrashGlyph className="size-4" />
             {t('delete')}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-
-      <AlertDialog open={confirming} onOpenChange={setConfirming}>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{t('delete-message')}</AlertDialogTitle>
-            <AlertDialogDescription>
-              {t(canDeleteForEveryone ? 'delete-message-hint' : 'delete-message-hint-mine')}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>{t('cancel')}</AlertDialogCancel>
-            <AlertDialogAction className={buttonVariants({ variant: 'secondary' })} onClick={() => remove('me')}>
-              {t('delete-for-me')}
-            </AlertDialogAction>
-            {canDeleteForEveryone && (
-              <AlertDialogAction className={buttonVariants({ variant: 'destructive' })} onClick={() => remove('all')}>
-                {t('delete-for-everyone')}
-              </AlertDialogAction>
-            )}
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </div>
   )
 }

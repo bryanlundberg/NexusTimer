@@ -15,7 +15,7 @@ export function phaseMarkers(analysis: SolveAnalysis | null): ReplayMarker[] {
     const marker: ReplayMarker = {
       key: phase.key,
       name: phase.label,
-      label: formatTime(phase.duration, 1),
+      label: formatTime(phase.duration, 2),
       moveIndex: phase.moveIndex,
       lineClass: phase.bgClass,
       labelClass: phase.textClass
@@ -24,7 +24,7 @@ export function phaseMarkers(analysis: SolveAnalysis | null): ReplayMarker[] {
       return phase.slots.map((slot, i) => ({
         key: slot.key,
         name: `${phase.label} ${i + 1}`,
-        label: formatTime(slot.duration, 1),
+        label: formatTime(slot.duration, 2),
         moveIndex: slot.moveIndex,
         lineClass: slot.bgClass,
         labelClass: slot.textClass

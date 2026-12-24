@@ -82,60 +82,55 @@ export default function ConfirmSolveModal({
       }}
     >
       <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>{t('title', { time: formatTime(time ?? solvingTime) })}</AlertDialogTitle>
-          <AlertDialogDescription className="mb-4">
+        <AlertDialogHeader className="gap-1 text-center sm:text-center">
+          <AlertDialogTitle className="sr-only">
+            {t('title', { time: formatTime(time ?? solvingTime) })}
+          </AlertDialogTitle>
+          <p aria-hidden className="font-display text-5xl leading-tight font-semibold tabular-nums">
+            {formatTime(time ?? solvingTime)}
+          </p>
+          <AlertDialogDescription>
             {t('description')}
             {remainingMs !== undefined && (
               <span className="mt-1 block tabular-nums">{t('auto-dnf', { time: mmss })}</span>
             )}
           </AlertDialogDescription>
-
-          <div className="mb-4 space-y-1.5">
-            <label htmlFor="confirm-solve-cube" className="text-[13px] text-muted-foreground sm:text-xs">
-              {t('save-to-cube-label')}
-            </label>
-            <Select value={selectedCubeId} onValueChange={handleSelect} disabled={cubes.length === 0}>
-              <SelectTrigger id="confirm-solve-cube" className="h-10 w-full pointer-coarse:h-11">
-                <SelectValue placeholder={cubes.length === 0 ? t('save-to-cube-empty') : t('save-to-cube-none')} />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={NONE_VALUE}>{t('save-to-cube-none')}</SelectItem>
-                {cubes.map((cube) => (
-                  <SelectItem key={cube.id} value={cube.id}>
-                    {cube.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-
-          <div className="grid grid-cols-3 gap-2 [&>*]:pointer-coarse:h-12">
-            <Button
-              className={'w-full'}
-              variant={'destructive'}
-              onClick={() => handleClose({ plus2: false, dnf: true })}
-            >
-              {t('dnf')}
-            </Button>
-            <Button
-              className={'w-full'}
-              variant={'secondary'}
-              disabled={minimumPenalty === 'dnf'}
-              onClick={() => handleClose({ plus2: true, dnf: false })}
-            >
-              {t('plus2')}
-            </Button>
-            <Button
-              className={'w-full'}
-              variant={'default'}
-              disabled={minimumPenalty !== 'none'}
-              onClick={() => handleClose({ plus2: false, dnf: false })}
-            >
-              {t('ok')}
-            </Button>
-          </div>
         </AlertDialogHeader>
+
+        <div className="grid grid-cols-3 gap-2 *:h-14 *:text-base">
+          <Button variant="destructive" onClick={() => handleClose({ plus2: false, dnf: true })}>
+            {t('dnf')}
+          </Button>
+          <Button
+            variant="secondary"
+            disabled={minimumPenalty === 'dnf'}
+            onClick={() => handleClose({ plus2: true, dnf: false })}
+          >
+            {t('plus2')}
+          </Button>
+          <Button disabled={minimumPenalty !== 'none'} onClick={() => handleClose({ plus2: false, dnf: false })}>
+            {t('ok')}
+          </Button>
+        </div>
+
+        <div className="space-y-1.5 text-left">
+          <label htmlFor="confirm-solve-cube" className="text-[13px] text-muted-foreground">
+            {t('save-to-cube-label')}
+          </label>
+          <Select value={selectedCubeId} onValueChange={handleSelect} disabled={cubes.length === 0}>
+            <SelectTrigger id="confirm-solve-cube" className="w-full">
+              <SelectValue placeholder={cubes.length === 0 ? t('save-to-cube-empty') : t('save-to-cube-none')} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={NONE_VALUE}>{t('save-to-cube-none')}</SelectItem>
+              {cubes.map((cube) => (
+                <SelectItem key={cube.id} value={cube.id}>
+                  {cube.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </AlertDialogContent>
     </AlertDialog>
   )

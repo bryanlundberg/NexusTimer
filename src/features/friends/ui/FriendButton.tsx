@@ -17,16 +17,20 @@ import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import type { RelationshipStatus } from '@/entities/friendship/model/types'
 import { useFriendActions } from '@/features/friends/model/useFriendActions'
+import { cn } from '@/shared/lib/utils'
 import { FriendActionDialog } from '@/features/friends/ui/FriendActionDialog'
+
+const SIZE = 'gap-1.5 pointer-coarse:h-10'
 
 interface Props {
   userId: string
   name: string
   status: RelationshipStatus
   canRequest?: boolean
+  className?: string
 }
 
-export function FriendButton({ userId, name, status, canRequest = true }: Props) {
+export function FriendButton({ userId, name, status, canRequest = true, className }: Props) {
   const t = useTranslations('Index.FriendsPage')
   const { add, remove, unblock, pendingId } = useFriendActions()
   const [confirming, setConfirming] = useState(false)
@@ -35,22 +39,17 @@ export function FriendButton({ userId, name, status, canRequest = true }: Props)
   if (status === 'pending_in') {
     return (
       <>
-        <div className="surface surface-panel flex w-full flex-col gap-3 p-3.5 sm:w-auto sm:max-w-xs">
+        <div className="surface surface-panel flex w-full max-w-md flex-col gap-3.5 p-3.5 text-left">
           <div className="flex items-center gap-2.5">
             <UserPlusGlyph className="size-5 shrink-0" />
-            <div className="flex min-w-0 flex-col gap-1">
-              <span className="font-display text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                {t('request-label')}
-              </span>
-              <p className="text-sm leading-snug">{t('request-received', { name })}</p>
-            </div>
+            <p className="min-w-0 text-[15px] leading-snug font-medium">{t('request-received', { name })}</p>
           </div>
 
           <div className="flex items-center gap-2">
             <Button
               size="sm"
               variant="ghost"
-              className="flex-1 gap-1.5 pointer-coarse:h-10"
+              className="h-11 flex-1 gap-1.5 pointer-coarse:h-12"
               disabled={busy}
               onClick={() => setConfirming(true)}
             >
@@ -59,7 +58,7 @@ export function FriendButton({ userId, name, status, canRequest = true }: Props)
             </Button>
             <Button
               size="sm"
-              className="flex-1 gap-1.5 pointer-coarse:h-10"
+              className="h-11 flex-1 gap-1.5 pointer-coarse:h-12"
               disabled={busy}
               onClick={() => add(userId)}
             >
@@ -81,13 +80,7 @@ export function FriendButton({ userId, name, status, canRequest = true }: Props)
 
   if (status === 'blocked') {
     return (
-      <Button
-        size="sm"
-        variant="ghost"
-        className="gap-1.5 pointer-coarse:h-10"
-        disabled={busy}
-        onClick={() => unblock(userId)}
-      >
+      <Button size="sm" variant="ghost" className={cn(SIZE, className)} disabled={busy} onClick={() => unblock(userId)}>
         <UserXGlyph className="size-4" />
         {t('unblock')}
       </Button>
@@ -96,7 +89,7 @@ export function FriendButton({ userId, name, status, canRequest = true }: Props)
 
   if (status === 'none' && !canRequest) {
     return (
-      <Button size="sm" variant="ghost" className="gap-1.5 pointer-coarse:h-10" disabled>
+      <Button size="sm" variant="ghost" className={cn(SIZE, className)} disabled>
         <UserLockGlyph className="size-4" />
         {t('requests-closed-label')}
       </Button>
@@ -105,7 +98,7 @@ export function FriendButton({ userId, name, status, canRequest = true }: Props)
 
   if (status === 'none') {
     return (
-      <Button size="sm" className="gap-1.5 pointer-coarse:h-10" disabled={busy} onClick={() => add(userId)}>
+      <Button size="sm" className={cn(SIZE, className)} disabled={busy} onClick={() => add(userId)}>
         <UserPlusGlyph className="size-4" />
         {t('add-friend')}
       </Button>
@@ -119,9 +112,9 @@ export function FriendButton({ userId, name, status, canRequest = true }: Props)
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button size="sm" variant="ghost" className="gap-1.5 border border-input pointer-coarse:h-10" disabled={busy}>
+          <Button size="sm" variant="outline" className={cn(SIZE, className)} disabled={busy}>
             {isFriend ? <UserCheckGlyph className="size-4" /> : <ClockGlyph className="size-4" />}
-            <span>{isFriend ? t('title') : t('request-sent')}</span>
+            <span className="truncate">{isFriend ? t('title') : t('request-sent')}</span>
             <ChevronDownGlyph className="size-3.5 opacity-60" />
           </Button>
         </DropdownMenuTrigger>

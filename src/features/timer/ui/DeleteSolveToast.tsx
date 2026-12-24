@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { motion } from 'motion/react'
 import { Button } from '@/components/ui/button'
-import { QaDeleteIcon } from '@/components/ui/quick-action-icons'
+import { TrashGlyph } from '@/components/ui/glyph-icons'
 
 interface DeleteSolveToastProps {
   title: ReactNode
@@ -18,7 +18,7 @@ export default function DeleteSolveToast({ title, hint, actionLabel, durationMs,
       className="menu-panel relative flex w-[var(--width)] max-w-full items-center gap-3 overflow-hidden border-destructive/50 p-3"
     >
       <span className="flex size-8 shrink-0 items-center justify-center bg-destructive/15 text-destructive">
-        <QaDeleteIcon className="size-4" />
+        <TrashGlyph className="size-4" />
       </span>
 
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">

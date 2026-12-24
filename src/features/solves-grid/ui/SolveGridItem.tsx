@@ -75,33 +75,33 @@ export default function SolveGridItem({ index, orderedSolves, solve, isRecord = 
       {selectionMode ? (
         <div
           className={cn(
-            'absolute top-1 right-1 md:top-2 md:right-2 flex size-4 items-center justify-center border transition-colors',
-            selected ? 'border-primary bg-primary text-primary-foreground' : 'border-muted-foreground/40'
+            'absolute top-1 right-1 md:top-2 md:right-2 flex size-5 items-center justify-center border transition-colors',
+            selected ? 'border-primary bg-primary text-primary-foreground' : 'border-muted-foreground/70'
           )}
           data-testid={`solve-select-indicator-${index}`}
         >
-          {selected && <CheckGlyph className="size-3" />}
+          {selected && <CheckGlyph className="size-3.5" />}
         </div>
       ) : (
-        <div className="absolute top-1 right-1 md:top-2 md:right-2 text-[10px] tabular-nums text-muted-foreground/70">
+        <div className="absolute top-1.5 right-2 text-[11px] leading-none tabular-nums text-muted-foreground">
           #{index + 1}
         </div>
       )}
 
       <div className="flex items-end gap-1 tabular-nums">
         {item.dnf ? (
-          <span className="text-xl md:text-2xl font-semibold text-destructive" data-testid={`dnf-icon-${index}`}>
+          <span className="text-2xl font-semibold text-destructive" data-testid={`dnf-icon-${index}`}>
             DNF
           </span>
         ) : (
           <>
-            <span className={cn('text-xl md:text-2xl font-semibold', isRecord && 'text-record')}>{integerPart}</span>
-            <span className={cn('text-sm md:text-base', isRecord ? 'text-record/70' : 'text-muted-foreground')}>
+            <span className={cn('text-2xl font-semibold', isRecord && 'text-record')}>{integerPart}</span>
+            <span className={cn('text-base', isRecord ? 'text-record/80' : 'text-muted-foreground')}>
               .{decimalPart}
             </span>
             {item.plus2 ? (
               <span
-                className="ms-1 md:ms-2 text-[10px] md:text-xs font-bold px-1 md:px-1.5 py-0.5 bg-destructive/15 text-destructive"
+                className="ms-1 md:ms-2 text-[11px] md:text-xs font-bold px-1 md:px-1.5 py-0.5 bg-destructive/15 text-destructive"
                 data-testid={`plus-two-icon-${index}`}
               >
                 +2
@@ -111,7 +111,7 @@ export default function SolveGridItem({ index, orderedSolves, solve, isRecord = 
         )}
       </div>
 
-      <div className="mt-1 md:mt-2 text-[10px] md:text-xs text-muted-foreground">
+      <div className="mt-1 md:mt-2 text-[11px] md:text-xs text-muted-foreground">
         {dayjs(item.endTime || 0)
           .locale(locale)
           .format('MMM DD, YYYY')}

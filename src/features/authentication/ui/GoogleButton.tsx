@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { useSession } from '@/shared/model/useSession'
 import { useTranslations } from 'next-intl'
-import OAuthIconButton from '@/features/authentication/ui/OAuthIconButton'
+import OAuthButton from '@/features/authentication/ui/OAuthButton'
 import { signInWithProvider } from '@/features/authentication/model/sign-in-social'
 
 export default function GoogleButton() {
@@ -13,8 +13,8 @@ export default function GoogleButton() {
   if (session?.user?.id) return null
 
   return (
-    <OAuthIconButton label={t('continue-google')} brand="#4285f4" onClick={() => signInWithProvider('google')}>
+    <OAuthButton label={t('continue-google')} onClick={() => signInWithProvider('google')}>
       <Image src="/timer-logos/google.svg" alt="" width={20} height={20} />
-    </OAuthIconButton>
+    </OAuthButton>
   )
 }

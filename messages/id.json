@@ -91,7 +91,6 @@
       "welcome-back": "Selamat datang kembali, cuber",
       "sign-in-subtitle": "Masuk untuk terus melacak solve-mu.",
       "sign-up-subtitle": "Simpan solve-mu, naiki papan peringkat, pelajari algoritma.",
-      "or-continue-with": "Atau lanjutkan dengan",
       "create-account": "Buat Akun",
       "name": "Nama",
       "name-placeholder": "Namamu",
@@ -115,12 +114,10 @@
       "forgot-password-sent-title": "Periksa kotak masukmu",
       "forgot-password-sent-description": "Jika akun untuk {email} ada, kami telah mengirim tautan untuk mengatur ulang kata sandimu.",
       "reset-password-title": "Pilih kata sandi baru",
-      "reset-password-subtitle": "Masukkan kata sandi barumu dua kali untuk melanjutkan.",
       "reset-password-for": "Mengatur ulang kata sandi untuk {email}",
       "new-password": "Kata sandi baru",
       "confirm-password": "Konfirmasi kata sandi",
       "reset-password-submit": "Atur ulang kata sandi",
-      "invalid-token": "Tautan atur ulang ini tidak valid atau telah kedaluwarsa.",
       "back-to-sign-in": "Kembali ke halaman masuk",
       "legal-notice": "Dengan melanjutkan, kamu menyetujui <terms>Ketentuan Layanan</terms> dan <privacy>Kebijakan Privasi</privacy> kami, serta menyatakan bahwa kamu berusia minimal 13 tahun.",
       "validation": {
@@ -135,7 +132,25 @@
         "passwords-dont-match": "Kata sandi tidak cocok"
       },
       "oauth-account-not-linked": "Email ini sudah terdaftar di sebuah akun. Masuk dengan metode yang kamu gunakan sebelumnya.",
-      "oauth-error": "Kami tidak bisa memasukkanmu. Silakan coba lagi."
+      "oauth-error": "Kami tidak bisa memasukkanmu. Silakan coba lagi.",
+      "or-use-email": "Atau pakai emailmu",
+      "show-password": "Tampilkan kata sandi",
+      "hide-password": "Sembunyikan kata sandi",
+      "password-hint": "Minimal 8 karakter",
+      "change-email": "Ubah email",
+      "resend-in": "Kirim ulang dalam {seconds} dtk",
+      "account-ready": "Akunmu sudah siap. Masuk untuk melanjutkan.",
+      "errors": {
+        "invalid-credentials": "Email atau kata sandi salah.",
+        "email-in-use": "Email ini sudah punya akun.",
+        "invalid-or-expired-code": "Kode itu salah atau sudah kedaluwarsa.",
+        "code-expired": "Kode itu sudah kedaluwarsa. Minta yang baru.",
+        "too-many-attempts": "Terlalu banyak percobaan dengan kode ini. Minta yang baru.",
+        "rate-limited": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
+        "network": "Tidak bisa terhubung. Periksa internetmu lalu coba lagi.",
+        "unknown": "Ada yang salah. Coba lagi.",
+        "invalid-or-expired-token": "Tautan atur ulang ini tidak valid atau telah kedaluwarsa."
+      }
     },
     "CoreHeader": {
       "give-feedback": "Beri Masukan"
@@ -169,7 +184,9 @@
       "close": "Tutup",
       "personal-note": "Kami membaca setiap pesan, jadi pesanmu tidak akan hilang.",
       "thanks-note": "Sudah kami terima. Terima kasih sudah meluangkan waktu.",
-      "error": "Masukanmu gagal dikirim. Coba lagi."
+      "error": "Masukanmu gagal dikirim. Coba lagi.",
+      "pick-rating": "Pilih bagaimana pengalamanmu.",
+      "write-comment": "Tulis komentar untuk mengirim."
     },
     "HomePage": {
       "title": "Timer",
@@ -548,8 +565,6 @@
       "requests": "Permintaan",
       "sent": "Terkirim",
       "empty": "Kamu belum punya teman.",
-      "no-requests": "Kamu tidak punya permintaan yang tertunda.",
-      "no-sent": "Kamu belum mengirim permintaan apa pun.",
       "find-cubers": "Cari cuber",
       "mutual": "{count, plural, other {# teman bersama}}",
       "mutual-one": "<accent>{name}</accent> adalah teman bersama",
@@ -630,7 +645,8 @@
       "mute-chat": "Bisukan chat",
       "unmute-chat": "Aktifkan suara",
       "muted": "Dibisukan",
-      "block-user": "Blokir pengguna"
+      "block-user": "Blokir pengguna",
+      "new-message": "Pesan baru"
     },
     "LeaderboardsPage": {
       "title": "Solve Tercepat",
@@ -688,7 +704,10 @@
         "error": "Peringkat gagal dimuat. Coba lagi sebentar lagi.",
         "source-hint": "Waktu diambil dari backup terbaru setiap cuber, jadi rekor baru muncul setelah backup berikutnya disimpan.",
         "categories-label": "Kategori"
-      }
+      },
+      "scope-global": "Global",
+      "scope-label": "Papan peringkat",
+      "you": "Kamu"
     },
     "NavMain": {
       "platform": "Platform",
@@ -710,8 +729,6 @@
       "account": "Akun Saya",
       "adjust-app": "Pengaturan",
       "public-profile": "Profil Publik",
-      "save-data": "Buat cadangan",
-      "download-data": "Pulihkan cadangan",
       "log-out": "Keluar",
       "streak-days": "{count, plural, other {hari berturut-turut}}",
       "activity-solves": "{count, plural, other {# solve}}",
@@ -720,7 +737,9 @@
       "toggle-sidebar": "Tampilkan atau sembunyikan sidebar",
       "friends-leaderboard": "Peringkat teman",
       "social": "Sosial",
-      "compete": "Bertanding"
+      "compete": "Bertanding",
+      "more": "Lainnya",
+      "new": "Baru"
     },
     "Presence": {
       "online": "Online",
@@ -820,7 +839,6 @@
     },
     "SettingsPage": {
       "title": "Pengaturan",
-      "not-authenticated": "Autentikasi untuk mendapatkan akses",
       "unlink-account": "Putuskan tautan akun",
       "unlink-account-para1": "Apakah kamu yakin ingin memutuskan tautan dari akun",
       "unlink-account-para2": "Memutuskan tautan akan menghapus semua data dari perangkat ini.",
@@ -829,15 +847,7 @@
       "account": "Akun",
       "loading": "Memuat...",
       "no-backup-yet": "Belum ada cadangan",
-      "backup-tip": "Cadangkan secara rutin agar solve-mu tidak pernah hilang",
-      "save-data-title": "Simpan data",
-      "save-data-description": "Cadangkan cube, waktu, dan pengaturanmu ke cloud.",
-      "save-data-warning": "Cadangan dengan data perangkat ini akan diunggah dan menjadi cadangan terkinimu. Cadangan sebelumnya tetap tersimpan di riwayat.",
-      "load-data-title": "Muat data",
-      "load-data-description": "Pulihkan datamu dari cadangan cloud terbaru.",
       "load-data-warning": "Saat memulihkan, data cloud digabungkan dengan data lokalmu. Tidak ada yang diganti atau dihapus.",
-      "manage-backups-title": "Kelola cadangan",
-      "manage-backups-description": "Lihat dan hapus cadangan yang tersimpan di cloud.",
       "backups-tab": "Cadangan",
       "no-backups": "Kamu belum memiliki cadangan tersimpan.",
       "backup-current": "Saat ini",
@@ -858,9 +868,7 @@
       "delete-app-data-title": "Hapus semua data aplikasi?",
       "delete-app-data-subtitle": "Tindakan ini akan menghapus semua data kubus dan solve-mu secara permanen dan tidak dapat dibatalkan. Apakah kamu yakin ingin melanjutkan?",
       "delete-app-data-success": "Semua data aplikasi telah dihapus",
-      "cloud-sync": "Sinkronisasi Cloud",
       "save-data-action": "Cadangkan sekarang",
-      "load-data-action": "Pulihkan data",
       "backup-uploading": "Menyimpan cadanganmu",
       "backup-uploading-hint": "Kamu bisa tetap menjelajah. Jangan tutup aplikasi sampai selesai.",
       "backup-upload-error": "Tidak dapat menyimpan cadangan. Coba lagi.",
@@ -869,12 +877,16 @@
       "load-data-toast": "Data dimuat",
       "backup-synced": "Disinkronkan dengan perangkat lainmu",
       "backup-device-section": "Di perangkat ini",
-      "backup-cloud-section": "Di cloud",
       "backup-cubes": "Kubus",
       "backup-solves": "Solve",
       "backup-latest": "Cadangan terakhir",
-      "backup-size": "Ukuran",
-      "backup-history": "Riwayat"
+      "backup-history": "Riwayat",
+      "backup-new-solves": "{count, plural, =0 {Tidak ada solve baru untuk dicadangkan} other {# solve baru untuk dicadangkan}}",
+      "backup-auto": "Dicadangkan otomatis setiap {count} solve.",
+      "backup-pull": "Ambil dari cloud",
+      "backup-history-kept": "{count} cadangan terakhirmu disimpan.",
+      "backup-apply-safety": "Sebelum diterapkan, data yang kamu punya sekarang disimpan dulu.",
+      "backup-apply-unsaved": "Tidak diterapkan: data yang sekarang gagal disimpan lebih dulu. Solve kamu tidak berubah."
     },
     "TransferSolvesPage": {
       "no-source-title": "Mencatat solve dengan cube yang salah?",
@@ -882,15 +894,15 @@
       "title": "Transfer Solve",
       "collection-origin": "Cube Asal",
       "collection-destination": "Cube Tujuan",
-      "transfer": "Transfer",
-      "transferring": "Mentransfer...",
-      "solves-selected": "Solve: ({count} dipilih)",
       "select-all": "Pilih Semua",
       "deselect-all": "Batal Pilih Semua",
       "failed-transfer": "Gagal mentransfer solve. Silakan coba lagi.",
       "no-solves": "Tidak ada solve tersedia",
       "empty-vault": "Riwayatmu saat ini kosong.",
-      "cubes-unavailable": "Data kubus tidak tersedia"
+      "transfer-to": "Pindahkan {count} ke {name}",
+      "pick-destination": "Pilih kubus tujuan",
+      "no-destination": "Kamu tidak punya kubus lain untuk puzzle ini.",
+      "transferred": "{count} waktu dipindahkan ke {name}"
     },
     "MainColors": {
       "label": "Warna utama",
@@ -974,7 +986,13 @@
       "crop-cancel": "Batal",
       "crop-confirm": "Simpan gambar",
       "crop-error": "Tidak dapat memproses gambar. Silakan coba lagi.",
-      "crop-invalid-file": "File itu bukan gambar. Pilih file lain."
+      "crop-invalid-file": "File itu bukan gambar. Pilih file lain.",
+      "change-photo": "Ubah foto",
+      "upload-photo": "Unggah foto",
+      "leave-title": "Keluar tanpa menyimpan?",
+      "leave-subtitle": "Perubahan profilmu akan hilang.",
+      "leave-confirm": "Keluar",
+      "delete-account": "Hapus Akun"
     },
     "UsernameSettings": {
       "label": "Nama pengguna",
@@ -1068,7 +1086,8 @@
         "puzzle": "Puzzle",
         "clear": "Hapus filter",
         "results": "{sets} set · {algorithms, number} algoritma",
-        "group": "Filter berdasarkan grup"
+        "group": "Filter berdasarkan grup",
+        "all": "Semua"
       },
       "learned-toggle": {
         "learned": "Dipelajari",
@@ -1284,7 +1303,8 @@
       "play": "Putar",
       "algorithm-label": "Algoritma",
       "alt": "Alt {index}",
-      "algs-unit": "alg"
+      "algs-unit": "alg",
+      "more-algs": "+{count} lainnya"
     },
     "TrainerPage": {
       "breadcrumb": "Pelatih",
@@ -1319,7 +1339,8 @@
         "history": "Riwayat",
         "showSolveInfo": "Tampilkan info solve",
         "hideSolveInfo": "Sembunyikan info solve",
-        "viewAlgorithms": "Lihat algoritma"
+        "viewAlgorithms": "Lihat algoritma",
+        "viewSolution": "Lihat solusi"
       },
       "algorithmsModal": {
         "title": "Algoritma"
@@ -1341,7 +1362,8 @@
         "applyWithCount": "Terapkan ({count})"
       },
       "cta": {
-        "practiceNow": "Latihan sekarang"
+        "practiceNow": "Latihan sekarang",
+        "practiceGroup": "Latih {group}"
       },
       "smart": {
         "smartCube": "Smart Cube",
@@ -1351,6 +1373,10 @@
         "solved": "Selesai",
         "resync": "Setel ulang status",
         "exit": "Keluar dari mode smart"
+      },
+      "casesPicked": "{picked} dari {total} kasus",
+      "result": {
+        "newBest": "Rekor baru"
       }
     },
     "TrainerHistoryPage": {
@@ -1634,6 +1660,11 @@
       "claim-error": "Gagal mencatat kehadiran. Coba lagi.",
       "reminder": "Kamu sudah bisa absen hari ini",
       "open": "Buka"
+    },
+    "NotFound": {
+      "title": "Halaman ini teracak",
+      "description": "Kami mencari di setiap lapisan tapi tidak menemukannya. Mungkin sudah dipindah atau memang tidak pernah ada.",
+      "home": "Ke halaman utama"
     }
   },
   "Metadata": {
@@ -1822,12 +1853,6 @@
     "bento": {
       "title": "Lebih dari sekadar timer",
       "subtitle": "Setiap solve yang kamu catat mengisi statistik, profil, dan latihanmu.",
-      "smart-title": "Siap smart cube",
-      "smart-desc": "Sambungkan smart cube GAN, MoYu, atau QiYi lewat Bluetooth. Setiap putaran terekam langsung.",
-      "stats-title": "Statistik mendalam",
-      "stats-desc": "Garis tren dan analisis per cube yang menunjukkan waktumu terus turun.",
-      "algs-title": "Algoritma",
-      "algs-desc": "Set algoritma lengkap untuk setiap kasus, siap dipelajari dan dilatih.",
       "stats-benefit": "Lihat apakah kamu benar-benar makin cepat",
       "stats-story": "Satu single yang beruntung tidak banyak berarti. Pilih bulan mana pun, dan garis tren serta distribusi solve menunjukkan apakah rata-ratamu benar-benar turun, per kubus.",
       "smart-benefit": "Temukan di mana kamu kehilangan waktu",
@@ -1848,7 +1873,8 @@
       "google-play": "Dapatkan di Google Play"
     },
     "testimonials": {
-      "label": "Kata mereka"
+      "label": "Kata mereka",
+      "more": "Ulasan lainnya"
     },
     "cta": {
       "title": "Mulai solve pertamamu.",
@@ -1938,6 +1964,10 @@
       "a6": "Bisa. Hubungkan Stackmat ke input audio perangkatmu dengan kabel dan NexusTimer membaca waktunya langsung.",
       "q7": "Event dan scramble apa saja yang tersedia?",
       "a7": "Semua puzzle WCA: 2x2 sampai 7x7, 3x3 satu tangan dan blindfold, 4x4 blindfold, Pyraminx, Megaminx, Skewb, Square-1 dan Clock, ditambah FTO. Scramble berasal dari port TNoodle, scrambler resmi WCA."
+    },
+    "announcement": {
+      "new": "Baru",
+      "text": "Statistik setiap kompetisi"
     }
   },
   "Cookies": {

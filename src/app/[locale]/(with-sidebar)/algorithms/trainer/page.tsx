@@ -15,7 +15,7 @@ export default async function TrainerPage() {
   const t = await getTranslations('Index.TrainerPage')
   const tPage = await getTranslations('Metadata.pages.trainer')
   return (
-    <div className="min-h-dvh flex flex-col">
+    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
       <h1 className="sr-only">{tPage('title')}</h1>
       <CoreHeader breadcrumbs={[{ label: tAlgs('title'), href: '/algorithms' }, { label: t('breadcrumb') }]} />
 

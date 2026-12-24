@@ -12,7 +12,7 @@ export function AchievementsTabSkeleton() {
       </div>
       <div className="grid grid-cols-1 gap-3 @lg/tab:grid-cols-2 @4xl/tab:grid-cols-3">
         {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className="flex items-start gap-3 border border-border/60 bg-card/40 p-3">
+          <div key={i} className="surface surface-panel flex items-start gap-3.5 p-3.5">
             <Skeleton className="size-12 shrink-0 rounded-full" />
             <div className="flex min-w-0 flex-1 flex-col gap-1.5">
               <Skeleton className="h-3.5 w-28" />

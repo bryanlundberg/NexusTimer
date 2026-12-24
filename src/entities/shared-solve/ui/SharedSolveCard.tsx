@@ -18,10 +18,10 @@ export function SharedSolveCard({ item }: Props) {
   return (
     <Link
       href={`/s/${item.slug}`}
-      className="group flex items-center gap-3 border-b border-border/40 px-3 py-2.5 transition-colors last:border-b-0 hover:bg-muted/40"
+      className="group flex items-center gap-3 border-b border-border/40 px-3.5 py-3 transition-colors last:border-b-0 hover:bg-muted/40 active:bg-muted/70"
       data-testid="shared-solve-card"
     >
-      <CubeCategoryTile category={item.puzzle} className="self-start" />
+      <CubeCategoryTile category={item.puzzle} className="size-10" />
 
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <div className="flex items-baseline gap-2">
@@ -30,17 +30,17 @@ export function SharedSolveCard({ item }: Props) {
           ) : (
             <RecordTimeValue size="lg" value={formatTime(item.time)} />
           )}
-          {item.plus2 && !item.dnf && <span className="text-[10px] font-bold text-destructive">+2</span>}
-          <span className="font-mono text-[10px] text-muted-foreground">{item.puzzle}</span>
+          {item.plus2 && !item.dnf && <span className="text-xs font-bold text-destructive">+2</span>}
+          <span className="text-[13px] text-muted-foreground">{item.puzzle}</span>
         </div>
-        <p className="truncate font-mono text-[10px] text-muted-foreground/70">{item.scramble}</p>
+        <p className="truncate font-mono text-xs text-muted-foreground">{item.scramble}</p>
       </div>
 
-      <div className="flex shrink-0 flex-col items-end gap-1 self-start">
-        <span className="text-[10px] text-muted-foreground">{dayjs(item.sharedAt).locale(locale).fromNow()}</span>
+      <div className="flex shrink-0 flex-col items-end gap-1">
+        <span className="text-xs text-muted-foreground">{dayjs(item.sharedAt).locale(locale).fromNow()}</span>
         {item.hasReplay && (
-          <span className="inline-flex items-center gap-1 text-[10px] text-primary" title={t('has-replay')}>
-            <PlayCircleGlyph className="size-3" />
+          <span className="inline-flex items-center gap-1 text-xs text-primary" title={t('has-replay')}>
+            <PlayCircleGlyph className="size-3.5" />
             {t('replay')}
           </span>
         )}

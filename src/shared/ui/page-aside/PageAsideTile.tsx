@@ -20,10 +20,8 @@ const toneClasses: Record<TileTone, { box: string; value: string }> = {
 export function PageAsideTile({ label, value, tone = 'default', footer, className }: PageAsideTileProps) {
   return (
     <div className={cn('flex min-w-0 flex-col gap-0.5 px-2 py-1.5', toneClasses[tone].box, className)}>
-      <span className="truncate font-display text-[9px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-        {label}
-      </span>
-      <span className={cn('truncate text-sm font-semibold tabular-nums leading-tight', toneClasses[tone].value)}>
+      <span className="truncate text-xs text-muted-foreground">{label}</span>
+      <span className={cn('truncate text-[15px] font-semibold tabular-nums leading-tight', toneClasses[tone].value)}>
         {value}
       </span>
       {footer}

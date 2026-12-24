@@ -44,5 +44,10 @@ export default function CubeReplayStage({
     return () => onReadyRef.current(null)
   }, [handle, initial])
 
-  return <canvas ref={canvasRef} style={{ width: size, height: size, maxWidth: '100%', display: 'block' }} />
+  return (
+    <canvas
+      ref={canvasRef}
+      style={{ width: size, height: 'auto', aspectRatio: '1', maxWidth: '100%', display: 'block' }}
+    />
+  )
 }

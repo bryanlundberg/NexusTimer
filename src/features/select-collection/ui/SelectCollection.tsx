@@ -2,13 +2,14 @@ import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import { VisuallyHidden } from '@radix-ui/react-visually-hidden'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
-import { useTranslations } from 'next-intl'
+import { useFormatter, useNow, useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
 import { useCubeActions } from '@/features/manage-cubes/model/useCubeActions'
 import { PlusGlyph, SearchGlyph } from '@/components/ui/glyph-icons'
 import { Nexi } from '@/shared/ui/nexi'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { lastUsedAt, orderCubes } from '@/features/select-collection/lib/orderCubes'
 import { CubeListItem } from '@/features/select-collection/ui/CubeListItem'
 import CubeCategoryFilter, {
   CubeCategoryFilterValue as Filter
@@ -20,6 +21,8 @@ export default function SelectCollection() {
   const cubes = useTimerStore((state) => state.cubes)
   const selectedCube = useTimerStore((state) => state.selectedCube)
   const t = useTranslations('Index')
+  const format = useFormatter()
+  const now = useNow()
   const { handleCreate } = useCubeActions(undefined)
   const setSelectedCube = useTimerStore((state) => state.setSelectedCube)
   const setNewScramble = useTimerStore((state) => state.setNewScramble)
@@ -60,16 +63,17 @@ export default function SelectCollection() {
 
   const allCubes = useMemo(() => cubes ?? [], [cubes])
 
-  const visibleCubes = useMemo(() => {
+  const lastUsed = useMemo(() => new Map(allCubes.map((cube) => [cube.id, lastUsedAt(cube)])), [allCubes])
+
+  const { recent, others } = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return allCubes
+    const matches = allCubes
       .filter((c) => (filter === 'all' ? true : c.category === filter))
       .filter((c) => (q ? c.name.toLowerCase().includes(q) : true))
-      .sort((a, b) => {
-        if (a.favorite !== b.favorite) return a.favorite ? -1 : 1
-        return a.category.localeCompare(b.category) || a.name.localeCompare(b.name)
-      })
-  }, [allCubes, filter, query])
+    return orderCubes(matches, lastUsed)
+  }, [allCubes, filter, query, lastUsed])
+  const visibleCubes = useMemo(() => [...recent, ...others], [recent, others])
+  const showsSections = recent.length > 0 && others.length > 0
 
   const [activeId, setActiveId] = useState<string | null>(null)
   const activeIndex = (() => {
@@ -183,15 +187,27 @@ export default function SelectCollection() {
                 </p>
               </div>
             ) : (
-              visibleCubes.map((cube, index) => (
-                <CubeListItem
-                  key={cube.id}
-                  cube={cube}
-                  onSelect={onSelect}
-                  isSelected={selectedCube?.id === cube.id}
-                  isActive={activeId !== null && index === activeIndex}
-                />
-              ))
+              <>
+                {showsSections && (
+                  <p className="px-3 pt-1 pb-0.5 text-[13px] font-medium text-muted-foreground">
+                    {t('PageAside.recent')}
+                  </p>
+                )}
+                {visibleCubes.map((cube, index) => (
+                  <Fragment key={cube.id}>
+                    {showsSections && index === recent.length && (
+                      <div aria-hidden className="mx-3 my-2 h-px bg-border" />
+                    )}
+                    <CubeListItem
+                      cube={cube}
+                      onSelect={onSelect}
+                      isSelected={selectedCube?.id === cube.id}
+                      isActive={activeId !== null && index === activeIndex}
+                      lastUsed={index < recent.length ? format.relativeTime(lastUsed.get(cube.id)!, now) : undefined}
+                    />
+                  </Fragment>
+                ))}
+              </>
             )}
           </div>
 

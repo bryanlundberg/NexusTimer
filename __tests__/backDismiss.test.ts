@@ -144,6 +144,35 @@ describe('registerBackDismiss', () => {
     releaseOuter()
   })
 
+  it('closes the outer overlay after the inner one was closed by hand', async () => {
+    const closeOuter = vi.fn()
+    const releaseOuter = registerBackDismiss(closeOuter)
+    const releaseInner = registerBackDismiss(vi.fn())
+    await flush()
+    releaseInner()
+    await flush()
+
+    window.history.back()
+    await vi.waitFor(() => expect(closeOuter).toHaveBeenCalledTimes(1))
+    expect(depth()).toBe(0)
+    releaseOuter()
+  })
+
+  it('still skips the leftover entry when the router rewrites it first', async () => {
+    const rewrite = () => window.history.replaceState({ ...window.history.state }, '')
+    window.addEventListener('popstate', rewrite, { capture: true })
+    const closeOuter = vi.fn()
+    const releaseOuter = registerBackDismiss(closeOuter)
+    const releaseInner = registerBackDismiss(vi.fn())
+    await flush()
+    releaseInner()
+
+    window.history.back()
+    await vi.waitFor(() => expect(closeOuter).toHaveBeenCalledTimes(1))
+    window.removeEventListener('popstate', rewrite, { capture: true })
+    releaseOuter()
+  })
+
   it('leaves history alone when the page navigated while open', async () => {
     const release = registerBackDismiss(vi.fn())
     await flush()

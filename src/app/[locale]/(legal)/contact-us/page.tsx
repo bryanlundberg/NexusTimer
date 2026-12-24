@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { englishPageMetadata } from '@/shared/config/i18n/pageMetadata'
 import { Link } from '@/shared/config/i18n/navigation'
-import { BugGlyph, BulbGlyph, MailGlyph, MessagesGlyph } from '@/components/ui/glyph-icons'
+import { ArrowUpRightGlyph, BugGlyph, BulbGlyph, MessagesGlyph } from '@/components/ui/glyph-icons'
 import LegalHero from '@/app/[locale]/(legal)/_components/LegalHero'
 
 const SUPPORT_EMAIL = 'contact.nexustimer@gmail.com'
@@ -42,50 +42,50 @@ export default function ContactUsPage() {
   return (
     <>
       <LegalHero
-        label="Contact"
         title="Get in touch"
         intro="Nexus Timer is run by a very small team, so email is read by an actual person. Expect a reply within a few days."
       />
 
-      <div className="mx-auto max-w-3xl">
-        <div className="surface surface-panel p-8 text-center">
-          <MailGlyph className="mx-auto h-6 w-6 text-primary mb-4" aria-hidden />
-          <p className="text-sm text-muted-foreground mb-3">Write to us at</p>
-          <a
-            href={`mailto:${SUPPORT_EMAIL}`}
-            className="font-display text-lg md:text-2xl font-bold tracking-[-0.01em] text-foreground underline decoration-foreground/20 underline-offset-4 transition-colors hover:decoration-foreground/60 break-all"
-          >
-            {SUPPORT_EMAIL}
-          </a>
-          <p className="mt-6 text-sm text-muted-foreground leading-relaxed text-pretty">
-            Account questions, data or privacy requests, press, or anything you would rather not post in public. If you
-            are writing about your account, send it from the address you signed up with so we can verify it.
-          </p>
-        </div>
+      <div className="mx-auto max-w-5xl">
+        <a
+          href={`mailto:${SUPPORT_EMAIL}`}
+          className="font-display text-xl font-bold break-all underline decoration-2 underline-offset-4 hover:decoration-4 active:opacity-70 md:text-3xl"
+        >
+          {SUPPORT_EMAIL}
+        </a>
+        <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-pretty">
+          Account questions, data or privacy requests, press, or anything you would rather not post in public. If you
+          are writing about your account, send it from the address you signed up with so we can verify it.
+        </p>
 
-        <h2 className="font-display mt-12 mb-4 text-xl md:text-2xl font-bold tracking-[-0.01em] text-foreground">
+        <h2 className="mt-12 mb-2 font-display text-2xl font-bold tracking-[-0.01em] md:text-3xl">
           Other ways to reach us
         </h2>
 
-        <div className="grid gap-4 sm:grid-cols-3">
+        <ul className="divide-y border-y">
           {ELSEWHERE.map((item) => (
-            <div key={item.title} className="surface surface-panel flex h-full flex-col p-5">
-              <item.icon className="h-5 w-5 text-primary mb-3" aria-hidden />
-              <h3 className="font-semibold text-foreground mb-1.5">{item.title}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed text-pretty mb-4">{item.text}</p>
+            <li key={item.title}>
               <Link
                 href={item.href}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-auto text-sm font-medium text-foreground underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground/60"
+                className="group flex items-start gap-4 py-5 active:bg-foreground/5"
               >
-                {item.action}
+                <item.icon className="mt-0.5 size-6 shrink-0" aria-hidden />
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-lg font-semibold">{item.title}</h3>
+                  <p className="text-[17px] leading-relaxed text-pretty">{item.text}</p>
+                  <span className="mt-1 inline-block text-[17px] font-semibold underline-offset-4 group-hover:underline">
+                    {item.action}
+                  </span>
+                </div>
+                <ArrowUpRightGlyph className="mt-1 size-5 shrink-0" aria-hidden />
               </Link>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
 
-        <p className="mt-10 text-sm text-muted-foreground leading-relaxed text-pretty">
+        <p className="mt-10 text-[17px] leading-relaxed text-pretty">
           To delete your account and its data, follow the steps on the{' '}
           <Link href="/account-deletion" className="underline underline-offset-4">
             account deletion

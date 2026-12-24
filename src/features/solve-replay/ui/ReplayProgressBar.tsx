@@ -27,8 +27,8 @@ export default function ReplayProgressBar({ index, total, segments, onSeek, desc
   }
 
   return (
-    <div className="group relative h-5 w-full">
-      <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 overflow-hidden bg-muted transition-[height] duration-[var(--dur-fast)] group-hover:h-2 group-focus-within:ring-2 group-focus-within:ring-ring">
+    <div className="group relative h-6 w-full pointer-coarse:h-9">
+      <div className="absolute inset-x-0 top-1/2 h-2 -translate-y-1/2 overflow-hidden bg-muted transition-[height] duration-[var(--dur-fast)] group-hover:h-2.5 group-focus-within:ring-2 group-focus-within:ring-ring">
         {segments.length > 0 ? (
           <>
             {segments.map(({ key, left, width, colorClass }) => (
@@ -49,13 +49,13 @@ export default function ReplayProgressBar({ index, total, segments, onSeek, desc
       </div>
 
       <div
-        className="pointer-events-none absolute top-1/2 h-4 w-1 -translate-x-1/2 -translate-y-1/2 bg-foreground shadow-sm transition-transform duration-[var(--dur-fast)] group-hover:scale-y-110"
+        className="pointer-events-none absolute top-1/2 h-6 w-1.5 -translate-x-1/2 -translate-y-1/2 bg-foreground shadow-sm transition-transform duration-[var(--dur-fast)] group-hover:scale-y-110"
         style={{ left: `${pct}%` }}
       />
 
       {hoverPct !== null && (
         <div
-          className="pointer-events-none absolute bottom-full mb-1.5 -translate-x-1/2 whitespace-nowrap border bg-popover px-1.5 py-0.5 font-mono text-[10px] tabular-nums text-popover-foreground shadow-md"
+          className="pointer-events-none absolute bottom-full mb-1.5 -translate-x-1/2 whitespace-nowrap border bg-popover px-1.5 py-0.5 font-display text-sm tabular-nums text-popover-foreground shadow-md"
           style={{ left: `clamp(2.5rem, ${hoverPct}%, calc(100% - 2.5rem))` }}
         >
           {describe(hover!)}

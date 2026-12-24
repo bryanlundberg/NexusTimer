@@ -94,17 +94,14 @@
       "forgot-password-subtitle": "输入你的邮箱，我们会发送重置链接。",
       "forgot-password-title": "重置密码",
       "have-account": "已有账号？",
-      "invalid-token": "此重置链接无效或已过期。",
       "loading": "加载中...",
       "name": "名字",
       "name-placeholder": "你的名字",
       "new-password": "新密码",
       "no-account": "还没有账号？",
-      "or-continue-with": "或继续使用",
       "password": "密码",
       "reset-password-for": "正在为 {email} 重置密码",
       "reset-password-submit": "重置密码",
-      "reset-password-subtitle": "输入两次新密码以继续。",
       "reset-password-title": "设置新密码",
       "sign-in-subtitle": "登录以继续记录你的复原。",
       "sign-up": "注册",
@@ -128,7 +125,25 @@
       "verify-title": "请查看你的邮箱",
       "welcome-back": "欢迎回来，魔友",
       "oauth-account-not-linked": "该邮箱已关联一个账号，请使用你之前的方式登录。",
-      "oauth-error": "登录失败，请重试。"
+      "oauth-error": "登录失败，请重试。",
+      "or-use-email": "或使用你的邮箱",
+      "show-password": "显示密码",
+      "hide-password": "隐藏密码",
+      "password-hint": "至少 8 个字符",
+      "change-email": "更换邮箱",
+      "resend-in": "{seconds} 秒后重新发送",
+      "account-ready": "你的账号已准备好，请登录后继续。",
+      "errors": {
+        "invalid-credentials": "邮箱或密码不正确。",
+        "email-in-use": "该邮箱已有账号。",
+        "invalid-or-expired-code": "验证码不正确或已过期。",
+        "code-expired": "验证码已过期，请重新获取。",
+        "too-many-attempts": "该验证码尝试次数过多，请重新获取。",
+        "rate-limited": "尝试次数过多，请稍后再试。",
+        "network": "无法连接，请检查网络后重试。",
+        "unknown": "出了点问题，请重试。",
+        "invalid-or-expired-token": "此重置链接无效或已过期。"
+      }
     },
     "CoreHeader": {
       "give-feedback": "提供反馈"
@@ -162,7 +177,9 @@
       "close": "关闭",
       "personal-note": "每条留言我们都会阅读，你的反馈不会被忽略。",
       "thanks-note": "我们已经收到啦，感谢你抽出时间。",
-      "error": "反馈发送失败，请重试。"
+      "error": "反馈发送失败，请重试。",
+      "pick-rating": "请选择你的使用感受。",
+      "write-comment": "请写下评论后再发送。"
     },
     "HomePage": {
       "title": "计时器",
@@ -541,8 +558,6 @@
       "requests": "好友请求",
       "sent": "已发送",
       "empty": "你还没有好友。",
-      "no-requests": "你没有待处理的好友请求。",
-      "no-sent": "你还没有发送任何请求。",
       "find-cubers": "寻找魔友",
       "mutual": "{count, plural, other {# 位共同好友}}",
       "mutual-one": "<accent>{name}</accent> 是共同好友",
@@ -623,7 +638,8 @@
       "mute-chat": "静音聊天",
       "unmute-chat": "取消静音",
       "muted": "已静音",
-      "block-user": "屏蔽用户"
+      "block-user": "屏蔽用户",
+      "new-message": "新消息"
     },
     "LeaderboardsPage": {
       "title": "最快还原",
@@ -681,7 +697,10 @@
         "error": "无法加载排行，请稍后再试。",
         "source-hint": "成绩来自每位魔友最近一次备份，所以新纪录会在下一次备份后显示。",
         "categories-label": "项目"
-      }
+      },
+      "scope-global": "全球",
+      "scope-label": "排行榜",
+      "you": "你"
     },
     "NavMain": {
       "platform": "平台",
@@ -701,8 +720,6 @@
       "account": "我的账户",
       "adjust-app": "设置",
       "public-profile": "公开资料",
-      "save-data": "创建备份",
-      "download-data": "恢复备份",
       "log-out": "退出登录",
       "streak-days": "{count, plural, other {天不间断}}",
       "activity-solves": "{count, plural, other {# 次复原}}",
@@ -713,7 +730,9 @@
       "toggle-sidebar": "显示或隐藏侧边栏",
       "friends-leaderboard": "好友排行",
       "social": "社交",
-      "compete": "竞技"
+      "compete": "竞技",
+      "more": "更多",
+      "new": "新"
     },
     "Presence": {
       "online": "在线",
@@ -813,7 +832,6 @@
     },
     "SettingsPage": {
       "title": "设置",
-      "not-authenticated": "身份验证以获得访问权限",
       "unlink-account": "断开账户连接",
       "unlink-account-para1": "你确定要断开账户连接吗？",
       "unlink-account-para2": "断开连接将删除此设备上的所有数据。",
@@ -822,12 +840,6 @@
       "account": "账户",
       "loading": "加载中...",
       "no-backup-yet": "目前尚无备份",
-      "backup-tip": "定期备份，永远不会丢失你的成绩",
-      "save-data-title": "保存数据",
-      "save-data-description": "将你的魔方、成绩和设置备份到云端。",
-      "save-data-warning": "将上传此设备数据的备份并成为当前备份。之前的备份会保留在历史记录中。",
-      "load-data-title": "加载数据",
-      "load-data-description": "从最新的云端备份恢复数据。",
       "load-data-warning": "恢复时，云端数据会与本地数据合并。不会替换或删除任何内容。",
       "danger-zone": "危险区域",
       "reset-settings": "重置设置",
@@ -836,7 +848,6 @@
       "delete-app-data-title": "删除所有应用数据？",
       "delete-app-data-subtitle": "此操作将永久删除你所有的魔方和还原纪录，且无法撤销。你确定要继续吗？",
       "delete-app-data-success": "所有应用数据已删除",
-      "cloud-sync": "云同步",
       "backup-applied": "备份已应用",
       "backup-apply": "应用备份",
       "backup-apply-confirm": "应用",
@@ -849,11 +860,8 @@
       "backup-delete-title": "删除此备份？",
       "backup-deleted": "备份已删除",
       "backups-tab": "备份",
-      "manage-backups-description": "查看并删除存储在云端的备份。",
-      "manage-backups-title": "管理备份",
       "no-backups": "你还没有存储的备份。",
       "save-data-action": "立即备份",
-      "load-data-action": "恢复数据",
       "backup-uploading": "正在保存备份",
       "backup-uploading-hint": "你可以继续浏览，只是在完成前请不要关闭应用。",
       "backup-upload-error": "无法保存备份，请重试。",
@@ -862,12 +870,16 @@
       "load-data-toast": "数据已加载",
       "backup-synced": "已与你的其他设备同步",
       "backup-device-section": "此设备",
-      "backup-cloud-section": "云端",
       "backup-cubes": "魔方",
       "backup-solves": "成绩",
       "backup-latest": "最近备份",
-      "backup-size": "大小",
-      "backup-history": "历史记录"
+      "backup-history": "历史记录",
+      "backup-new-solves": "{count, plural, =0 {没有待备份的新成绩} other {# 个新成绩待备份}}",
+      "backup-auto": "每 {count} 次还原自动备份一次。",
+      "backup-pull": "从云端获取",
+      "backup-history-kept": "保留最近 {count} 个备份。",
+      "backup-apply-safety": "应用之前，我们会先保存你现在的数据。",
+      "backup-apply-unsaved": "未应用：无法先保存你现在的数据。你的成绩没有变化。"
     },
     "TransferSolvesPage": {
       "no-source-title": "用错魔方记录了成绩？",
@@ -875,15 +887,15 @@
       "title": "转移还原纪录",
       "collection-origin": "来源魔方",
       "collection-destination": "目标魔方",
-      "transfer": "转移",
-      "transferring": "转移中...",
-      "solves-selected": "记录：（已选 {count} 个）",
       "select-all": "全选",
       "deselect-all": "取消全选",
       "failed-transfer": "还原纪录转移失败。请重试。",
       "no-solves": "无可用记录",
       "empty-vault": "你的历史记录目前为空。",
-      "cubes-unavailable": "魔方数据不可用"
+      "transfer-to": "将 {count} 个转移到 {name}",
+      "pick-destination": "选择目标魔方",
+      "no-destination": "你没有其他适用于该项目的魔方。",
+      "transferred": "已将 {count} 个成绩转移到 {name}"
     },
     "MainColors": {
       "label": "主色",
@@ -967,7 +979,13 @@
       "crop-confirm": "保存图片",
       "crop-error": "无法处理图片，请重试。",
       "crop-invalid-file": "该文件不是图片，请选择其他文件。",
-      "personal-info-description": "其他魔友会在你的个人资料中看到这些信息"
+      "personal-info-description": "其他魔友会在你的个人资料中看到这些信息",
+      "change-photo": "更换照片",
+      "upload-photo": "上传照片",
+      "leave-title": "不保存就离开？",
+      "leave-subtitle": "你对个人资料的更改将会丢失。",
+      "leave-confirm": "离开",
+      "delete-account": "删除账户"
     },
     "UsernameSettings": {
       "label": "用户名",
@@ -1061,7 +1079,8 @@
         "puzzle": "魔方",
         "clear": "清除筛选",
         "results": "{sets} 个公式组 · {algorithms, number} 个公式",
-        "group": "按组筛选"
+        "group": "按组筛选",
+        "all": "全部"
       },
       "learned-toggle": {
         "learned": "已掌握",
@@ -1277,7 +1296,8 @@
       "play": "播放",
       "algorithm-label": "公式",
       "alt": "备选 {index}",
-      "algs-unit": "algs"
+      "algs-unit": "algs",
+      "more-algs": "另有 {count} 个"
     },
     "Metadata": {
       "title": "Nexus Timer - 专业魔方计时器",
@@ -1336,7 +1356,8 @@
         "hideSolveInfo": "隐藏复原信息",
         "showSolveInfo": "显示复原信息",
         "undoLast": "撤销",
-        "viewAlgorithms": "查看公式"
+        "viewAlgorithms": "查看公式",
+        "viewSolution": "查看解法"
       },
       "editTargetModal": {
         "title": "编辑目标时间",
@@ -1355,7 +1376,8 @@
         "applyWithCount": "应用 ({count})"
       },
       "cta": {
-        "practiceNow": "立即练习"
+        "practiceNow": "立即练习",
+        "practiceGroup": "练习 {group}"
       },
       "smart": {
         "smartCube": "Smart Cube",
@@ -1368,6 +1390,10 @@
       },
       "algorithmsModal": {
         "title": "公式"
+      },
+      "casesPicked": "{picked} / {total} 个案例",
+      "result": {
+        "newBest": "新纪录"
       }
     },
     "TrainerHistoryPage": {
@@ -1658,6 +1684,11 @@
       "claim-error": "签到失败，请重试。",
       "reminder": "今天可以签到了",
       "open": "打开"
+    },
+    "NotFound": {
+      "title": "这个页面被打乱了",
+      "description": "我们找遍了每一层都没有找到。它可能已被移动，或者从未存在过。",
+      "home": "前往首页"
     }
   },
   "Multiplayer": {
@@ -1787,12 +1818,6 @@
     "bento": {
       "title": "不只是计时器",
       "subtitle": "你记录的每一次还原，都会汇入你的数据、个人主页和训练。",
-      "smart-title": "智能魔方支持",
-      "smart-desc": "通过蓝牙连接 GAN、MoYu 或 QiYi 智能魔方,每一次转动都实时记录。",
-      "stats-title": "深度统计",
-      "stats-desc": "趋势线和按魔方划分的分析,让你看到成绩不断进步。",
-      "algs-title": "公式库",
-      "algs-desc": "覆盖每种情况的完整公式集,随时学习和练习。",
       "stats-benefit": "看看自己是否真的在进步",
       "stats-story": "一次幸运的单次说明不了什么。选择任意月份，趋势线和还原分布会按每个魔方告诉你，平均成绩是否真的下降了。",
       "smart-benefit": "找出你在哪里浪费了时间",
@@ -1813,7 +1838,8 @@
       "google-play": "在 Google Play 上获取"
     },
     "testimonials": {
-      "label": "大家怎么说"
+      "label": "大家怎么说",
+      "more": "查看更多评价"
     },
     "cta": {
       "title": "开始你的第一次还原。",
@@ -1903,6 +1929,10 @@
       "a6": "可以。用数据线把 Stackmat 连接到设备的音频输入，NexusTimer 就能直接读取时间。",
       "q7": "有哪些项目和打乱？",
       "a7": "支持所有 WCA 项目：二阶到七阶、三阶单手和盲拧、四阶盲拧、金字塔、五魔方、斜转、SQ1 和魔表，另外还有 FTO。打乱由 TNoodle 的移植版本生成，TNoodle 是 WCA 的官方打乱程序。"
+    },
+    "announcement": {
+      "new": "新",
+      "text": "所有比赛的统计数据"
     }
   },
   "Cookies": {

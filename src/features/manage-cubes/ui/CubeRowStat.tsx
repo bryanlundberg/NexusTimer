@@ -9,8 +9,8 @@ interface CubeRowStatProps {
 
 export function CubeRowStat({ label, children, className }: CubeRowStatProps) {
   return (
-    <div className={cn('min-w-0 flex-col items-end gap-0.5', className)}>
-      <span className="font-display text-[10px] uppercase tracking-wider text-muted-foreground/70">{label}</span>
+    <div className={cn('min-w-0 flex-col items-end gap-1', className)}>
+      <span className="text-[11px] leading-none text-muted-foreground">{label}</span>
       <span className="flex items-baseline gap-1.5 whitespace-nowrap">{children}</span>
     </div>
   )

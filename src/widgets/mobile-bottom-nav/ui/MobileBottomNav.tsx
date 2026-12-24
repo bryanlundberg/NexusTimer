@@ -5,19 +5,22 @@ import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { cn } from '@/shared/lib/utils'
 import { PLATFORM_ROUTES } from '@/widgets/mobile-bottom-nav/model/platform-routes'
 import { usePlatformRouteMatch } from '@/widgets/mobile-bottom-nav/model/use-platform-route-match'
+import { useIsImmersiveRoute } from '@/widgets/mobile-bottom-nav/model/useIsImmersiveRoute'
 import { MobileBottomNavItem } from '@/widgets/mobile-bottom-nav/ui/MobileBottomNavItem'
+import { MobileMoreMenu } from '@/widgets/mobile-bottom-nav/ui/MobileMoreMenu'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
 import { TimerStatus } from '@/features/timer/model/enums'
 import { useFocusModeStore } from '@/features/focus-mode/model/useFocusModeStore'
 
 export function MobileBottomNav() {
   const t = useTranslations('Index.NavMain')
-  const { isOnPlatformRoute, isActive } = usePlatformRouteMatch()
+  const { isActive } = usePlatformRouteMatch()
+  const isImmersive = useIsImmersiveRoute()
   const isSolving = useTimerStore((store) => store.isSolving)
   const timerStatus = useTimerStore((store) => store.timerStatus)
   const isFocusMode = useFocusModeStore((store) => store.isFocusMode)
 
-  if (!isOnPlatformRoute || isFocusMode) return null
+  if (isImmersive || isFocusMode) return null
 
   const isHidden = isSolving || timerStatus !== TimerStatus.IDLE
 
@@ -38,7 +41,7 @@ export function MobileBottomNav() {
           )}
         >
           <LayoutGroup>
-            <ul className="grid grid-cols-4">
+            <ul className="grid grid-cols-5">
               {PLATFORM_ROUTES.map((route) => (
                 <li key={route.url} className="flex w-full">
                   <MobileBottomNavItem
@@ -49,6 +52,9 @@ export function MobileBottomNav() {
                   />
                 </li>
               ))}
+              <li className="flex w-full">
+                <MobileMoreMenu />
+              </li>
             </ul>
           </LayoutGroup>
         </motion.nav>

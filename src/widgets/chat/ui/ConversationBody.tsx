@@ -42,11 +42,13 @@ export function ConversationBody({ chatId, peer, compact = false, focusRequested
         peer={peer}
         hasMore={conversation.hasMore}
         isLoading={conversation.isLoading}
+        isError={conversation.isError}
         isLoadingOlder={conversation.isLoadingOlder}
         receipts={conversation.receipts}
         isOtherTyping={conversation.isOtherTyping}
         compact={compact}
         onLoadOlder={conversation.loadOlder}
+        onReload={conversation.reload}
         onRetry={conversation.retry}
         onReact={(messageId, emoji) => void conversation.toggleReaction(messageId, emoji)}
         onEdit={(message) => setEditing({ id: message._id, text: message.text })}
@@ -54,9 +56,7 @@ export function ConversationBody({ chatId, peer, compact = false, focusRequested
       />
 
       {relationship && !canMessage ? (
-        <p className="border-t border-border/60 px-4 py-3 text-center text-sm text-muted-foreground">
-          {t('only-friends')}
-        </p>
+        <p className="border-t border-border/60 px-4 py-4 text-center text-[15px]">{t('only-friends')}</p>
       ) : (
         <MessageComposer
           onSend={conversation.send}

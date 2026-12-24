@@ -2,6 +2,7 @@
 
 import { Button } from '@/components/ui/button'
 import { CloseGlyph } from '@/components/ui/glyph-icons'
+import { Nexi } from '@/shared/ui/nexi'
 import { useTranslations } from 'next-intl'
 import { useQueryState } from 'nuqs'
 import { usePeopleSearch } from '@/widgets/navigation-header/model/usePeopleSearch'
@@ -19,9 +20,10 @@ export default function PeopleEmptyState() {
   if (!search) {
     return (
       <div className="flex flex-col items-center gap-3 px-4 py-12 text-center">
-        <p className="text-[15px] text-muted-foreground sm:text-sm">{t('no-users-found')}</p>
+        <Nexi state="think" size={88} />
+        <p className="text-[15px] text-muted-foreground">{t('no-users-found')}</p>
         {country && (
-          <Button variant="outline" size="sm" className="gap-1.5 pointer-coarse:h-10" onClick={clearFilters}>
+          <Button variant="outline" size="sm" className="gap-1.5 pointer-coarse:h-11" onClick={clearFilters}>
             <CloseGlyph className="size-4" />
             {t('clear-filters')}
           </Button>
@@ -32,13 +34,14 @@ export default function PeopleEmptyState() {
 
   return (
     <div className="flex flex-col items-center gap-3 px-4 py-12 text-center">
-      <p className="text-[15px] text-muted-foreground sm:text-sm">
+      <Nexi state="think" size={88} />
+      <p className="text-[15px] text-muted-foreground">
         {t.rich('no-results-for', {
           query: search,
           b: (chunks) => <span className="font-semibold text-foreground">{chunks}</span>
         })}
       </p>
-      <Button variant="outline" size="sm" className="gap-1.5 pointer-coarse:h-10" onClick={clearFilters}>
+      <Button variant="outline" size="sm" className="gap-1.5 pointer-coarse:h-11" onClick={clearFilters}>
         <CloseGlyph className="size-4" />
         {t(country ? 'clear-filters' : 'clear-search')}
       </Button>

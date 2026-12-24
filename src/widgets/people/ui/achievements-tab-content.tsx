@@ -45,7 +45,7 @@ export default function AchievementsTabContent({ badges }: Props) {
     <div className="flex flex-col gap-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 flex-col gap-1.5">
-          <span className="text-[13px] text-muted-foreground tabular-nums sm:text-xs">
+          <span className="text-[15px] font-medium tabular-nums">
             {t('levels', { unlocked: earnedTiers, total: totalTiers })}
           </span>
           <div
@@ -54,7 +54,7 @@ export default function AchievementsTabContent({ badges }: Props) {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-label={t('title')}
-            className="h-1 w-full overflow-hidden bg-muted sm:w-56"
+            className="h-1.5 w-full overflow-hidden bg-muted sm:w-56"
           >
             <div className="h-full bg-primary transition-[width] duration-500" style={{ width: `${percent}%` }} />
           </div>

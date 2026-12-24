@@ -21,14 +21,14 @@ export default function TrainerDeleteSolveButton({ label, onClick, pending = fal
       size="icon"
       haptic
       disabled={pending}
-      className="h-6 w-6 shrink-0 text-muted-foreground hover:text-destructive"
+      className="size-9 shrink-0 pointer-coarse:size-11 text-muted-foreground hover:text-destructive"
       aria-label={label}
       title={label}
       onClick={onClick}
       onMouseEnter={() => trashRef.current?.startAnimation()}
       onMouseLeave={() => trashRef.current?.stopAnimation()}
     >
-      {pending ? <SpinnerGlyph className="size-3.5 animate-spin" /> : <TrashIcon ref={trashRef} size={14} />}
+      {pending ? <SpinnerGlyph className="size-4 animate-spin" /> : <TrashIcon ref={trashRef} size={18} />}
     </Button>
   )
 }

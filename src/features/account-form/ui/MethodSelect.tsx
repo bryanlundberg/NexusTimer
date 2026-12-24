@@ -21,14 +21,14 @@ export function MethodSelect({ id, value, onChange, clearLabel }: MethodSelectPr
   return (
     <div className="relative">
       <Select value={selected ?? ''} onValueChange={(next) => isCubingMethod(next) && onChange(next)}>
-        <SelectTrigger id={id} className="h-11 w-full sm:h-10">
+        <SelectTrigger id={id} className="w-full">
           <span className="flex flex-1 items-center gap-2.5 min-w-0">
             <MethodGlyph method={selected} />
             <SelectValue placeholder={t('placeholder')} className="flex min-w-0 items-baseline gap-2">
               {selected && (
                 <>
                   <span className="shrink-0">{methodLabel(selected).name}</span>
-                  <span className="truncate text-xs text-muted-foreground">{methodLabel(selected).steps}</span>
+                  <span className="ml-2 truncate text-xs text-muted-foreground">{methodLabel(selected).steps}</span>
                 </>
               )}
             </SelectValue>

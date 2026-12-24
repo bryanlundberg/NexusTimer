@@ -174,12 +174,12 @@ export default function TimerSolvesRail() {
 
         <div className="px-3.5 pb-3">
           <div
-            className="grid items-end gap-x-2 pb-1 font-display text-[9px] font-medium uppercase tracking-[0.12em] text-muted-foreground/80"
+            className="grid items-end gap-x-2 pb-1 text-[11px] font-medium text-muted-foreground"
             style={{ gridTemplateColumns: STAT_COLS }}
           >
             <span />
-            <span className="truncate text-right">{t('current')}</span>
-            <span className="truncate text-right">{t('best')}</span>
+            <span className="truncate text-right first-letter:uppercase">{t('current')}</span>
+            <span className="truncate text-right first-letter:uppercase">{t('best')}</span>
           </div>
           {stats.map((stat) => (
             <div
@@ -187,9 +187,7 @@ export default function TimerSolvesRail() {
               className="grid items-baseline gap-x-2 border-b border-border/70 py-1.5"
               style={{ gridTemplateColumns: STAT_COLS }}
             >
-              <span className="font-display text-[10px] font-medium uppercase tracking-[0.1em] text-muted-foreground">
-                {stat.label}
-              </span>
+              <span className="truncate text-xs font-medium text-muted-foreground">{stat.label}</span>
               <RailStatValue
                 key={`${listKey}-actual`}
                 value={stat.actual}
@@ -212,7 +210,7 @@ export default function TimerSolvesRail() {
         </div>
 
         <div
-          className="grid items-center gap-1.5 border-b border-border px-3.5 pb-1.5 text-[10px] font-medium text-muted-foreground"
+          className="grid items-center gap-1.5 border-b border-border px-3.5 pb-1.5 text-[11px] font-medium text-muted-foreground"
           style={{ gridTemplateColumns: GRID_COLS }}
         >
           <span>#</span>
@@ -257,10 +255,7 @@ export default function TimerSolvesRail() {
                       style={{ gridTemplateColumns: GRID_COLS }}
                     >
                       <span
-                        className={cn(
-                          'text-[11px] font-medium',
-                          isLatest ? 'text-primary' : 'text-muted-foreground/70'
-                        )}
+                        className={cn('text-[11px] font-medium', isLatest ? 'text-primary' : 'text-muted-foreground')}
                       >
                         {row.number}
                       </span>

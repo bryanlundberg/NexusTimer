@@ -27,7 +27,7 @@ export default function SpotlightCard({
       onPointerMove={onMove}
       initial={reduce ? false : { opacity: 0, y: 40, scale: 0.97 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}
-      viewport={{ once: true, amount: 0.25 }}
+      viewport={{ once: true, amount: 0.05 }}
       transition={{ duration: 0.8, delay: (index % 3) * 0.12, ease: [0.16, 1, 0.3, 1] }}
       className={cn('group/spot relative isolate', className)}
     >

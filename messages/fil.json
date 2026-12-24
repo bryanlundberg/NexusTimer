@@ -91,7 +91,6 @@
       "welcome-back": "Maligayang pagbabalik, cuber",
       "sign-in-subtitle": "Mag-sign in para patuloy na ma-track ang mga solve mo.",
       "sign-up-subtitle": "I-save ang mga solve, umakyat sa leaderboards, mag-aral ng algorithms.",
-      "or-continue-with": "O magpatuloy gamit ang",
       "create-account": "Gumawa ng Account",
       "name": "Pangalan",
       "name-placeholder": "Iyong pangalan",
@@ -115,12 +114,10 @@
       "forgot-password-sent-title": "Tingnan ang inbox mo",
       "forgot-password-sent-description": "Kung may account para sa {email}, nagpadala kami ng link para i-reset ang password mo.",
       "reset-password-title": "Pumili ng bagong password",
-      "reset-password-subtitle": "Ilagay ang bagong password mo nang dalawang beses para magpatuloy.",
       "reset-password-for": "Nire-reset ang password para sa {email}",
       "new-password": "Bagong password",
       "confirm-password": "Kumpirmahin ang password",
       "reset-password-submit": "I-reset ang password",
-      "invalid-token": "Ang reset link na ito ay invalid o nag-expire na.",
       "back-to-sign-in": "Bumalik sa sign in",
       "legal-notice": "Sa pagpapatuloy, sumasang-ayon ka sa aming <terms>Mga Tuntunin ng Serbisyo</terms> at <privacy>Patakaran sa Privacy</privacy>, at kinukumpirma mong ikaw ay hindi bababa sa 13 taong gulang.",
       "validation": {
@@ -135,7 +132,25 @@
         "passwords-dont-match": "Hindi tugma ang mga password"
       },
       "oauth-account-not-linked": "May account na gamit ang email na ito. Mag-sign in gamit ang paraang ginamit mo dati.",
-      "oauth-error": "Hindi ka namin ma-sign in. Pakisubukang muli."
+      "oauth-error": "Hindi ka namin ma-sign in. Pakisubukang muli.",
+      "or-use-email": "O gamitin ang email mo",
+      "show-password": "Ipakita ang password",
+      "hide-password": "Itago ang password",
+      "password-hint": "Hindi bababa sa 8 character",
+      "change-email": "Palitan ang email",
+      "resend-in": "Ipadala muli sa {seconds} s",
+      "account-ready": "Handa na ang account mo. Mag-sign in para magpatuloy.",
+      "errors": {
+        "invalid-credentials": "Mali ang email o password.",
+        "email-in-use": "May account na ang email na ito.",
+        "invalid-or-expired-code": "Mali o expired na ang code.",
+        "code-expired": "Expired na ang code. Humingi ng bago.",
+        "too-many-attempts": "Sobrang daming subok sa code na ito. Humingi ng bago.",
+        "rate-limited": "Sobrang daming subok. Maghintay muna at subukan muli.",
+        "network": "Hindi maka-connect. Tingnan ang internet mo at subukan muli.",
+        "unknown": "May nangyaring mali. Subukan muli.",
+        "invalid-or-expired-token": "Ang reset link na ito ay invalid o nag-expire na."
+      }
     },
     "CoreHeader": {
       "give-feedback": "Magbigay ng Feedback"
@@ -169,7 +184,9 @@
       "close": "Isara",
       "personal-note": "Binabasa namin ang bawat mensahe, kaya hindi mawawala ang sa iyo.",
       "thanks-note": "Natanggap na namin. Salamat sa paglaan ng oras.",
-      "error": "Hindi naipadala ang feedback mo. Subukan ulit."
+      "error": "Hindi naipadala ang feedback mo. Subukan ulit.",
+      "pick-rating": "Piliin kung kumusta ang karanasan mo.",
+      "write-comment": "Magsulat ng komento para maipadala."
     },
     "HomePage": {
       "title": "Timer",
@@ -548,8 +565,6 @@
       "requests": "Mga Request",
       "sent": "Naipadala",
       "empty": "Wala ka pang kaibigan.",
-      "no-requests": "Wala kang nakabinbing request.",
-      "no-sent": "Wala kang naipadalang request.",
       "find-cubers": "Maghanap ng mga cuber",
       "mutual": "{count, plural, one {# mutual na kaibigan} other {# mutual na kaibigan}}",
       "mutual-one": "<accent>{name}</accent> ay mutual na kaibigan",
@@ -630,7 +645,8 @@
       "mute-chat": "I-mute ang chat",
       "unmute-chat": "I-unmute ang chat",
       "muted": "Naka-mute",
-      "block-user": "I-block ang user"
+      "block-user": "I-block ang user",
+      "new-message": "Bagong mensahe"
     },
     "LeaderboardsPage": {
       "title": "Pinakamabilis na Solve",
@@ -688,7 +704,10 @@
         "error": "Hindi ma-load ang ranking. Subukang muli mamaya.",
         "source-hint": "Galing ang mga oras sa pinakabagong backup ng bawat cuber, kaya lalabas ang mga bagong record pagkatapos ma-save ang susunod na backup.",
         "categories-label": "Mga kategorya"
-      }
+      },
+      "scope-global": "Global",
+      "scope-label": "Leaderboard",
+      "you": "Ikaw"
     },
     "NavMain": {
       "platform": "Platform",
@@ -710,8 +729,6 @@
       "account": "Aking Account",
       "adjust-app": "Mga Setting",
       "public-profile": "Public Profile",
-      "save-data": "Gumawa ng backup",
-      "download-data": "I-restore ang backup",
       "log-out": "Mag-log out",
       "streak-days": "{count, plural, other {araw na sunod-sunod}}",
       "activity-solves": "{count, plural, other {# solve}}",
@@ -720,7 +737,9 @@
       "toggle-sidebar": "Ipakita o itago ang sidebar",
       "friends-leaderboard": "Ranking ng mga kaibigan",
       "social": "Social",
-      "compete": "Makipagtagisan"
+      "compete": "Makipagtagisan",
+      "more": "Higit pa",
+      "new": "Bago"
     },
     "Presence": {
       "online": "Online",
@@ -820,7 +839,6 @@
     },
     "SettingsPage": {
       "title": "Mga Setting",
-      "not-authenticated": "Mag-authenticate para mabigyan ng access",
       "unlink-account": "I-unlink ang account",
       "unlink-account-para1": "Sigurado ka bang gusto mong i-unlink mula sa account",
       "unlink-account-para2": "Ang pag-unlink ay magbubura ng lahat ng data mula sa device na ito.",
@@ -829,15 +847,7 @@
       "account": "Account",
       "loading": "Naglo-load...",
       "no-backup-yet": "Wala pang backup",
-      "backup-tip": "Mag-backup nang regular para hindi mawala ang mga solve mo",
-      "save-data-title": "I-save ang data",
-      "save-data-description": "I-back up ang iyong mga cube, oras, at setting sa cloud.",
-      "save-data-warning": "Ia-upload ang backup ng data ng device na ito at magiging kasalukuyang backup mo. Mananatili sa history ang mga naunang backup.",
-      "load-data-title": "I-load ang data",
-      "load-data-description": "Ibalik ang iyong data mula sa pinakabagong cloud backup.",
       "load-data-warning": "Kapag nag-restore, pinagsasama ang data sa cloud sa lokal na data mo. Walang papalitan o mabubura.",
-      "manage-backups-title": "Pamahalaan ang mga backup",
-      "manage-backups-description": "Tingnan at alisin ang mga backup na naka-store sa cloud.",
       "backups-tab": "Mga Backup",
       "no-backups": "Wala ka pang naka-store na backup.",
       "backup-current": "Kasalukuyan",
@@ -858,9 +868,7 @@
       "delete-app-data-title": "Burahin ang lahat ng app data?",
       "delete-app-data-subtitle": "Permanenteng buburahin ng aksyong ito ang lahat ng data ng mga cube at solve mo at hindi na maibabalik. Sigurado ka bang gusto mong magpatuloy?",
       "delete-app-data-success": "Nabura na ang lahat ng app data",
-      "cloud-sync": "Cloud Sync",
       "save-data-action": "I-back up ngayon",
-      "load-data-action": "Ibalik ang data",
       "backup-uploading": "Sine-save ang backup mo",
       "backup-uploading-hint": "Puwede kang magpatuloy sa pag-browse. Huwag lang isara ang app hangga't hindi pa tapos.",
       "backup-upload-error": "Hindi ma-save ang backup. Subukan ulit.",
@@ -869,12 +877,16 @@
       "load-data-toast": "Na-load ang data",
       "backup-synced": "Na-sync sa iba mong device",
       "backup-device-section": "Sa device na ito",
-      "backup-cloud-section": "Sa cloud",
       "backup-cubes": "Mga cube",
       "backup-solves": "Mga solve",
       "backup-latest": "Pinakabagong backup",
-      "backup-size": "Laki",
-      "backup-history": "Kasaysayan"
+      "backup-history": "Kasaysayan",
+      "backup-new-solves": "{count, plural, =0 {Walang bagong solve na iba-backup} one {# bagong solve na iba-backup} other {# bagong solve na iba-backup}}",
+      "backup-auto": "Kusang nagba-backup bawat {count} solve.",
+      "backup-pull": "Kunin sa cloud",
+      "backup-history-kept": "Itinatago ang huling {count} backup mo.",
+      "backup-apply-safety": "Bago ito ilapat, ise-save muna namin ang mayroon ka ngayon.",
+      "backup-apply-unsaved": "Hindi nailapat: hindi muna na-save ang mayroon ka ngayon. Walang nagbago sa mga solve mo."
     },
     "TransferSolvesPage": {
       "no-source-title": "Nag-record ka ba ng solve sa maling cube?",
@@ -882,15 +894,15 @@
       "title": "Ilipat ang mga Solve",
       "collection-origin": "Pinagmulang Cube",
       "collection-destination": "Patutunguhang Cube",
-      "transfer": "Ilipat",
-      "transferring": "Inililipat...",
-      "solves-selected": "Mga Solve: ({count} ang napili)",
       "select-all": "Piliin Lahat",
       "deselect-all": "Alisin sa Pagkapili Lahat",
       "failed-transfer": "Nabigo sa paglipat ng mga solve. Subukang muli.",
       "no-solves": "Walang available na solve",
       "empty-vault": "Walang laman ang history mo sa ngayon.",
-      "cubes-unavailable": "Hindi available ang data ng mga cube"
+      "transfer-to": "Ilipat ang {count} sa {name}",
+      "pick-destination": "Piliin ang destinasyong cube",
+      "no-destination": "Wala kang ibang cube para sa puzzle na ito.",
+      "transferred": "Nailipat ang {count} sa {name}"
     },
     "MainColors": {
       "label": "Mga pangunahing kulay",
@@ -974,7 +986,13 @@
       "crop-cancel": "Kanselahin",
       "crop-confirm": "I-save ang image",
       "crop-error": "Hindi ma-proseso ang image. Subukang muli.",
-      "crop-invalid-file": "Hindi image ang file na iyan. Pumili ng ibang file."
+      "crop-invalid-file": "Hindi image ang file na iyan. Pumili ng ibang file.",
+      "change-photo": "Palitan ang larawan",
+      "upload-photo": "Mag-upload ng larawan",
+      "leave-title": "Umalis nang hindi nagse-save?",
+      "leave-subtitle": "Mawawala ang mga pagbabago sa profile mo.",
+      "leave-confirm": "Umalis",
+      "delete-account": "Burahin ang Account"
     },
     "UsernameSettings": {
       "label": "Username",
@@ -1068,7 +1086,8 @@
         "puzzle": "Puzzle",
         "clear": "I-clear ang mga filter",
         "results": "{sets} set · {algorithms, number} algorithm",
-        "group": "I-filter ayon sa grupo"
+        "group": "I-filter ayon sa grupo",
+        "all": "Lahat"
       },
       "learned-toggle": {
         "learned": "Natutunan",
@@ -1284,7 +1303,8 @@
       "play": "I-play",
       "algorithm-label": "Algorithm",
       "alt": "Alt {index}",
-      "algs-unit": "algs"
+      "algs-unit": "algs",
+      "more-algs": "+{count} pa"
     },
     "TrainerPage": {
       "breadcrumb": "Trainer",
@@ -1319,7 +1339,8 @@
         "history": "History",
         "showSolveInfo": "Ipakita ang solve info",
         "hideSolveInfo": "Itago ang solve info",
-        "viewAlgorithms": "Tingnan ang algorithms"
+        "viewAlgorithms": "Tingnan ang algorithms",
+        "viewSolution": "Tingnan ang solusyon"
       },
       "algorithmsModal": {
         "title": "Mga Algorithm"
@@ -1341,7 +1362,8 @@
         "applyWithCount": "I-apply ({count})"
       },
       "cta": {
-        "practiceNow": "Mag-practice ngayon"
+        "practiceNow": "Mag-practice ngayon",
+        "practiceGroup": "Sanayin ang {group}"
       },
       "smart": {
         "smartCube": "Smart Cube",
@@ -1351,6 +1373,10 @@
         "solved": "Na-solve",
         "resync": "I-reset ang estado",
         "exit": "Lumabas sa smart mode"
+      },
+      "casesPicked": "{picked} sa {total} na cases",
+      "result": {
+        "newBest": "Bagong best"
       }
     },
     "TrainerHistoryPage": {
@@ -1634,6 +1660,11 @@
       "claim-error": "Hindi makapag-check in. Subukang muli.",
       "reminder": "Bukas na ang check-in ngayong araw",
       "open": "Buksan"
+    },
+    "NotFound": {
+      "title": "Nagulo ang page na ito",
+      "description": "Hinanap namin sa bawat layer pero wala. Baka nalipat o hindi talaga umiral.",
+      "home": "Pumunta sa home page"
     }
   },
   "Metadata": {
@@ -1822,12 +1853,6 @@
     "bento": {
       "title": "Higit pa sa isang timer",
       "subtitle": "Bawat solve na tina-time mo ay napupunta sa iyong stats, profile at pagsasanay.",
-      "smart-title": "Handa sa smart cube",
-      "smart-desc": "Ikonekta ang GAN, MoYu, o QiYi smart cubes gamit ang Bluetooth. Bawat ikot ay live na naitatala.",
-      "stats-title": "Malalim na estadistika",
-      "stats-desc": "Mga trend line at pagsusuri kada cube na nagpapakitang bumababa ang mga oras mo.",
-      "algs-title": "Mga algorithm",
-      "algs-desc": "Kumpletong set ng mga algorithm para sa bawat case, handa para pag-aralan at sanayin.",
       "stats-benefit": "Tingnan kung talagang gumagaling ka",
       "stats-story": "Kaunti lang ang sinasabi ng isang swerteng single. Pumili ng kahit anong buwan at ipapakita ng trend line at solve distribution kung talagang bumaba ang average mo, kada cube.",
       "smart-benefit": "Alamin kung saan ka nawawalan ng oras",
@@ -1848,7 +1873,8 @@
       "google-play": "Makukuha sa Google Play"
     },
     "testimonials": {
-      "label": "Ang sabi ng mga tao"
+      "label": "Ang sabi ng mga tao",
+      "more": "Higit pang review"
     },
     "cta": {
       "title": "Simulan ang unang solve mo.",
@@ -1938,6 +1964,10 @@
       "a6": "Oo. Ikonekta ang Stackmat sa audio input ng iyong device gamit ang cable at direktang babasahin ng NexusTimer ang oras.",
       "q7": "Anong mga event at scramble ang mayroon?",
       "a7": "Lahat ng WCA puzzles: 2x2 hanggang 7x7, 3x3 one-handed at blindfolded, 4x4 blindfolded, Pyraminx, Megaminx, Skewb, Square-1 at Clock, pati FTO. Ang mga scramble ay galing sa port ng TNoodle, ang opisyal na scrambler ng WCA."
+    },
+    "announcement": {
+      "new": "Bago",
+      "text": "Stats ng bawat kompetisyon"
     }
   },
   "Cookies": {

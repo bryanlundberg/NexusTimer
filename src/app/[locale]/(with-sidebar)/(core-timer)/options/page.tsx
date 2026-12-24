@@ -13,6 +13,7 @@ import useAlert from '@/shared/model/useAlert'
 import { cubesDB } from '@/entities/cube/api/indexdb'
 import CoreHeader from '@/shared/ui/core-header/ui/CoreHeader'
 import { PageBody } from '@/shared/ui/page-body/PageBody'
+import SettingsSectionsBar from '@/features/settings/ui/SettingsSectionsBar'
 import SettingsSectionsNav from '@/features/settings/ui/SettingsSectionsNav'
 import SettingsDangerZone from '@/features/settings/ui/SettingsDangerZone'
 import MenuSelectLanguage from '@/features/settings/ui/MenuSelectLanguage'
@@ -65,7 +66,8 @@ export default function OptionsPage() {
   return (
     <ScrollArea className={'max-h-dvh overflow-auto'} overscrollStretch>
       <CoreHeader breadcrumbs={[{ label: t('SettingsPage.options'), href: '/options' }]} />
-      <PageBody variant="hero" className="w-full max-w-6xl mx-auto px-3 sm:px-6 pb-4">
+      <SettingsSectionsBar observeKey={formKey} />
+      <PageBody variant="hero" className="max-lg:pt-5 w-full max-w-6xl mx-auto px-3 sm:px-6 pb-4">
         <div className="flex items-start justify-center gap-10">
           <div
             key={formKey}

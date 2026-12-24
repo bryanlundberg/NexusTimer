@@ -1,6 +1,11 @@
 import useSWR from 'swr'
 import type { LeaderboardsResponse } from '@nexustimer/contracts'
-import { fetcher } from '@/shared/lib/fetcher'
+
+const fetchSolves = async (url: string): Promise<LeaderboardsResponse> => {
+  const res = await fetch(url)
+  if (!res.ok) throw new Error(`Leaderboard failed with status ${res.status}`)
+  return res.json()
+}
 
 export const useLeaderboards = (puzzle?: string, smart?: boolean, unique?: boolean) => {
   const params = new URLSearchParams()
@@ -11,7 +16,7 @@ export const useLeaderboards = (puzzle?: string, smart?: boolean, unique?: boole
   const query = params.toString()
   const url = query ? `/api/v1/leaderboards?${query}` : '/api/v1/leaderboards'
 
-  const { data, error, isLoading, mutate } = useSWR<LeaderboardsResponse>(url, fetcher)
+  const { data, error, isLoading, mutate } = useSWR<LeaderboardsResponse>(url, fetchSolves)
 
   return {
     solves: data?.solves,

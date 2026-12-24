@@ -33,7 +33,7 @@ export function BlockedUsers() {
             <Button
               size="sm"
               variant="ghost"
-              className="h-8 gap-1.5 text-muted-foreground"
+              className="h-9 gap-1.5 text-muted-foreground pointer-coarse:h-11"
               disabled={pendingId === user._id}
               onClick={() => unblock(user._id)}
             >

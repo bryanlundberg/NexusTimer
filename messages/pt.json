@@ -94,17 +94,14 @@
       "forgot-password-subtitle": "Digite seu e-mail e enviaremos um link de redefinição.",
       "forgot-password-title": "Redefinir sua senha",
       "have-account": "Já tem uma conta?",
-      "invalid-token": "Este link de redefinição é inválido ou expirou.",
       "loading": "Carregando...",
       "name": "Nome",
       "name-placeholder": "Seu nome",
       "new-password": "Nova senha",
       "no-account": "Não tem uma conta?",
-      "or-continue-with": "Ou continue com",
       "password": "Senha",
       "reset-password-for": "Redefinindo a senha de {email}",
       "reset-password-submit": "Redefinir senha",
-      "reset-password-subtitle": "Digite sua nova senha duas vezes para continuar.",
       "reset-password-title": "Escolha uma nova senha",
       "sign-in-subtitle": "Entre para continuar registrando seus solves.",
       "sign-up": "Cadastrar-se",
@@ -128,7 +125,25 @@
       "verify-title": "Verifique seu e-mail",
       "welcome-back": "Bem-vindo de volta, cuber",
       "oauth-account-not-linked": "Já existe uma conta com este e-mail. Entre com o método que você usou antes.",
-      "oauth-error": "Não conseguimos fazer seu login. Tente novamente."
+      "oauth-error": "Não conseguimos fazer seu login. Tente novamente.",
+      "or-use-email": "Ou use seu e-mail",
+      "show-password": "Mostrar senha",
+      "hide-password": "Ocultar senha",
+      "password-hint": "Pelo menos 8 caracteres",
+      "change-email": "Mudar e-mail",
+      "resend-in": "Reenviar em {seconds} s",
+      "account-ready": "Sua conta está pronta. Entre para continuar.",
+      "errors": {
+        "invalid-credentials": "E-mail ou senha incorretos.",
+        "email-in-use": "Este e-mail já tem uma conta.",
+        "invalid-or-expired-code": "Esse código está errado ou expirou.",
+        "code-expired": "Esse código expirou. Peça um novo.",
+        "too-many-attempts": "Muitas tentativas com este código. Peça um novo.",
+        "rate-limited": "Muitas tentativas. Espere um pouco e tente de novo.",
+        "network": "Não foi possível conectar. Confira sua internet e tente de novo.",
+        "unknown": "Algo deu errado. Tente de novo.",
+        "invalid-or-expired-token": "Este link de redefinição é inválido ou expirou."
+      }
     },
     "CoreHeader": {
       "give-feedback": "Dar Feedback"
@@ -162,7 +177,9 @@
       "close": "Fechar",
       "personal-note": "Lemos todas as mensagens, a sua não vai se perder.",
       "thanks-note": "Chegou até nós. Obrigado por dedicar seu tempo.",
-      "error": "Não foi possível enviar seu feedback. Tente novamente."
+      "error": "Não foi possível enviar seu feedback. Tente novamente.",
+      "pick-rating": "Escolha como foi sua experiência.",
+      "write-comment": "Escreva um comentário para enviar."
     },
     "HomePage": {
       "title": "Cronômetro",
@@ -541,8 +558,6 @@
       "requests": "Solicitações",
       "sent": "Enviadas",
       "empty": "Você ainda não tem amigos.",
-      "no-requests": "Você não tem solicitações pendentes.",
-      "no-sent": "Você não enviou nenhuma solicitação.",
       "find-cubers": "Buscar cubeiros",
       "mutual": "{count, plural, one {# amigo em comum} other {# amigos em comum}}",
       "mutual-one": "<accent>{name}</accent> é amigo em comum",
@@ -623,7 +638,8 @@
       "mute-chat": "Silenciar chat",
       "unmute-chat": "Ativar som",
       "muted": "Silenciado",
-      "block-user": "Bloquear usuário"
+      "block-user": "Bloquear usuário",
+      "new-message": "Nova mensagem"
     },
     "LeaderboardsPage": {
       "title": "Solves mais rápidos",
@@ -681,7 +697,10 @@
         "error": "Não foi possível carregar o ranking. Tente novamente em instantes.",
         "source-hint": "Os tempos vêm do último backup de cada cubista, então novos recordes aparecem depois que o próximo backup for salvo.",
         "categories-label": "Categorias"
-      }
+      },
+      "scope-global": "Global",
+      "scope-label": "Classificação",
+      "you": "Você"
     },
     "NavMain": {
       "platform": "Plataforma",
@@ -701,8 +720,6 @@
       "account": "Minha conta",
       "adjust-app": "Configurações",
       "public-profile": "Perfil público",
-      "save-data": "Criar backup",
-      "download-data": "Restaurar backup",
       "log-out": "Sair",
       "streak-days": "{count, plural, one {dia seguido} other {dias seguidos}}",
       "activity-solves": "{count, plural, =1 {# solve} other {# solves}}",
@@ -713,7 +730,9 @@
       "toggle-sidebar": "Mostrar ou ocultar a barra lateral",
       "friends-leaderboard": "Ranking de amigos",
       "social": "Social",
-      "compete": "Competir"
+      "compete": "Competir",
+      "more": "Mais",
+      "new": "Novo"
     },
     "Presence": {
       "online": "Online",
@@ -813,7 +832,6 @@
     },
     "SettingsPage": {
       "title": "Configurações",
-      "not-authenticated": "Autenticar para conceder acesso",
       "unlink-account": "Desvincular conta",
       "unlink-account-para1": "Tem certeza que deseja desvincular a conta?",
       "unlink-account-para2": "Desvincular excluirá todos os dados deste dispositivo.",
@@ -822,12 +840,6 @@
       "account": "Conta",
       "loading": "Carregando...",
       "no-backup-yet": "Ainda não há backups",
-      "backup-tip": "Faça backups com frequência para nunca perder seus tempos",
-      "save-data-title": "Salvar dados",
-      "save-data-description": "Faça backup dos seus cubos, tempos e configurações na nuvem.",
-      "save-data-warning": "Um backup com os dados deste dispositivo será enviado e se tornará seu backup atual. Os anteriores ficam guardados no seu histórico.",
-      "load-data-title": "Carregar dados",
-      "load-data-description": "Restaure seus dados do seu último backup na nuvem.",
       "load-data-warning": "Ao restaurar, os dados da nuvem são combinados com seus dados locais. Nada é substituído ou excluído.",
       "danger-zone": "Zona de perigo",
       "reset-settings": "Redefinir configurações",
@@ -836,7 +848,6 @@
       "delete-app-data-title": "Excluir todos os dados?",
       "delete-app-data-subtitle": "Esta ação excluirá permanentemente todos os seus cubos e tempos. Confirmar?",
       "delete-app-data-success": "Todos os dados da aplicação foram excluídos",
-      "cloud-sync": "Sincronização Cloud",
       "backup-applied": "Backup aplicado",
       "backup-apply": "Aplicar backup",
       "backup-apply-confirm": "Aplicar",
@@ -849,11 +860,8 @@
       "backup-delete-title": "Excluir este backup?",
       "backup-deleted": "Backup excluído",
       "backups-tab": "Backups",
-      "manage-backups-description": "Veja e remova os backups armazenados na nuvem.",
-      "manage-backups-title": "Gerenciar backups",
       "no-backups": "Você ainda não tem backups armazenados.",
       "save-data-action": "Fazer backup agora",
-      "load-data-action": "Restaurar dados",
       "backup-uploading": "Salvando seu backup",
       "backup-uploading-hint": "Você pode continuar navegando. Só não feche o app até terminar.",
       "backup-upload-error": "Não foi possível salvar o backup. Tente novamente.",
@@ -862,12 +870,16 @@
       "load-data-toast": "Dados carregados",
       "backup-synced": "Sincronizado com seu outro dispositivo",
       "backup-device-section": "Neste dispositivo",
-      "backup-cloud-section": "Na nuvem",
       "backup-cubes": "Cubos",
       "backup-solves": "Resoluções",
       "backup-latest": "Último backup",
-      "backup-size": "Tamanho",
-      "backup-history": "Histórico"
+      "backup-history": "Histórico",
+      "backup-new-solves": "{count, plural, =0 {Nenhum solve novo para salvar} one {# solve novo para salvar} other {# solves novos para salvar}}",
+      "backup-auto": "Salva sozinho a cada {count} solves.",
+      "backup-pull": "Trazer da nuvem",
+      "backup-history-kept": "Guardamos seus últimos {count} backups.",
+      "backup-apply-safety": "Antes de aplicar, salvamos o que você tem agora.",
+      "backup-apply-unsaved": "Não aplicado: não conseguimos salvar antes o que você tem agora. Seus solves continuam iguais."
     },
     "TransferSolvesPage": {
       "no-source-title": "Registrou um solve com o cubo errado?",
@@ -875,15 +887,15 @@
       "title": "Transferir tempos",
       "collection-origin": "Origem",
       "collection-destination": "Destino",
-      "transfer": "Transferir",
-      "transferring": "Transferindo...",
-      "solves-selected": "Tempos: ({count} selecionados)",
       "select-all": "Selecionar tudo",
       "deselect-all": "Deseleccionar tudo",
       "failed-transfer": "Falha na transferência. Tente novamente.",
       "no-solves": "Sem tempos disponíveis",
       "empty-vault": "Seu histórico está vazio.",
-      "cubes-unavailable": "Dados dos cubos indisponíveis"
+      "transfer-to": "Transferir {count} para {name}",
+      "pick-destination": "Escolha o cubo de destino",
+      "no-destination": "Você não tem outro cubo para este puzzle.",
+      "transferred": "{count, plural, one {# tempo transferido} other {# tempos transferidos}} para {name}"
     },
     "MainColors": {
       "label": "Cores principais",
@@ -967,7 +979,13 @@
       "crop-confirm": "Salvar imagem",
       "crop-error": "Não foi possível processar a imagem. Tente novamente.",
       "crop-invalid-file": "Esse arquivo não é uma imagem. Escolha outro arquivo.",
-      "personal-info-description": "É isso que outros cubistas veem no seu perfil"
+      "personal-info-description": "É isso que outros cubistas veem no seu perfil",
+      "change-photo": "Mudar foto",
+      "upload-photo": "Enviar uma foto",
+      "leave-title": "Sair sem salvar?",
+      "leave-subtitle": "As mudanças do seu perfil serão perdidas.",
+      "leave-confirm": "Sair",
+      "delete-account": "Excluir conta"
     },
     "UsernameSettings": {
       "label": "Nome de usuário",
@@ -1061,7 +1079,8 @@
         "puzzle": "Puzzle",
         "clear": "Limpar filtros",
         "results": "{sets} sets · {algorithms, number} algoritmos",
-        "group": "Filtrar por grupo"
+        "group": "Filtrar por grupo",
+        "all": "Todos"
       },
       "learned-toggle": {
         "learned": "Aprendido",
@@ -1277,7 +1296,8 @@
       "play": "Reproduzir",
       "algorithm-label": "Algoritmo",
       "alt": "Alt {index}",
-      "algs-unit": "algs"
+      "algs-unit": "algs",
+      "more-algs": "+{count} mais"
     },
     "Metadata": {
       "title": "Nexus Timer - Cronômetro Profissional para Cubo de Rubik",
@@ -1336,7 +1356,8 @@
         "hideSolveInfo": "Ocultar informações do solve",
         "showSolveInfo": "Mostrar informações do solve",
         "undoLast": "Desfazer",
-        "viewAlgorithms": "Ver algoritmos"
+        "viewAlgorithms": "Ver algoritmos",
+        "viewSolution": "Ver solução"
       },
       "editTargetModal": {
         "title": "Editar tempo objetivo",
@@ -1355,7 +1376,8 @@
         "applyWithCount": "Aplicar ({count})"
       },
       "cta": {
-        "practiceNow": "Praticar agora"
+        "practiceNow": "Praticar agora",
+        "practiceGroup": "Praticar {group}"
       },
       "smart": {
         "smartCube": "Smart Cube",
@@ -1368,6 +1390,10 @@
       },
       "algorithmsModal": {
         "title": "Algoritmos"
+      },
+      "casesPicked": "{picked} de {total} casos",
+      "result": {
+        "newBest": "Novo recorde"
       }
     },
     "TrainerHistoryPage": {
@@ -1658,6 +1684,11 @@
       "claim-error": "Não foi possível marcar presença. Tente novamente.",
       "reminder": "Você já pode marcar presença hoje",
       "open": "Abrir"
+    },
+    "NotFound": {
+      "title": "Esta página se embaralhou",
+      "description": "Procuramos em todas as camadas e não encontramos. Ela pode ter mudado de lugar ou nunca ter existido.",
+      "home": "Ir para a página inicial"
     }
   },
   "Multiplayer": {
@@ -1787,12 +1818,6 @@
     "bento": {
       "title": "Mais que um cronômetro",
       "subtitle": "Cada resolução que você cronometra alimenta suas estatísticas, seu perfil e seu treino.",
-      "smart-title": "Pronto para smart cubes",
-      "smart-desc": "Conecte smart cubes GAN, MoYu ou QiYi por Bluetooth. Cada giro é registrado ao vivo, movimento a movimento.",
-      "stats-title": "Estatísticas profundas",
-      "stats-desc": "Linhas de tendência e análises por cubo que mostram seus tempos caindo.",
-      "algs-title": "Algoritmos",
-      "algs-desc": "Conjuntos completos de algoritmos para cada caso, prontos para estudar e treinar.",
       "stats-benefit": "Veja se você está mesmo melhorando",
       "stats-story": "Um single de sorte diz pouco. Escolha qualquer mês e sua linha de tendência e a distribuição das resoluções mostram se sua média caiu de verdade, cubo por cubo.",
       "smart-benefit": "Descubra onde você perde tempo",
@@ -1813,7 +1838,8 @@
       "google-play": "Disponível no Google Play"
     },
     "testimonials": {
-      "label": "O que as pessoas dizem"
+      "label": "O que as pessoas dizem",
+      "more": "Ver mais opiniões"
     },
     "cta": {
       "title": "Faça sua primeira resolução.",
@@ -1903,6 +1929,10 @@
       "a6": "Sim. Conecte o Stackmat à entrada de áudio do seu dispositivo com um cabo e o NexusTimer lê o tempo diretamente.",
       "q7": "Quais modalidades e embaralhamentos ele tem?",
       "a7": "Todos os puzzles da WCA: do 2x2 ao 7x7, 3x3 com uma mão e às cegas, 4x4 às cegas, Pyraminx, Megaminx, Skewb, Square-1 e Clock, além do FTO. Os embaralhamentos vêm de um port do TNoodle, o gerador oficial da WCA."
+    },
+    "announcement": {
+      "new": "Novo",
+      "text": "Estatísticas das competições"
     }
   },
   "Cookies": {

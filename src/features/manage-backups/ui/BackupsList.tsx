@@ -3,13 +3,16 @@ import { useTranslations } from 'next-intl'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useBackups } from '@/entities/backup/model/useBackups'
 import { MenuSection } from '@/features/settings/ui/MenuSection'
+import LoadError from '@/shared/ui/load-error/LoadError'
 import { useDeleteBackup } from '../model/useDeleteBackup'
 import { useApplyBackup } from '../model/useApplyBackup'
-import BackupListItem from './BackupListItem'
+import { BackupRow } from './BackupRow'
+
+const BACKUPS_KEPT = 10
 
 export default function BackupsList() {
   const t = useTranslations('Index')
-  const { backups, isLoading } = useBackups()
+  const { backups, isLoading, isError, mutate } = useBackups()
   const { deleteBackup, deletingId } = useDeleteBackup()
   const { applyBackup, applyingId } = useApplyBackup()
 
@@ -17,7 +20,7 @@ export default function BackupsList() {
     <MenuSection
       id="backup-history"
       title={t('SettingsPage.backup-history')}
-      footer={t('SettingsPage.manage-backups-description')}
+      footer={t('SettingsPage.backup-history-kept', { count: BACKUPS_KEPT })}
       aria-busy={isLoading}
     >
       {isLoading ? (
@@ -27,18 +30,17 @@ export default function BackupsList() {
             <Skeleton className="h-3 w-28" />
           </div>
         ))
+      ) : isError ? (
+        <LoadError onRetry={() => mutate()} />
       ) : backups.length === 0 ? (
-        <p className="px-4 py-6 text-center text-[15px] text-muted-foreground sm:text-sm">
-          {t('SettingsPage.no-backups')}
-        </p>
+        <p className="px-4 py-5 text-base">{t('SettingsPage.no-backups')}</p>
       ) : (
-        backups.map((backup, i) => (
-          <BackupListItem
+        backups.map((backup) => (
+          <BackupRow
             key={backup.id}
             backup={backup}
-            isLatest={i === 0}
-            isDeleting={deletingId === backup.id}
-            isApplying={applyingId === backup.id}
+            isWorking={deletingId === backup.id || applyingId === backup.id}
+            disabled={!!deletingId || !!applyingId}
             onDelete={() => deleteBackup(backup.id)}
             onApply={() => applyBackup(backup)}
           />

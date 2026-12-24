@@ -4,7 +4,6 @@ import type { PuzzleId } from '@/shared/types/puzzleViz'
 import { ChevronDownGlyph, PlayGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
 
-import { Badge } from '@/components/ui/badge'
 import { cn } from '@/shared/lib/utils'
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import AlgorithmRender from '@/shared/ui/puzzle/AlgorithmRender'
@@ -58,8 +57,8 @@ export default function AlgorithmCard({
     <div className={className}>
       <div
         className={cn(
-          'flex items-start gap-2 px-2 py-2 transition-colors sm:gap-3 sm:px-3 sm:py-2.5',
-          canExpand && 'cursor-pointer'
+          'flex items-center gap-3 p-2 transition-colors sm:gap-5 sm:p-3',
+          canExpand && 'cursor-pointer active:bg-foreground/5'
         )}
         onClick={() => canExpand && setExpanded((v) => !v)}
         onKeyDown={(e) => {
@@ -73,43 +72,36 @@ export default function AlgorithmCard({
         tabIndex={canExpand ? 0 : undefined}
         aria-expanded={canExpand ? expanded : undefined}
       >
-        <div className="flex size-24 shrink-0 items-center justify-center overflow-hidden bg-muted/40 p-1.5 sm:size-36 sm:p-2.5">
+        <div className="flex size-24 shrink-0 items-center justify-center overflow-hidden sm:size-28">
           <AlgorithmRender config={vizConfig} interactive width="100%" height="100%" className="size-full" />
         </div>
 
-        <div className="flex flex-1 min-w-0 flex-col gap-0.5">
-          <div className="flex min-w-0 items-center gap-2">
-            <h3 className="truncate text-sm font-medium">{algorithm.name}</h3>
-            <Badge variant="outline" className="shrink-0 text-[10px] font-normal">
-              {algorithm.group}
-            </Badge>
-            {canExpand && (
-              <span className="shrink-0 text-[10px] tabular-nums text-muted-foreground">+{alternatives.length}</span>
-            )}
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="flex min-w-0 items-baseline gap-2">
+            <h3 className="shrink-0 font-display text-lg font-bold leading-tight">{algorithm.name}</h3>
+            <span className="truncate text-[13px] text-muted-foreground">{algorithm.group}</span>
           </div>
           {primary?.moves ? (
-            <AlgorithmNotation alg={primary.moves} className="block min-w-0 text-foreground" />
+            <AlgorithmNotation alg={primary.moves} className="block min-w-0 text-base sm:text-lg" />
           ) : (
             <span className="text-muted-foreground">--</span>
           )}
+          {canExpand && (
+            <span className="flex items-center gap-1 text-[13px] text-muted-foreground tabular-nums">
+              {t('more-algs', { count: alternatives.length })}
+              <ChevronDownGlyph className={cn('size-3.5 shrink-0 transition-transform', expanded && 'rotate-180')} />
+            </span>
+          )}
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 self-center">
+        <div className="flex shrink-0 flex-col gap-1.5 sm:flex-row">
           {onToggleLearned && <LearnedToggle learned={isLearned} onClick={onToggleLearned} />}
           <ActionButton icon={PlayGlyph} label={t('play')} onClick={() => primary && openPreview(primary.moves)} />
-          {canExpand && (
-            <ChevronDownGlyph
-              className={cn(
-                'ml-0.5 size-3.5 shrink-0 text-muted-foreground transition-transform',
-                expanded && 'rotate-180'
-              )}
-            />
-          )}
         </div>
       </div>
 
       {expanded && canExpand && (
-        <div className="space-y-1.5 px-2 pb-2.5 sm:px-3 sm:pl-33">
+        <div className="mx-2 divide-y divide-border/60 border-t border-border/60 pb-1 sm:mx-3 sm:ml-36">
           {alternatives.map((alt, i) => (
             <AlternativeRow key={alt.id} alt={alt} index={i + 2} onPreview={() => openPreview(alt.moves)} />
           ))}

@@ -33,16 +33,16 @@ export function SidebarMonthActivity() {
   return (
     <div>
       <div className="flex items-baseline justify-between gap-2">
-        <span className="font-display text-[10px] leading-none font-semibold tracking-[0.14em] uppercase">
+        <span className="font-display text-[11px] leading-none font-semibold tracking-[0.1em] uppercase">
           {monthLabel}
         </span>
-        <span className="text-[10px] leading-none text-muted-foreground tabular-nums">
+        <span className="text-[11px] leading-none text-muted-foreground tabular-nums">
           {t('activity-solves', { count: total })}
         </span>
       </div>
       <div aria-hidden className="mt-2.5 mb-1 grid grid-cols-7 gap-1">
         {weekdays.map((weekday, i) => (
-          <span key={i} className="text-center text-[8px] leading-none text-muted-foreground/60 uppercase">
+          <span key={i} className="text-center text-[10px] leading-none text-muted-foreground uppercase">
             {weekday}
           </span>
         ))}

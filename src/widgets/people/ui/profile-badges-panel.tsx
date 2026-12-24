@@ -20,10 +20,8 @@ export function ProfileBadgesPanel({ badges }: { badges: UserBadgesResult }) {
   return (
     <section className="flex flex-col gap-3">
       <div className="flex items-baseline justify-between gap-3">
-        <h2 className="font-display text-[10px] leading-none font-semibold tracking-[0.14em] uppercase">
-          {t('title')}
-        </h2>
-        <span className="text-[11px] tabular-nums text-muted-foreground">
+        <h2 className="text-[15px] leading-none font-semibold">{t('title')}</h2>
+        <span className="text-[13px] tabular-nums text-muted-foreground">
           {badges.unlockedFamilies.length}/{badges.unlockedFamilies.length + badges.lockedFamilies.length}
         </span>
       </div>
@@ -42,7 +40,7 @@ export function ProfileBadgesPanel({ badges }: { badges: UserBadgesResult }) {
       <button
         type="button"
         onClick={() => set(PeopleTabs.ACHIEVEMENTS)}
-        className="inline-flex cursor-pointer items-center gap-0.5 self-start text-xs font-medium text-primary hover:underline"
+        className="inline-flex cursor-pointer items-center gap-0.5 self-start py-1 text-[13px] font-medium text-primary hover:underline"
       >
         {t('view-all')}
         <ChevronRightGlyph aria-hidden className="size-3.5" />

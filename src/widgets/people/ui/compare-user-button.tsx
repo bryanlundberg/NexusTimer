@@ -9,7 +9,13 @@ import type { UserProfile } from '@/entities/user/model/user'
 import { useCompareUsersStore } from '@/features/compare-users/model/useCompareUsersStore'
 import { FlyingAvatar } from '@/features/compare-users/ui/FlyingAvatar'
 
-export function CompareUserButton({ user, className }: { user: UserProfile; className?: string }) {
+interface CompareUserButtonProps {
+  user: UserProfile
+  iconOnly?: boolean
+  className?: string
+}
+
+export function CompareUserButton({ user, iconOnly = false, className }: CompareUserButtonProps) {
   const t = useTranslations('Index.PeoplePage.user-card')
 
   const addUser = useCompareUsersStore((state) => state.addUser)
@@ -41,22 +47,20 @@ export function CompareUserButton({ user, className }: { user: UserProfile; clas
 
       <Button
         ref={buttonRef}
-        variant="ghost"
-        size="sm"
+        variant={isAdded ? 'default' : 'outline'}
+        size={iconOnly ? 'icon' : 'sm'}
         aria-pressed={isAdded}
-        className={cn(
-          'gap-1.5 pointer-coarse:h-10',
-          isAdded && 'bg-primary/15 text-foreground hover:bg-primary/20 dark:hover:bg-primary/20',
-          className
-        )}
+        aria-label={t('compare-stats')}
+        title={t('compare-stats')}
+        className={cn(iconOnly && 'size-11 shrink-0 pointer-coarse:size-12', className)}
         onClick={handleClick}
       >
         {isAdded ? (
-          <CheckCircleGlyph className="size-4 text-primary animate-in zoom-in duration-300" />
+          <CheckCircleGlyph className="size-4 animate-in zoom-in duration-300" />
         ) : (
           <CompareGlyph className="size-4" />
         )}
-        <span className="max-sm:sr-only">{t('compare-stats')}</span>
+        {!iconOnly && <span className="truncate">{t('compare')}</span>}
       </Button>
     </>
   )

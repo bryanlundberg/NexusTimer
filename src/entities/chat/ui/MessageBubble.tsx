@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
+import { toast } from 'sonner'
 import { BanGlyph } from '@/components/ui/glyph-icons'
 import dayjs from '@/shared/lib/dayjs'
 import { cn } from '@/shared/lib/utils'
@@ -9,11 +10,14 @@ import { useLongPress } from '@/shared/model/useLongPress'
 import type { ChatMessage, DeleteScope } from '@/entities/chat/model/types'
 import type { MessageStatus } from '@/entities/chat/lib/message-status'
 import { isBigEmoji, parseMessage } from '@/entities/chat/lib/message-content'
+import { copyText } from '@/entities/chat/lib/copy-text'
 import { MessageStatusIcon } from '@/entities/chat/ui/MessageStatusIcon'
 import { MessageReactions } from '@/entities/chat/ui/MessageReactions'
 import { SolveCard } from '@/entities/chat/ui/SolveCard'
 import { MessageText } from '@/entities/chat/ui/MessageText'
 import { MessageActions } from '@/features/chat/ui/MessageActions'
+import { MessageActionsSheet } from '@/features/chat/ui/MessageActionsSheet'
+import { MessageDeleteDialog } from '@/features/chat/ui/MessageDeleteDialog'
 
 interface Props {
   message: ChatMessage
@@ -35,25 +39,32 @@ export function MessageBubble({ message, isOwn, myId, status, onRetry, onReact, 
   const hasCard = nodes.some((node) => node.type === 'solve')
   const soloCard = nodes.length === 1 && nodes[0].type === 'solve' ? nodes[0].data : null
   const isSettled = !message.pending && !message.failed
-  const [revealed, setRevealed] = useState(false)
-  const rootRef = useRef<HTMLDivElement>(null)
-  const { handlers: pressHandlers } = useLongPress({ onLongPress: () => isSettled && setRevealed(true) })
+  const [sheet, setSheet] = useState<'unused' | 'open' | 'closed'>('unused')
+  const [confirming, setConfirming] = useState(false)
+  const { handlers: pressHandlers } = useLongPress({ onLongPress: () => isSettled && setSheet('open') })
 
-  useEffect(() => {
-    if (!revealed) return
-    const dismiss = (event: PointerEvent) => {
-      if (!rootRef.current?.contains(event.target as Node)) setRevealed(false)
-    }
-    document.addEventListener('pointerdown', dismiss)
-    return () => document.removeEventListener('pointerdown', dismiss)
-  }, [revealed])
+  const copy = () => {
+    void navigator.clipboard
+      ?.writeText(copyText(message.text))
+      .then(() => toast('', { description: t('copied'), duration: 1000 }))
+  }
+
+  const actions = {
+    canEdit: isOwn && !isDeleted,
+    canReact: !isDeleted,
+    canCopy: !isDeleted,
+    onReact,
+    onEdit,
+    onCopy: copy,
+    onDelete: () => setConfirming(true)
+  }
 
   const surface = isOwn
     ? 'border-[color-mix(in_oklab,var(--primary)_35%,var(--border))] bg-[color-mix(in_oklab,var(--primary)_14%,var(--background))]'
     : 'border-border/60 bg-muted/50'
 
   const meta = (
-    <span className="inline-flex items-center gap-1 text-[10px] leading-none tabular-nums text-muted-foreground">
+    <span className="inline-flex items-center gap-1 text-xs leading-none tabular-nums text-muted-foreground">
       {message.editedAt && !isDeleted && <span className="not-tabular-nums italic">{t('edited')}</span>}
       <time dateTime={message.createdAt}>{dayjs(message.createdAt).locale(locale).format('LT')}</time>
       {isOwn && status && <MessageStatusIcon status={status} />}
@@ -70,7 +81,7 @@ export function MessageBubble({ message, isOwn, myId, status, onRetry, onReact, 
   ) : (
     <div
       className={cn(
-        'flow-root max-w-full border px-2.5 pt-1.5 pb-1 text-sm wrap-anywhere transition-opacity',
+        'flow-root max-w-full border px-2.5 pt-1.5 pb-1.5 text-[15px] wrap-anywhere transition-opacity',
         hasCard && 'w-full',
         soloCard && 'p-0',
         surface,
@@ -101,7 +112,6 @@ export function MessageBubble({ message, isOwn, myId, status, onRetry, onReact, 
 
   return (
     <div
-      ref={rootRef}
       className={cn(
         'group/message flex min-w-0 max-w-[min(80%,40rem)] flex-col gap-1',
         hasCard && 'w-full max-w-[min(100%,20rem)]',
@@ -131,29 +141,42 @@ export function MessageBubble({ message, isOwn, myId, status, onRetry, onReact, 
           inert={!isSettled}
           className={cn(
             'shrink-0 opacity-0 transition-opacity group-hover/message:opacity-100 focus-within:opacity-100',
-            revealed ? 'opacity-100' : 'pointer-coarse:invisible',
+            'pointer-coarse:hidden',
             !isSettled && 'invisible'
           )}
         >
-          <MessageActions
-            isOwn={isOwn}
-            canEdit={isOwn && !isDeleted}
-            canReact={!isDeleted}
-            canDeleteForEveryone={isOwn && !isDeleted}
-            onReact={onReact}
-            onEdit={onEdit}
-            onDelete={onDelete}
-          />
+          <MessageActions isOwn={isOwn} {...actions} />
         </div>
       </div>
 
       {!isDeleted && <MessageReactions reactions={message.reactions} myId={myId} isOwn={isOwn} onToggle={onReact} />}
 
       {message.failed && (
-        <button type="button" onClick={onRetry} className="text-[11px] text-destructive hover:underline">
+        <button
+          type="button"
+          onClick={onRetry}
+          className="cursor-pointer py-1 text-[13px] text-destructive hover:underline pointer-coarse:min-h-11"
+        >
           {t('failed')}
         </button>
       )}
+
+      {sheet !== 'unused' && (
+        <MessageActionsSheet
+          open={sheet === 'open'}
+          onOpenChange={(open) => setSheet(open ? 'open' : 'closed')}
+          {...actions}
+        />
+      )}
+      <MessageDeleteDialog
+        open={confirming}
+        onOpenChange={setConfirming}
+        canDeleteForEveryone={isOwn && !isDeleted}
+        onDelete={(scope) => {
+          setConfirming(false)
+          onDelete(scope)
+        }}
+      />
     </div>
   )
 }

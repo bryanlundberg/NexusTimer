@@ -18,7 +18,7 @@ export const useUsers = (params?: UsersParams) => {
   const queryString = queryParams.toString()
   const url = `/api/v1/users${queryString ? `?${queryString}` : ''}`
 
-  const { data, error, isLoading, mutate } = useSWR(url, fetcher)
+  const { data, error, isLoading, mutate } = useSWR(url, fetcher, { keepPreviousData: true })
 
   return {
     data,

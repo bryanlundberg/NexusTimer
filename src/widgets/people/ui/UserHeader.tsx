@@ -15,7 +15,7 @@ export function UserHeader({ user }: Props) {
   return (
     <CoreHeader
       breadcrumbs={[
-        { label: t('people'), href: '/people' },
+        { label: t('community'), href: '/people' },
         { label: user.name, href: profilePath(user._id, user.username) }
       ]}
     />

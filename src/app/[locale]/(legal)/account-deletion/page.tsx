@@ -17,7 +17,7 @@ export default function AccountDeletionPage() {
 
   return (
     <>
-      <LegalHero label="Your data" title="Account Deletion Request" />
+      <LegalHero title="Account Deletion Request" />
 
       <LegalBody>
         <Para>

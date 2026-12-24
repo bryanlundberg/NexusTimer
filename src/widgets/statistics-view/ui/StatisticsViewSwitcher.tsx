@@ -1,27 +1,23 @@
-import { Tabs } from '@/components/ui/tabs'
-import { StatisticsTabs } from '@/widgets/statistics-view/model/enums'
-import LineGraphStatistics from '@/features/line-chart-statistics/ui/LineGraphStatistics'
-import StatisticCards from '@/features/deep-statistics/ui/StatisticCards'
-import StatisticsMessage from '@/features/deep-statistics/ui/StatisticsMessage'
-import SmartCubeView from '@/features/smart-cube-stats/ui/SmartCubeView'
 import { useTranslations } from 'next-intl'
-import { useTimerStore } from '@/shared/model/timer/useTimerStore'
 import { useQueryState } from 'nuqs'
-import { DeepStatistics } from '@/shared/types/statistics'
-import StatisticsViewContainer from '@/widgets/statistics-view/ui/StatisticsViewContainer'
-import { STATES } from '@/shared/const/states'
-import { SpinnerGlyph } from '@/components/ui/glyph-icons'
-import { SmartStatIcon } from '@/components/ui/stats-icons'
 import CategoryIcon from '@/components/ui/category-icon'
 import PuzzleIcon from '@/components/ui/puzzle-icon'
-import ScrollableUnderlineTabs from '@/shared/ui/animated-tabs/ScrollableUnderlineTabs'
+import { SmartStatIcon } from '@/components/ui/stats-icons'
+import StatisticsMessage from '@/features/deep-statistics/ui/StatisticsMessage'
+import MainCubeSelector from '@/features/select-cube/ui/MainCubeSelector'
+import SmartCubeView from '@/features/smart-cube-stats/ui/SmartCubeView'
+import { STATES } from '@/shared/const/states'
+import { useTimerStore } from '@/shared/model/timer/useTimerStore'
+import { DeepStatistics } from '@/shared/types/statistics'
+import Segmented from '@/shared/ui/segmented/Segmented'
+import { StatisticsTabs } from '@/widgets/statistics-view/model/enums'
+import StatsDashboard from '@/widgets/statistics-view/ui/StatsDashboard'
 
 interface StatisticsViewSwitcherProps {
   statistics: DeepStatistics
   loadingProps: Record<string, boolean>
 }
 
-// Categories that support smart-cube move analytics.
 const SMART_CATEGORIES = ['3x3', '3x3 OH']
 
 export default function StatisticsViewSwitcher({ statistics, loadingProps }: StatisticsViewSwitcherProps) {
@@ -32,18 +28,9 @@ export default function StatisticsViewSwitcher({ statistics, loadingProps }: Sta
   })
 
   const isSmartCategory = SMART_CATEGORIES.includes(selectedCube?.category ?? '')
-
-  const tabs = [
-    { value: StatisticsTabs.CATEGORY, icon: CategoryIcon, label: t('StatsPage.category-tab') },
-    { value: StatisticsTabs.CUBE, icon: PuzzleIcon, label: t('StatsPage.cube-tab') },
-    { value: StatisticsTabs.SMART, icon: SmartStatIcon, label: t('StatsPage.smart-tab'), disabled: !isSmartCategory }
-  ]
-
   const isCube = tabStats === StatisticsTabs.CUBE
   const isSmart = tabStats === StatisticsTabs.SMART
-  const activeGroup = isCube ? 'cube' : 'personal'
   const activeSolves = isCube ? statistics.data.cubeAll : statistics.data.global
-  // Cube selected but the active dataset has no solves (only once loading is done).
   const hasNoSolves = !loadingProps.data && activeSolves.length === 0
 
   const cubeSolves = selectedCube
@@ -51,44 +38,51 @@ export default function StatisticsViewSwitcher({ statistics, loadingProps }: Sta
     : undefined
 
   return (
-    <StatisticsViewContainer>
-      <Tabs value={tabStats} onValueChange={setTabStats} className="w-full grow">
-        <ScrollableUnderlineTabs items={tabs} activeValue={tabStats} layoutId="stats-tab-indicator" className="mb-3" />
+    <div className="@container flex w-full grow flex-col gap-3">
+      <div className="flex flex-col gap-3 @2xl:flex-row @2xl:items-center">
+        <MainCubeSelector />
+        <Segmented<string>
+          aria-label={t('StatsPage.title')}
+          value={isSmart ? StatisticsTabs.SMART : isCube ? StatisticsTabs.CUBE : StatisticsTabs.CATEGORY}
+          onChange={setTabStats}
+          options={[
+            {
+              value: StatisticsTabs.CATEGORY,
+              icon: <CategoryIcon className="size-4" />,
+              label: t('StatsPage.category-tab')
+            },
+            { value: StatisticsTabs.CUBE, icon: <PuzzleIcon className="size-4" />, label: t('StatsPage.cube-tab') },
+            { value: StatisticsTabs.SMART, icon: <SmartStatIcon className="size-4" />, label: t('StatsPage.smart-tab') }
+          ]}
+          layoutId="stats-tab-indicator"
+          className="w-full @2xl:w-fit [&>button]:min-w-0 [&>button]:flex-auto [&>button]:justify-center pointer-coarse:[&>button]:min-h-11 @max-2xl:[&>button]:gap-1.5 @max-2xl:[&>button]:px-2"
+        />
+      </div>
 
-        {!selectedCube && (
-          <StatisticsMessage
-            title={t('StatsPage.empty-statistics')}
-            description={t('StatsPage.empty-statistics-select-cube')}
-          />
-        )}
+      {!selectedCube && (
+        <StatisticsMessage
+          title={t('StatsPage.empty-statistics')}
+          description={t('StatsPage.empty-statistics-select-cube')}
+        />
+      )}
 
-        {selectedCube && isSmart && isSmartCategory && <SmartCubeView solves={cubeSolves} />}
-        {selectedCube && isSmart && !isSmartCategory && (
-          <StatisticsMessage title={t('StatsPage.smart-tab')} description={t('StatsPage.smart-only-3x3')} />
-        )}
+      {selectedCube && isSmart && isSmartCategory && <SmartCubeView solves={cubeSolves} />}
+      {selectedCube && isSmart && !isSmartCategory && (
+        <StatisticsMessage title={t('StatsPage.smart-tab')} description={t('StatsPage.smart-only-3x3')} />
+      )}
 
-        {selectedCube && !isSmart && hasNoSolves && (
-          <StatisticsMessage
-            title={t('StatsPage.empty-solves')}
-            description={t('StatsPage.empty-solves-description')}
-          />
-        )}
+      {selectedCube && !isSmart && hasNoSolves && (
+        <StatisticsMessage title={t('StatsPage.empty-solves')} description={t('StatsPage.empty-solves-description')} />
+      )}
 
-        {selectedCube && !isSmart && !hasNoSolves && (
-          <>
-            <div className="relative min-h-50">
-              {loadingProps.data ? (
-                <div className="absolute inset-0 flex items-center justify-center bg-background/50 z-10">
-                  <SpinnerGlyph className="size-8 animate-spin text-primary" />
-                </div>
-              ) : (
-                <LineGraphStatistics solves={activeSolves} />
-              )}
-            </div>
-            <StatisticCards statistics={statistics} loadingProps={loadingProps} activeGroup={activeGroup} />
-          </>
-        )}
-      </Tabs>
-    </StatisticsViewContainer>
+      {selectedCube && !isSmart && !hasNoSolves && (
+        <StatsDashboard
+          statistics={statistics}
+          loadingProps={loadingProps}
+          scope={isCube ? 'cube' : 'category'}
+          chartSolves={activeSolves}
+        />
+      )}
+    </div>
   )
 }

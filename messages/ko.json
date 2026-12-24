@@ -94,17 +94,14 @@
       "forgot-password-subtitle": "이메일을 입력하면 재설정 링크를 보내드립니다.",
       "forgot-password-title": "비밀번호 재설정",
       "have-account": "이미 계정이 있으신가요?",
-      "invalid-token": "이 재설정 링크는 유효하지 않거나 만료되었습니다.",
       "loading": "로딩 중...",
       "name": "이름",
       "name-placeholder": "이름을 입력하세요",
       "new-password": "새 비밀번호",
       "no-account": "계정이 없으신가요?",
-      "or-continue-with": "또는 다음으로 계속",
       "password": "비밀번호",
       "reset-password-for": "{email}의 비밀번호 재설정 중",
       "reset-password-submit": "비밀번호 재설정",
-      "reset-password-subtitle": "계속하려면 새 비밀번호를 두 번 입력하세요.",
       "reset-password-title": "새 비밀번호 선택",
       "sign-in-subtitle": "로그인하고 솔브 기록을 이어가세요.",
       "sign-up": "회원가입",
@@ -128,7 +125,25 @@
       "verify-title": "이메일을 확인하세요",
       "welcome-back": "다시 오신 것을 환영합니다, 큐버님",
       "oauth-account-not-linked": "이 이메일로 된 계정이 이미 있습니다. 이전에 사용한 방법으로 로그인하세요.",
-      "oauth-error": "로그인하지 못했습니다. 다시 시도해 주세요."
+      "oauth-error": "로그인하지 못했습니다. 다시 시도해 주세요.",
+      "or-use-email": "또는 이메일 사용",
+      "show-password": "비밀번호 표시",
+      "hide-password": "비밀번호 숨기기",
+      "password-hint": "8자 이상",
+      "change-email": "이메일 변경",
+      "resend-in": "{seconds}초 후 다시 보내기",
+      "account-ready": "계정이 준비됐어요. 계속하려면 로그인하세요.",
+      "errors": {
+        "invalid-credentials": "이메일 또는 비밀번호가 맞지 않아요.",
+        "email-in-use": "이미 계정이 있는 이메일이에요.",
+        "invalid-or-expired-code": "코드가 맞지 않거나 만료됐어요.",
+        "code-expired": "코드가 만료됐어요. 새 코드를 받아 주세요.",
+        "too-many-attempts": "이 코드로 너무 많이 시도했어요. 새 코드를 받아 주세요.",
+        "rate-limited": "너무 많이 시도했어요. 잠시 후 다시 해 주세요.",
+        "network": "연결하지 못했어요. 인터넷을 확인하고 다시 해 주세요.",
+        "unknown": "문제가 생겼어요. 다시 해 주세요.",
+        "invalid-or-expired-token": "이 재설정 링크는 유효하지 않거나 만료되었습니다."
+      }
     },
     "CoreHeader": {
       "give-feedback": "피드백 보내기"
@@ -162,7 +177,9 @@
       "close": "닫기",
       "personal-note": "모든 메시지를 읽고 있으니 보내주신 의견은 사라지지 않습니다.",
       "thanks-note": "잘 받았습니다. 시간 내주셔서 감사합니다.",
-      "error": "피드백을 보내지 못했습니다. 다시 시도해 주세요."
+      "error": "피드백을 보내지 못했습니다. 다시 시도해 주세요.",
+      "pick-rating": "어땠는지 선택해 주세요.",
+      "write-comment": "보내려면 의견을 적어 주세요."
     },
     "HomePage": {
       "title": "타이머",
@@ -541,8 +558,6 @@
       "requests": "친구 요청",
       "sent": "보낸 요청",
       "empty": "아직 친구가 없습니다.",
-      "no-requests": "대기 중인 친구 요청이 없습니다.",
-      "no-sent": "보낸 요청이 없습니다.",
       "find-cubers": "큐버 찾기",
       "mutual": "{count, plural, other {함께 아는 친구 #명}}",
       "mutual-one": "<accent>{name}</accent>님은 함께 아는 친구입니다",
@@ -623,7 +638,8 @@
       "mute-chat": "채팅 알림 끄기",
       "unmute-chat": "채팅 알림 켜기",
       "muted": "알림 꺼짐",
-      "block-user": "사용자 차단"
+      "block-user": "사용자 차단",
+      "new-message": "새 메시지"
     },
     "LeaderboardsPage": {
       "title": "최고 기록",
@@ -681,7 +697,10 @@
         "error": "순위를 불러오지 못했습니다. 잠시 후 다시 시도하세요.",
         "source-hint": "기록은 각 큐버의 최신 백업에서 가져오므로, 새 기록은 다음 백업 후에 반영됩니다.",
         "categories-label": "종목"
-      }
+      },
+      "scope-global": "전체",
+      "scope-label": "순위표",
+      "you": "나"
     },
     "NavMain": {
       "platform": "플랫폼",
@@ -701,8 +720,6 @@
       "account": "내 계정",
       "adjust-app": "설정",
       "public-profile": "공개 프로필",
-      "save-data": "백업 생성",
-      "download-data": "백업 복원",
       "log-out": "로그아웃",
       "streak-days": "{count, plural, other {일 연속}}",
       "activity-solves": "{count, plural, other {#개 솔브}}",
@@ -713,7 +730,9 @@
       "toggle-sidebar": "사이드바 표시/숨기기",
       "friends-leaderboard": "친구 순위",
       "social": "소셜",
-      "compete": "경쟁"
+      "compete": "경쟁",
+      "more": "더보기",
+      "new": "신규"
     },
     "Presence": {
       "online": "온라인",
@@ -813,7 +832,6 @@
     },
     "SettingsPage": {
       "title": "설정",
-      "not-authenticated": "액세스를 위해 로그인하세요",
       "unlink-account": "계정 연결 해제",
       "unlink-account-para1": "계정에서 로그아웃하시겠습니까?",
       "unlink-account-para2": "연결을 해제하면 기기의 로컬 데이터가 삭제될 수 있습니다.",
@@ -822,12 +840,6 @@
       "account": "계정",
       "loading": "로딩 중...",
       "no-backup-yet": "아직 백업이 없습니다",
-      "backup-tip": "기록을 잃지 않도록 정기적으로 백업하세요",
-      "save-data-title": "데이터 저장",
-      "save-data-description": "큐브, 기록, 설정을 클라우드에 백업하세요.",
-      "save-data-warning": "이 기기의 데이터로 백업이 업로드되어 현재 백업이 됩니다. 이전 백업은 기록에 보관됩니다.",
-      "load-data-title": "데이터 불러오기",
-      "load-data-description": "최신 클라우드 백업에서 데이터를 복원하세요.",
       "load-data-warning": "복원 시 클라우드 데이터가 로컬 데이터와 병합됩니다. 아무것도 교체되거나 삭제되지 않습니다.",
       "danger-zone": "위험 구역",
       "reset-settings": "설정 초기화",
@@ -836,7 +848,6 @@
       "delete-app-data-title": "모든 데이터를 삭제할까요?",
       "delete-app-data-subtitle": "모든 큐브와 기록 데이터가 영구적으로 삭제됩니다. 계속하시겠습니까?",
       "delete-app-data-success": "모든 데이터가 삭제되었습니다",
-      "cloud-sync": "클라우드 동기화",
       "backup-applied": "백업이 적용되었습니다",
       "backup-apply": "백업 적용",
       "backup-apply-confirm": "적용",
@@ -849,11 +860,8 @@
       "backup-delete-title": "이 백업을 삭제할까요?",
       "backup-deleted": "백업이 삭제되었습니다",
       "backups-tab": "백업",
-      "manage-backups-description": "클라우드에 저장된 백업을 확인하고 제거하세요.",
-      "manage-backups-title": "백업 관리",
       "no-backups": "아직 저장된 백업이 없습니다.",
       "save-data-action": "지금 백업",
-      "load-data-action": "데이터 복원",
       "backup-uploading": "백업을 저장하는 중",
       "backup-uploading-hint": "계속 이용하셔도 됩니다. 완료될 때까지 앱만 닫지 마세요.",
       "backup-upload-error": "백업을 저장할 수 없습니다. 다시 시도해 주세요.",
@@ -862,12 +870,16 @@
       "load-data-toast": "데이터를 불러왔습니다",
       "backup-synced": "다른 기기와 동기화되었습니다",
       "backup-device-section": "이 기기",
-      "backup-cloud-section": "클라우드",
       "backup-cubes": "큐브",
       "backup-solves": "솔브",
       "backup-latest": "최근 백업",
-      "backup-size": "크기",
-      "backup-history": "기록"
+      "backup-history": "기록",
+      "backup-new-solves": "{count, plural, =0 {백업할 새 솔브 없음} other {백업할 새 솔브 #개}}",
+      "backup-auto": "{count}솔브마다 자동으로 백업돼요.",
+      "backup-pull": "클라우드에서 가져오기",
+      "backup-history-kept": "최근 백업 {count}개를 보관해요.",
+      "backup-apply-safety": "적용하기 전에 지금 데이터를 먼저 저장해요.",
+      "backup-apply-unsaved": "적용하지 않았어요. 지금 데이터를 먼저 저장하지 못했어요. 솔브는 그대로예요."
     },
     "TransferSolvesPage": {
       "no-source-title": "다른 큐브로 솔브를 기록했나요?",
@@ -875,15 +887,15 @@
       "title": "기록 이동",
       "collection-origin": "원본 큐브",
       "collection-destination": "대상 큐브",
-      "transfer": "이동",
-      "transferring": "이동 중...",
-      "solves-selected": "기록: ({count}개 선택됨)",
       "select-all": "전체 선택",
       "deselect-all": "선택 해제",
       "failed-transfer": "이동 실패. 다시 시도해 주세요.",
       "no-solves": "이동할 기록이 없습니다",
       "empty-vault": "기록실이 비어 있습니다.",
-      "cubes-unavailable": "큐브 데이터를 사용할 수 없습니다"
+      "transfer-to": "{count}개를 {name}(으)로 옮기기",
+      "pick-destination": "옮길 큐브를 선택하세요",
+      "no-destination": "이 퍼즐에 맞는 다른 큐브가 없어요.",
+      "transferred": "{count}개를 {name}(으)로 옮겼어요"
     },
     "MainColors": {
       "label": "메인 색상",
@@ -967,7 +979,13 @@
       "crop-confirm": "이미지 저장",
       "crop-error": "이미지를 처리할 수 없습니다. 다시 시도해 주세요.",
       "crop-invalid-file": "해당 파일은 이미지가 아닙니다. 다른 파일을 선택해 주세요.",
-      "personal-info-description": "다른 큐버가 내 프로필에서 보는 정보입니다"
+      "personal-info-description": "다른 큐버가 내 프로필에서 보는 정보입니다",
+      "change-photo": "사진 변경",
+      "upload-photo": "사진 업로드",
+      "leave-title": "저장하지 않고 나갈까요?",
+      "leave-subtitle": "프로필 변경 내용이 사라져요.",
+      "leave-confirm": "나가기",
+      "delete-account": "계정 삭제"
     },
     "UsernameSettings": {
       "label": "사용자 이름",
@@ -1061,7 +1079,8 @@
         "puzzle": "퍼즐",
         "clear": "필터 지우기",
         "results": "{sets}개 세트 · {algorithms, number}개 알고리즘",
-        "group": "그룹별 필터"
+        "group": "그룹별 필터",
+        "all": "전체"
       },
       "learned-toggle": {
         "learned": "학습 완료",
@@ -1277,7 +1296,8 @@
       "play": "재생",
       "algorithm-label": "알고리즘",
       "alt": "대안 {index}",
-      "algs-unit": "algs"
+      "algs-unit": "algs",
+      "more-algs": "+{count}개 더"
     },
     "Metadata": {
       "title": "Nexus Timer - 전문 루빅스 큐브 타이머",
@@ -1336,7 +1356,8 @@
         "hideSolveInfo": "솔브 정보 숨기기",
         "showSolveInfo": "솔브 정보 표시",
         "undoLast": "실행 취소",
-        "viewAlgorithms": "알고리즘 보기"
+        "viewAlgorithms": "알고리즘 보기",
+        "viewSolution": "해법 보기"
       },
       "editTargetModal": {
         "title": "목표 시간 편집",
@@ -1355,7 +1376,8 @@
         "applyWithCount": "적용 ({count})"
       },
       "cta": {
-        "practiceNow": "지금 연습"
+        "practiceNow": "지금 연습",
+        "practiceGroup": "{group} 연습"
       },
       "smart": {
         "smartCube": "Smart Cube",
@@ -1368,6 +1390,10 @@
       },
       "algorithmsModal": {
         "title": "알고리즘"
+      },
+      "casesPicked": "{total}개 중 {picked}개 케이스",
+      "result": {
+        "newBest": "새 최고 기록"
       }
     },
     "TrainerHistoryPage": {
@@ -1658,6 +1684,11 @@
       "claim-error": "출석하지 못했어요. 다시 시도해 주세요.",
       "reminder": "오늘의 출석 체크가 열렸어요",
       "open": "열기"
+    },
+    "NotFound": {
+      "title": "이 페이지는 섞여 버렸어요",
+      "description": "모든 층을 찾아봤지만 없었어요. 옮겨졌거나 처음부터 없던 페이지일 수 있어요.",
+      "home": "홈페이지로 가기"
     }
   },
   "Multiplayer": {
@@ -1787,12 +1818,6 @@
     "bento": {
       "title": "타이머 그 이상",
       "subtitle": "기록한 모든 솔브가 통계, 프로필, 연습에 반영됩니다.",
-      "smart-title": "스마트 큐브 지원",
-      "smart-desc": "GAN, MoYu, QiYi 스마트 큐브를 블루투스로 연결하세요. 모든 회전이 실시간으로 기록됩니다.",
-      "stats-title": "심층 통계",
-      "stats-desc": "트렌드 라인과 큐브별 분석으로 기록 단축을 확인하세요.",
-      "algs-title": "알고리즘",
-      "algs-desc": "모든 케이스의 알고리즘 세트를 학습하고 훈련하세요.",
       "stats-benefit": "정말 빨라지고 있는지 확인하세요",
       "stats-story": "운 좋은 싱글 한 번으로는 알 수 없습니다. 원하는 달을 고르면 추세선과 솔브 분포가 평균이 정말 내려갔는지 큐브별로 보여줍니다.",
       "smart-benefit": "어디서 시간을 잃는지 찾아보세요",
@@ -1813,7 +1838,8 @@
       "google-play": "Google Play에서 다운로드"
     },
     "testimonials": {
-      "label": "사람들의 이야기"
+      "label": "사람들의 이야기",
+      "more": "후기 더 보기"
     },
     "cta": {
       "title": "첫 풀이를 시작하세요.",
@@ -1903,6 +1929,10 @@
       "a6": "네. 케이블로 Stackmat을 기기의 오디오 입력에 연결하면 NexusTimer가 시간을 바로 읽어 옵니다.",
       "q7": "어떤 종목과 스크램블이 있나요?",
       "a7": "WCA의 모든 퍼즐을 지원합니다. 2x2부터 7x7, 3x3 한손과 블라인드, 4x4 블라인드, 피라밍크스, 메가밍크스, 스큐브, 스퀘어-1, 클락, 그리고 FTO까지. 스크램블은 WCA 공식 스크램블러인 TNoodle의 포팅 버전에서 만들어집니다."
+    },
+    "announcement": {
+      "new": "신규",
+      "text": "모든 대회의 통계"
     }
   },
   "Cookies": {

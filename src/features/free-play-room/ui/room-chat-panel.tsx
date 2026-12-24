@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { MessageGlyph, SendGlyph } from '@/components/ui/glyph-icons'
+import { SendGlyph } from '@/components/ui/glyph-icons'
 import { ROOM_CHAT_MAX_LENGTH } from '@nexustimer/contracts'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -62,12 +62,7 @@ export default function RoomChatPanel({ selfId, className }: RoomChatPanelProps)
 
   return (
     <div data-no-timer-touch className={cn('flex min-h-0 flex-col', className)}>
-      <div className="flex items-center gap-1.5 px-1 pb-1 border-b border-border">
-        <MessageGlyph className="size-3 text-muted-foreground" />
-        <span className="font-display text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-          {t('title')}
-        </span>
-      </div>
+      <h2 className="hidden px-1 pb-1 text-sm font-semibold lg:block">{t('title')}</h2>
 
       <div
         ref={listRef}
@@ -81,22 +76,25 @@ export default function RoomChatPanel({ selfId, className }: RoomChatPanelProps)
         className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto py-2"
       >
         {messages.length === 0 ? (
-          <p className="m-auto px-2 text-center text-xs text-muted-foreground">{t('empty')}</p>
+          <p className="m-auto px-2 text-center text-sm text-muted-foreground">{t('empty')}</p>
         ) : (
           messages.map((message, index) => {
             const previous = messages[index - 1]
             const grouped = previous?.userId === message.userId && message.sentAt - previous.sentAt < GROUP_WINDOW_MS
             const isOwn = message.userId === selfId
             return (
-              <div key={message.id} className={cn('min-w-0 px-1 text-sm', !grouped && index > 0 && 'mt-2')}>
+              <div
+                key={message.id}
+                className={cn('min-w-0 px-1 text-[15px] lg:text-sm', !grouped && index > 0 && 'mt-2')}
+              >
                 {!grouped && (
                   <div className="flex items-baseline gap-1.5">
-                    <span className={cn('truncate text-xs font-semibold', isOwn && 'text-primary')}>
+                    <span className={cn('truncate text-[13px] font-semibold', isOwn && 'text-primary')}>
                       {message.name}
                     </span>
                     <time
                       dateTime={new Date(message.sentAt).toISOString()}
-                      className="shrink-0 text-[10px] tabular-nums text-muted-foreground"
+                      className="shrink-0 text-[11px] tabular-nums text-muted-foreground"
                     >
                       {dayjs(message.sentAt).locale(locale).format('LT')}
                     </time>
@@ -124,9 +122,15 @@ export default function RoomChatPanel({ selfId, className }: RoomChatPanelProps)
           maxLength={ROOM_CHAT_MAX_LENGTH}
           placeholder={t('placeholder')}
           aria-label={t('placeholder')}
-          className="h-9 min-w-0 text-sm"
+          className="h-11 min-w-0 text-base lg:h-9 lg:text-sm"
         />
-        <Button type="submit" size="icon" disabled={!canSend} aria-label={t('send')} className="size-9 shrink-0">
+        <Button
+          type="submit"
+          size="icon"
+          disabled={!canSend}
+          aria-label={t('send')}
+          className="size-11 shrink-0 lg:size-9"
+        >
           <SendGlyph className="size-4" />
         </Button>
       </form>

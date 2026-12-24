@@ -1,91 +1,62 @@
 import * as React from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
-import { ChevronDownGlyph } from '@/components/ui/glyph-icons'
 import dayjs from '@/shared/lib/dayjs'
 import formatTime from '@/shared/lib/formatTime'
 import { cn } from '@/shared/lib/utils'
-import { CubeCategoryTile } from '@/shared/ui/cube-category-icon/CubeCategoryIcon'
-import { CategoryBadge } from '@/shared/ui/category-badge/CategoryBadge'
-import type { CategoryStats } from '@/entities/user-stats/model/types'
-import type { CubeCategory } from '@/shared/const/cube-categories'
-import { CategoryRecordDetails } from '@/widgets/people/ui/category-record-details'
-import { CategoryCardStat } from '@/widgets/people/ui/category-card-stat'
+import { CubeCategoryIcon } from '@/shared/ui/cube-category-icon/CubeCategoryIcon'
 import { RecordTimeValue } from '@/shared/ui/record-time-value/RecordTimeValue'
+import type { CategoryStats } from '@/entities/user-stats/model/types'
+import { CategoryRecordDialog } from '@/widgets/people/ui/category-record-dialog'
 
 export function CategoryStatsCard({ stats }: { stats: CategoryStats }) {
   const { category, count, best, bestAo5 } = stats
   const locale = useLocale()
-  const tSolveCard = useTranslations('Index.PeoplePage.solve-card')
-  const tCubes = useTranslations('Index.PeoplePage.cubes-tab')
+  const t = useTranslations('Index')
   const [isOpen, setIsOpen] = React.useState(false)
-  const canExpand = Boolean(best?.solve || bestAo5?.solves || bestAo5?.window)
+  const canOpen = Boolean(best || bestAo5)
   const formatDate = (time: number) => {
     const date = dayjs(time).locale(locale)
-    return date.format(date.year() === dayjs().year() ? 'D MMM' : 'D MMM YY')
+    return date.format(date.year() === dayjs().year() ? 'D MMM' : 'D MMM YYYY')
   }
 
   return (
-    <motion.div
-      className="border-b border-border/40 last:border-b-0"
-      variants={{ hidden: { opacity: 0 }, show: { opacity: 1 } }}
-      transition={{ duration: 0.25, ease: 'easeOut' }}
-    >
-      <button
+    <>
+      <motion.button
         type="button"
-        onClick={() => canExpand && setIsOpen((prev) => !prev)}
-        aria-expanded={canExpand ? isOpen : undefined}
+        disabled={!canOpen}
+        aria-haspopup="dialog"
+        onClick={() => setIsOpen(true)}
         className={cn(
-          'relative flex w-full flex-col gap-3 p-3 text-left transition-colors duration-150 @xl/tab:flex-row @xl/tab:items-center @xl/tab:gap-6 @xl/tab:py-2.5',
-          canExpand ? 'cursor-pointer hover:bg-muted/40' : 'cursor-default'
+          '-mx-2 flex min-w-0 items-center gap-3 border-b border-border/50 px-2 py-3 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset @xl/tab:gap-6',
+          canOpen ? 'cursor-pointer hover:bg-muted/40 active:bg-muted/70' : 'cursor-default'
         )}
+        variants={{ hidden: { opacity: 0, y: 6 }, show: { opacity: 1, y: 0 } }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
       >
-        <span className="flex items-center gap-2.5 @xl/tab:w-36 @xl/tab:shrink-0">
-          <CubeCategoryTile category={category} />
-          <CategoryBadge category={category as CubeCategory} className="shrink-0" />
+        <span className="size-7 shrink-0 text-foreground/80">
+          <CubeCategoryIcon category={category} />
         </span>
-        {canExpand && (
-          <ChevronDownGlyph
-            className={cn(
-              'absolute top-5 right-3 size-4 text-muted-foreground transition-transform duration-200 @xl/tab:top-1/2 @xl/tab:-mt-2',
-              isOpen && 'rotate-180'
-            )}
-          />
-        )}
-        <span className="grid w-full grid-cols-3 gap-3 @xl/tab:min-w-0 @xl/tab:flex-1 @xl/tab:pr-8">
-          <CategoryCardStat
-            label={tSolveCard('single')}
-            note={best ? formatDate(best.endTime) : undefined}
-            caption={best ? [best.cubeName] : undefined}
-          >
-            <RecordTimeValue size="lg" value={best ? formatTime(best.time) : '--'} />
-          </CategoryCardStat>
-          <CategoryCardStat
-            label={tCubes('col-ao5')}
-            note={bestAo5 ? formatDate(bestAo5.endTime) : undefined}
-            caption={bestAo5 ? [bestAo5.cubeName] : undefined}
-          >
-            <RecordTimeValue size="lg" value={bestAo5 ? formatTime(bestAo5.time) : '--'} />
-          </CategoryCardStat>
-          <CategoryCardStat label={tCubes('col-solves')}>
-            <span className="text-xl font-bold tabular-nums">{count.toLocaleString(locale)}</span>
-          </CategoryCardStat>
-        </span>
-      </button>
 
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="overflow-hidden"
-          >
-            <CategoryRecordDetails stats={stats} className="border-t border-border/40 p-3" />
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.div>
+        <span className="flex min-w-0 flex-1 flex-col">
+          <span className="truncate text-base font-semibold">{category}</span>
+          <span className="truncate text-[13px] text-muted-foreground tabular-nums">
+            {t('NavMain.activity-solves', { count })}
+          </span>
+        </span>
+
+        <span className="flex w-20 shrink-0 flex-col items-end @xl/tab:w-32">
+          <span className="text-[13px] text-muted-foreground">{t('PeoplePage.cubes-tab.col-ao5')}</span>
+          <RecordTimeValue size="md" value={bestAo5 ? formatTime(bestAo5.time) : '--'} />
+        </span>
+
+        <span className="flex w-22 shrink-0 flex-col items-end @xl/tab:w-32">
+          <span className="text-[13px] text-muted-foreground">{t('PeoplePage.solve-card.single')}</span>
+          <RecordTimeValue size="lg" record value={best ? formatTime(best.time) : '--'} />
+        </span>
+      </motion.button>
+
+      {canOpen && <CategoryRecordDialog stats={stats} formatDate={formatDate} open={isOpen} onOpenChange={setIsOpen} />}
+    </>
   )
 }

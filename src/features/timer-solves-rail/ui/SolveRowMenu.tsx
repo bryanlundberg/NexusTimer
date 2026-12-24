@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { CopyGlyph, MaximizeGlyph } from '@/components/ui/glyph-icons'
+import { CopyGlyph, MaximizeGlyph, TrashGlyph } from '@/components/ui/glyph-icons'
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -11,7 +11,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu'
-import { QaDeleteIcon } from '@/components/ui/quick-action-icons'
 import useQuickActions from '@/features/manage-solves/model/useQuickActions'
 import { Solve } from '@/entities/solve/model/types'
 
@@ -64,7 +63,7 @@ export default function SolveRowMenu({ solve, x, y, onClose, onOpenDetails }: So
             handleDeleteSolve()
           }}
         >
-          <QaDeleteIcon /> {confirmingDelete ? t('SolvesRail.confirm-delete') : t('tooltips.delete')}
+          <TrashGlyph /> {confirmingDelete ? t('SolvesRail.confirm-delete') : t('tooltips.delete')}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

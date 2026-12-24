@@ -109,7 +109,6 @@ export default function EditCollectionForm() {
               {...register('name')}
               aria-invalid={!!errors?.name}
               autoComplete="off"
-              className="h-11 sm:h-10"
               data-testid="drawer-edit-input-name"
             />
             {errors?.name && (

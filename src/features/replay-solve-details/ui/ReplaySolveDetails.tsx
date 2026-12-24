@@ -9,9 +9,8 @@ import dynamic from 'next/dynamic'
 import formatTime from '@/shared/lib/formatTime'
 import { useTranslations } from 'next-intl'
 import { useReplaySolveDetails } from '@/features/replay-solve-details/model/useReplaySolveDetails'
-import { Stat } from '@/features/replay-solve-details/ui/Stat'
+import { SolveStats } from '@/features/replay-solve-details/ui/SolveStats'
 import { Field } from '@/features/replay-solve-details/ui/Field'
-import { ClockGlyph, ReloadGlyph, BoltGlyph } from '@/components/ui/glyph-icons'
 
 const RealtimeReplayPlayer = dynamic(
   () => import('@/features/solve-replay/ui/RealtimeReplayPlayer').then((m) => m.RealtimeReplayPlayer),
@@ -31,8 +30,8 @@ export function ReplaySolveDetails() {
   if (!metadata) return null
 
   return (
-    <DialogContent className="flex max-h-[80dvh] flex-col gap-3 overflow-y-auto scrollbar-hide p-5 sm:max-w-sm">
-      <DialogTitle className="flex items-center justify-between gap-2 text-base leading-none">
+    <DialogContent className="flex max-h-[80dvh] flex-col gap-3 overflow-y-auto scrollbar-hide p-5 sm:max-w-md">
+      <DialogTitle className="flex items-center justify-between gap-2 text-lg leading-none">
         <span>{t('user-solution')}</span>
         <CategoryBadge category={metadata.puzzle} className="shrink-0" />
       </DialogTitle>
@@ -46,11 +45,13 @@ export function ReplaySolveDetails() {
         />
 
         <TabsContent value={Tab.Replay} className="flex flex-col gap-4">
-          <div className="grid grid-cols-3 gap-2">
-            <Stat icon={<ClockGlyph className="size-3" />} label={t('time')} value={formatTime(metadata.time)} />
-            <Stat icon={<ReloadGlyph className="size-3" />} label={t('moves')} value={moveCount ?? '—'} />
-            <Stat icon={<BoltGlyph className="size-3" />} label={t('tps')} value={tps ?? '—'} />
-          </div>
+          <SolveStats
+            items={[
+              { label: t('time'), value: formatTime(metadata.time) },
+              { label: t('moves'), value: moveCount ?? '—' },
+              { label: t('tps'), value: tps ?? '—' }
+            ]}
+          />
           {hasReplay && <RealtimeReplayPlayer replay={replay!} markers={markers} movesLabel={t('solution')} />}
         </TabsContent>
 

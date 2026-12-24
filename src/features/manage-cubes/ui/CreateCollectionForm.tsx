@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { CreateCubeFormData, createCubeFormSchema } from '@/entities/cube/model/schema'
-import { CUBE_CATEGORIES, isValidCategory } from '@/shared/const/cube-categories'
+import { isValidCategory } from '@/shared/const/cube-categories'
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
 import {
   DialogClose,
@@ -42,7 +42,7 @@ export default function CreateCollectionForm() {
   } = useForm({
     resolver: zodResolver(createCubeFormSchema),
     defaultValues: {
-      category: CUBE_CATEGORIES[0],
+      category: '3x3' as const,
       name: ''
     }
   })

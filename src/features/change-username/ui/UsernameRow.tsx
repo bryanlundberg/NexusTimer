@@ -144,7 +144,7 @@ export function UsernameRow({ user, mutate }: Props) {
           spellCheck={false}
           aria-invalid={!!issue}
           aria-describedby="account-username-status"
-          className="h-11 w-full pl-7 sm:h-10"
+          className="w-full pl-7"
         />
       </div>
       <p

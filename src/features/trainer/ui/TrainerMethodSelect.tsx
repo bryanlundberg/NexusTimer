@@ -16,9 +16,10 @@ import { ALGORITHM_SETS } from '@/shared/const/algorithms-sets'
 interface TrainerMethodSelectProps {
   value: string
   onChange: (slug: string) => void
+  releaseFocus?: boolean
 }
 
-export default function TrainerMethodSelect({ value, onChange }: TrainerMethodSelectProps) {
+export default function TrainerMethodSelect({ value, onChange, releaseFocus }: TrainerMethodSelectProps) {
   const t = useTranslations('Index.TrainerPage')
   const grouped = groupBy(ALGORITHM_SETS, (set) => set.puzzle)
 
@@ -27,7 +28,7 @@ export default function TrainerMethodSelect({ value, onChange }: TrainerMethodSe
       <SelectTrigger className="w-full">
         <SelectValue placeholder={t('chooseMethod')} />
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent onCloseAutoFocus={releaseFocus ? (e) => e.preventDefault() : undefined}>
         {Object.entries(grouped).map(([puzzle, sets]) => (
           <SelectGroup key={puzzle}>
             <SelectLabel>{puzzle}</SelectLabel>

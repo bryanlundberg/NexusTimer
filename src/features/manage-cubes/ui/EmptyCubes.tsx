@@ -45,7 +45,7 @@ export default function EmptyCubes({
   }
 
   const handleClickOnRestoreAccountData = () => {
-    router.push('/account/load')
+    router.push('/account?tab=backups')
     close()
   }
 

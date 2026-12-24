@@ -5,8 +5,7 @@ import {
   SwapGlyph,
   ChevronRightGlyph,
   GlobeGlyph,
-  DriveDownGlyph,
-  DriveUpGlyph,
+  CloudUpGlyph,
   ExitGlyph,
   SettingsGlyph,
   UserGlyph
@@ -17,6 +16,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import useLogout from '@/features/logout/model/useLogout'
 import type { PresenceView } from '@/features/presence/model/usePresence'
 import { PresenceDot } from '@/features/presence/ui/PresenceDot'
+import { BACKUPS_PATH } from '@/features/manage-backups/model/backupsPath'
 import { useRouter } from '@/shared/config/i18n/navigation'
 import { NavUserBackupRow } from '@/widgets/sidebar/ui/nav-user-backup-row'
 import type { NavUserItemComponent } from '@/widgets/sidebar/ui/nav-user-item'
@@ -44,8 +44,7 @@ export function NavUserContent({ user, Item, presence, percent, remaining, isLas
       { icon: SettingsGlyph, label: t('NavMain.adjust-app'), href: '/options' }
     ],
     [
-      { icon: DriveUpGlyph, label: t('NavMain.save-data'), href: '/account/save' },
-      { icon: DriveDownGlyph, label: t('NavMain.download-data'), href: '/account/load' },
+      { icon: CloudUpGlyph, label: t('SettingsPage.backups-tab'), href: BACKUPS_PATH },
       { icon: SwapGlyph, label: t('NavMain.transfer'), href: '/transfer-solves' }
     ]
   ]

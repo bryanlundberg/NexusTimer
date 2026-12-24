@@ -2,15 +2,24 @@ import { useLocale, useTranslations } from 'next-intl'
 import { cn } from '@/shared/lib/utils'
 import { formatDurationClock } from '@/shared/lib/formatDuration'
 import type { CubeStats, UserStatsSummary } from '@/entities/user-stats/model/types'
-import { CategoryCardStat } from '@/widgets/people/ui/category-card-stat'
+import { BookCheckGlyph, HashGlyph, TimerGlyph } from '@/components/ui/glyph-icons'
+import { CubeCategoryIcon } from '@/shared/ui/cube-category-icon/CubeCategoryIcon'
+import { ProfileStatRow } from '@/widgets/people/ui/profile-stat-row'
+import { ProfileStatTile } from '@/widgets/people/ui/profile-stat-tile'
 
 interface ProfileStatsPanelProps {
   stats: UserStatsSummary | null
   algorithmsLearned?: number
+  layout?: 'tiles' | 'rows'
   className?: string
 }
 
-export function ProfileStatsPanel({ stats, algorithmsLearned = 0, className }: ProfileStatsPanelProps) {
+export function ProfileStatsPanel({
+  stats,
+  algorithmsLearned = 0,
+  layout = 'tiles',
+  className
+}: ProfileStatsPanelProps) {
   const t = useTranslations('Index.PeoplePage.stats')
   const locale = useLocale()
 
@@ -19,18 +28,34 @@ export function ProfileStatsPanel({ stats, algorithmsLearned = 0, className }: P
   const favorite = favoriteByTime(stats?.cubes ?? [])
 
   const items = [
-    { label: t('total-solves'), value: totalSolves > 0 ? totalSolves.toLocaleString(locale) : '--' },
-    { label: t('time-on-timer'), value: totalTime > 0 ? formatDurationClock(totalTime) : '--' },
-    { label: t('favorite'), value: favorite ?? '--' },
-    { label: t('algorithms'), value: algorithmsLearned > 0 ? algorithmsLearned.toLocaleString(locale) : '--' }
+    {
+      label: t('total-solves'),
+      value: totalSolves > 0 ? totalSolves.toLocaleString(locale) : '--',
+      icon: <HashGlyph className="size-3.5" />
+    },
+    {
+      label: t('time-on-timer'),
+      value: totalTime > 0 ? formatDurationClock(totalTime) : '--',
+      icon: <TimerGlyph className="size-3.5" />
+    },
+    {
+      label: t('favorite'),
+      value: favorite ?? '--',
+      icon: <CubeCategoryIcon category={favorite ?? '3x3'} className="size-3.5" />
+    },
+    {
+      label: t('algorithms'),
+      value: algorithmsLearned > 0 ? algorithmsLearned.toLocaleString(locale) : '--',
+      icon: <BookCheckGlyph className="size-3.5" />
+    }
   ]
 
+  const Item = layout === 'rows' ? ProfileStatRow : ProfileStatTile
+
   return (
-    <section className={cn('grid grid-cols-2 gap-x-4 gap-y-4', className)}>
+    <section className={cn(layout === 'rows' ? 'flex flex-col' : 'grid grid-cols-2 gap-2.5', className)}>
       {items.map((item) => (
-        <CategoryCardStat key={item.label} label={item.label}>
-          <span className="truncate text-xl font-bold tabular-nums">{item.value}</span>
-        </CategoryCardStat>
+        <Item key={item.label} {...item} />
       ))}
     </section>
   )

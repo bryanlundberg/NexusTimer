@@ -27,8 +27,7 @@ export default function ReplaySpeedMenu({ speed, onChange, className }: ReplaySp
       <DropdownMenuTrigger
         aria-label={t('speed-value', { speed })}
         className={cn(
-          'inline-flex h-8 items-center gap-1 px-2 font-mono text-xs tabular-nums text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-muted data-[state=open]:text-foreground',
-          speed !== 1 && 'text-foreground',
+          'inline-flex h-9 items-center gap-1 px-2 font-display text-sm tabular-nums pointer-coarse:h-11 transition-colors hover:bg-muted active:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring data-[state=open]:bg-muted data-[state=open]:text-foreground',
           className
         )}
       >
@@ -36,10 +35,14 @@ export default function ReplaySpeedMenu({ speed, onChange, className }: ReplaySp
         {speed}×
       </DropdownMenuTrigger>
       <DropdownMenuContent align="start" className="min-w-28">
-        <DropdownMenuLabel className="text-xs text-muted-foreground">{t('speed')}</DropdownMenuLabel>
+        <DropdownMenuLabel className="text-sm">{t('speed')}</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={String(speed)} onValueChange={(value) => onChange(Number(value))}>
           {REPLAY_SPEEDS.map((option) => (
-            <DropdownMenuRadioItem key={option} value={String(option)} className="font-mono text-xs tabular-nums">
+            <DropdownMenuRadioItem
+              key={option}
+              value={String(option)}
+              className="font-display text-base tabular-nums pointer-coarse:min-h-11"
+            >
               {option}×
             </DropdownMenuRadioItem>
           ))}

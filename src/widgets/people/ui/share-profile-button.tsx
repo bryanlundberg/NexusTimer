@@ -9,32 +9,22 @@ interface Props {
   userId: string
   name: string
   username?: string
-  labeled?: boolean
 }
 
-export function ShareProfileButton({ userId, name, username, labeled = false }: Props) {
+export function ShareProfileButton({ userId, name, username }: Props) {
   const t = useTranslations('Index.SolvesPage')
   const shareProfile = useShareProfile(userId, name, username)
-
-  if (labeled) {
-    return (
-      <Button size="sm" variant="ghost" className="gap-1.5 pointer-coarse:h-10" onClick={shareProfile}>
-        <ShareGlyph className="size-4" />
-        {t('share')}
-      </Button>
-    )
-  }
 
   return (
     <Button
       size="icon"
       variant="ghost"
-      className="size-9 pointer-coarse:size-10"
+      className="size-10 pointer-coarse:size-11"
       aria-label={t('share')}
       title={t('share')}
       onClick={shareProfile}
     >
-      <ShareGlyph className="size-4" />
+      <ShareGlyph className="size-5" />
     </Button>
   )
 }

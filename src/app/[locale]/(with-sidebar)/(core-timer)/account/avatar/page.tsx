@@ -16,7 +16,7 @@ export default function AccountAvatarPage() {
         ]}
       />
 
-      <PageBody variant="hero" className="mx-auto w-full max-w-5xl px-3 pb-10 sm:px-4">
+      <PageBody variant="hero" className="mx-auto w-full max-w-5xl px-3 pb-10 max-lg:pt-0 sm:px-4">
         <AvatarBuilder />
       </PageBody>
     </>

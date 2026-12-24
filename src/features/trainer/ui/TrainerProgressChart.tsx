@@ -51,7 +51,7 @@ export default function TrainerProgressChart({ solves, targetMs, label }: Traine
   }
 
   return (
-    <div className="h-32 w-full px-1 pt-1 text-xs">
+    <div className="h-44 w-full px-1 pt-1 text-xs">
       <div
         role="application"
         aria-label={label}

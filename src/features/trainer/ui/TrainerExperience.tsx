@@ -1,13 +1,21 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { Link } from '@/shared/config/i18n/navigation'
+import { useEffect, useMemo, useRef, useState, type MouseEvent } from 'react'
+import { Link, useRouter } from '@/shared/config/i18n/navigation'
 import { useTranslations } from 'next-intl'
-import { BarChartGlyph, BluetoothGlyph, SettingsGlyph as SettingsIcon } from '@/components/ui/glyph-icons'
+import {
+  BarChartGlyph,
+  BluetoothGlyph,
+  ListChecksGlyph,
+  SettingsGlyph as SettingsIcon
+} from '@/components/ui/glyph-icons'
 import SmartCube from '@/features/smart-cube/ui/SmartCube'
 import { Button, buttonVariants } from '@/components/ui/button'
 import TrainerSmartTimer from '@/features/trainer/ui/TrainerSmartTimer'
 import TrainerCurrentCase from '@/features/trainer/ui/TrainerCurrentCase'
+import TrainerActionBar from '@/features/trainer/ui/TrainerActionBar'
+import TrainerLastResult from '@/features/trainer/ui/TrainerLastResult'
+import TrainerAlgorithmsModal from '@/features/trainer/ui/TrainerAlgorithmsModal'
 import TrainerMethodSelect from '@/features/trainer/ui/TrainerMethodSelect'
 import TrainerEditTargetModal from '@/features/trainer/ui/TrainerEditTargetModal'
 import TrainerPickCasesModal from '@/features/trainer/ui/TrainerPickCasesModal'
@@ -24,6 +32,8 @@ import { useBackToCancel } from '@/features/timer/model/useBackToCancel'
 import { TimerMode, TimerStatus } from '@/features/timer/model/enums'
 import { useTimerStore } from '@/shared/model/timer/useTimerStore'
 import { useSettingsStore } from '@/shared/model/settings/useSettingsStore'
+import { formatKeyCode } from '@/shared/lib/formatKeyCode'
+import { Kbd } from '@/components/ui/kbd'
 import { Cube } from '@/entities/cube/model/types'
 import { Settings } from '@/shared/types/Settings'
 import { useTrainerStats } from '@/features/trainer/model/useTrainerStats'
@@ -36,8 +46,12 @@ import { buildVizConfig, formatMs } from '@/features/trainer/lib/trainerUtils'
 import { useSession } from '@/shared/model/useSession'
 import { cn } from '@/shared/lib/utils'
 
+const keepFocus = (event: MouseEvent) => event.preventDefault()
+
 export default function TrainerExperience() {
   const t = useTranslations('Index.TrainerPage')
+  const tHome = useTranslations('Index.HomePage')
+  const router = useRouter()
   const tSettings = useTranslations('Index.SettingsPage')
   const { set, sessionCases, currentCase, currentAlg, setup } = useTrainerSession()
   const methodSlug = set.slug
@@ -90,10 +104,16 @@ export default function TrainerExperience() {
   const setSolvingTime = useTimerStore((s) => s.setSolvingTime)
   const settings = useSettingsStore((s) => s.settings)
 
+  const lastTimeMs = lastSolve?.timeMs ?? 0
+  useEffect(() => {
+    setSolvingTime(lastTimeMs)
+  }, [lastTimeMs, setSolvingTime])
+
   const { data: session } = useSession()
   const isAuthed = !!session?.user?.id
 
-  const { open } = useOverlayStore()
+  const open = useOverlayStore((s) => s.open)
+  const overlayOpen = useOverlayStore((s) => s.isOpen)
   const showSolveInfo = useTrainerPrefsStore((s) => s.showSolveInfo)
 
   const currentStats = currentCase ? caseStats[currentCase.id] : undefined
@@ -135,8 +155,8 @@ export default function TrainerExperience() {
     setIsSolving,
     setSolvingTime,
     // In smart mode, use MANUAL so the keyboard (space) handlers are not bound
-    // and can't interfere with cube-move driven timing.
-    timerMode: smartMode ? TimerMode.MANUAL : TimerMode.NORMAL,
+    // and can't interfere with cube-move driven timing. Same while a dialog is open.
+    timerMode: smartMode || overlayOpen ? TimerMode.MANUAL : TimerMode.NORMAL,
     settings: trainerSettings,
     touchAnywhereWhileActive: true,
     onCancelAttempt: () => setSolvingTime(lastSolve?.timeMs ?? 0),
@@ -179,7 +199,11 @@ export default function TrainerExperience() {
   }
 
   const handleToggleLearned = async () => {
-    if (!currentCase || !isAuthed) return
+    if (!currentCase) return
+    if (!isAuthed) {
+      router.push('/sign-in')
+      return
+    }
     const wasLearned = learnedSet.has(currentCase.id)
     const nextLearned = !wasLearned
     const optimistic = new Set(learnedIds)
@@ -228,6 +252,14 @@ export default function TrainerExperience() {
     })
   }
 
+  const handleViewSolution = () => {
+    if (!currentCase) return
+    open({
+      id: 'trainer-algorithms',
+      component: <TrainerAlgorithmsModal algCase={currentCase} vizConfig={vizConfig} />
+    })
+  }
+
   const handleOpenSettings = () => {
     open({
       id: 'trainer-settings',
@@ -253,43 +285,84 @@ export default function TrainerExperience() {
 
   const currentIsLearned = !!currentCase && learnedSet.has(currentCase.id)
 
+  const casesLabel = t('casesPicked', { picked: sessionCases.length, total: set.algorithms.length })
+  const isIdle = timerStatus === TimerStatus.IDLE && !isSolving
+  const lastCase = lastSolve ? set.algorithms.find((a) => a.id === lastSolve.caseId) : undefined
+  const lastBest = lastSolve ? caseStats[lastSolve.caseId]?.best : undefined
+  const previousBest = lastSolve?.prevStats?.best
+  const canUndo = !!lastSolve && isIdle && (!isAuthed || !!lastSolve.persistedId)
+  const holdToStart = settings.timer.holdToStart
+
+  const result =
+    lastSolve && lastCase ? (
+      <TrainerLastResult
+        name={lastCase.name}
+        time={formatMs(lastSolve.timeMs, decimals)}
+        best={previousBest != null && lastBest != null ? formatMs(lastBest, decimals) : undefined}
+        isNewBest={previousBest != null && lastSolve.timeMs < previousBest}
+        className={isIdle ? undefined : 'invisible'}
+      />
+    ) : smartMode ? null : (
+      <p className={cn('text-base text-muted-foreground', !isIdle && 'invisible')}>
+        <span className="hidden pointer-coarse:inline">
+          {tHome(holdToStart ? 'tap-to-start' : 'tap-to-start-no-hold')}
+        </span>
+        <span className="pointer-coarse:hidden">
+          {tHome.rich(holdToStart ? 'space-to-start' : 'space-to-start-no-hold', {
+            key: formatKeyCode(settings.timer.activationKey || 'Space'),
+            kbd: (chunks) => <Kbd className="mx-1 align-middle">{chunks}</Kbd>
+          })}
+        </span>
+      </p>
+    )
+
   return (
     <div id="touch" className="flex flex-col flex-1 relative">
       <div className={cn('absolute inset-0 pointer-events-none transition-colors duration-150', stageOverlayClass)} />
-      <div className="flex flex-col gap-4 w-full max-w-5xl mx-auto px-4 py-6 flex-1 min-h-0">
-        <div className="flex items-center justify-center gap-2 shrink-0">
-          {smartAvailable && (
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setSmartMode((v) => !v)}
-              aria-pressed={smartMode}
-              aria-label={t('smart.smartCube')}
-              title={t('smart.smartCube')}
-              className={cn(
-                'size-9 shrink-0',
-                smartMode
-                  ? 'bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary'
-                  : 'text-muted-foreground'
-              )}
-            >
-              <BluetoothGlyph className="size-4" />
-            </Button>
-          )}
+      <div className="flex flex-col gap-3 w-full max-w-5xl mx-auto px-4 py-4 sm:py-6 flex-1 min-h-0">
+        <div className="mx-auto flex w-full max-w-md shrink-0 flex-col items-center gap-2">
+          <div className="flex w-full items-center gap-2">
+            {smartAvailable && (
+              <Button
+                variant="outline"
+                size="icon"
+                onMouseDown={keepFocus}
+                onClick={() => setSmartMode((v) => !v)}
+                aria-pressed={smartMode}
+                aria-label={t('smart.smartCube')}
+                title={t('smart.smartCube')}
+                className={cn('pointer-coarse:size-11', smartMode && 'text-primary')}
+              >
+                <BluetoothGlyph className="size-5" />
+              </Button>
+            )}
 
-          <div className="w-full min-w-0 max-w-xs">
-            <TrainerMethodSelect value={set.slug} onChange={setMethod} />
+            <div className="min-w-0 flex-1">
+              <TrainerMethodSelect value={set.slug} onChange={setMethod} releaseFocus />
+            </div>
+
+            <Button
+              variant="outline"
+              size="icon"
+              onMouseDown={keepFocus}
+              onClick={handleOpenSettings}
+              aria-label={tSettings('title')}
+              title={tSettings('title')}
+              className="pointer-coarse:size-11"
+            >
+              <SettingsIcon className="size-5" />
+            </Button>
           </div>
 
           <Button
-            variant="ghost"
-            size="icon"
-            onClick={handleOpenSettings}
-            aria-label={tSettings('title')}
-            title={tSettings('title')}
-            className="size-9 shrink-0 text-muted-foreground"
+            variant="outline"
+            onMouseDown={keepFocus}
+            onClick={handleOpenPickCases}
+            aria-label={`${t('actions.pickCases')}: ${casesLabel}`}
+            className="pointer-coarse:h-11"
           >
-            <SettingsIcon className="size-4" />
+            <ListChecksGlyph className="size-4" />
+            <span className="tabular-nums">{casesLabel}</span>
           </Button>
         </div>
 
@@ -300,32 +373,10 @@ export default function TrainerExperience() {
           currentTime={displayedTime}
           timeColorClass={timeColorClass}
           vizConfig={vizConfig}
-          isLearned={currentIsLearned}
           best={currentStats?.best != null ? formatMs(currentStats.best, decimals) : undefined}
           ao5={currentStats?.ao5 != null ? formatMs(currentStats.ao5, decimals) : undefined}
-          onSkip={handleSkip}
-          onUndoLast={
-            lastSolve && timerStatus === TimerStatus.IDLE && (!isAuthed || !!lastSolve.persistedId)
-              ? handleUndoLast
-              : undefined
-          }
-          lastSolveTime={lastSolve ? formatMs(lastSolve.timeMs, decimals) : undefined}
-          onToggleLearned={isAuthed ? handleToggleLearned : undefined}
           showSolveInfo={showSolveInfo}
-          sparklineSlot={<MiniSparkline solves={methodSolves} targetMs={targetSeconds * 1000} />}
-          statsSlot={
-            isAuthed ? (
-              <Link
-                href="/algorithms/trainer/history"
-                aria-label={t('methodStats')}
-                title={t('methodStats')}
-                className={buttonVariants({ size: 'sm' })}
-              >
-                <BarChartGlyph className="size-4 shrink-0" />
-                <span className="hidden lg:inline">{t('methodStats')}</span>
-              </Link>
-            ) : undefined
-          }
+          resultSlot={result}
           centerSlot={
             smartMode && smartAvailable ? (
               <div className="w-full flex-1 flex flex-col items-center justify-center">
@@ -338,6 +389,33 @@ export default function TrainerExperience() {
             ) : undefined
           }
         />
+
+        <div className="flex shrink-0 flex-col items-center gap-3" onMouseDown={keepFocus}>
+          <div className="hidden sm:block">
+            <MiniSparkline solves={methodSolves} targetMs={targetSeconds * 1000} />
+          </div>
+          <TrainerActionBar
+            isLearned={currentIsLearned}
+            undoTitle={lastSolve ? `${t('actions.undoLast')} · ${formatMs(lastSolve.timeMs, decimals)}` : undefined}
+            onViewSolution={handleViewSolution}
+            onToggleLearned={handleToggleLearned}
+            onSkip={handleSkip}
+            onUndoLast={canUndo ? handleUndoLast : undefined}
+            statsSlot={
+              isAuthed ? (
+                <Link
+                  href="/algorithms/trainer/history"
+                  aria-label={t('methodStats')}
+                  title={t('methodStats')}
+                  className={buttonVariants({ className: 'h-12 min-w-12 px-0 lg:px-4' })}
+                >
+                  <BarChartGlyph className="size-5" />
+                  <span className="hidden xl:inline">{t('methodStats')}</span>
+                </Link>
+              ) : undefined
+            }
+          />
+        </div>
       </div>
     </div>
   )

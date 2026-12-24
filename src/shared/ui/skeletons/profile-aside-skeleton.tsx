@@ -4,11 +4,11 @@ import { cn } from '@/shared/lib/utils'
 export function ProfileAsideSkeleton({ className }: { className?: string }) {
   return (
     <div className={cn('flex-col gap-8 border-l border-border/40 py-6 pr-4 pl-6 md:pr-6', className)}>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="flex flex-col">
         {Array.from({ length: 4 }, (_, i) => (
-          <div key={i} className="flex flex-col gap-1.5">
-            <Skeleton className="h-2.5 w-16" />
-            <Skeleton className="h-6 w-14" />
+          <div key={i} className="flex items-center justify-between py-3">
+            <Skeleton className="h-4 w-24" />
+            <Skeleton className="h-5 w-16" />
           </div>
         ))}
       </div>

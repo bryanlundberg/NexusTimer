@@ -23,7 +23,7 @@ export default function ButtonNextScramble() {
         <Tooltip>
           <TooltipTrigger asChild disabled={selectedCube === null}>
             <Button
-              variant={'outline'}
+              variant={'ghost'}
               className="size-9 pointer-coarse:size-10"
               onClick={handleClick}
               onMouseEnter={() => iconRef.current?.startAnimation()}

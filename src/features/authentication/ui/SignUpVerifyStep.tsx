@@ -1,24 +1,23 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
+import type { SignUpValues } from '@/features/authentication/model/schemas'
+import AuthScreen from '@/features/authentication/ui/AuthScreen'
 import VerifyCodeForm from '@/features/authentication/ui/VerifyCodeForm'
+import { useBackDismiss } from '@/shared/model/useBackDismiss'
 
 interface Props {
-  name: string
-  email: string
-  password: string
+  values: SignUpValues
+  onChangeEmail: () => void
 }
 
-export default function SignUpVerifyStep({ name, email, password }: Props) {
+export default function SignUpVerifyStep({ values, onChangeEmail }: Props) {
   const t = useTranslations('Index.Auth')
+  useBackDismiss({ open: true, onOpenChange: onChangeEmail })
 
   return (
-    <div className="flex flex-col gap-6">
-      <div className="text-center space-y-1">
-        <h2 className="text-xl font-bold tracking-tight">{t('verify-title')}</h2>
-        <p className="text-sm text-muted-foreground">{t('verify-description', { email })}</p>
-      </div>
-      <VerifyCodeForm name={name} email={email} password={password} />
-    </div>
+    <AuthScreen title={t('verify-title')} subtitle={t('verify-description', { email: values.email })}>
+      <VerifyCodeForm {...values} onChangeEmail={onChangeEmail} />
+    </AuthScreen>
   )
 }

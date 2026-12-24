@@ -23,7 +23,7 @@ export default function LeaderboardFallback() {
         onViewChange={ignore}
         remainingMs={null}
       />
-      <PageBody variant="data" className="mx-auto w-full max-w-4xl space-y-6 px-3">
+      <PageBody variant="data" className="mx-auto w-full max-w-4xl px-3 pb-3">
         <LeaderboardTableSkeleton />
       </PageBody>
     </ScrollArea>

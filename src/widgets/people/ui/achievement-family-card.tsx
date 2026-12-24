@@ -17,7 +17,7 @@ export function AchievementFamilyCard({ family, rarityPct }: AchievementFamilyCa
   const footer = [progress?.label, rarity].filter(Boolean).join(' · ')
 
   return (
-    <div className="surface flex items-start gap-3 p-3">
+    <div className="surface surface-panel flex items-start gap-3.5 p-3.5">
       <div className="shrink-0">
         <AchievementItem
           achievement={family}
@@ -30,28 +30,28 @@ export function AchievementFamilyCard({ family, rarityPct }: AchievementFamilyCa
 
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex min-w-0 items-center gap-2">
-          <p className={cn('truncate text-sm font-semibold leading-tight', locked && 'text-muted-foreground')}>
+          <p className={cn('truncate text-[15px] font-semibold leading-tight', locked && 'text-muted-foreground')}>
             {family.title}
           </p>
           {family.maxLevel > 1 && (
-            <span className="ml-auto shrink-0 text-[11px] tabular-nums text-muted-foreground">
+            <span className="ml-auto shrink-0 text-xs tabular-nums text-muted-foreground">
               {family.level}/{family.maxLevel}
             </span>
           )}
         </div>
-        <p className="line-clamp-2 text-xs leading-snug text-muted-foreground">{family.description}</p>
+        <p className="line-clamp-2 text-[13px] leading-snug text-muted-foreground">{family.description}</p>
 
         {(progress?.ratio !== undefined || footer) && (
           <div className="mt-0.5 flex flex-col gap-1">
             {progress?.ratio !== undefined && (
-              <div className="h-1 w-full overflow-hidden bg-border/60">
+              <div className="h-1.5 w-full overflow-hidden bg-border/60">
                 <div
                   className="h-full bg-primary transition-[width] duration-500"
                   style={{ width: `${Math.round(progress.ratio * 100)}%` }}
                 />
               </div>
             )}
-            {footer && <span className="text-[11px] tabular-nums text-muted-foreground">{footer}</span>}
+            {footer && <span className="text-xs tabular-nums text-muted-foreground">{footer}</span>}
           </div>
         )}
       </div>

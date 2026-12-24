@@ -23,6 +23,7 @@ interface CountryComboboxProps {
   className?: string
   id?: string
   reserveClearSlot?: boolean
+  compact?: boolean
 }
 
 const normalize = (value: string) =>
@@ -40,7 +41,8 @@ export function CountryCombobox({
   clearLabel,
   className,
   id,
-  reserveClearSlot = false
+  reserveClearSlot = false,
+  compact = false
 }: CountryComboboxProps) {
   const locale = useLocale()
   const [open, setOpen] = useState(false)
@@ -82,23 +84,24 @@ export function CountryCombobox({
           variant="outline"
           role="combobox"
           aria-expanded={open}
+          aria-label={compact ? (selected?.name ?? placeholder) : undefined}
           className={cn('justify-between font-normal', !selected && 'text-muted-foreground', className)}
         >
-          <span className="flex flex-1 items-center gap-2 truncate">
+          <span className={cn('flex flex-1 items-center gap-2 truncate', compact && 'max-sm:justify-center')}>
             {selected ? (
               <>
                 <CountryFlag code={selected.code} />
-                <span className="truncate">{selected.name}</span>
+                <span className={cn('truncate', compact && 'max-sm:hidden')}>{selected.name}</span>
               </>
             ) : (
               <>
                 <GlobeGlyph className="size-4 opacity-50" />
-                {placeholder}
+                <span className={cn(compact && 'max-sm:hidden')}>{placeholder}</span>
               </>
             )}
           </span>
           {reserveClearSlot && <span aria-hidden className="w-6 shrink-0" />}
-          <ChevronDownGlyph className="size-4 shrink-0 opacity-50" />
+          <ChevronDownGlyph className={cn('size-4 shrink-0 opacity-50', compact && 'max-sm:hidden')} />
         </Button>
       </DialogTrigger>
       <DialogContent className="overflow-hidden p-0 sm:max-w-sm top-[30%] translate-y-0">

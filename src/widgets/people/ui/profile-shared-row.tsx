@@ -15,13 +15,13 @@ export function ProfileSharedRow({ item }: { item: SharedSolveItem }) {
       href={`/s/${item.slug}`}
       className="group -mx-2 flex items-center gap-2.5 px-2 py-1.5 transition-colors hover:bg-muted/40"
     >
-      <CubeCategoryTile category={item.puzzle} className="size-7" />
+      <CubeCategoryTile category={item.puzzle} className="size-9" />
       <span className="flex min-w-0 flex-1 flex-col leading-tight">
-        <span className="flex items-baseline gap-1 text-sm font-semibold tabular-nums">
+        <span className="flex items-baseline gap-1 text-[15px] font-semibold tabular-nums">
           {item.dnf ? <span className="text-destructive">DNF</span> : formatTime(item.time)}
           {item.plus2 && !item.dnf && <span className="text-[10px] font-bold text-destructive">+2</span>}
         </span>
-        <span className="truncate text-[10px] text-muted-foreground">
+        <span className="truncate text-xs text-muted-foreground">
           {item.puzzle} · {dayjs(item.sharedAt).locale(locale).fromNow()}
         </span>
       </span>

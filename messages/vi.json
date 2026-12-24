@@ -91,7 +91,6 @@
       "welcome-back": "Chào mừng trở lại, cuber",
       "sign-in-subtitle": "Đăng nhập để tiếp tục theo dõi các lượt giải của bạn.",
       "sign-up-subtitle": "Lưu lượt giải, leo bảng xếp hạng, học thuật toán.",
-      "or-continue-with": "Hoặc tiếp tục với",
       "create-account": "Tạo tài khoản",
       "name": "Tên",
       "name-placeholder": "Tên của bạn",
@@ -115,12 +114,10 @@
       "forgot-password-sent-title": "Kiểm tra hộp thư của bạn",
       "forgot-password-sent-description": "Nếu có tài khoản cho {email}, chúng tôi đã gửi liên kết để đặt lại mật khẩu của bạn.",
       "reset-password-title": "Chọn mật khẩu mới",
-      "reset-password-subtitle": "Nhập mật khẩu mới hai lần để tiếp tục.",
       "reset-password-for": "Đang đặt lại mật khẩu cho {email}",
       "new-password": "Mật khẩu mới",
       "confirm-password": "Xác nhận mật khẩu",
       "reset-password-submit": "Đặt lại mật khẩu",
-      "invalid-token": "Liên kết đặt lại này không hợp lệ hoặc đã hết hạn.",
       "back-to-sign-in": "Quay lại đăng nhập",
       "legal-notice": "Khi tiếp tục, bạn đồng ý với <terms>Điều khoản dịch vụ</terms> và <privacy>Chính sách quyền riêng tư</privacy> của chúng tôi, đồng thời xác nhận rằng bạn đã đủ 13 tuổi trở lên.",
       "validation": {
@@ -135,7 +132,25 @@
         "passwords-dont-match": "Mật khẩu không khớp"
       },
       "oauth-account-not-linked": "Email này đã thuộc về một tài khoản. Hãy đăng nhập bằng phương thức bạn đã dùng trước đó.",
-      "oauth-error": "Không thể đăng nhập. Vui lòng thử lại."
+      "oauth-error": "Không thể đăng nhập. Vui lòng thử lại.",
+      "or-use-email": "Hoặc dùng email của bạn",
+      "show-password": "Hiện mật khẩu",
+      "hide-password": "Ẩn mật khẩu",
+      "password-hint": "Ít nhất 8 ký tự",
+      "change-email": "Đổi email",
+      "resend-in": "Gửi lại sau {seconds} giây",
+      "account-ready": "Tài khoản của bạn đã sẵn sàng. Đăng nhập để tiếp tục.",
+      "errors": {
+        "invalid-credentials": "Email hoặc mật khẩu không đúng.",
+        "email-in-use": "Email này đã có tài khoản.",
+        "invalid-or-expired-code": "Mã không đúng hoặc đã hết hạn.",
+        "code-expired": "Mã đã hết hạn. Hãy yêu cầu mã mới.",
+        "too-many-attempts": "Thử mã này quá nhiều lần. Hãy yêu cầu mã mới.",
+        "rate-limited": "Thử quá nhiều lần. Hãy đợi một lát rồi thử lại.",
+        "network": "Không thể kết nối. Hãy kiểm tra mạng rồi thử lại.",
+        "unknown": "Đã có lỗi. Hãy thử lại.",
+        "invalid-or-expired-token": "Liên kết đặt lại này không hợp lệ hoặc đã hết hạn."
+      }
     },
     "CoreHeader": {
       "give-feedback": "Gửi phản hồi"
@@ -169,7 +184,9 @@
       "close": "Đóng",
       "personal-note": "Chúng mình đọc mọi tin nhắn, góp ý của bạn sẽ không bị bỏ qua.",
       "thanks-note": "Chúng mình đã nhận được. Cảm ơn bạn đã dành thời gian.",
-      "error": "Không gửi được góp ý. Hãy thử lại."
+      "error": "Không gửi được góp ý. Hãy thử lại.",
+      "pick-rating": "Hãy chọn trải nghiệm của bạn.",
+      "write-comment": "Hãy viết nhận xét để gửi."
     },
     "HomePage": {
       "title": "Đồng hồ",
@@ -548,8 +565,6 @@
       "requests": "Lời mời kết bạn",
       "sent": "Đã gửi",
       "empty": "Bạn chưa có bạn bè nào.",
-      "no-requests": "Bạn không có lời mời nào đang chờ.",
-      "no-sent": "Bạn chưa gửi lời mời nào.",
       "find-cubers": "Tìm cuber",
       "mutual": "{count, plural, other {# bạn chung}}",
       "mutual-one": "<accent>{name}</accent> là bạn chung",
@@ -630,7 +645,8 @@
       "mute-chat": "Tắt tiếng cuộc trò chuyện",
       "unmute-chat": "Bật tiếng",
       "muted": "Đã tắt tiếng",
-      "block-user": "Chặn người dùng"
+      "block-user": "Chặn người dùng",
+      "new-message": "Tin nhắn mới"
     },
     "LeaderboardsPage": {
       "title": "Lượt giải nhanh nhất",
@@ -688,7 +704,10 @@
         "error": "Không tải được bảng xếp hạng. Hãy thử lại sau giây lát.",
         "source-hint": "Thời gian lấy từ bản sao lưu mới nhất của mỗi cuber, nên kỷ lục mới sẽ hiện sau khi lưu bản sao lưu tiếp theo.",
         "categories-label": "Hạng mục"
-      }
+      },
+      "scope-global": "Toàn cầu",
+      "scope-label": "Bảng xếp hạng",
+      "you": "Bạn"
     },
     "NavMain": {
       "platform": "Nền tảng",
@@ -710,8 +729,6 @@
       "account": "Tài khoản của tôi",
       "adjust-app": "Cài đặt",
       "public-profile": "Hồ sơ công khai",
-      "save-data": "Tạo bản sao lưu",
-      "download-data": "Khôi phục bản sao lưu",
       "log-out": "Đăng xuất",
       "streak-days": "{count, plural, other {ngày liên tiếp}}",
       "activity-solves": "{count, plural, other {# lượt giải}}",
@@ -720,7 +737,9 @@
       "toggle-sidebar": "Hiện hoặc ẩn thanh bên",
       "friends-leaderboard": "Xếp hạng bạn bè",
       "social": "Xã hội",
-      "compete": "Thi đấu"
+      "compete": "Thi đấu",
+      "more": "Thêm",
+      "new": "Mới"
     },
     "Presence": {
       "online": "Trực tuyến",
@@ -820,7 +839,6 @@
     },
     "SettingsPage": {
       "title": "Cài đặt",
-      "not-authenticated": "Xác thực để được cấp quyền truy cập",
       "unlink-account": "Hủy liên kết tài khoản",
       "unlink-account-para1": "Bạn có chắc muốn hủy liên kết với tài khoản",
       "unlink-account-para2": "Hủy liên kết sẽ xóa toàn bộ dữ liệu khỏi thiết bị này.",
@@ -829,15 +847,7 @@
       "account": "Tài khoản",
       "loading": "Đang tải...",
       "no-backup-yet": "Chưa có bản sao lưu nào",
-      "backup-tip": "Sao lưu thường xuyên để không bao giờ mất thời gian giải của bạn",
-      "save-data-title": "Lưu dữ liệu",
-      "save-data-description": "Sao lưu cube, thành tích và cài đặt của bạn lên đám mây.",
-      "save-data-warning": "Bản sao lưu với dữ liệu của thiết bị này sẽ được tải lên và trở thành bản sao lưu hiện tại. Các bản trước đó vẫn được giữ trong lịch sử.",
-      "load-data-title": "Tải dữ liệu",
-      "load-data-description": "Khôi phục dữ liệu từ bản sao lưu đám mây mới nhất.",
       "load-data-warning": "Khi khôi phục, dữ liệu trên đám mây được kết hợp với dữ liệu cục bộ của bạn. Không có gì bị thay thế hay xóa.",
-      "manage-backups-title": "Quản lý bản sao lưu",
-      "manage-backups-description": "Xem và xóa các bản sao lưu được lưu trên đám mây.",
       "backups-tab": "Bản sao lưu",
       "no-backups": "Bạn chưa có bản sao lưu nào được lưu.",
       "backup-current": "Hiện tại",
@@ -858,9 +868,7 @@
       "delete-app-data-title": "Xóa tất cả dữ liệu ứng dụng?",
       "delete-app-data-subtitle": "Thao tác này sẽ xóa vĩnh viễn toàn bộ dữ liệu khối và lượt giải của bạn và không thể hoàn tác. Bạn có chắc muốn tiếp tục?",
       "delete-app-data-success": "Đã xóa toàn bộ dữ liệu ứng dụng",
-      "cloud-sync": "Đồng bộ đám mây",
       "save-data-action": "Sao lưu ngay",
-      "load-data-action": "Khôi phục dữ liệu",
       "backup-uploading": "Đang lưu bản sao lưu",
       "backup-uploading-hint": "Bạn vẫn có thể tiếp tục sử dụng. Chỉ cần đừng đóng ứng dụng cho đến khi hoàn tất.",
       "backup-upload-error": "Không thể lưu bản sao lưu. Hãy thử lại.",
@@ -869,12 +877,16 @@
       "load-data-toast": "Đã tải dữ liệu",
       "backup-synced": "Đã đồng bộ với thiết bị khác của bạn",
       "backup-device-section": "Trên thiết bị này",
-      "backup-cloud-section": "Trên đám mây",
       "backup-cubes": "Khối",
       "backup-solves": "Lần giải",
       "backup-latest": "Bản sao lưu gần nhất",
-      "backup-size": "Dung lượng",
-      "backup-history": "Lịch sử"
+      "backup-history": "Lịch sử",
+      "backup-new-solves": "{count, plural, =0 {Không có lượt giải mới cần sao lưu} other {# lượt giải mới cần sao lưu}}",
+      "backup-auto": "Tự động sao lưu sau mỗi {count} lượt giải.",
+      "backup-pull": "Lấy từ đám mây",
+      "backup-history-kept": "Chúng tôi giữ {count} bản sao lưu gần nhất.",
+      "backup-apply-safety": "Trước khi áp dụng, chúng tôi lưu lại dữ liệu hiện tại của bạn.",
+      "backup-apply-unsaved": "Chưa áp dụng: không lưu được dữ liệu hiện tại trước. Các lượt giải của bạn vẫn giữ nguyên."
     },
     "TransferSolvesPage": {
       "no-source-title": "Bạn đã ghi lượt giải bằng nhầm cube?",
@@ -882,15 +894,15 @@
       "title": "Chuyển lượt giải",
       "collection-origin": "Cube nguồn",
       "collection-destination": "Cube đích",
-      "transfer": "Chuyển",
-      "transferring": "Đang chuyển...",
-      "solves-selected": "Lượt giải: (đã chọn {count})",
       "select-all": "Chọn tất cả",
       "deselect-all": "Bỏ chọn tất cả",
       "failed-transfer": "Chuyển lượt giải thất bại. Vui lòng thử lại.",
       "no-solves": "Không có lượt giải nào khả dụng",
       "empty-vault": "Lịch sử của bạn hiện đang trống.",
-      "cubes-unavailable": "Dữ liệu khối không khả dụng"
+      "transfer-to": "Chuyển {count} sang {name}",
+      "pick-destination": "Chọn khối đích",
+      "no-destination": "Bạn không có khối nào khác cho puzzle này.",
+      "transferred": "Đã chuyển {count} lần giải sang {name}"
     },
     "MainColors": {
       "label": "Màu chính",
@@ -974,7 +986,13 @@
       "crop-cancel": "Hủy",
       "crop-confirm": "Lưu hình ảnh",
       "crop-error": "Không thể xử lý hình ảnh. Vui lòng thử lại.",
-      "crop-invalid-file": "Tệp đó không phải là hình ảnh. Vui lòng chọn tệp khác."
+      "crop-invalid-file": "Tệp đó không phải là hình ảnh. Vui lòng chọn tệp khác.",
+      "change-photo": "Đổi ảnh",
+      "upload-photo": "Tải ảnh lên",
+      "leave-title": "Rời đi mà không lưu?",
+      "leave-subtitle": "Các thay đổi hồ sơ của bạn sẽ bị mất.",
+      "leave-confirm": "Rời đi",
+      "delete-account": "Xóa tài khoản"
     },
     "UsernameSettings": {
       "label": "Tên người dùng",
@@ -1068,7 +1086,8 @@
         "puzzle": "Khối",
         "clear": "Xóa bộ lọc",
         "results": "{sets} bộ · {algorithms, number} thuật toán",
-        "group": "Lọc theo nhóm"
+        "group": "Lọc theo nhóm",
+        "all": "Tất cả"
       },
       "learned-toggle": {
         "learned": "Đã học",
@@ -1284,7 +1303,8 @@
       "play": "Phát",
       "algorithm-label": "Thuật toán",
       "alt": "Cách {index}",
-      "algs-unit": "thuật toán"
+      "algs-unit": "thuật toán",
+      "more-algs": "+{count} khác"
     },
     "TrainerPage": {
       "breadcrumb": "Trình luyện tập",
@@ -1319,7 +1339,8 @@
         "history": "Lịch sử",
         "showSolveInfo": "Hiện thông tin lượt giải",
         "hideSolveInfo": "Ẩn thông tin lượt giải",
-        "viewAlgorithms": "Xem thuật toán"
+        "viewAlgorithms": "Xem thuật toán",
+        "viewSolution": "Xem lời giải"
       },
       "algorithmsModal": {
         "title": "Thuật toán"
@@ -1341,7 +1362,8 @@
         "applyWithCount": "Áp dụng ({count})"
       },
       "cta": {
-        "practiceNow": "Luyện tập ngay"
+        "practiceNow": "Luyện tập ngay",
+        "practiceGroup": "Luyện {group}"
       },
       "smart": {
         "smartCube": "Smart Cube",
@@ -1351,6 +1373,10 @@
         "solved": "Đã giải",
         "resync": "Đặt lại trạng thái",
         "exit": "Thoát chế độ smart"
+      },
+      "casesPicked": "{picked} trong {total} trường hợp",
+      "result": {
+        "newBest": "Kỷ lục mới"
       }
     },
     "TrainerHistoryPage": {
@@ -1634,6 +1660,11 @@
       "claim-error": "Không thể điểm danh. Hãy thử lại.",
       "reminder": "Hôm nay bạn đã có thể điểm danh",
       "open": "Mở"
+    },
+    "NotFound": {
+      "title": "Trang này bị xáo trộn rồi",
+      "description": "Chúng tôi đã tìm ở mọi tầng nhưng không thấy. Có thể trang đã được chuyển đi hoặc chưa từng tồn tại.",
+      "home": "Về trang chủ"
     }
   },
   "Metadata": {
@@ -1822,12 +1853,6 @@
     "bento": {
       "title": "Hơn cả một đồng hồ bấm giờ",
       "subtitle": "Mỗi lần giải bạn bấm giờ đều được đưa vào thống kê, hồ sơ và quá trình luyện tập của bạn.",
-      "smart-title": "Sẵn sàng cho smart cube",
-      "smart-desc": "Kết nối smart cube GAN, MoYu hoặc QiYi qua Bluetooth. Mọi bước xoay được ghi lại trực tiếp.",
-      "stats-title": "Thống kê chuyên sâu",
-      "stats-desc": "Đường xu hướng và phân tích theo từng cube cho thấy thời gian của bạn đang giảm.",
-      "algs-title": "Công thức",
-      "algs-desc": "Bộ công thức đầy đủ cho mọi trường hợp, sẵn sàng để học và luyện tập.",
       "stats-benefit": "Xem bạn có thật sự tiến bộ không",
       "stats-story": "Một lần single may mắn không nói lên nhiều. Chọn bất kỳ tháng nào, đường xu hướng và phân bố lần giải sẽ cho thấy trung bình của bạn có thật sự giảm không, theo từng khối.",
       "smart-benefit": "Tìm ra chỗ bạn mất thời gian",
@@ -1848,7 +1873,8 @@
       "google-play": "Tải xuống trên Google Play"
     },
     "testimonials": {
-      "label": "Mọi người nói gì"
+      "label": "Mọi người nói gì",
+      "more": "Xem thêm đánh giá"
     },
     "cta": {
       "title": "Bắt đầu lượt giải đầu tiên của bạn.",
@@ -1938,6 +1964,10 @@
       "a6": "Có. Nối Stackmat vào cổng âm thanh vào của thiết bị bằng dây cáp và NexusTimer sẽ đọc thời gian trực tiếp.",
       "q7": "Có những nội dung và scramble nào?",
       "a7": "Tất cả puzzle của WCA: từ 2x2 đến 7x7, 3x3 một tay và bịt mắt, 4x4 bịt mắt, Pyraminx, Megaminx, Skewb, Square-1 và Clock, thêm cả FTO. Scramble được tạo từ bản port của TNoodle, trình tạo scramble chính thức của WCA."
+    },
+    "announcement": {
+      "new": "Mới",
+      "text": "Thống kê mọi giải đấu"
     }
   },
   "Cookies": {

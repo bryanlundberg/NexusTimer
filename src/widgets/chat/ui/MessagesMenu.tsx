@@ -10,6 +10,7 @@ import { formatBadgeCount } from '@/shared/lib/badge-count'
 import { CountBadge } from '@/shared/ui/count-badge/CountBadge'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { InboxListSkeleton } from '@/shared/ui/skeletons/chat-skeleton'
+import LoadError from '@/shared/ui/load-error/LoadError'
 import { useInbox } from '@/entities/chat/model/useInbox'
 import { useOpenChat } from '@/features/chat/model/useOpenChat'
 import { getDockCapacity } from '@/features/chat/model/dock-capacity'
@@ -19,7 +20,7 @@ import { ThreadPreview } from '@/widgets/chat/ui/ThreadPreview'
 export function MessagesMenu() {
   const t = useTranslations('Index.ChatPage')
   const { data: session } = useSession()
-  const { data: inbox, isLoading } = useInbox()
+  const { data: inbox, isLoading, isError, mutate } = useInbox()
   const router = useRouter()
   const { openChat } = useOpenChat()
   const [open, setOpen] = useState(false)
@@ -63,13 +64,11 @@ export function MessagesMenu() {
         onCloseAutoFocus={(event) => event.preventDefault()}
       >
         <div className="flex items-center justify-between gap-2 border-b border-border/60 px-3 py-2.5">
-          <span className="font-display text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-            {t('title')}
-          </span>
+          <span className="font-display text-lg font-bold tracking-tight">{t('title')}</span>
           <Link
             href="/messages"
             onClick={() => setOpen(false)}
-            className="text-xs text-muted-foreground transition-colors hover:text-foreground"
+            className="text-sm font-medium underline-offset-4 hover:underline"
           >
             {t('expand')}
           </Link>
@@ -78,13 +77,15 @@ export function MessagesMenu() {
         <div className="max-h-[26rem] overflow-y-auto">
           {isLoading && <InboxListSkeleton rows={4} compact />}
 
-          {!isLoading && threads.length === 0 && (
-            <div className="flex flex-col items-center gap-2 px-4 py-8 text-center">
-              <p className="text-sm text-muted-foreground">{t('empty')}</p>
+          {isError && !inbox && <LoadError onRetry={() => void mutate()} />}
+
+          {inbox && threads.length === 0 && (
+            <div className="flex flex-col items-start gap-2 px-3 py-4">
+              <p className="text-sm">{t('empty')}</p>
               <Link
                 href="/friends"
                 onClick={() => setOpen(false)}
-                className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground"
+                className="text-sm font-medium underline underline-offset-4"
               >
                 {t('go-to-friends')}
               </Link>

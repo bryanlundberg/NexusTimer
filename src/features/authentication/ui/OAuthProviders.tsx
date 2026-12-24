@@ -6,7 +6,7 @@ import DevLogin from '@/features/authentication/ui/DevLogin'
 
 export default function OAuthProviders() {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex flex-col gap-2">
       <GoogleButton />
       <DiscordButton />
       <DevLogin />

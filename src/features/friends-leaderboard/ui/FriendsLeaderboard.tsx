@@ -9,8 +9,8 @@ import { PullToRefresh } from '@/shared/ui/pull-to-refresh/PullToRefresh'
 import { useFriendsLeaderboard } from '@/features/friends-leaderboard/model/useFriendsLeaderboard'
 import FriendsLeaderboardHero from '@/features/friends-leaderboard/ui/FriendsLeaderboardHero'
 import FriendsLeaderboardTable from '@/features/friends-leaderboard/ui/FriendsLeaderboardTable'
-import FriendsLeaderboardNotice from '@/features/friends-leaderboard/ui/FriendsLeaderboardNotice'
-import FriendsLeaderboardSkeleton from '@/features/friends-leaderboard/ui/FriendsLeaderboardSkeleton'
+import LeaderboardNotice from '@/features/leaderboards-table/ui/LeaderboardNotice'
+import LeaderboardTableSkeleton from '@/features/leaderboards-table/ui/LeaderboardTableSkeleton'
 
 const DEFAULT_CATEGORY: CubeCategory = '3x3'
 
@@ -38,17 +38,12 @@ export default function FriendsLeaderboard({ scrollRef }: { scrollRef: RefObject
   }, [board, category])
 
   const body = () => {
-    if (isLoading && !board) return <FriendsLeaderboardSkeleton />
-    if (isError || !board) return <FriendsLeaderboardNotice message={t('error')} />
+    if (isLoading && !board) return <LeaderboardTableSkeleton rows={6} podium={false} />
+    if (isError || !board) return <LeaderboardNotice message={t('error')} onRetry={() => void mutate()} />
     if (board.friendCount === 0) {
-      return (
-        <FriendsLeaderboardNotice
-          message={t('no-friends-title')}
-          action={{ href: '/people', label: t('find-cubers') }}
-        />
-      )
+      return <LeaderboardNotice message={t('no-friends-title')} action={{ href: '/people', label: t('find-cubers') }} />
     }
-    if (board.rows.length === 0) return <FriendsLeaderboardNotice message={t('empty')} />
+    if (board.rows.length === 0) return <LeaderboardNotice message={t('empty')} />
     return <FriendsLeaderboardTable rows={board.rows} />
   }
 
@@ -64,9 +59,11 @@ export default function FriendsLeaderboard({ scrollRef }: { scrollRef: RefObject
         onMetricChange={(value) => void setMetric(value)}
       />
 
-      <PageBody variant="data" className="mx-auto w-full max-w-4xl space-y-3 px-3 pb-8">
+      <PageBody variant="data" className="mx-auto w-full max-w-4xl space-y-3 px-3 pb-3">
         {body()}
-        {board && board.friendCount > 0 && <p className="px-1 text-xs text-muted-foreground">{t('source-hint')}</p>}
+        {board && board.friendCount > 0 && board.rows.length === 0 && (
+          <p className="text-[13px] text-muted-foreground">{t('source-hint')}</p>
+        )}
       </PageBody>
     </>
   )

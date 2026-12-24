@@ -4,6 +4,7 @@ import { SidebarInset } from '@/components/ui/sidebar'
 import { AppSidebar } from '@/widgets/sidebar/ui/AppSidebar'
 import StatisticsProvider from '@/components/statistics-provider'
 import { MobileBottomNav } from '@/widgets/mobile-bottom-nav/ui/MobileBottomNav'
+import ReturnPathTracker from '@/components/return-path-tracker'
 import AppShellProviders from '@/components/app-shell-providers'
 import { ChatDock } from '@/widgets/chat-dock/ui/ChatDock'
 import { EventLayer } from '@/features/events/ui/EventLayer'
@@ -16,6 +17,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
   return (
     <MessagesScope messages={appMessages(messages)}>
       <AppShellProviders>
+        <ReturnPathTracker />
         <AppSidebar />
         <SidebarInset data-vaul-drawer-wrapper="" className={'h-svh max-h-svh overflow-hidden relative'}>
           <StatisticsProvider>

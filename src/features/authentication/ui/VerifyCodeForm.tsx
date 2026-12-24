@@ -1,110 +1,117 @@
 'use client'
 
-import { useMemo, useState } from 'react'
-import { useRouter } from '@/shared/config/i18n/navigation'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
+import { useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
-import { createVerifyCodeSchema, type VerifyCodeValues } from '@/features/authentication/model/schemas'
-import { useAuthSchemaMessages } from '@/features/authentication/model/use-auth-schema-messages'
+import type { AuthFailure } from '@/features/authentication/model/auth-failure'
+import { useCountdown } from '@/features/authentication/model/hooks/use-countdown'
 import { useCredentialsRegister } from '@/features/authentication/model/hooks/use-credentials-register'
 import { useVerifyCode } from '@/features/authentication/model/hooks/use-verify-code'
+import { RESEND_SECONDS } from '@/features/authentication/model/resend-seconds'
+import type { SignUpValues } from '@/features/authentication/model/schemas'
+import { useAuthEmail } from '@/features/authentication/model/use-auth-email'
+import AuthFormError from '@/features/authentication/ui/AuthFormError'
+import AuthSubmit from '@/features/authentication/ui/AuthSubmit'
 import OtpInput from '@/features/authentication/ui/OtpInput'
+import ResendButton from '@/features/authentication/ui/ResendButton'
+import { useRouter } from '@/shared/config/i18n/navigation'
+import { readReturnPath } from '@/shared/lib/returnPath'
 
 const CODE_LENGTH = 6
 
-interface Props {
-  name: string
-  email: string
-  password: string
+interface Props extends SignUpValues {
+  onChangeEmail: () => void
 }
 
-export default function VerifyCodeForm({ name, email, password }: Props) {
+export default function VerifyCodeForm({ name, email, password, onChangeEmail }: Props) {
   const router = useRouter()
   const t = useTranslations('Index.Auth')
-  const messages = useAuthSchemaMessages()
-  const schema = useMemo(() => createVerifyCodeSchema(messages), [messages])
-
+  const setEmail = useAuthEmail((state) => state.setEmail)
   const { verify, isLoading } = useVerifyCode()
   const { register: registerAgain, isLoading: isResending } = useCredentialsRegister()
-  const [formError, setFormError] = useState('')
-  const [notice, setNotice] = useState('')
+  const { remaining, restart } = useCountdown(RESEND_SECONDS)
+  const [code, setCode] = useState('')
+  const [error, setError] = useState<AuthFailure | null>(null)
+  const busy = isLoading || isResending
 
-  const {
-    setValue,
-    watch,
-    handleSubmit,
-    formState: { errors }
-  } = useForm<VerifyCodeValues>({
-    resolver: zodResolver(schema),
-    defaultValues: { code: '' }
-  })
+  const goToSignIn = () => {
+    setEmail(email)
+    router.replace('/sign-in')
+  }
 
-  const code = watch('code')
-
-  const onSubmit = async (values: VerifyCodeValues) => {
-    setFormError('')
-    setNotice('')
-    const result = await verify({ email, password, values })
+  const submit = async (value: string) => {
+    if (busy || value.length !== CODE_LENGTH) return
+    setError(null)
+    const result = await verify({ email, password, values: { code: value } })
     if (!result.ok) {
-      setFormError(result.message)
-      setValue('code', '')
+      setError(result.error)
+      if (result.error !== 'network') setCode('')
       return
     }
-    router.push('/app')
+    if (!result.data.signedIn) {
+      toast.success(t('account-ready'))
+      goToSignIn()
+      return
+    }
+    router.replace(readReturnPath())
     router.refresh()
   }
 
-  const onResend = async () => {
-    setFormError('')
-    setNotice('')
+  const changeCode = (value: string) => {
+    if (busy) return
+    setCode(value)
+    if (value.length === CODE_LENGTH && value !== code) void submit(value)
+  }
+
+  const resend = async () => {
+    setError(null)
     const result = await registerAgain({ name, email, password })
     if (!result.ok) {
-      setFormError(result.message)
+      setError(result.error)
       return
     }
-    setValue('code', '')
-    setNotice(t('code-resent'))
+    setCode('')
+    restart()
+    toast.success(t('code-resent'))
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
+    <form
+      onSubmit={(event) => {
+        event.preventDefault()
+        void submit(code)
+      }}
+      className="flex flex-col gap-6"
+    >
+      <OtpInput label={t('verification-code')} value={code} onChange={changeCode} length={CODE_LENGTH} autoFocus />
+
+      <AuthFormError error={error}>
+        {error === 'email-in-use' && (
+          <button
+            type="button"
+            onClick={goToSignIn}
+            className="inline-flex min-h-11 items-center font-semibold text-foreground underline underline-offset-4 active:opacity-70"
+          >
+            {t('sign-in')}
+          </button>
+        )}
+      </AuthFormError>
+
       <div className="flex flex-col gap-2">
-        <Label htmlFor="code" className="text-center">
-          {t('verification-code')}
-        </Label>
-        <div className="flex justify-center">
-          <OtpInput
-            value={code}
-            onChange={(value) => setValue('code', value, { shouldValidate: true })}
-            length={CODE_LENGTH}
-            autoFocus
-          />
-        </div>
-        {errors.code && <p className="text-xs text-destructive text-center">{errors.code.message}</p>}
+        <AuthSubmit label={t('verify-button')} isLoading={isLoading} disabled={code.length !== CODE_LENGTH} />
+        <ResendButton label={t('resend-code')} remaining={remaining} disabled={busy} onClick={resend} />
+        <Button
+          type="button"
+          size="lg"
+          variant="ghost"
+          onClick={onChangeEmail}
+          disabled={busy}
+          className="h-12 w-full text-base"
+        >
+          {t('change-email')}
+        </Button>
       </div>
-
-      {formError && <p className="text-sm text-destructive text-center">{formError}</p>}
-      {notice && <p className="text-sm text-muted-foreground text-center">{notice}</p>}
-
-      <Button
-        type="submit"
-        disabled={isLoading || code.length !== CODE_LENGTH}
-        className="w-full h-10 font-semibold tracking-wide"
-      >
-        {isLoading ? t('loading') : t('verify-button')}
-      </Button>
-
-      <button
-        type="button"
-        onClick={onResend}
-        disabled={isLoading || isResending}
-        className="self-center text-xs text-muted-foreground hover:text-foreground hover:underline disabled:pointer-events-none disabled:opacity-50"
-      >
-        {isResending ? t('loading') : t('resend-code')}
-      </button>
     </form>
   )
 }

@@ -1,96 +1,113 @@
 'use client'
-import { useEffect } from 'react'
-import TransferSolvesHeader from '@/widgets/navigation-header/ui/TransferSolvesHeader'
-import SolvesGrid from '@/widgets/transfer-solves/ui/SolvesGrid'
-import useTransferSolves from '@/widgets/transfer-solves/model/useTransferSolves'
-import { Button } from '@/components/ui/button'
-import CoreHeader from '@/shared/ui/core-header/ui/CoreHeader'
-import { PageBody } from '@/shared/ui/page-body/PageBody'
+
 import { useTranslations } from 'next-intl'
-import { SwapGlyph, ListChecksGlyph } from '@/components/ui/glyph-icons'
+import { Button } from '@/components/ui/button'
+import { SpinnerGlyph } from '@/components/ui/glyph-icons'
+import EmptyGrid from '@/features/solves-grid/ui/EmptyGrid'
+import { Link } from '@/shared/config/i18n/navigation'
+import CoreHeader from '@/shared/ui/core-header/ui/CoreHeader'
+import useTransferSolves from '@/widgets/transfer-solves/model/useTransferSolves'
+import CubeSelect from '@/widgets/transfer-solves/ui/CubeSelect'
+import TransferSolvesList from '@/widgets/transfer-solves/ui/TransferSolvesList'
 
 export default function TransferSolvesPage() {
+  const t = useTranslations('Index.TransferSolvesPage')
+  const tRail = useTranslations('Index.SolvesRail')
+  const tCubes = useTranslations('Index.PageAside')
   const {
     cubes,
-    isTransferring,
-    setSourceCollection,
-    setDestinationCollection,
-    sourceCollection,
-    destinationCollection,
+    sourceCube,
+    destinations,
+    destinationCube,
+    changeSource,
+    changeDestination,
     selectedSolves,
-    handleTransfer,
+    setSelectedSolves,
+    isTransferring,
     displaySolves,
-    handleToggleAll,
-    t
+    handleTransfer
   } = useTransferSolves()
 
-  const tRail = useTranslations('Index.SolvesRail')
-  const allSelected = displaySolves.length > 0 && selectedSolves.length === displaySolves.length
-
-  useEffect(() => {
-    if (!cubes || cubes.length === 0) {
-      setSourceCollection(null)
-      setDestinationCollection(null)
-      return
-    }
-
-    if (sourceCollection && !cubes.some((cube) => cube.id === sourceCollection)) setSourceCollection(null)
-    if (destinationCollection && !cubes.some((cube) => cube.id === destinationCollection))
-      setDestinationCollection(null)
-  }, [sourceCollection, destinationCollection, cubes])
+  const count = selectedSolves.length
+  const allSelected = displaySolves.length > 0 && count === displaySolves.length
+  const hasNoDestination = !!sourceCube && destinations.length === 0
 
   return (
-    <div className={'h-dvh flex flex-col relative'}>
+    <div className="flex h-dvh min-h-0 flex-col">
       <CoreHeader breadcrumbs={[{ label: t('title'), href: '/transfer-solves' }]} />
 
-      <PageBody variant="data" className="px-3">
-        <TransferSolvesHeader cubes={cubes || []} />
-        {sourceCollection && displaySolves.length > 0 && (
-          <p className="mt-3 text-xs text-muted-foreground tabular-nums">
-            {tRail('solves', { count: displaySolves.length })}
+      <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col">
+        <div className="flex flex-col gap-3 px-3 pt-4 sm:flex-row">
+          <CubeSelect
+            id="transfer-source"
+            label={t('collection-origin')}
+            cubes={cubes}
+            value={sourceCube?.id ?? ''}
+            onChange={changeSource}
+          />
+          <CubeSelect
+            id="transfer-destination"
+            label={t('collection-destination')}
+            cubes={destinations}
+            value={destinationCube?.id ?? ''}
+            disabled={destinations.length === 0}
+            onChange={changeDestination}
+          />
+        </div>
+
+        {hasNoDestination && (
+          <p className="flex flex-wrap items-center gap-x-2 px-3 pt-2 text-base">
+            {t('no-destination')}
+            <Link
+              href="/cubes"
+              className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4 active:opacity-70"
+            >
+              {tCubes('new-cube')}
+            </Link>
           </p>
         )}
-      </PageBody>
-      <SolvesGrid selectedSolves={selectedSolves} displaySolves={displaySolves} hasSource={!!sourceCollection} />
 
-      {selectedSolves.length > 0 && (
-        <div className="absolute inset-x-0 bottom-0 z-20 px-3 pb-3 drop-shadow-[0_8px_24px_rgb(0_0_0/0.35)]">
-          <div className="dialog-shell animate-in slide-in-from-bottom-4 fade-in-0 relative mx-auto grid max-w-2xl grid-cols-[1fr_auto_1fr] items-center gap-2 p-2 text-foreground duration-300 ease-out">
-            <Button
-              data-testid="toggle-all-button"
-              variant="ghost"
-              size="sm"
-              className="justify-self-start gap-1.5 bg-muted pointer-coarse:h-10 hover:bg-muted/70 dark:bg-muted/50 dark:hover:bg-muted/70"
-              onClick={() => handleToggleAll(allSelected ? 'deselect' : 'select')}
-            >
-              <ListChecksGlyph className="size-3.5" />
-              <span className="text-xs">{allSelected ? t('deselect-all') : t('select-all')}</span>
-            </Button>
-            <span
-              data-testid="solves-selected-counter"
-              className="truncate text-center text-sm font-medium tabular-nums"
-            >
-              {t('solves-selected', { count: selectedSolves.length })}
-            </span>
-            <Button
-              data-testid="transfer-solves-button"
-              size="sm"
-              className="btn-notch-br justify-self-end gap-1.5 font-semibold pointer-coarse:h-10"
-              onClick={handleTransfer}
-              disabled={
-                !sourceCollection ||
-                !destinationCollection ||
-                sourceCollection === destinationCollection ||
-                isTransferring ||
-                selectedSolves.length === 0
-              }
-            >
-              <SwapGlyph className="size-3.5" />
-              <span className="text-xs">{isTransferring ? t('transferring') : t('transfer')}</span>
-            </Button>
-          </div>
-        </div>
-      )}
+        {!sourceCube && (
+          <EmptyGrid title={t('no-source-title')} description={t('no-source-description')} nexiState="hello" />
+        )}
+        {sourceCube && displaySolves.length === 0 && (
+          <EmptyGrid title={t('no-solves')} description={t('empty-vault')} />
+        )}
+
+        {displaySolves.length > 0 && (
+          <>
+            <div className="flex items-center justify-between gap-3 px-3 pt-3">
+              <span className="text-base tabular-nums">{tRail('solves', { count: displaySolves.length })}</span>
+              <Button
+                variant="ghost"
+                className="-mr-3 h-11 text-base"
+                onClick={() => setSelectedSolves(allSelected ? [] : displaySolves.map((solve) => solve.id))}
+              >
+                {allSelected ? t('deselect-all') : t('select-all')}
+              </Button>
+            </div>
+
+            <TransferSolvesList solves={displaySolves} selected={selectedSolves} onChange={setSelectedSolves} />
+
+            {count > 0 && (
+              <div className="border-t p-3">
+                <Button
+                  size="lg"
+                  className="h-12 w-full gap-2 text-base"
+                  onClick={handleTransfer}
+                  disabled={!destinationCube || isTransferring}
+                  aria-busy={isTransferring}
+                >
+                  {isTransferring && <SpinnerGlyph className="size-5 animate-spin" />}
+                  <span className="truncate">
+                    {destinationCube ? t('transfer-to', { count, name: destinationCube.name }) : t('pick-destination')}
+                  </span>
+                </Button>
+              </div>
+            )}
+          </>
+        )}
+      </div>
     </div>
   )
 }

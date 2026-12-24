@@ -12,9 +12,9 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { Textarea } from '@/components/ui/textarea'
-import { CopyGlyph, CubeGlyph, SwapGlyph, LinkGlyph, LinkOffGlyph } from '@/components/ui/glyph-icons'
+import { CopyGlyph, CubeGlyph, SwapGlyph, LinkGlyph, LinkOffGlyph, TrashGlyph } from '@/components/ui/glyph-icons'
 import { useTranslations } from 'next-intl'
-import { QaDeleteIcon, QaBookmarkIcon, QaMoreIcon, QaCommentIcon } from '@/components/ui/quick-action-icons'
+import { QaBookmarkIcon, QaMoreIcon, QaCommentIcon } from '@/components/ui/quick-action-icons'
 import { useQueryState } from 'nuqs'
 import { useSession } from '@/shared/model/useSession'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -329,10 +329,11 @@ export default function QuickActions({
                   data-testid="delete-solve-button"
                   variant="ghost"
                   size="sm"
-                  className="h-9 min-w-9 sm:h-8 sm:min-w-0 text-muted-foreground hover:text-destructive"
+                  aria-label={t('tooltips.delete')}
+                  className="h-9 min-w-9 text-destructive hover:text-destructive pointer-coarse:h-11 pointer-coarse:min-w-11"
                   onClick={() => setConfirmDeleteOpen(true)}
                 >
-                  <QaDeleteIcon className="size-4 sm:size-3.5" />
+                  <TrashGlyph className="size-5" />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
@@ -360,10 +361,11 @@ export default function QuickActions({
               data-testid="delete-solve-button"
               variant="ghost"
               size="sm"
+              aria-label={t('tooltips.delete')}
               className="gap-1.5 h-12 min-w-12 sm:h-8 sm:min-w-0 text-muted-foreground hover:text-destructive"
               onClick={() => setConfirmDeleteOpen(true)}
             >
-              <QaDeleteIcon className="size-5 sm:size-3.5" />
+              <TrashGlyph className="size-5 sm:size-4" />
               <span className="hidden sm:inline text-xs">{t('tooltips.delete')}</span>
               {isDeleteKeyFree && (
                 <span className="hidden sm:inline-flex">
