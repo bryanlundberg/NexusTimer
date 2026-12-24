@@ -7,7 +7,9 @@ import { Tabs, TabsContent } from '@/components/ui/tabs'
 import AccountInfoForm from '@/features/account-form/ui/AccountInfoForm'
 import type { ProfilePreview } from '@/features/account-form/model/types'
 import ProfileHero from '@/features/account-profile/ui/ProfileHero'
-import BackupsNav from '@/features/manage-backups/ui/BackupsNav'
+import { DeleteAccountLink } from '@/features/account-profile/ui/DeleteAccountLink'
+import { WcaSection } from '@/features/account-profile/ui/WcaSection'
+import { BackupsPanel } from '@/features/manage-backups/ui/BackupsPanel'
 import { PrivacySettings } from '@/features/privacy-settings/ui/PrivacySettings'
 import { useUser } from '@/entities/user/model/useUser'
 import CoreHeader from '@/shared/ui/core-header/ui/CoreHeader'
@@ -36,7 +38,7 @@ export default function AccountPage() {
     <div className="flex flex-col pb-10">
       {header}
 
-      <PageBody variant="hero" className="max-w-3xl mx-auto w-full px-4 space-y-8">
+      <PageBody variant="hero" className="mx-auto w-full max-w-3xl space-y-6 px-4 max-sm:pt-5">
         <ProfileHero
           session={session}
           name={hero?.name}
@@ -47,10 +49,9 @@ export default function AccountPage() {
           method={hero?.method}
           mainColors={hero?.mainColors}
           links={hero?.links}
-          mutate={mutate}
         />
 
-        <Tabs value={tab} onValueChange={setTab} className="gap-8">
+        <Tabs value={tab} onValueChange={setTab} className="gap-6">
           <ScrollableUnderlineTabs
             items={tabs}
             activeValue={tab}
@@ -58,8 +59,10 @@ export default function AccountPage() {
             className="max-w-sm"
           />
 
-          <TabsContent value="account" forceMount className="data-[state=inactive]:hidden">
+          <TabsContent value="account" forceMount className="space-y-8 data-[state=inactive]:hidden">
             {!userLoading && <AccountInfoForm user={user} mutate={mutate} onPreviewChange={setPreview} />}
+            {!userLoading && <WcaSection wcaId={user?.wcaId} mutate={mutate} />}
+            <DeleteAccountLink />
           </TabsContent>
 
           <TabsContent value="privacy">
@@ -67,7 +70,7 @@ export default function AccountPage() {
           </TabsContent>
 
           <TabsContent value="backups">
-            <BackupsNav />
+            <BackupsPanel />
           </TabsContent>
         </Tabs>
       </PageBody>
