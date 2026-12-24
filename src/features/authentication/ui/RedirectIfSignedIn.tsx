@@ -2,6 +2,7 @@
 
 import { type ReactNode, useEffect, useState } from 'react'
 import { useRouter } from '@/shared/config/i18n/navigation'
+import { readReturnPath } from '@/shared/lib/returnPath'
 import { useSession } from '@/shared/model/useSession'
 
 export default function RedirectIfSignedIn({ children }: { children: ReactNode }) {
@@ -13,7 +14,7 @@ export default function RedirectIfSignedIn({ children }: { children: ReactNode }
   const signedIn = arrival === 'authenticated'
 
   useEffect(() => {
-    if (signedIn) router.replace('/app')
+    if (signedIn) router.replace(readReturnPath())
   }, [signedIn, router])
 
   return signedIn ? null : children
