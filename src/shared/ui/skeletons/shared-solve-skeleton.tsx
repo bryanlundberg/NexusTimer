@@ -5,6 +5,7 @@ export default function SharedSolveSkeleton() {
   return (
     <div aria-hidden className="flex grow flex-col">
       <CoreHeaderSkeleton />
+      <div className="h-12 shrink-0 md:hidden" />
       <div className="mx-auto grid w-full max-w-6xl gap-x-12 gap-y-6 px-4 pt-3 pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:pt-8">
         <div className="flex flex-col gap-4 lg:col-start-2">
           <div className="flex items-center gap-3">
