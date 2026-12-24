@@ -146,7 +146,9 @@
       "close": "Cerrar",
       "personal-note": "Leemos todos los mensajes, el tuyo no se va a perder.",
       "thanks-note": "Ya nos llegó. Gracias por tomarte el tiempo.",
-      "error": "No se pudo enviar tu comentario. Inténtalo de nuevo."
+      "error": "No se pudo enviar tu comentario. Inténtalo de nuevo.",
+      "pick-rating": "Elige qué tal ha sido tu experiencia.",
+      "write-comment": "Escribe un comentario para enviarlo."
     },
     "HomePage": {
       "title": "Cronómetro",
@@ -849,16 +851,16 @@
       "no-source-description": "Aquí puedes transferirlo al cubo correcto.",
       "collection-destination": "Cubo de destino",
       "collection-origin": "Cubo de origen",
-      "cubes-unavailable": "Los datos de los cubos no están disponibles",
       "deselect-all": "Deseleccionar todo",
       "empty-vault": "Tu historial de tiempos está vacío.",
       "failed-transfer": "Error al transferir tiempos. \nPor favor, inténtalo de nuevo.",
       "no-solves": "No hay tiempos disponibles",
       "select-all": "Seleccionar todo",
-      "solves-selected": "Tiempos: ({count} seleccionados)",
       "title": "Transferir tiempos",
-      "transfer": "Transferir",
-      "transferring": "Transfiriendo..."
+      "transfer-to": "Transferir {count} a {name}",
+      "pick-destination": "Elige el cubo de destino",
+      "no-destination": "No tienes otro cubo de este puzzle.",
+      "transferred": "{count, plural, one {# tiempo pasó} other {# tiempos pasaron}} a {name}"
     },
     "MainColors": {
       "label": "Colores principales",
@@ -1657,6 +1659,11 @@
       "claim-error": "No se pudo marcar tu asistencia. Inténtalo de nuevo.",
       "reminder": "Ya puedes marcar tu asistencia de hoy",
       "open": "Abrir"
+    },
+    "NotFound": {
+      "title": "Esta página se mezcló",
+      "description": "La buscamos en todas las capas y no la encontramos. Quizá cambió de lugar o nunca existió.",
+      "home": "Ir a la página de inicio"
     }
   },
   "Metadata": {
