@@ -498,7 +498,27 @@
         "filter-locked": "Da sbloccare",
         "all-unlocked": "Tutti gli obiettivi sbloccati.",
         "view-all": "Vedi tutti",
-        "rarity": "{pct}% degli utenti"
+        "rarity": "{pct}% degli utenti",
+        "level-of": "Livello {level} di {total}",
+        "shelf-count": "{count} su {total}",
+        "ladder": "Livelli",
+        "earned": "Ottenuto",
+        "not-earned": "Da ottenere",
+        "next-level": "Per il livello {level}",
+        "kinds": {
+          "special": "Speciali",
+          "speed": "Velocità",
+          "volume": "Volume",
+          "dedication": "Costanza",
+          "explorer": "Esplorazione"
+        },
+        "materials": {
+          "special": "Speciale",
+          "uv": "UV",
+          "gold": "Oro",
+          "silver": "Argento",
+          "bronze": "Bronzo"
+        }
       },
       "edit-profile": "Modifica profilo",
       "no-backup-data": "Questo utente non ha ancora creato un backup dei propri dati, quindi non c'è nulla da mostrare.",
@@ -1665,6 +1685,61 @@
       "title": "Questa pagina si è mescolata",
       "description": "L’abbiamo cercata in ogni strato senza trovarla. Forse è stata spostata o non è mai esistita.",
       "home": "Vai alla pagina iniziale"
+    },
+    "ProfileStyle": {
+      "title": "Stile del profilo",
+      "description": "Vesti la tua scheda, il tuo profilo e la tua riga nelle classifiche. Ci sono {count} combinazioni.",
+      "edit": "Modifica stile",
+      "scramble": "Mescola",
+      "cancel": "Annulla",
+      "save": "Salva",
+      "saved": "Stile salvato",
+      "remove": "Rimuovi stile",
+      "removed": "Stile rimosso",
+      "preview": "Anteprima",
+      "views": {
+        "card": "Scheda",
+        "profile": "Profilo",
+        "ranking": "Classifica"
+      },
+      "tabs": {
+        "sets": "Set",
+        "color": "Colore",
+        "plate": "Sfondo",
+        "frame": "Cornice",
+        "name": "Nome",
+        "emblem": "Emblema",
+        "finish": "Finitura"
+      },
+      "plastic": "Plastica",
+      "plastics": {
+        "black": "Nero",
+        "white": "Bianco",
+        "stickerless": "Stickerless"
+      },
+      "colorway": "Colore",
+      "none": "Nessuno",
+      "names": {
+        "plain": "Semplice",
+        "duo": "Bicolore",
+        "layers": "Strati",
+        "foil": "Foil",
+        "glow": "Neon",
+        "sticker": "Adesivo"
+      },
+      "finishes": {
+        "matte": "Opaco",
+        "frosted": "Satinato",
+        "gloss": "Lucido",
+        "uv": "Rivestimento UV",
+        "led": "LED"
+      },
+      "emblem-growth": "Il tuo emblema si risolve col tempo",
+      "emblem-growth-description": "Ogni fase si accende man mano che resti abbonato. Tocca una fase per vederla.",
+      "emblem-label": "Abbonamento da {count, plural, one {# mese} other {# mesi}}: {tier}",
+      "months": "{count, plural, one {# mese} other {# mesi}}",
+      "community": "Mostra tutti con uno stile",
+      "community-description": "Assegna uno stile di esempio a ogni persona nella community e nelle classifiche. Lo vedi solo tu, su questo dispositivo."
     }
   },
   "Metadata": {
