@@ -536,7 +536,27 @@
         "filter-locked": "未獲得",
         "all-unlocked": "すべての実績を獲得しました。",
         "view-all": "すべて見る",
-        "rarity": "ユーザーの{pct}%"
+        "rarity": "ユーザーの{pct}%",
+        "level-of": "レベル {level} / {total}",
+        "shelf-count": "{total}個中{count}個",
+        "ladder": "レベル",
+        "earned": "獲得済み",
+        "not-earned": "未獲得",
+        "next-level": "レベル{level}まで",
+        "kinds": {
+          "special": "スペシャル",
+          "speed": "スピード",
+          "volume": "ボリューム",
+          "dedication": "継続",
+          "explorer": "探求"
+        },
+        "materials": {
+          "special": "スペシャル",
+          "uv": "UV",
+          "gold": "ゴールド",
+          "silver": "シルバー",
+          "bronze": "ブロンズ"
+        }
       },
       "stats-hidden": "{name}さんの統計と手順は非公開です。",
       "clear-filters": "フィルターをクリア",
@@ -1689,6 +1709,61 @@
       "title": "このページは崩れてしまいました",
       "description": "すべての層を探しましたが、見つかりませんでした。移動したか、もともと存在しないページかもしれません。",
       "home": "ホームページへ"
+    },
+    "ProfileStyle": {
+      "title": "プロフィールスタイル",
+      "description": "カード、プロフィール、ランキングの行を飾ろう。組み合わせは{count}通り。",
+      "edit": "スタイルを編集",
+      "scramble": "シャッフル",
+      "cancel": "キャンセル",
+      "save": "保存",
+      "saved": "スタイルを保存しました",
+      "remove": "スタイルを外す",
+      "removed": "スタイルを外しました",
+      "preview": "プレビュー",
+      "views": {
+        "card": "カード",
+        "profile": "プロフィール",
+        "ranking": "ランキング"
+      },
+      "tabs": {
+        "sets": "セット",
+        "color": "色",
+        "plate": "背景",
+        "frame": "フレーム",
+        "name": "名前",
+        "emblem": "エンブレム",
+        "finish": "仕上げ"
+      },
+      "plastic": "プラスチック",
+      "plastics": {
+        "black": "ブラック",
+        "white": "ホワイト",
+        "stickerless": "ステッカーレス"
+      },
+      "colorway": "色",
+      "none": "なし",
+      "names": {
+        "plain": "プレーン",
+        "duo": "ツートン",
+        "layers": "レイヤー",
+        "foil": "ホイル",
+        "glow": "ネオン",
+        "sticker": "ステッカー"
+      },
+      "finishes": {
+        "matte": "マット",
+        "frosted": "フロスト",
+        "gloss": "グロス",
+        "uv": "UVコート",
+        "led": "LED"
+      },
+      "emblem-growth": "エンブレムは時間とともに揃っていきます",
+      "emblem-growth-description": "登録期間が長いほど、段階が順に光ります。タップするとプレビューできます。",
+      "emblem-label": "登録{count}か月目: {tier}",
+      "months": "{count}か月",
+      "community": "全員をスタイル付きで表示",
+      "community-description": "コミュニティとランキングの全員に見本のスタイルを付けます。この端末で、あなただけに表示されます。"
     }
   },
   "Multiplayer": {
