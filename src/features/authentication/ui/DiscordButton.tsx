@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { useSession } from '@/shared/model/useSession'
 import { useTranslations } from 'next-intl'
-import OAuthIconButton from '@/features/authentication/ui/OAuthIconButton'
+import OAuthButton from '@/features/authentication/ui/OAuthButton'
 import { signInWithProvider } from '@/features/authentication/model/sign-in-social'
 
 export default function DiscordButton() {
@@ -13,8 +13,8 @@ export default function DiscordButton() {
   if (session?.user?.id) return null
 
   return (
-    <OAuthIconButton label={t('continue-discord')} brand="#5865f2" onClick={() => signInWithProvider('discord')}>
-      <Image src="/timer-logos/discord.png" alt="" width={22} height={22} />
-    </OAuthIconButton>
+    <OAuthButton label={t('continue-discord')} onClick={() => signInWithProvider('discord')}>
+      <Image src="/timer-logos/discord.png" alt="" width={22} height={22} className="dark:brightness-0 dark:invert" />
+    </OAuthButton>
   )
 }
