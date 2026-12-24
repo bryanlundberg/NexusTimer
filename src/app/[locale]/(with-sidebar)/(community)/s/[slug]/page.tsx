@@ -12,6 +12,7 @@ import { Button, buttonVariants } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { QaMoreIcon } from '@/components/ui/quick-action-icons'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { BackBar } from '@/shared/ui/back-bar/BackBar'
 import CoreHeader from '@/shared/ui/core-header/ui/CoreHeader'
 import { PageBody } from '@/shared/ui/page-body/PageBody'
 import { PullToRefresh } from '@/shared/ui/pull-to-refresh/PullToRefresh'
@@ -61,6 +62,7 @@ export default function SharedSolvePage() {
     return (
       <div className="flex flex-col">
         <CoreHeader breadcrumbs={[{ label: tNav('people'), href: '/people' }]} />
+        <BackBar href="/people" title={t('breadcrumb')} />
         {isError ? (
           <LoadError onRetry={() => void mutate()} />
         ) : (
@@ -109,16 +111,13 @@ export default function SharedSolvePage() {
   return (
     <ScrollArea ref={scrollRef} className="max-h-dvh overflow-auto">
       <CoreHeader
-        breadcrumbs={
-          isMobile
-            ? [{ label: t('breadcrumb') }]
-            : [
-                { label: tNav('people'), href: '/people' },
-                { label: solve.author.name, href: profileHref },
-                { label: t('breadcrumb'), href: `/s/${solve.slug}` }
-              ]
-        }
+        breadcrumbs={[
+          { label: tNav('people'), href: '/people' },
+          { label: solve.author.name, href: profileHref },
+          { label: t('breadcrumb'), href: `/s/${solve.slug}` }
+        ]}
       />
+      <BackBar href={profileHref} title={t('breadcrumb')} />
       <PullToRefresh scrollerRef={scrollRef} onRefresh={mutate} />
 
       <PageBody
