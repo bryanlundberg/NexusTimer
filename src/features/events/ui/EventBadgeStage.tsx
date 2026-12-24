@@ -1,17 +1,19 @@
 'use client'
 
-import Image from 'next/image'
+import type { DailyClaimEvent } from '@nexustimer/contracts'
 import { motion } from 'motion/react'
 import { CONFETTI_COLORS } from '@/features/events/lib/festive'
 import { EventBurst } from '@/features/events/ui/EventBurst'
+import { EventMedal } from '@/features/events/ui/EventMedal'
 
 type EventBadgeStageProps = {
-  icon: string
+  event: DailyClaimEvent
+  claimed: number
   unlocked: boolean
   celebrate: boolean
 }
 
-export function EventBadgeStage({ icon, unlocked, celebrate }: EventBadgeStageProps) {
+export function EventBadgeStage({ event, claimed, unlocked, celebrate }: EventBadgeStageProps) {
   return (
     <motion.div
       className="relative grid size-60 place-items-center"
@@ -51,21 +53,15 @@ export function EventBadgeStage({ icon, unlocked, celebrate }: EventBadgeStagePr
       <motion.div animate={{ y: [0, -8, 0] }} transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}>
         <motion.div
           initial={false}
-          animate={{
-            scale: celebrate ? [0.8, 1.2, 1] : 1,
-            filter: unlocked ? 'grayscale(0) brightness(1)' : 'grayscale(1) brightness(0.9) opacity(0.75)'
-          }}
+          animate={{ scale: celebrate ? [0.8, 1.2, 1] : 1 }}
           transition={{ duration: 0.9, ease: 'easeOut' }}
         >
-          <Image
-            src={`/achievements/${icon}`}
-            unoptimized
-            alt=""
-            width={144}
-            height={144}
-            priority
-            draggable={false}
-            className="size-36 drop-shadow-[0_12px_24px_rgba(15,23,42,0.25)]"
+          <EventMedal
+            event={event}
+            claimed={claimed}
+            earned={unlocked}
+            showcase={unlocked}
+            className="w-36 drop-shadow-[0_12px_24px_rgba(15,23,42,0.25)]"
           />
         </motion.div>
       </motion.div>
