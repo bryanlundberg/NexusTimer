@@ -184,7 +184,9 @@
       "close": "Đóng",
       "personal-note": "Chúng mình đọc mọi tin nhắn, góp ý của bạn sẽ không bị bỏ qua.",
       "thanks-note": "Chúng mình đã nhận được. Cảm ơn bạn đã dành thời gian.",
-      "error": "Không gửi được góp ý. Hãy thử lại."
+      "error": "Không gửi được góp ý. Hãy thử lại.",
+      "pick-rating": "Hãy chọn trải nghiệm của bạn.",
+      "write-comment": "Hãy viết nhận xét để gửi."
     },
     "HomePage": {
       "title": "Đồng hồ",
@@ -891,15 +893,15 @@
       "title": "Chuyển lượt giải",
       "collection-origin": "Cube nguồn",
       "collection-destination": "Cube đích",
-      "transfer": "Chuyển",
-      "transferring": "Đang chuyển...",
-      "solves-selected": "Lượt giải: (đã chọn {count})",
       "select-all": "Chọn tất cả",
       "deselect-all": "Bỏ chọn tất cả",
       "failed-transfer": "Chuyển lượt giải thất bại. Vui lòng thử lại.",
       "no-solves": "Không có lượt giải nào khả dụng",
       "empty-vault": "Lịch sử của bạn hiện đang trống.",
-      "cubes-unavailable": "Dữ liệu khối không khả dụng"
+      "transfer-to": "Chuyển {count} sang {name}",
+      "pick-destination": "Chọn khối đích",
+      "no-destination": "Bạn không có khối nào khác cho puzzle này.",
+      "transferred": "Đã chuyển {count} lần giải sang {name}"
     },
     "MainColors": {
       "label": "Màu chính",
@@ -1657,6 +1659,11 @@
       "claim-error": "Không thể điểm danh. Hãy thử lại.",
       "reminder": "Hôm nay bạn đã có thể điểm danh",
       "open": "Mở"
+    },
+    "NotFound": {
+      "title": "Trang này bị xáo trộn rồi",
+      "description": "Chúng tôi đã tìm ở mọi tầng nhưng không thấy. Có thể trang đã được chuyển đi hoặc chưa từng tồn tại.",
+      "home": "Về trang chủ"
     }
   },
   "Metadata": {
