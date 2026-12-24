@@ -7,6 +7,7 @@ import { DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFoot
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 import { useOverlayStore } from '@/shared/model/overlay-store/useOverlayStore'
+import { useFeedbackDraft } from '@/features/feedback/model/useFeedbackDraft'
 import { Nexi, type NexiState } from '@/shared/ui/nexi'
 import { MailCheckGlyph } from '@/components/ui/glyph-icons'
 import { cn } from '@/shared/lib/utils'
@@ -23,15 +24,18 @@ export default function FeedbackModal() {
   const { data: session } = useSession()
   const { close } = useOverlayStore()
   const t = useTranslations('Index.Feedback')
-  const [rating, setRating] = useState<number | null>(null)
-  const [comment, setComment] = useState('')
+  const { rating, comment, setRating, setComment, clear } = useFeedbackDraft()
+  const [attempted, setAttempted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
   const [failed, setFailed] = useState(false)
 
   const trimmedComment = comment.trim()
 
+  const missing = !rating ? 'pick-rating' : !trimmedComment ? 'write-comment' : null
+
   const handleSubmit = async () => {
+    setAttempted(true)
     if (!rating || !trimmedComment || !session?.user?.id) return
 
     setIsSubmitting(true)
@@ -43,8 +47,10 @@ export default function FeedbackModal() {
         body: JSON.stringify({ rating, comment: trimmedComment })
       })
 
-      if (res.ok) setSubmitted(true)
-      else setFailed(true)
+      if (res.ok) {
+        setSubmitted(true)
+        clear()
+      } else setFailed(true)
     } catch (error) {
       console.error('Error submitting feedback:', error)
       setFailed(true)
@@ -92,21 +98,19 @@ export default function FeedbackModal() {
               onClick={() => setRating(value)}
               aria-checked={selected}
               className={cn(
-                'group flex min-w-0 cursor-pointer flex-col items-center gap-1.5 px-1 py-3 outline-none transition-colors focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring',
+                'group flex min-w-0 cursor-pointer flex-col items-center gap-1.5 px-1 py-3 outline-none transition-colors active:bg-foreground/10 focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-ring',
                 selected && 'menu-item bg-background dark:bg-muted'
               )}
             >
               <span
-                className={cn('transition-opacity', selected ? 'opacity-100' : 'opacity-50 group-hover:opacity-100')}
-              >
-                <Nexi state={state} size={44} aria-hidden />
-              </span>
-              <span
                 className={cn(
-                  'w-full truncate text-center text-xs',
-                  selected ? 'font-medium text-foreground' : 'text-muted-foreground group-hover:text-foreground'
+                  'transition-opacity',
+                  rating && !selected ? 'opacity-60 group-hover:opacity-100' : 'opacity-100'
                 )}
               >
+                <Nexi state={state} size={56} aria-hidden />
+              </span>
+              <span className={cn('w-full truncate text-center text-[13px]', selected && 'font-semibold')}>
                 {t(labelKey)}
               </span>
             </button>
@@ -125,13 +129,13 @@ export default function FeedbackModal() {
           aria-required
           className="resize-none"
         />
-        <p className="flex items-start gap-2 text-[13px] leading-snug text-muted-foreground sm:text-xs">
-          <MailCheckGlyph aria-hidden className="mt-px size-4 shrink-0 sm:size-3.5" />
+        <p className="flex items-start gap-2 text-[15px] leading-snug">
+          <MailCheckGlyph aria-hidden className="mt-px size-5 shrink-0" />
           {t('personal-note')}
         </p>
-        {failed && (
-          <p role="alert" className="text-[13px] font-medium text-destructive sm:text-xs">
-            {t('error')}
+        {(failed || (attempted && missing)) && (
+          <p role="alert" className="text-[15px] font-medium text-destructive">
+            {t(missing ?? 'error')}
           </p>
         )}
       </div>
@@ -140,7 +144,7 @@ export default function FeedbackModal() {
         <Button variant="outline" onClick={close}>
           {t('cancel')}
         </Button>
-        <Button onClick={handleSubmit} disabled={!rating || !trimmedComment || isSubmitting}>
+        <Button onClick={handleSubmit} disabled={isSubmitting}>
           {isSubmitting ? t('sending') : t('submit')}
         </Button>
       </DialogFooter>
