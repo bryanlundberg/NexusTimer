@@ -91,7 +91,6 @@
       "welcome-back": "Witaj ponownie, cuberze",
       "sign-in-subtitle": "Zaloguj się, aby dalej śledzić swoje ułożenia.",
       "sign-up-subtitle": "Zapisuj ułożenia, wspinaj się w rankingach, ucz się algorytmów.",
-      "or-continue-with": "Lub kontynuuj z",
       "create-account": "Utwórz konto",
       "name": "Imię",
       "name-placeholder": "Twoje imię",
@@ -115,12 +114,10 @@
       "forgot-password-sent-title": "Sprawdź swoją skrzynkę",
       "forgot-password-sent-description": "Jeśli konto dla {email} istnieje, wysłaliśmy link do zresetowania hasła.",
       "reset-password-title": "Wybierz nowe hasło",
-      "reset-password-subtitle": "Wpisz nowe hasło dwukrotnie, aby kontynuować.",
       "reset-password-for": "Resetowanie hasła dla {email}",
       "new-password": "Nowe hasło",
       "confirm-password": "Potwierdź hasło",
       "reset-password-submit": "Zresetuj hasło",
-      "invalid-token": "Ten link do resetu jest nieprawidłowy lub wygasł.",
       "back-to-sign-in": "Powrót do logowania",
       "legal-notice": "Kontynuując, akceptujesz nasz <terms>Regulamin</terms> i <privacy>Politykę prywatności</privacy> oraz potwierdzasz, że masz co najmniej 13 lat.",
       "validation": {
@@ -135,7 +132,25 @@
         "passwords-dont-match": "Hasła nie są zgodne"
       },
       "oauth-account-not-linked": "Konto z tym adresem e-mail już istnieje. Zaloguj się metodą, której używasz zwykle.",
-      "oauth-error": "Nie udało się zalogować. Spróbuj ponownie."
+      "oauth-error": "Nie udało się zalogować. Spróbuj ponownie.",
+      "or-use-email": "Albo użyj adresu e-mail",
+      "show-password": "Pokaż hasło",
+      "hide-password": "Ukryj hasło",
+      "password-hint": "Co najmniej 8 znaków",
+      "change-email": "Zmień e-mail",
+      "resend-in": "Wyślij ponownie za {seconds} s",
+      "account-ready": "Twoje konto jest gotowe. Zaloguj się, aby kontynuować.",
+      "errors": {
+        "invalid-credentials": "Nieprawidłowy e-mail lub hasło.",
+        "email-in-use": "Ten e-mail ma już konto.",
+        "invalid-or-expired-code": "Ten kod jest nieprawidłowy lub wygasł.",
+        "code-expired": "Ten kod wygasł. Poproś o nowy.",
+        "too-many-attempts": "Zbyt wiele prób z tym kodem. Poproś o nowy.",
+        "rate-limited": "Zbyt wiele prób. Odczekaj chwilę i spróbuj ponownie.",
+        "network": "Brak połączenia. Sprawdź internet i spróbuj ponownie.",
+        "unknown": "Coś poszło nie tak. Spróbuj ponownie.",
+        "invalid-or-expired-token": "Ten link do resetu jest nieprawidłowy lub wygasł."
+      }
     },
     "CoreHeader": {
       "give-feedback": "Wyraź opinię"
@@ -821,7 +836,6 @@
     },
     "SettingsPage": {
       "title": "Ustawienia",
-      "not-authenticated": "Zaloguj się, aby uzyskać dostęp",
       "unlink-account": "Odłącz konto",
       "unlink-account-para1": "Czy na pewno chcesz odłączyć się od konta",
       "unlink-account-para2": "Odłączenie usunie wszystkie dane z tego urządzenia.",
