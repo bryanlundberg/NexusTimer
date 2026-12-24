@@ -91,7 +91,6 @@
       "welcome-back": "Welcome back, cuber",
       "sign-in-subtitle": "Sign in to keep tracking your solves.",
       "sign-up-subtitle": "Save your solves, climb leaderboards, learn algorithms.",
-      "or-continue-with": "Or continue with",
       "create-account": "Create Account",
       "name": "Name",
       "name-placeholder": "Your name",
@@ -115,12 +114,10 @@
       "forgot-password-sent-title": "Check your inbox",
       "forgot-password-sent-description": "If an account exists for {email}, we sent a link to reset your password.",
       "reset-password-title": "Choose a new password",
-      "reset-password-subtitle": "Enter your new password twice to continue.",
       "reset-password-for": "Resetting password for {email}",
       "new-password": "New password",
       "confirm-password": "Confirm password",
       "reset-password-submit": "Reset password",
-      "invalid-token": "This reset link is invalid or has expired.",
       "back-to-sign-in": "Back to sign in",
       "legal-notice": "By continuing, you agree to our <terms>Terms of Service</terms> and <privacy>Privacy Policy</privacy>, and confirm that you are at least 13 years old.",
       "validation": {
@@ -135,7 +132,25 @@
         "passwords-dont-match": "Passwords don't match"
       },
       "oauth-account-not-linked": "This email already belongs to an account. Sign in with the method you used before.",
-      "oauth-error": "We couldn't sign you in. Please try again."
+      "oauth-error": "We couldn't sign you in. Please try again.",
+      "or-use-email": "Or use your email",
+      "show-password": "Show password",
+      "hide-password": "Hide password",
+      "password-hint": "At least 8 characters",
+      "change-email": "Change email",
+      "resend-in": "Resend in {seconds} s",
+      "account-ready": "Your account is ready. Sign in to continue.",
+      "errors": {
+        "invalid-credentials": "Wrong email or password.",
+        "email-in-use": "This email already has an account.",
+        "invalid-or-expired-code": "That code is not right or has expired.",
+        "code-expired": "That code has expired. Ask for a new one.",
+        "too-many-attempts": "Too many tries with this code. Ask for a new one.",
+        "rate-limited": "Too many tries. Wait a while and try again.",
+        "network": "We couldn't connect. Check your internet and try again.",
+        "unknown": "Something went wrong. Try again.",
+        "invalid-or-expired-token": "This reset link is invalid or has expired."
+      }
     },
     "CoreHeader": {
       "give-feedback": "Give Feedback"
@@ -811,7 +826,6 @@
     },
     "SettingsPage": {
       "title": "Settings",
-      "not-authenticated": "Authenticate to grant access",
       "unlink-account": "Unlink account",
       "unlink-account-para1": "Are you sure you want to unlink from the account",
       "unlink-account-para2": "Unlinking will delete all data from this device.",
