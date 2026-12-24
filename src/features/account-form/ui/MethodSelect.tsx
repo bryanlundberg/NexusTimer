@@ -28,7 +28,7 @@ export function MethodSelect({ id, value, onChange, clearLabel }: MethodSelectPr
               {selected && (
                 <>
                   <span className="shrink-0">{methodLabel(selected).name}</span>
-                  <span className="truncate text-xs text-muted-foreground">{methodLabel(selected).steps}</span>
+                  <span className="ml-2 truncate text-xs text-muted-foreground">{methodLabel(selected).steps}</span>
                 </>
               )}
             </SelectValue>
