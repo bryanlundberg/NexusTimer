@@ -13,7 +13,7 @@ import {
   SidebarMenuSubItem,
   useSidebar
 } from '@/components/ui/sidebar'
-import { ChevronRightGlyph } from '@/components/ui/glyph-icons'
+import { ChevronRightGlyph, ExternalGlyph } from '@/components/ui/glyph-icons'
 import { Link, usePathname } from '@/shared/config/i18n/navigation'
 import { useEffect, useState } from 'react'
 import { cn } from '@/shared/lib/utils'
@@ -88,7 +88,11 @@ export function NavMain({ items, label }: { items: SidebarNavItem[]; label?: str
                       : 'h-10 gap-3 text-[15px] [&>svg]:size-5 group-data-[collapsible=icon]:[&>svg]:size-4'
                   )}
                 >
-                  <Link href={item.url} onClick={handleNavClick}>
+                  <Link
+                    href={item.url}
+                    onClick={handleNavClick}
+                    {...(item.external && { target: '_blank', rel: 'noreferrer' })}
+                  >
                     <LinkPendingHint className={SIDEBAR_HINT_CLASS} />
                     <item.icon />
                     <span>{item.title}</span>
@@ -97,11 +101,16 @@ export function NavMain({ items, label }: { items: SidebarNavItem[]; label?: str
                         <span className="ml-auto bg-cube-red px-1.5 py-0.5 text-[10px] font-semibold leading-none text-white group-data-[collapsible=icon]:hidden">
                           {item.badge}
                         </span>
-                        <span
-                          aria-hidden
-                          className="absolute top-1 right-1 hidden size-2 rounded-full bg-cube-red ring-2 ring-sidebar group-data-[collapsible=icon]:block"
-                        />
+                        {!item.external && (
+                          <span
+                            aria-hidden
+                            className="absolute top-1 right-1 hidden size-2 rounded-full bg-cube-red ring-2 ring-sidebar group-data-[collapsible=icon]:block"
+                          />
+                        )}
                       </>
+                    )}
+                    {item.external && (
+                      <ExternalGlyph className="size-4! group-data-[collapsible=icon]:hidden" aria-hidden />
                     )}
                   </Link>
                 </SidebarMenuButton>
