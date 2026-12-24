@@ -12,7 +12,7 @@ export const metadata: Metadata = englishPageMetadata(
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <LegalHero label="Legal" title="Privacy Policy" intro="Last updated: October 25, 2026" />
+      <LegalHero title="Privacy Policy" intro="Last updated: October 25, 2026" />
 
       <LegalBody>
         <Para>
