@@ -41,7 +41,7 @@ function InputOTP({
   const [focused, setFocused] = React.useState(false)
   const [caret, setCaret] = React.useState(0)
 
-  const activeIndex = focused ? Math.min(caret, maxLength - 1) : -1
+  const activeIndex = focused ? Math.min(caret, value.length, maxLength - 1) : -1
 
   const syncSelection = (input: HTMLInputElement) => {
     const start = Math.min(input.selectionStart ?? input.value.length, input.value.length)
