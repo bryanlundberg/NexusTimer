@@ -5,12 +5,13 @@ import { Link } from '@/shared/config/i18n/navigation'
 
 interface StudioActionsProps {
   canRemove: boolean
+  isSaving: boolean
   onScramble: () => void
   onSave: () => void
   onRemove: () => void
 }
 
-export function StudioActions({ canRemove, onScramble, onSave, onRemove }: StudioActionsProps) {
+export function StudioActions({ canRemove, isSaving, onScramble, onSave, onRemove }: StudioActionsProps) {
   const t = useTranslations('Index.ProfileStyle')
 
   return (
@@ -20,7 +21,7 @@ export function StudioActions({ canRemove, onScramble, onSave, onRemove }: Studi
         {t('scramble')}
       </Button>
       {canRemove ? (
-        <Button type="button" variant="ghost" onClick={onRemove} className="h-11">
+        <Button type="button" variant="ghost" onClick={onRemove} disabled={isSaving} className="h-11">
           {t('remove')}
         </Button>
       ) : (
@@ -28,7 +29,7 @@ export function StudioActions({ canRemove, onScramble, onSave, onRemove }: Studi
           {t('cancel')}
         </Link>
       )}
-      <Button type="button" onClick={onSave} className="h-11">
+      <Button type="button" onClick={onSave} disabled={isSaving} className="h-11">
         {t('save')}
       </Button>
     </div>
