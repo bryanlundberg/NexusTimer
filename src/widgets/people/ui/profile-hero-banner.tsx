@@ -36,7 +36,7 @@ export function ProfileHeroBanner({ user, aside, corner, children }: Props) {
 
   const memberSince = dayjs(user.createdAt).locale(locale).format('MMM YYYY')
 
-  const styled = useProfileStyle(user._id)
+  const styled = useProfileStyle(user)
   const { status } = useSession()
   const isSignedIn = status === 'authenticated'
   const presence = usePresence(isSignedIn ? user._id : null)
