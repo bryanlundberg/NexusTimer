@@ -5,7 +5,7 @@ export interface EmblemTier {
 }
 
 export const EMBLEM_TIERS: readonly EmblemTier[] = [
-  { level: 1, label: 'Cross', months: 1 },
+  { level: 1, label: 'Cross', months: 0 },
   { level: 2, label: 'F2L', months: 3 },
   { level: 3, label: 'OLL', months: 6 },
   { level: 4, label: 'PLL', months: 12 },
