@@ -4,8 +4,13 @@ import type { StyledProfile } from '@/entities/profile-style/model/types'
 import { ProfileCardIdentity } from '@/entities/profile-style/ui/ProfileCardIdentity'
 import { ProfileCardSurface } from '@/entities/profile-style/ui/ProfileCardSurface'
 
+type CardUser = Pick<
+  UserDocument,
+  '_id' | 'name' | 'username' | 'image' | 'country' | 'method' | 'mainColors' | 'wcaId' | 'goal'
+>
+
 interface CardPreviewProps {
-  user: UserDocument
+  user: CardUser
   styled: StyledProfile
 }
 
