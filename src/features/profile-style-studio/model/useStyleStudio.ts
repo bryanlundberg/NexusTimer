@@ -1,15 +1,21 @@
 import { useState } from 'react'
-import { DEFAULT_STYLE } from '@/entities/profile-style/lib/normalizeStyle'
+import { plusMonths, type StyleOwner } from '@/entities/profile-style/lib/accountStyle'
+import { DEFAULT_STYLE, normalizeStyle } from '@/entities/profile-style/lib/normalizeStyle'
 import { randomStyle } from '@/entities/profile-style/lib/styleFromSeed'
 import type { ProfileStyle, StyleSlot, StyledProfile } from '@/entities/profile-style/model/types'
+import { useProfileStyleStore } from '@/entities/profile-style/model/useProfileStyleStore'
 
 export const STUDIO_TABS = ['sets', 'color', 'plate', 'frame', 'name', 'emblem', 'finish'] as const
 export type StudioTab = (typeof STUDIO_TABS)[number]
 
-const FIRST_DRAFT: StyledProfile = { style: DEFAULT_STYLE, months: 12 }
+const firstDraft = ({ plus, profileStyle }: StyleOwner, kept?: StyledProfile): StyledProfile => ({
+  style: profileStyle ? normalizeStyle(profileStyle) : (kept?.style ?? DEFAULT_STYLE),
+  months: plus ? plusMonths(plus.since) : (kept?.months ?? 0)
+})
 
-export function useStyleStudio(saved: StyledProfile | null) {
-  const [draft, setDraft] = useState<StyledProfile>(saved ?? FIRST_DRAFT)
+export function useStyleStudio(user: StyleOwner) {
+  const kept = useProfileStyleStore((state) => state.saved[user._id])
+  const [draft, setDraft] = useState(() => firstDraft(user, kept))
   const [tab, setTab] = useState<StudioTab>('sets')
 
   const setStyle = (style: ProfileStyle) => setDraft((current) => ({ ...current, style }))
