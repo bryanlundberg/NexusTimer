@@ -7,7 +7,7 @@ import { algorithmSetName } from '@/shared/lib/algorithmSetName'
 import { locales } from '@/shared/config/i18n/locales'
 
 const messagesDir = path.resolve(__dirname, '../messages')
-const seoPages = ['home', 'timer', 'leaderboards', 'community', 'trainer', 'algorithms', 'free-play']
+const seoPages = ['home', 'timer', 'leaderboards', 'community', 'trainer', 'algorithms', 'free-play', 'pricing']
 const BRAND = ' - Nexus Timer'
 
 describe.each(readdirSync(messagesDir).filter((file) => file.endsWith('.json')))('seo page metadata (%s)', (file) => {
@@ -65,6 +65,11 @@ describe('sitemap', () => {
     expect(privacy).toHaveLength(1)
     expect(privacy[0].alternates).toBeUndefined()
     expect(entries.some((entry) => entry.url === 'https://nexustimer.com/es/privacy-policy')).toBe(false)
+  })
+
+  it('lists the prices in every locale and the refund policy only in english', () => {
+    expect(entries.filter((entry) => entry.url.endsWith('/pricing'))).toHaveLength(locales.length)
+    expect(entries.filter((entry) => entry.url.endsWith('/refund-policy'))).toHaveLength(1)
   })
 
   it('leaves out the tool pages that only show local data', () => {
