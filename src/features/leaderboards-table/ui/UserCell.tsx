@@ -16,7 +16,7 @@ interface UserCellProps {
 }
 
 export function UserCell({ user, meta }: UserCellProps) {
-  const styled = useProfileStyle(user._id)
+  const styled = useProfileStyle(user)
 
   return (
     <UserHoverCard user={user} styled={styled}>
