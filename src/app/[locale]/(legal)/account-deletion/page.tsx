@@ -51,6 +51,7 @@ export default function AccountDeletionPage() {
             Your sign-in methods, password, active sessions, and pending verification and password reset requests.
           </Li>
           <Li>All solves submitted to leaderboards, your shared solves and your statistics.</Li>
+          <Li>If you bought Plus, your style and our record of the purchase.</Li>
           <Li>Your trainer progress, learned algorithms and achievements.</Li>
           <Li>All cloud backups and your profile picture, from our file storage provider.</Li>
           <Li>Your friends, pending friend requests and blocks, in both directions.</Li>
@@ -79,6 +80,14 @@ export default function AccountDeletionPage() {
             their own schedule.
           </Li>
           <Li>Deletion is permanent and cannot be undone.</Li>
+          <Li>
+            Plus ends with your account and does not move to a new one. Deleting your account does not refund it; for
+            that, see our{' '}
+            <a className="underline" href="/refund-policy">
+              Refund Policy
+            </a>
+            . Paddle, which sells Plus, keeps its own records of the sale.
+          </Li>
           <Li>Algorithm suggestions already published on GitHub never included your account, so they stay public.</Li>
           <Li>If you sign in again with the same provider after deletion, a new empty account will be created.</Li>
           <Li>
