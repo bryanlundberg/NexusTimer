@@ -1,7 +1,9 @@
 import {
   type CurrentBackup,
   type FriendUser,
+  type Plus,
   type PrivacySettings,
+  type ProfileStyle,
   type PublicProfile,
   type PublicUser,
   resolvePrivacy,
@@ -38,6 +40,9 @@ export type UsersService = {
   setImage(id: string, url: string): Promise<boolean>
   saveStats(id: string, stats: StatsSnapshot): Promise<'saved' | 'stale'>
   setWca(id: string, wca: { wcaId: string; verifiedAt: number } | null): Promise<'saved' | 'taken'>
+  saveStyle(id: string, style: ProfileStyle | null): Promise<boolean>
+  grantPlus(id: string, since: number): Promise<Plus | null>
+  revokePlus(id: string): Promise<boolean>
   findByEmail(email: string): Promise<AccountSummary | null>
   forgetProfile(id: string): Promise<void>
   forgetCaches(id: string): Promise<void>
@@ -220,6 +225,27 @@ export function createUsersService({
         )
       }
       return result
+    },
+
+    async saveStyle(id, style) {
+      const saved = await repository.setProfileStyle(id, style)
+      if (saved)
+        await profileCache.patch(id, ({ profileStyle: _, ...cached }) =>
+          style ? { ...cached, profileStyle: style } : cached
+        )
+      return saved
+    },
+
+    async grantPlus(id, since) {
+      const plus = await repository.grantPlus(id, since)
+      await profileCache.invalidate(id)
+      return plus
+    },
+
+    async revokePlus(id) {
+      const removed = await repository.revokePlus(id)
+      await profileCache.invalidate(id)
+      return removed
     }
   }
 }
