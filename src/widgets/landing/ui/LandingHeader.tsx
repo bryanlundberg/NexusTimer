@@ -14,14 +14,14 @@ const NAV = [
   { href: '/algorithms/trainer', page: 'trainer', wide: true }
 ] as const
 
-export default function LandingHeader() {
+export default function LandingHeader({ pinnedBrand = true }: { pinnedBrand?: boolean }) {
   const t = useTranslations('LandingPage')
   const tPages = useTranslations('Metadata.pages')
 
   return (
     <header className="relative">
       <div className={headerRow}>
-        <div className="md:invisible xl:flex xl:justify-center">
+        <div className={cn('xl:flex xl:justify-center', pinnedBrand && 'md:invisible')}>
           <BrandLink />
         </div>
 
