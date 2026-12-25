@@ -1,81 +1,31 @@
-export const STYLE_PLASTICS = ['black', 'white', 'stickerless'] as const
-export type StylePlastic = (typeof STYLE_PLASTICS)[number]
+import {
+  type ProfileStyle,
+  STYLE_COLORS,
+  STYLE_EMBLEMS,
+  STYLE_FINISHES,
+  STYLE_FRAMES,
+  STYLE_NAMES,
+  STYLE_PLASTICS,
+  STYLE_PLATES
+} from '@nexustimer/contracts'
 
-export const STYLE_COLORS = [
-  'cobalt',
-  'lagoon',
-  'arctic',
-  'jade',
-  'toxic',
-  'volt',
-  'gold',
-  'ember',
-  'crimson',
-  'sunset',
-  'bubblegum',
-  'orchid',
-  'iris',
-  'copper',
-  'graphite',
-  'classic'
-] as const
-export type StyleColor = (typeof STYLE_COLORS)[number]
-
-export const STYLE_PLATES = [
-  'none',
-  'mosaic',
-  'slices',
-  'notation',
-  'halftone',
-  'isometric',
-  'blueprint',
-  'splits',
-  'carbon',
-  'field',
-  'prism',
-  'tps',
-  'stickers'
-] as const
-export type StylePlate = (typeof STYLE_PLATES)[number]
-
-export const STYLE_FRAMES = [
-  'none',
-  'halo',
-  'reticle',
-  'layer',
-  'nexus',
-  'stackmat',
-  'core',
-  'maglev',
-  'square1',
-  'megaminx',
-  'pyraminx',
-  'notation',
-  'pulse',
-  'orbit',
-  'laurel',
-  'shards'
-] as const
-export type StyleFrame = (typeof STYLE_FRAMES)[number]
-
-export const STYLE_NAMES = ['plain', 'duo', 'layers', 'foil', 'glow', 'sticker'] as const
-export type StyleName = (typeof STYLE_NAMES)[number]
-
-export const STYLE_EMBLEMS = ['none', 'cube', 'pyraminx', 'megaminx', 'skewb', 'square1', 'clock'] as const
-export type StyleEmblem = (typeof STYLE_EMBLEMS)[number]
-
-export const STYLE_FINISHES = ['matte', 'frosted', 'gloss', 'uv', 'led'] as const
-export type StyleFinish = (typeof STYLE_FINISHES)[number]
-
-export interface ProfileStyle {
-  plastic: StylePlastic
-  color: StyleColor
-  plate: StylePlate
-  frame: StyleFrame
-  name: StyleName
-  emblem: StyleEmblem
-  finish: StyleFinish
-}
+export {
+  type ProfileStyle,
+  STYLE_COLORS,
+  STYLE_EMBLEMS,
+  STYLE_FINISHES,
+  STYLE_FRAMES,
+  STYLE_NAMES,
+  STYLE_PLASTICS,
+  STYLE_PLATES,
+  type StyleColor,
+  type StyleEmblem,
+  type StyleFinish,
+  type StyleFrame,
+  type StyleName,
+  type StylePlastic,
+  type StylePlate
+} from '@nexustimer/contracts'
 
 export interface StyledProfile {
   style: ProfileStyle
