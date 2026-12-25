@@ -32,6 +32,8 @@ import { healthRoutes, type HealthChecks } from './modules/health/health.routes'
 import { profilesRoutes } from './modules/profiles/profiles.routes'
 import type { ProfilesService } from './modules/profiles/profiles.service'
 import type { ProductsService } from './modules/products/products.service'
+import { paddleRoutes } from './modules/purchases/paddle.routes'
+import type { PurchasesService } from './modules/purchases/purchases.service'
 import { presenceRoutes } from './modules/realtime/presence.routes'
 import type { PresenceStore } from './modules/realtime/presence.store'
 import { realtimeRoutes } from './modules/realtime/realtime.routes'
@@ -57,6 +59,7 @@ import type { TrainerService } from './modules/trainer/trainer.service'
 import { usernamesRoutes } from './modules/usernames/usernames.routes'
 import type { UsernamesService } from './modules/usernames/usernames.service'
 import { type PrivacyService, privacyRoutes } from './modules/users/privacy.routes'
+import { type ProfileStyleService, profileStyleRoutes } from './modules/users/profile-style.routes'
 
 export type AppDeps = {
   env: Env
@@ -72,6 +75,8 @@ export type AppDeps = {
   friends: FriendsService
   blocks: BlocksService
   privacy: PrivacyService
+  profileStyle: ProfileStyleService
+  purchases: PurchasesService
   presence: PresenceStore
   chats: ChatsService
   backups: BackupsService
@@ -116,10 +121,15 @@ export function createApp(deps: AppDeps) {
   app.route('/v1/users', avatarsRoutes(deps.avatars, signedIn))
   app.route('/v1/users', nexiRoutes(deps.nexi, signedIn))
   app.route('/v1/users', usernamesRoutes(deps.usernames, signedIn))
+  app.route('/v1/users/profile-style', profileStyleRoutes(deps.profileStyle, signedIn))
   app.route('/v1/users', profilesRoutes(deps.profiles, signedIn, viewer))
   app.route('/v1/friends', friendsRoutes(deps.friends, signedIn))
   app.route('/v1/blocks', blocksRoutes(deps.blocks, signedIn))
   app.route('/v1/privacy', privacyRoutes(deps.privacy, signedIn))
+  app.route(
+    '/v1/paddle',
+    paddleRoutes({ secret: env.PADDLE_WEBHOOK_SECRET, priceId: env.PADDLE_PRICE_ID }, deps.purchases)
+  )
   app.route('/v1/presence', presenceRoutes(deps.presence, signedIn))
   app.route('/v1/chats', chatsRoutes(deps.chats, signedIn))
   app.route('/v1/backups', backupsRoutes(deps.backups, signedIn))
