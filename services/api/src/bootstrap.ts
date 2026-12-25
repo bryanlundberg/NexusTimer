@@ -49,6 +49,8 @@ import { createAdminService } from './modules/admin/admin.service'
 import { rarityUsersRepository } from './modules/admin/rarity-users.repository'
 import { productsRepository } from './modules/products/products.repository'
 import { createProductsService } from './modules/products/products.service'
+import { purchasesRepository, purchasesUserData } from './modules/purchases/purchases.repository'
+import { createPurchasesService } from './modules/purchases/purchases.service'
 import { achievementsRepository, achievementsUserData } from './modules/achievements/achievements.repository'
 import { blocksRepository, blocksUserData } from './modules/social/blocks.repository'
 import { createBlocksService } from './modules/social/blocks.service'
@@ -192,6 +194,8 @@ export function buildApp() {
       realtime
     }),
     privacy: users,
+    profileStyle: users,
+    purchases: createPurchasesService({ repository: purchasesRepository, users }),
     presence,
     chats: createChatsService({ repository: chatsRepository, social, users, realtime }),
     backups: createBackupsService({ storage, users, bests: bestsCache, realtime, background: runInBackground }),
@@ -239,6 +243,7 @@ export function buildApp() {
         feedback: feedbackUserData,
         achievements: achievementsUserData,
         events: eventsUserData,
+        purchases: purchasesUserData,
         friendships: friendshipsUserData,
         friendRequestEmails: friendRequestEmailsUserData,
         blocks: blocksUserData,
