@@ -3,7 +3,9 @@ import type {
   CurrentBackup,
   FriendUser,
   Layers,
+  Plus,
   PrivacySettings,
+  ProfileStyle,
   PublicProfile,
   PublicUser,
   UpdatePrivacyInput,
@@ -16,7 +18,7 @@ import { toPublicUser } from './public-user'
 import { UserStatsModel } from './user-stats.model'
 import { UserModel } from './users.model'
 
-const PUBLIC_USER_FIELDS = 'name username image country pronoun goal method mainColors wcaId'
+const PUBLIC_USER_FIELDS = 'name username image country pronoun goal method mainColors wcaId plus profileStyle'
 const FRIEND_CARD_FIELDS = 'name username image country wcaId'
 const FRIEND_PROFILE_FIELDS = `${FRIEND_CARD_FIELDS} pronoun method bio`
 const PROFILE_PROJECTION = '-email -emailVerified -providers -privacy -__v'
@@ -48,6 +50,9 @@ export type UsersRepository = {
   setImage(id: string, url: string): Promise<boolean>
   saveStats(id: string, stats: StatsSnapshot): Promise<'saved' | 'stale'>
   setWca(id: string, wca: { wcaId: string; verifiedAt: number } | null): Promise<'saved' | 'taken'>
+  setProfileStyle(id: string, style: ProfileStyle | null): Promise<boolean>
+  grantPlus(id: string, since: number): Promise<Plus | null>
+  revokePlus(id: string): Promise<boolean>
   findAccountByEmail(email: string): Promise<AccountSummary | null>
 }
 
@@ -66,6 +71,8 @@ type RawUser = {
   links?: string[] | null
   wcaId?: string | null
   wcaVerifiedAt?: number | null
+  plus?: Plus | null
+  profileStyle?: ProfileStyle | null
   backup?: { url?: string | null; updatedAt?: number | null } | null
   privacy?: Partial<PrivacySettings> | null
   createdAt: Date
@@ -110,6 +117,8 @@ export function toPublicProfile(doc: RawUser): PublicProfile {
       links: doc.links,
       wcaId: doc.wcaId,
       wcaVerifiedAt: doc.wcaVerifiedAt,
+      plus: doc.plus,
+      profileStyle: doc.plus ? doc.profileStyle : null,
       backup: doc.backup ? defined({ url: doc.backup.url, updatedAt: doc.backup.updatedAt }) : null
     }),
     createdAt: new Date(doc.createdAt).toISOString(),
@@ -126,7 +135,7 @@ export const usersRepository: UsersRepository = {
 
     const docs = await UserModel.find({ _id: { $in: valid } })
       .select(PUBLIC_USER_FIELDS)
-      .lean()
+      .lean<RawUser[]>()
     return docs.map((doc) => toPublicUser(String(doc._id), doc))
   },
 
@@ -291,6 +300,25 @@ export const usersRepository: UsersRepository = {
       if ((error as { code?: number } | null)?.code === 11000) return 'taken'
       throw error
     }
+  },
+
+  async setProfileStyle(id, style) {
+    const result = await UserModel.updateOne(
+      { _id: id, 'plus.since': { $exists: true } },
+      style ? { $set: { profileStyle: style } } : { $unset: { profileStyle: 1 } }
+    )
+    return result.matchedCount > 0
+  },
+
+  async grantPlus(id, since) {
+    await UserModel.updateOne({ _id: id, 'plus.since': { $exists: false } }, { $set: { plus: { since } } })
+    const doc = await UserModel.findById(id).select('plus').lean<Pick<RawUser, 'plus'>>()
+    return doc?.plus ?? null
+  },
+
+  async revokePlus(id) {
+    const result = await UserModel.updateOne({ _id: id, 'plus.since': { $exists: true } }, { $unset: { plus: 1 } })
+    return result.matchedCount > 0
   }
 }
 
