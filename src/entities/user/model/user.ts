@@ -1,3 +1,4 @@
+import type { Plus, ProfileStyle } from '@nexustimer/contracts'
 import type { CubingMethod } from '@/shared/const/cubing-methods'
 import { Layers } from '@/shared/types/enums'
 import type { PrivacySettings } from '@/entities/privacy/model/types'
@@ -19,6 +20,8 @@ export interface UserDocument {
   links?: string[]
   wcaId?: string
   wcaVerifiedAt?: number
+  plus?: Plus
+  profileStyle?: ProfileStyle
   backup?: {
     url: string
     updatedAt: number
