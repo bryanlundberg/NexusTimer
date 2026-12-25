@@ -1694,6 +1694,9 @@
       "cancel": "Annulla",
       "save": "Salva",
       "saved": "Stile salvato",
+      "saved-here": "Salvato in questo browser. Lo vedi solo tu: con Plus lo vedranno tutti.",
+      "saved-rankings": "Nelle classifiche può richiedere fino a un'ora.",
+      "save-error": "Impossibile salvare la modifica. Riprova.",
       "remove": "Rimuovi stile",
       "removed": "Stile rimosso",
       "preview": "Anteprima",
@@ -1735,11 +1738,22 @@
         "led": "LED"
       },
       "emblem-growth": "Il tuo emblema si risolve col tempo",
-      "emblem-growth-description": "Ogni fase si accende man mano che resti abbonato. Tocca una fase per vederla.",
-      "emblem-label": "Abbonamento da {count, plural, one {# mese} other {# mesi}}: {tier}",
-      "months": "{count, plural, one {# mese} other {# mesi}}",
+      "emblem-growth-description": "Ogni fase si accende man mano che passa il tempo con Plus. Tocca una fase per vederla.",
+      "emblem-label": "{count, plural, =0 {Plus da meno di un mese} one {Plus da # mese} other {Plus da # mesi}}: {tier}",
+      "months": "{count, plural, =0 {Dal primo giorno} one {# mese} other {# mesi}}",
       "community": "Mostra tutti con uno stile",
       "community-description": "Assegna uno stile di esempio a ogni persona nella community e nelle classifiche. Lo vedi solo tu, su questo dispositivo."
+    },
+    "Plus": {
+      "get": "Ottieni Plus per {price}",
+      "offer": "Un solo pagamento ed è tuo per sempre. Tutti vedranno il tuo stile e aiuti a mantenere NexusTimer.",
+      "legal": "Acquistando Plus accetti i nostri <terms>Termini di servizio</terms> e la <refund>Politica di rimborso</refund>.",
+      "activating": "Attivazione di Plus…",
+      "thanks": "Grazie per il tuo sostegno a NexusTimer!",
+      "thanks-description": "Plus è tuo per sempre e il tuo stile è salvato. Nelle classifiche può richiedere fino a un'ora.",
+      "pending": "Pagamento effettuato",
+      "pending-description": "Plus può richiedere qualche minuto per attivarsi. Il tuo stile resta salvato in questo browser.",
+      "error": "Impossibile aprire il pagamento. Controlla la connessione e riprova."
     }
   },
   "Metadata": {
@@ -1790,6 +1804,11 @@
       "free-play": {
         "title": "Timer multiplayer per cubo: sfide dal vivo",
         "description": "Sfida altri cuber online in tempo reale. Crea una stanza o entra in una, e ogni round tutti risolvono lo stesso scramble. Gratis."
+      },
+      "pricing": {
+        "title": "Prezzi",
+        "meta-title": "Plus: un solo pagamento, per sempre",
+        "description": "Vesti il tuo profilo NexusTimer con cornici, sfondi, colori ed effetti per il nome. Un solo pagamento, senza abbonamento. Il timer resta gratis."
       }
     },
     "algorithm-set": {
@@ -1969,6 +1988,7 @@
       "contact": "Contattaci",
       "privacy": "Informativa sulla privacy",
       "terms": "Termini di servizio",
+      "refunds": "Politica di rimborso",
       "account-deletion": "Elimina account",
       "community": "Community",
       "discord": "Server Discord",
@@ -2008,7 +2028,7 @@
     },
     "free": {
       "title": "Gratis per ogni cuber",
-      "subtitle": "Niente pubblicità, niente piani a pagamento. Solo il timer e tutto ciò che gli ruota intorno.",
+      "subtitle": "Niente pubblicità e tutto ciò che ti serve per allenarti. <plus>Plus</plus> è facoltativo e cambia solo l'aspetto del tuo profilo.",
       "free-name": "Gratis",
       "free-sub": "per ogni cuber",
       "forever": "per sempre",
@@ -2026,7 +2046,7 @@
     "faq": {
       "title": "Domande frequenti",
       "q1": "NexusTimer è gratis?",
-      "a1": "Sì. Tutte le funzioni sono gratuite, senza pubblicità e senza piani a pagamento. NexusTimer è anche open source con licenza GPL-3.0, quindi chiunque può leggere e migliorare il codice.",
+      "a1": "Sì. Tutto ciò che usi per allenarti è gratis e senza pubblicità: il timer, le statistiche, gli algoritmi, il trainer, le stanze dal vivo e i backup nel cloud. L'unica cosa che vendiamo è Plus, un pagamento unico e facoltativo che cambia l'aspetto del tuo profilo. NexusTimer è anche open source con licenza GPL-3.0, quindi chiunque può leggere e migliorare il codice.",
       "q2": "Mi serve un account?",
       "a2": "No. Puoi cronometrare subito e tutto viene salvato sul tuo dispositivo. Con un account ottieni backup nel cloud, un profilo pubblico, stanze multiplayer e messaggi con altri cuber.",
       "q3": "Funziona offline?",
@@ -2044,6 +2064,64 @@
       "new": "Novità",
       "text": "Le statistiche delle gare"
     }
+  },
+  "PricingPage": {
+    "title": "Plus: {price},\nuna volta e per sempre",
+    "intro": "Plus veste la tua scheda, il tuo profilo e la tua riga nelle classifiche. Paghi una sola volta, senza abbonamento, e aiuti a mantenere NexusTimer.",
+    "cta": "Crea il mio stile",
+    "hint": "Provarlo è gratis. Paghi solo quando vuoi che lo vedano tutti.",
+    "try": "Prova un altro stile",
+    "parts": {
+      "title": "Tutto quello che include",
+      "frames": {
+        "title": "Cornici",
+        "note": "Intorno al tuo avatar."
+      },
+      "plates": {
+        "title": "Sfondi",
+        "note": "Dietro la tua scheda e il tuo profilo."
+      },
+      "colors": {
+        "title": "Colori",
+        "note": "Su plastica nera, bianca o stickerless."
+      },
+      "names": {
+        "title": "Effetti",
+        "note": "Per il tuo nome, anche nelle classifiche."
+      },
+      "finishes": {
+        "title": "Finiture",
+        "note": "L'ultimo strato, sopra a tutto."
+      },
+      "emblems": {
+        "title": "Emblemi",
+        "note": "Uno per puzzle, accanto al tuo nome."
+      }
+    },
+    "emblem-note": "Inizia dalla croce e ogni fase si accende man mano che passa il tempo con Plus, fino a tre anni.",
+    "free": {
+      "title": "Quello che usi per allenarti resta gratis",
+      "text": "Il timer, le statistiche, gli algoritmi, il trainer, le stanze dal vivo e i tuoi backup nel cloud sono gratis e senza pubblicità. Plus cambia solo l'aspetto del tuo profilo e aiuta a mantenere NexusTimer."
+    },
+    "facts": {
+      "payment": {
+        "title": "Un solo pagamento",
+        "text": "{price}, tasse incluse. Paghi con carta o PayPal, e il numero completo della tua carta non arriva mai a noi."
+      },
+      "seller": {
+        "title": "Venduto da Paddle",
+        "text": "Paddle riscuote il pagamento, ti invia la ricevuta ed è il nome che vedrai nell'estratto conto. Se sei minorenne, chiedi il permesso a casa prima di comprare."
+      },
+      "keep": {
+        "title": "Resta nel tuo account",
+        "text": "Si attiva in pochi secondi ed è tuo finché NexusTimer esiste. Cambia stile quando vuoi, tutte le volte che vuoi."
+      },
+      "refund": {
+        "title": "{days} giorni per ripensarci",
+        "text": "Se non ti convince, ti restituiamo tutti i soldi, senza fare domande. Leggi la <policy>politica di rimborso</policy>."
+      }
+    },
+    "closing": "Come sarà il tuo profilo?"
   },
   "Cookies": {
     "title": "Usiamo Google Analytics",
