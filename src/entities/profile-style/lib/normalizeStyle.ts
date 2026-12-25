@@ -28,7 +28,7 @@ export function normalizeSaved(value: unknown): Record<string, StyledProfile> {
       .filter(([, saved]) => saved && typeof saved === 'object')
       .map(([userId, saved]) => [
         userId,
-        { style: normalizeStyle(saved?.style), months: Math.max(1, Math.round(Number(saved?.months) || 1)) }
+        { style: normalizeStyle(saved?.style), months: Math.max(0, Math.round(Number(saved?.months) || 0)) }
       ])
   )
 }
