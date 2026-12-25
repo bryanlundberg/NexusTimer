@@ -25,7 +25,7 @@ interface LeaderboardPodiumPlaceProps {
 export default function LeaderboardPodiumPlace({ id, solve, place }: LeaderboardPodiumPlaceProps) {
   const { openModal } = useLeaderboardRow(solve)
   const { user } = solve
-  const styled = useProfileStyle(user._id)
+  const styled = useProfileStyle(user)
   const isFirst = place === 0
   const hasReplay = Boolean(solve.replay?.moves?.length)
 
