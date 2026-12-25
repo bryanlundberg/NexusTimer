@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { accountStyle, plusMonths } from '@/entities/profile-style/lib/accountStyle'
 import { DEFAULT_STYLE, normalizeSaved, normalizeStyle } from '@/entities/profile-style/lib/normalizeStyle'
 import { monthsFromSeed, styleFromSeed } from '@/entities/profile-style/lib/styleFromSeed'
 import { EMBLEM_TIERS, emblemTierFor } from '@/entities/profile-style/model/emblem-tiers'
@@ -82,8 +83,38 @@ describe('saved styles', () => {
   it('drops broken entries and repairs the months', () => {
     const saved = normalizeSaved({ a: { style: DEFAULT_STYLE, months: 'x' }, b: null, c: { months: 7 } })
 
-    expect(saved).toEqual({ a: { style: DEFAULT_STYLE, months: 1 }, c: { style: DEFAULT_STYLE, months: 7 } })
+    expect(saved).toEqual({ a: { style: DEFAULT_STYLE, months: 0 }, c: { style: DEFAULT_STYLE, months: 7 } })
     expect(normalizeSaved('broken')).toEqual({})
+  })
+})
+
+describe('style kept in the account', () => {
+  const since = new Date(2026, 11, 25, 10).getTime()
+
+  afterEach(() => void vi.useRealTimers())
+
+  it.each([
+    [new Date(2026, 11, 25, 10, 5), 0],
+    [new Date(2027, 0, 24, 23), 0],
+    [new Date(2027, 0, 25, 10), 1],
+    [new Date(2027, 11, 25, 10), 12],
+    [new Date(2026, 11, 25, 9), 0]
+  ])('counts whole months with Plus on %s', (today, months) => {
+    vi.useFakeTimers({ now: today })
+
+    expect(plusMonths(since)).toBe(months)
+  })
+
+  it('needs both Plus and a style, and survives options this version does not know', () => {
+    vi.useFakeTimers({ now: new Date(2027, 2, 25, 10) })
+    const newer = { ...DEFAULT_STYLE, plastic: 'white', frame: 'from-the-future' } as never
+
+    expect(accountStyle({ _id: 'a', plus: { since } })).toBeNull()
+    expect(accountStyle({ _id: 'a', profileStyle: DEFAULT_STYLE })).toBeNull()
+    expect(accountStyle({ _id: 'a', plus: { since }, profileStyle: newer })).toEqual({
+      style: { ...DEFAULT_STYLE, plastic: 'white' },
+      months: 3
+    })
   })
 })
 
