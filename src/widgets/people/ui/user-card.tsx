@@ -26,7 +26,7 @@ export default function UserCard({ user }: { user: UserDocument }) {
   const t = useTranslations('Index.PeoplePage.user-card')
   const { data: session, status } = useSession()
   const { data: friends } = useFriends()
-  const styled = useProfileStyle(user._id)
+  const styled = useProfileStyle(user)
   const isSignedIn = status === 'authenticated'
   const { ref, presence } = usePresenceInView(isSignedIn ? user._id : null)
   const addUser = useCompareUsersStore((state) => state.addUser)
