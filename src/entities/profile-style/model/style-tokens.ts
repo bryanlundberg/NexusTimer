@@ -46,12 +46,12 @@ const PLASTICS: Record<StylePlastic, (flood: Oklch) => Plastic> = {
   }
 }
 
-const buildTokens = (plasticId: StylePlastic, colorId: StyleColor): Record<string, string> => {
+export const resolveLook = (plasticId: StylePlastic, colorId: StyleColor) => {
   const { flood, ...colorway } = COLORWAYS[colorId]
   const { polarity, surfaces, body } = PLASTICS[plasticId](flood)
   const accents = polarity === 'dark' ? colorway.accents : colorway.onLight
-  const toward = polarity === 'dark' ? 1 : 0
-  const [base, raised, subtle] = surfaces
+  const toward: 0 | 1 = polarity === 'dark' ? 1 : 0
+  const [base] = surfaces
   const text = textFor(tint(base.l, flood, 0.25), polarity)
   const muted = clearing(ok(base.l, text.c, text.h), surfaces, AA_TARGET + 0.4, toward)
   const decor = accents.map((accent) => clearing(accent, [...surfaces, body[0]], DECOR_TARGET[polarity], toward))
@@ -59,8 +59,18 @@ const buildTokens = (plasticId: StylePlastic, colorId: StyleColor): Record<strin
     const cleared = clearing(accent, surfaces, AA_TARGET, toward)
     return surfaces.every((surface) => contrastRatio(cleared, surface) >= AA_TARGET) ? cleared : text
   })
-  const lcd = tint(0.18, flood, 0.03)
   const primary = plasticId === 'stickerless' ? text : textA
+
+  return { flood, colorway, polarity, toward, surfaces, body, text, muted, decor, textA, textB, primary }
+}
+
+const buildTokens = (plasticId: StylePlastic, colorId: StyleColor): Record<string, string> => {
+  const { flood, colorway, polarity, surfaces, body, text, muted, decor, textA, textB, primary } = resolveLook(
+    plasticId,
+    colorId
+  )
+  const [base, raised, subtle] = surfaces
+  const lcd = tint(0.18, flood, 0.03)
 
   return {
     background: toCss(base),
