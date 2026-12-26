@@ -22,10 +22,7 @@ export function EmblemStages({ profileStyle }: PartsProps) {
           {EMBLEM_TIERS.map((tier) => (
             <li key={tier.level} className="flex min-w-0 flex-col items-center gap-3 text-center">
               <EmblemGem shape={shape} level={tier.level} className="size-16 lg:size-20" />
-              <span className="flex flex-col">
-                <span className="text-lg font-medium">{tier.label}</span>
-                <span className="text-[15px] text-muted-foreground">{t('months', { count: tier.months })}</span>
-              </span>
+              <span className="text-lg font-medium">{t('months', { count: tier.months })}</span>
             </li>
           ))}
         </ol>
