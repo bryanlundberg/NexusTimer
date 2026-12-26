@@ -1760,8 +1760,10 @@
     "Plus": {
       "get": "Get Plus for {price}",
       "offer": "One payment, plus tax depending on your country, and it is yours forever. Everyone sees your style, and you help keep NexusTimer running.",
-      "legal": "By buying Plus, you accept our <terms>Terms of Service</terms> and <refund>Refund Policy</refund>.",
+      "legal": "All sales are final, so try your style first. By buying Plus, you accept our <terms>Terms of Service</terms> and <refund>Refund Policy</refund>.",
       "activating": "Activating Plus…",
+      "last-turn": "Just one turn left",
+      "last-turn-hint": "Tap the cube to unveil your Plus.",
       "thanks": "Thank you for supporting NexusTimer!",
       "thanks-description": "Plus is yours forever and your style is saved. It can take up to an hour to show in the rankings.",
       "pending": "Your payment went through",
@@ -2123,11 +2125,11 @@
     "facts": {
       "payment": {
         "title": "One payment",
-        "text": "{price} plus tax, depending on your country. You see the total before you confirm. You pay by card or PayPal, and your full card number never reaches us."
+        "text": "{price} plus tax, depending on your country. You see the total before you confirm. You pay by card, and your full card number never reaches us."
       },
       "seller": {
-        "title": "Sold by Paddle",
-        "text": "Paddle charges you, sends your receipt and is the name you will see on your statement. It also handles refunds, under our <policy>refund policy</policy>. If you are a minor, ask a parent before you buy."
+        "title": "Sold by Polar",
+        "text": "Polar charges you and sends your receipt. All sales are final, see our <policy>refund policy</policy>. If you are a minor, ask a parent before you buy."
       },
       "keep": {
         "title": "It stays in your account",
