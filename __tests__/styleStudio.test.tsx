@@ -10,11 +10,11 @@ import { EditStyleLink } from '@/features/account-profile/ui/EditStyleLink'
 import { PLUS_PRICE } from '@/shared/config/plus'
 import { StyleStudio } from '@/widgets/style-studio/ui/StyleStudio'
 
-const payments = vi.hoisted(() => ({ config: null as object | null }))
+const payments = vi.hoisted(() => ({ url: null as string | null }))
 
-vi.mock('@/shared/config/paddle', () => ({
-  get paddleConfig() {
-    return payments.config
+vi.mock('@/shared/config/polar', () => ({
+  get polarCheckoutUrl() {
+    return payments.url
   }
 }))
 vi.mock('@/shared/config/i18n/navigation', () => ({
@@ -41,7 +41,7 @@ const buttons = () => {
 }
 
 beforeEach(() => {
-  payments.config = null
+  payments.url = null
   localStorage.clear()
   vi.stubGlobal('matchMedia', () => ({ matches: true, addEventListener() {}, removeEventListener() {} }))
   vi.stubGlobal(
@@ -83,7 +83,7 @@ describe('what the editor offers', () => {
   })
 
   it('offers Plus, never saving without it, once payments are on', () => {
-    payments.config = { token: 'live_1', priceId: 'pri_plus', isSandbox: false }
+    payments.url = 'https://buy.polar.sh/polar_cl_1'
     show(<StyleStudio user={account} />)
 
     expect(buttons()).toEqual([texts.scramble, buy])
