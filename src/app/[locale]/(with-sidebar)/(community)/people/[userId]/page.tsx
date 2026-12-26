@@ -9,6 +9,7 @@ import { useUser } from '@/entities/user/model/useUser'
 import { useUserStats } from '@/entities/user-stats/model/useUserStats'
 import { UserHeader } from '@/widgets/people/ui/UserHeader'
 import { PeopleTabs } from '@/widgets/people/ui/PeopleTabs'
+import { ProfileScene } from '@/widgets/people/ui/ProfileScene'
 import { PageBody } from '@/shared/ui/page-body/PageBody'
 import { PullToRefresh } from '@/shared/ui/pull-to-refresh/PullToRefresh'
 import { useRouteSegment } from '@/shared/model/useRouteSegment'
@@ -53,13 +54,12 @@ export default function PeopleDetailsPage() {
       {!user ? (
         <PeopleSkeleton tabSkeleton={<ProfileTabSkeleton tab={tab} />} />
       ) : (
-        <>
-          <UserHeader user={user} />
+        <ProfileScene user={user} header={<UserHeader user={user} />}>
           <PullToRefresh scrollerRef={scrollRef} onRefresh={refreshProfile} />
           <PageBody variant="hero" className={'pt-0 w-full max-w-6xl mx-auto'}>
             <PeopleTabs user={user} stats={stats} isLoadingStats={isLoadingStats} />
           </PageBody>
-        </>
+        </ProfileScene>
       )}
     </ScrollArea>
   )
