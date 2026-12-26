@@ -1760,8 +1760,10 @@
     "Plus": {
       "get": "Kunin ang Plus sa {price}",
       "offer": "Isang bayad lang, dagdag ang buwis ayon sa bansa mo, at sa iyo na habambuhay. Makikita ng lahat ang estilo mo at nakakatulong ka sa NexusTimer.",
-      "legal": "Sa pagbili ng Plus, tinatanggap mo ang aming <terms>Terms of Service</terms> at <refund>Refund Policy</refund>.",
+      "legal": "Pinal ang lahat ng bili, kaya subukan muna ang estilo mo. Sa pagbili ng Plus, tinatanggap mo ang aming <terms>Terms of Service</terms> at <refund>Refund Policy</refund>.",
       "activating": "Ina-activate ang Plus…",
+      "last-turn": "Isang ikot na lang",
+      "last-turn-hint": "I-tap ang cube para makita ang Plus mo.",
       "thanks": "Salamat sa pagsuporta sa NexusTimer!",
       "thanks-description": "Sa iyo na ang Plus habambuhay at naka-save na ang estilo mo. Maaaring abutin ng isang oras bago lumabas sa mga ranking.",
       "pending": "Tapos na ang bayad mo",
@@ -2123,11 +2125,11 @@
     "facts": {
       "payment": {
         "title": "Isang bayad lang",
-        "text": "{price} at dagdag na buwis, depende sa bansa mo. Makikita mo ang kabuuan bago ka magkumpirma. Magbayad gamit ang card o PayPal. Hindi namin kailanman natatanggap ang buong numero ng card mo."
+        "text": "{price} at dagdag na buwis, depende sa bansa mo. Makikita mo ang kabuuan bago ka magkumpirma. Magbayad gamit ang card. Hindi namin kailanman natatanggap ang buong numero ng card mo."
       },
       "seller": {
-        "title": "Paddle ang nagbebenta",
-        "text": "Paddle ang sisingil at magpapadala ng resibo, at ito ang pangalang makikita mo sa statement mo. Paddle rin ang humahawak sa mga refund, ayon sa <policy>refund policy</policy>. Kung menor de edad ka, magpaalam muna sa magulang bago bumili."
+        "title": "Polar ang nagbebenta",
+        "text": "Polar ang sisingil at magpapadala ng resibo. Pinal ang lahat ng bili, tingnan ang <policy>refund policy</policy>. Kung menor de edad ka, magpaalam muna sa magulang bago bumili."
       },
       "keep": {
         "title": "Nananatili sa account mo",
