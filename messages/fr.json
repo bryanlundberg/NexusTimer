@@ -1718,7 +1718,7 @@
       "cancel": "Annuler",
       "save": "Enregistrer",
       "saved": "Style enregistré",
-      "saved-here": "Enregistré dans ce navigateur. Toi seul le vois. Avec Plus, tout le monde le verra.",
+      "try-only": "Essaie tous les styles que tu veux. Pour l'instant, ils ne sont pas enregistrés.",
       "saved-rankings": "Dans les classements, cela peut prendre jusqu'à une heure.",
       "save-error": "Impossible d'enregistrer la modification. Réessaie.",
       "remove": "Retirer le style",
