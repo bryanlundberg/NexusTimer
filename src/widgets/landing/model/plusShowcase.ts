@@ -16,10 +16,10 @@ const cuber = (name: string, country: string, goal: string, months: number, setI
 })
 
 export const SHOWCASE_CUBERS = [
-  cuber('Ori', 'MX', 'sub-10', 12, 'cathedral'),
-  cuber('Mago', 'JP', 'sub-15', 3, 'mermaid'),
-  cuber('Tito', 'BR', 'sub-7', 36, 'world-record'),
-  cuber('Vega', 'ES', 'sub-20', 6, 'candy-shop')
+  cuber('Ori', 'MX', 'sub-10', 12, 'dragon-lair'),
+  cuber('Mago', 'JP', 'sub-15', 3, 'koi-garden'),
+  cuber('Tito', 'BR', 'sub-7', 36, 'event-horizon'),
+  cuber('Vega', 'ES', 'sub-20', 6, 'fairy-ring')
 ]
 
 export type ShowcaseCuber = (typeof SHOWCASE_CUBERS)[number]

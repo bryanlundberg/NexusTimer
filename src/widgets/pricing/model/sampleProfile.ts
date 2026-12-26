@@ -1,18 +1,18 @@
 import { STYLE_SETS } from '@/features/profile-style-studio/model/styleSets'
 
 const DEMO_SETS = [
-  'cathedral',
-  'world-record',
-  'neon-sign',
-  'red-carpet',
-  'mermaid',
+  'event-horizon',
+  'dragon-lair',
+  'koi-garden',
+  'fairy-ring',
+  'molten-gold',
+  'downtown',
+  'deep-water',
+  'paper-theater',
   'first-frost',
-  'motherboard',
-  'kaleidoscope',
-  'caution-tape',
-  'cube-pop',
-  'candy-shop',
-  'solved'
+  'full-moon',
+  'rose-garden',
+  'quicksilver'
 ]
 
 export const PRICING_SETS = STYLE_SETS.filter(({ id }) => DEMO_SETS.includes(id)).sort(

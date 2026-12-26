@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import messages from '../messages/en.json'
 import { landingMessages } from '@/shared/config/i18n/messageScopes'
+import { PlateBackdrop } from '@/entities/profile-style/ui/PlateBackdrop'
 import { PLUS_PRICE } from '@/shared/config/plus'
 import { SHOWCASE_CUBERS } from '@/widgets/landing/model/plusShowcase'
 import OpenSourceSection from '@/widgets/landing/ui/OpenSourceSection'
@@ -41,7 +42,7 @@ describe('Plus on the landing', () => {
   })
 
   it('draws every pane of the glass background', () => {
-    const { container } = show(<PlusStage />)
+    const { container } = show(<PlateBackdrop plate="glass" seed="ori" wide />)
 
     for (const path of container.querySelectorAll('path')) expect(path.getAttribute('d')).not.toContain('MZ')
   })
