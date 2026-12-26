@@ -78,17 +78,7 @@ export type StyleName = (typeof STYLE_NAMES)[number]
 export const STYLE_EMBLEMS = ['none', 'cube', 'pyraminx', 'megaminx', 'skewb', 'square1', 'clock'] as const
 export type StyleEmblem = (typeof STYLE_EMBLEMS)[number]
 
-export const STYLE_FINISHES = [
-  'matte',
-  'frosted',
-  'gloss',
-  'uv',
-  'led',
-  'glitter',
-  'brushed',
-  'holo',
-  'crystal'
-] as const
+export const STYLE_FINISHES = ['matte', 'frosted', 'gloss', 'uv', 'led', 'glitter', 'brushed', 'crystal'] as const
 export type StyleFinish = (typeof STYLE_FINISHES)[number]
 
 export const STYLE_EFFECTS = ['none', 'shine', 'turn', 'wave', 'burst', 'chase', 'spin', 'snap'] as const

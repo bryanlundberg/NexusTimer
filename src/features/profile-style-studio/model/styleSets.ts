@@ -53,7 +53,7 @@ export const STYLE_SETS: readonly StyleSet[] = [
   set('Red carpet', 'stickerless', 'crimson', 'silk', 'halo', 'glow', 'cube', 'glitter', 'wave'),
   set('Clockwork', 'white', 'copper', 'gears', 'core', 'duo', 'clock', 'brushed', 'spin'),
   set('Motherboard', 'black', 'jade', 'circuit', 'reticle', 'layers', 'cube', 'led', 'chase'),
-  set('Mermaid', 'stickerless', 'lagoon', 'penta', 'megaminx', 'duo', 'megaminx', 'holo', 'wave'),
+  set('Mermaid', 'stickerless', 'lagoon', 'penta', 'megaminx', 'duo', 'megaminx', 'glitter', 'wave'),
   set('Kaleidoscope', 'white', 'orchid', 'kaleido', 'pulse', 'foil', 'skewb', 'gloss', 'turn'),
   set('Caution tape', 'stickerless', 'gold', 'tape', 'stackmat', 'plain', 'clock', 'gloss', 'snap'),
   set('Cube pop', 'stickerless', 'toxic', 'pop', 'nexus', 'sticker', 'cube', 'uv', 'burst')

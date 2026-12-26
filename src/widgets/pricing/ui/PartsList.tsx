@@ -1,11 +1,11 @@
 import { useTranslations } from 'next-intl'
-import { STYLE_COLORS } from '@/entities/profile-style/model/types'
+import { STYLE_COLORS, STYLE_FINISHES } from '@/entities/profile-style/model/types'
 import { cn } from '@/shared/lib/utils'
 import { heading } from '../lib/heading'
 import { ColorParts } from './ColorParts'
 import { EffectParts, EFFECTS } from './EffectParts'
 import { EMBLEMS, EmblemParts } from './EmblemParts'
-import { FINISHES, FinishParts } from './FinishParts'
+import { FinishParts } from './FinishParts'
 import { FrameParts, FRAMES } from './FrameParts'
 import { NAME_EFFECTS, NameParts } from './NameParts'
 import type { PartsProps } from './parts-types'
@@ -17,7 +17,7 @@ const PARTS = [
   { id: 'plates', count: PLATES.length, Pieces: PlateParts },
   { id: 'colors', count: STYLE_COLORS.length, Pieces: ColorParts },
   { id: 'names', count: NAME_EFFECTS.length, Pieces: NameParts },
-  { id: 'finishes', count: FINISHES.length, Pieces: FinishParts },
+  { id: 'finishes', count: STYLE_FINISHES.length, Pieces: FinishParts },
   { id: 'effects', count: EFFECTS.length, Pieces: EffectParts },
   { id: 'emblems', count: EMBLEMS.length, Pieces: EmblemParts }
 ] as const

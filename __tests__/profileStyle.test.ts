@@ -116,6 +116,7 @@ describe('finishes', () => {
 describe('saved styles', () => {
   it('replaces options that no longer exist with the default', () => {
     expect(normalizeStyle({ plastic: 'white', frame: 'retired-frame' })).toEqual({ ...DEFAULT_STYLE, plastic: 'white' })
+    expect(normalizeStyle({ ...DEFAULT_STYLE, finish: 'holo' })).toEqual(DEFAULT_STYLE)
     expect(normalizeStyle(null)).toEqual(DEFAULT_STYLE)
   })
 
