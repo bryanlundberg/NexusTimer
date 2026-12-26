@@ -20,7 +20,8 @@ const profileStyle: ProfileStyle = {
   frame: 'laurel',
   name: 'foil',
   emblem: 'cube',
-  finish: 'gloss'
+  finish: 'gloss',
+  effect: 'turn'
 }
 
 const base = { name: 'Ana', username: 'ana', image: 'a.png' }
@@ -124,6 +125,14 @@ describe('profile style routes', () => {
       [OWNER, profileStyle],
       [OWNER, null]
     ])
+  })
+
+  it('gives the light sweep to a style that names no effect', async () => {
+    const saveStyle = vi.fn<ProfileStyleService['saveStyle']>(async () => true)
+    const { effect: _, ...older } = profileStyle
+
+    expect((await appWith(saveStyle).request(URL, put(older))).status).toBe(204)
+    expect(saveStyle).toHaveBeenCalledWith(OWNER, { ...profileStyle, effect: 'shine' })
   })
 
   it('answers 403 without Plus and 401 without a session', async () => {
