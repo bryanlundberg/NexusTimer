@@ -1760,8 +1760,10 @@
     "Plus": {
       "get": "Obtener Plus por {price}",
       "offer": "Un solo pago, más impuestos según tu país, y es tuyo para siempre. Todos verán tu estilo y ayudas a mantener NexusTimer.",
-      "legal": "Al comprar Plus aceptas los <terms>Términos de servicio</terms> y la <refund>Política de reembolso</refund>.",
+      "legal": "La compra es definitiva, así que prueba antes tu estilo. Al comprar Plus aceptas los <terms>Términos de servicio</terms> y la <refund>Política de reembolso</refund>.",
       "activating": "Activando Plus…",
+      "last-turn": "Solo falta un giro",
+      "last-turn-hint": "Toca el cubo para estrenar tu Plus.",
       "thanks": "¡Gracias por apoyar a NexusTimer!",
       "thanks-description": "Plus es tuyo para siempre y tu estilo ya está guardado. En los rankings puede tardar hasta una hora en verse.",
       "pending": "Tu pago está hecho",
@@ -2123,11 +2125,11 @@
     "facts": {
       "payment": {
         "title": "Un solo pago",
-        "text": "{price} más impuestos, según tu país. Ves el total antes de confirmar. Pagas con tarjeta o PayPal, y el número completo de tu tarjeta nunca llega a nosotros."
+        "text": "{price} más impuestos, según tu país. Ves el total antes de confirmar. Pagas con tarjeta, y el número completo de tu tarjeta nunca llega a nosotros."
       },
       "seller": {
-        "title": "La venta la hace Paddle",
-        "text": "Paddle te cobra, te envía el recibo y es el nombre que verás en tu estado de cuenta. También gestiona los reembolsos, según la <policy>política de reembolso</policy>. Si eres menor de edad, pide permiso en casa antes de comprar."
+        "title": "La venta la hace Polar",
+        "text": "Polar te cobra y te envía el recibo. La compra es definitiva, consulta la <policy>política de reembolso</policy>. Si eres menor de edad, pide permiso en casa antes de comprar."
       },
       "keep": {
         "title": "Se queda en tu cuenta",
