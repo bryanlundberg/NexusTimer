@@ -1712,7 +1712,7 @@
     },
     "ProfileStyle": {
       "title": "Profilstil",
-      "description": "Gestalte deine Karte, dein Profil und deine Zeile in den Ranglisten. Es gibt {count} Kombinationen.",
+      "description": "Gestalte deine Karte, deine Zeile in den Ranglisten und die ganze App auf deinem Profil. Es gibt {count} Kombinationen.",
       "edit": "Stil bearbeiten",
       "scramble": "Mischen",
       "cancel": "Abbrechen",
@@ -1736,7 +1736,8 @@
         "frame": "Rahmen",
         "name": "Name",
         "emblem": "Emblem",
-        "finish": "Finish"
+        "finish": "Finish",
+        "effect": "Animation"
       },
       "plastic": "Plastik",
       "plastics": {
@@ -1759,14 +1760,26 @@
         "frosted": "Satiniert",
         "gloss": "Glänzend",
         "uv": "UV-beschichtet",
-        "led": "LED"
+        "led": "LED",
+        "glitter": "Glitzer",
+        "brushed": "Gebürstetes Metall",
+        "holo": "Holografisch",
+        "crystal": "Kristall"
       },
       "emblem-growth": "Dein Emblem wird mit der Zeit gelöst",
       "emblem-growth-description": "Je länger du Plus hast, desto mehr Stufen leuchten auf. Tippe auf eine, um sie anzusehen.",
       "emblem-label": "{count, plural, =0 {Plus seit weniger als einem Monat} one {Plus seit # Monat} other {Plus seit # Monaten}}: {tier}",
       "months": "{count, plural, =0 {Ab Tag 1} one {# Monat} other {# Monate}}",
-      "community": "Alle mit Stil anzeigen",
-      "community-description": "Gibt jeder Person in der Community und in den Ranglisten einen Beispielstil. Nur du siehst das, auf diesem Gerät."
+      "effects": {
+        "none": "Keine Animation",
+        "shine": "Glanz",
+        "turn": "Ebenendrehung",
+        "wave": "Stickerwelle",
+        "burst": "Explosion",
+        "chase": "Lauflicht",
+        "spin": "Rahmendrehung",
+        "snap": "Magnete"
+      }
     },
     "Plus": {
       "get": "Plus für {price} holen",
@@ -2027,7 +2040,7 @@
   },
   "PricingPage": {
     "title": "Plus: {price},\neinmalig und für immer",
-    "intro": "Plus gestaltet deine Karte, dein Profil und deine Zeile in den Ranglisten. Du zahlst einmal, ohne Abo, und hilfst, NexusTimer am Laufen zu halten.",
+    "intro": "Plus gestaltet deine Karte und deine Zeile in den Ranglisten, und wer dein Profil öffnet, sieht die ganze App in deinem Stil. Du zahlst einmal, ohne Abo, und hilfst, NexusTimer am Laufen zu halten.",
     "cta": "Meinen Stil gestalten",
     "hint": "Ausprobieren ist kostenlos. Du zahlst erst, wenn alle ihn sehen sollen.",
     "try": "Probier einen anderen Stil",
@@ -2056,6 +2069,10 @@
       "emblems": {
         "title": "Embleme",
         "note": "Eines pro Puzzle, neben deinem Namen."
+      },
+      "effects": {
+        "title": "Animationen",
+        "note": "Läuft einmal, wenn jemand mit der Maus über deine Karte fährt."
       }
     },
     "emblem-note": "Es beginnt mit dem Cross, und je länger du Plus hast, desto mehr Stufen leuchten auf. Die letzte kommt nach drei Jahren.",
@@ -2070,15 +2087,11 @@
       },
       "seller": {
         "title": "Verkauft von Paddle",
-        "text": "Paddle wickelt die Zahlung ab, schickt dir die Quittung und steht auf deinem Kontoauszug. Wenn du minderjährig bist, frag vor dem Kauf deine Eltern."
+        "text": "Paddle wickelt die Zahlung ab, schickt dir die Quittung und steht auf deinem Kontoauszug. Auch Rückerstattungen laufen über Paddle, gemäß der <policy>Rückerstattungsrichtlinie</policy>. Wenn du minderjährig bist, frag vor dem Kauf deine Eltern."
       },
       "keep": {
         "title": "Es bleibt in deinem Konto",
         "text": "In Sekunden aktiv und deins, solange es NexusTimer gibt. Ändere deinen Stil, wann und so oft du willst."
-      },
-      "refund": {
-        "title": "{days} Tage Bedenkzeit",
-        "text": "Wenn es dir nicht gefällt, bekommst du dein ganzes Geld zurück, ohne Nachfragen. Lies die <policy>Rückerstattungsrichtlinie</policy>."
       }
     },
     "closing": "Wie wird dein Profil aussehen?"
