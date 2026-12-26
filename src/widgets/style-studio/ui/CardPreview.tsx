@@ -1,5 +1,7 @@
+import { useEffect, useRef } from 'react'
 import type { UserDocument } from '@/entities/user/model/user'
 import UserCardTraits from '@/entities/user/ui/UserCardTraits'
+import { replayEffect } from '@/entities/profile-style/lib/playEffect'
 import type { StyledProfile } from '@/entities/profile-style/model/types'
 import { ProfileCardIdentity } from '@/entities/profile-style/ui/ProfileCardIdentity'
 import { ProfileCardSurface } from '@/entities/profile-style/ui/ProfileCardSurface'
@@ -15,8 +17,19 @@ interface CardPreviewProps {
 }
 
 export function CardPreview({ user, styled }: CardPreviewProps) {
+  const card = useRef<HTMLElement>(null)
+  const { effect } = styled.style
+  const shownEffect = useRef(effect)
+
+  useEffect(() => {
+    if (shownEffect.current === effect) return
+    shownEffect.current = effect
+    replayEffect(card.current, effect)
+  }, [effect])
+
   return (
     <ProfileCardSurface
+      ref={card}
       data-style-play=""
       profileStyle={styled.style}
       seed={user._id}
