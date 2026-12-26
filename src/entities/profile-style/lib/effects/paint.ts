@@ -10,7 +10,9 @@ export function fadeOverText({ height, artHeight, center }: EffectScene, clearRa
   return `${aroundAvatar}, linear-gradient(black ${artHeight - DISSOLVE}px, transparent ${artHeight}px)`
 }
 
-export function paint({ stage, width, height }: EffectScene, duration: number, mask: string, draw: Draw): EffectRun {
+type Canvas = Pick<EffectScene, 'stage' | 'width' | 'height'>
+
+export function paint({ stage, width, height }: Canvas, duration: number, mask: string, draw: Draw): EffectRun {
   const density = Math.min(window.devicePixelRatio || 1, 2)
   const canvas = document.createElement('canvas')
   canvas.width = Math.round(width * density)
