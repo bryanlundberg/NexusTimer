@@ -14,12 +14,12 @@ export function FramedAvatar({ frame, seed, children }: FramedAvatarProps) {
   if (frame === 'none') return children
 
   return (
-    <span className="relative isolate block w-fit shrink-0 rounded-full">
-      <span aria-hidden className="absolute -z-10" style={{ inset: OVERHANG }}>
+    <span data-style-avatar="" className="relative isolate block w-fit shrink-0 rounded-full">
+      <span aria-hidden data-style-frame="" className="absolute -z-10" style={{ inset: OVERHANG }}>
         <AvatarFrame frame={frame} layer="back" seed={seed} />
       </span>
       {children}
-      <span aria-hidden className="pointer-events-none absolute z-10" style={{ inset: OVERHANG }}>
+      <span aria-hidden data-style-frame="" className="pointer-events-none absolute z-10" style={{ inset: OVERHANG }}>
         <AvatarFrame frame={frame} layer="front" seed={seed} />
       </span>
     </span>
