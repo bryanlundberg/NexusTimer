@@ -1,16 +1,24 @@
+import { readFileSync } from 'node:fs'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { accountStyle, plusMonths } from '@/entities/profile-style/lib/accountStyle'
 import { DEFAULT_STYLE, normalizeSaved, normalizeStyle } from '@/entities/profile-style/lib/normalizeStyle'
-import { monthsFromSeed, styleFromSeed } from '@/entities/profile-style/lib/styleFromSeed'
+import { randomStyle } from '@/entities/profile-style/lib/randomStyle'
+import { seededRandom } from '@/entities/profile-style/lib/seeded-random'
 import { EMBLEM_TIERS, emblemTierFor } from '@/entities/profile-style/model/emblem-tiers'
 import { styleTokens } from '@/entities/profile-style/model/style-tokens'
 import {
   STYLE_COLORS,
   STYLE_COMBINATIONS,
+  STYLE_FINISHES,
   STYLE_OPTIONS,
   STYLE_PLASTICS,
+  STYLE_PLATES,
   type StyleSlot
 } from '@/entities/profile-style/model/types'
+import { FinishLayer } from '@/entities/profile-style/ui/FinishLayer'
+import { PlateArt } from '@/entities/profile-style/ui/PlateArt'
 import { STYLE_SETS } from '@/features/profile-style-studio/model/styleSets'
 import { contrastRatio } from '@/shared/lib/colorScheme'
 
@@ -52,25 +60,56 @@ describe('profile styles', () => {
     expect(STYLE_COMBINATIONS).toBeGreaterThan(2_000_000)
   })
 
-  it('gives a person the same sample style every time, and different people different ones', () => {
-    expect(styleFromSeed('user-1')).toEqual(styleFromSeed('user-1'))
-    expect(monthsFromSeed('user-1')).toBe(monthsFromSeed('user-1'))
+  it('scrambles into valid styles that never leave a slot empty', () => {
+    const random = seededRandom('scramble')
+    const looks = Array.from({ length: 200 }, () => randomStyle(random))
 
-    const looks = new Set(Array.from({ length: 200 }, (_, index) => JSON.stringify(styleFromSeed(`user-${index}`))))
-    expect(looks.size).toBe(200)
-  })
-
-  it('only samples valid options and never an empty slot', () => {
-    for (let index = 0; index < 200; index++) {
-      const style = styleFromSeed(`user-${index}`)
+    for (const style of looks) {
       expect(normalizeStyle(style)).toEqual(style)
       expect(Object.values(style)).not.toContain('none')
     }
+    expect(new Set(looks.map((style) => JSON.stringify(style))).size).toBe(200)
   })
 
   it('ships curated sets that are valid and all different', () => {
     for (const set of STYLE_SETS) expect(normalizeStyle(set.style)).toEqual(set.style)
     expect(new Set(STYLE_SETS.map((set) => JSON.stringify(set.style))).size).toBe(STYLE_SETS.length)
+    expect(new Set(STYLE_SETS.map((set) => set.id)).size).toBe(STYLE_SETS.length)
+    expect(STYLE_SETS).toHaveLength(24)
+  })
+})
+
+describe('textures', () => {
+  const plates = STYLE_PLATES.filter((plate) => plate !== 'none')
+  const draw = (plate: (typeof plates)[number], seed: string, width = 400) =>
+    renderToStaticMarkup(createElement(PlateArt, { plate, seed, width }))
+
+  it('fills the four and six column grids', () => {
+    expect(plates.length % 12).toBe(0)
+  })
+
+  it.each(plates)('draws %s the same way every time and without broken numbers', (plate) => {
+    const art = draw(plate, 'user-1')
+
+    expect(art).toContain('<svg')
+    expect(art).toBe(draw(plate, 'user-1'))
+    expect(`${art}${draw(plate, 'user-2', 960)}`).not.toMatch(/NaN|undefined|Infinity/)
+  })
+})
+
+describe('finishes', () => {
+  const css = readFileSync('src/entities/profile-style/ui/finish.module.css', 'utf8')
+
+  it('leaves matte bare', () => {
+    expect(renderToStaticMarkup(createElement(FinishLayer, { finish: 'matte' }))).toBe('')
+  })
+
+  it.each(STYLE_FINISHES.filter((finish) => finish !== 'matte'))('paints %s', (finish) => {
+    const layer = renderToStaticMarkup(createElement(FinishLayer, { finish }))
+
+    expect(layer).toContain('aria-hidden')
+    expect(css).toContain(`.${finish} {`)
+    expect(layer.includes('data-style-light')).toBe(css.includes(`.${finish}::before`))
   })
 })
 
