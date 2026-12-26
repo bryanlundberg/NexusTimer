@@ -79,30 +79,11 @@ describe('useSaveStyle', () => {
     expect(result.current.isSaving).toBe(false)
   })
 
-  it('keeps the style in the browser, and says so, for an account without Plus', async () => {
-    const result = setup(account)
-
-    await act(async () => void (await result.current.save(styled)))
-
-    expect(request).not.toHaveBeenCalled()
-    expect(draft()).toEqual(styled)
-    expect(toast.success).toHaveBeenCalledWith(texts['saved-here'])
-  })
-
-  it('does the same when Plus ended while the editor was open', async () => {
-    answer(403)
-    const result = setup(withPlus)
-
-    await act(async () => void (await result.current.save(styled)))
-
-    expect(draft()).toEqual(styled)
-    expect(toast.success).toHaveBeenCalledWith(texts['saved-here'])
-  })
-
   it.each([
+    ['Plus ended while it was open', () => answer(403)],
     ['the server fails', () => answer(500)],
     ['there is no connection', () => request.mockRejectedValue(new TypeError('offline'))]
-  ])('stays in the editor with an error when %s', async (_, fail) => {
+  ])('stays in the editor with an error, and keeps nothing in the browser, when %s', async (_, fail) => {
     fail()
     const result = setup(withPlus)
 
@@ -112,6 +93,7 @@ describe('useSaveStyle', () => {
     expect(saved).toBe(false)
     expect(toast.error).toHaveBeenCalledWith(texts['save-error'])
     expect(toast.success).not.toHaveBeenCalled()
+    expect(draft()).toBeUndefined()
     expect(result.current.byId?.profileStyle).toBeUndefined()
     expect(result.current.isSaving).toBe(false)
   })
@@ -130,20 +112,6 @@ describe('useSaveStyle', () => {
     await waitFor(() => expect(result.current.byId?.profileStyle).toBeUndefined())
     expect(draft()).toBeUndefined()
     expect(toast.success).toHaveBeenCalledWith(texts.removed, { description: texts['saved-rankings'] })
-  })
-
-  it('forgets the style of the browser, without talking about rankings, for an account without Plus', async () => {
-    useProfileStyleStore.getState().save('user-1', styled)
-    const result = setup(account)
-
-    let removed: boolean | undefined
-    await act(async () => void (removed = await result.current.remove()))
-
-    expect(removed).toBe(true)
-    expect(request).not.toHaveBeenCalled()
-    expect(draft()).toBeUndefined()
-    expect(result.current.canRemove).toBe(false)
-    expect(toast.success).toHaveBeenCalledWith(texts.removed, { description: undefined })
   })
 
   it('keeps the style when removing it fails', async () => {
