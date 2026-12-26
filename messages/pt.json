@@ -1768,7 +1768,7 @@
       },
       "emblem-growth": "Seu emblema se resolve com o tempo",
       "emblem-growth-description": "Cada etapa acende quanto mais tempo você tem o Plus. Toque em uma para ver.",
-      "emblem-label": "{count, plural, =0 {Plus há menos de um mês} one {Plus há # mês} other {Plus há # meses}}: {tier}",
+      "emblem-label": "{count, plural, =0 {Plus há menos de um mês} one {Plus há # mês} other {Plus há # meses}}",
       "months": "{count, plural, =0 {Desde o dia 1} one {# mês} other {# meses}}",
       "effects": {
         "none": "Sem animação",
@@ -2075,7 +2075,7 @@
         "note": "Aparece uma vez ao passar o cursor pelo seu cartão."
       }
     },
-    "emblem-note": "Começa na cross e cada etapa acende quanto mais tempo você tem o Plus, até completar três anos.",
+    "emblem-note": "Cada etapa acende quanto mais tempo você tem o Plus, até completar três anos.",
     "free": {
       "title": "O que você usa para treinar continua grátis",
       "text": "O timer, as estatísticas, os algoritmos, o treinador, as salas ao vivo e seus backups na nuvem são grátis e sem anúncios. O Plus só muda a aparência do seu perfil e ajuda a manter o NexusTimer."
