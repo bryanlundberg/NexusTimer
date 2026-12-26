@@ -7,11 +7,10 @@ import messages from '../messages/en.json'
 import AccountDeletionPage from '@/app/[locale]/(legal)/account-deletion/page'
 import PrivacyPolicyPage from '@/app/[locale]/(legal)/privacy-policy/page'
 import TosPage from '@/app/[locale]/(legal)/terms-of-service/page'
-import { REFUND_DAYS } from '@/shared/config/plus'
 import OpenSourceSection from '@/widgets/landing/ui/OpenSourceSection'
 
-const PADDLE_TERMS =
-  'Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.'
+const POLAR_TERMS =
+  'Plus is sold by Polar Software, Inc., the authorized reseller and Merchant of Record for all our orders.'
 
 const messagesDir = path.resolve(__dirname, '../messages')
 const locales = readdirSync(messagesDir).filter((file) => file.endsWith('.json'))
@@ -45,11 +44,11 @@ describe('what the site says about Plus', () => {
     expect(screen.getByRole('link', { name: 'Plus' })).toHaveAttribute('href', '/pricing')
   })
 
-  it('has the sentence Paddle asks for and the refund days in the terms', () => {
+  it('says who sells Plus and that sales are final in the terms', () => {
     const { container } = show(<TosPage />)
 
-    expect(container).toHaveTextContent(PADDLE_TERMS)
-    expect(container).toHaveTextContent(`within ${REFUND_DAYS} days of your purchase`)
+    expect(container).toHaveTextContent(POLAR_TERMS)
+    expect(container).toHaveTextContent('All sales are final')
     expect(container).not.toHaveTextContent(/all your money/i)
     expect(container).not.toHaveTextContent(/does not offer purchases|because the service is free/i)
   })
@@ -73,13 +72,13 @@ describe('what the site says about Plus', () => {
     expect(numbers).toEqual(numbers.map((_, index) => index + 1))
   })
 
-  it('names Paddle in the privacy policy', () => {
+  it('names Polar in the privacy policy', () => {
     const { container } = show(<PrivacyPolicyPage />)
 
-    expect(container).toHaveTextContent('Paddle, which sells Plus and takes the payment, if you buy it.')
-    expect(screen.getByRole('link', { name: 'Privacy Notice' })).toHaveAttribute(
+    expect(container).toHaveTextContent('Polar, which sells Plus and takes the payment, if you buy it.')
+    expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute(
       'href',
-      'https://www.paddle.com/legal/privacy'
+      'https://polar.sh/legal/privacy-policy'
     )
   })
 
