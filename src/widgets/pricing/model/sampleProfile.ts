@@ -1,18 +1,18 @@
 import { STYLE_SETS } from '@/features/profile-style-studio/model/styleSets'
 
 const DEMO_SETS = [
-  'workshop',
+  'cathedral',
   'world-record',
   'neon-sign',
-  'race-day',
+  'red-carpet',
+  'mermaid',
   'first-frost',
-  'toxic-waste',
-  'deep-sea',
-  'golden-hour',
+  'motherboard',
+  'kaleidoscope',
+  'caution-tape',
+  'cube-pop',
   'candy-shop',
-  'high-voltage',
-  'solved',
-  'molten-core'
+  'solved'
 ]
 
 export const PRICING_SETS = STYLE_SETS.filter(({ id }) => DEMO_SETS.includes(id)).sort(
