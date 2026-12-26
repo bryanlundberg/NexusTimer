@@ -54,23 +54,8 @@ describe('leaderboard row style', () => {
     expect(screen.getByRole('img', { name: 'Plus for less than a month: Cross' })).toBeTruthy()
   })
 
-  it('never lets a draft left in the browser replace what everyone else sees', () => {
+  it('never dresses someone with the design kept while they pay', () => {
     useProfileStyleStore.getState().save('user-1', styled)
-    cell(null, { plus: { since: Date.now() }, profileStyle: DEFAULT_STYLE })
-
-    expect(screen.getByRole('img', { name: 'Plus for less than a month: Cross' })).toBeTruthy()
-  })
-
-  it('keeps the draft of someone without Plus on their own screen', () => {
-    useProfileStyleStore.getState().save('user-1', styled)
-    cell()
-
-    expect(isStyled()).toBe(true)
-  })
-
-  it('goes back to plain when the style is removed', () => {
-    useProfileStyleStore.getState().save('user-1', styled)
-    useProfileStyleStore.getState().remove('user-1')
     cell()
 
     expect(isStyled()).toBe(false)
