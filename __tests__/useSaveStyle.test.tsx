@@ -51,7 +51,7 @@ function setup(user: UserDocument) {
 }
 
 beforeEach(() => {
-  useProfileStyleStore.setState({ saved: {}, community: false })
+  useProfileStyleStore.setState({ saved: {} })
   vi.stubGlobal('fetch', request)
 })
 afterEach(() => {
