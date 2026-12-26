@@ -8,6 +8,7 @@ import type { UserDocument } from '@/entities/user/model/user'
 import { PlusOffer } from '@/features/buy-plus/ui/PlusOffer'
 import { STUDIO_TABS, type StudioTab, useStyleStudio } from '@/features/profile-style-studio/model/useStyleStudio'
 import { PlusActions } from '@/features/profile-style-studio/ui/PlusActions'
+import { ScrambleButton } from '@/features/profile-style-studio/ui/ScrambleButton'
 import { StudioActions } from '@/features/profile-style-studio/ui/StudioActions'
 import { StudioPanel } from '@/features/profile-style-studio/ui/StudioPanel'
 import { StudioTabs } from '@/features/profile-style-studio/ui/StudioTabs'
@@ -22,13 +23,17 @@ export function StyleStudio({ user }: { user: UserDocument }) {
   const t = useTranslations('Index.ProfileStyle')
   const format = useFormatter()
   const { draft, tab, setTab, setStyle, change, setMonths, scramble } = useStyleStudio(user)
-  const { saveDraft, buyPlus, remove, stage, isSaving, canRemove, canBuy } = useStudioSaving(user, draft)
+  const { saveDraft, buyPlus, remove, stage, isSaving, canRemove, canSave, canBuy } = useStudioSaving(user, draft)
 
-  const offer = canBuy && <PlusOffer />
+  const tryNote = !canSave && <p className="text-sm text-pretty text-muted-foreground">{t('try-only')}</p>
+  const note = canBuy ? <PlusOffer /> : tryNote
 
-  const actions = canBuy ? (
-    <PlusActions canRemove={canRemove} stage={stage} onScramble={scramble} onRemove={remove} onBuy={buyPlus} />
+  const tryActions = canBuy ? (
+    <PlusActions stage={stage} onScramble={scramble} onBuy={buyPlus} />
   ) : (
+    <ScrambleButton onScramble={scramble} className="w-full" />
+  )
+  const actions = canSave ? (
     <StudioActions
       canRemove={canRemove}
       isSaving={isSaving}
@@ -36,6 +41,8 @@ export function StyleStudio({ user }: { user: UserDocument }) {
       onSave={saveDraft}
       onRemove={remove}
     />
+  ) : (
+    tryActions
   )
 
   return (
@@ -50,7 +57,7 @@ export function StyleStudio({ user }: { user: UserDocument }) {
         <aside className="sticky top-20 hidden w-88 shrink-0 flex-col gap-5 lg:flex">
           <StylePreview user={user} styled={draft} layoutId="style-studio-view" />
           {actions}
-          {offer}
+          {note}
         </aside>
 
         <div className="sticky top-0 z-30 -mx-3 flex flex-col gap-3 border-b border-border/60 bg-background px-3 py-3 sm:-mx-4 sm:px-4 md:top-14 lg:hidden">
@@ -66,7 +73,7 @@ export function StyleStudio({ user }: { user: UserDocument }) {
           {actions}
         </div>
 
-        {offer && <div className="lg:hidden">{offer}</div>}
+        {note && <div className="lg:hidden">{note}</div>}
 
         <Tabs
           value={tab}
