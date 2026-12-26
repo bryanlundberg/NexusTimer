@@ -10,17 +10,17 @@ import { useProfileStyleStore } from '@/entities/profile-style/model/useProfileS
 import type { UserDocument } from '@/entities/user/model/user'
 import { useStudioSaving } from '@/widgets/style-studio/model/useStudioSaving'
 
-const mocks = vi.hoisted(() => ({ openCheckout: vi.fn(), closeCheckout: vi.fn(), replace: vi.fn() }))
+const mocks = vi.hoisted(() => ({ openCheckout: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }))
 
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() } }))
-vi.mock('@/features/buy-plus/lib/paddle', () => ({
-  openCheckout: mocks.openCheckout,
-  closeCheckout: mocks.closeCheckout
+vi.mock('@/features/buy-plus/lib/polar', async (original) => ({
+  ...(await original<object>()),
+  openCheckout: mocks.openCheckout
 }))
-vi.mock('@/shared/config/paddle', () => ({
-  paddleConfig: { token: 'test_1', priceId: 'pri_plus', isSandbox: true }
+vi.mock('@/shared/config/polar', () => ({ polarCheckoutUrl: 'https://buy.polar.sh/polar_cl_1' }))
+vi.mock('@/shared/config/i18n/navigation', () => ({
+  useRouter: () => ({ replace: mocks.replace, prefetch: mocks.prefetch })
 }))
-vi.mock('@/shared/config/i18n/navigation', () => ({ useRouter: () => ({ replace: mocks.replace }) }))
 vi.mock('@/shared/model/useSession', () => ({
   useSession: () => ({ data: { user: { id: 'user-1', email: 'ana@test.dev' } } })
 }))
@@ -63,17 +63,18 @@ function useEditor() {
 
 const setup = () => renderHook(useEditor, { wrapper: App })
 
-const buy = async (editor: { current: ReturnType<typeof useEditor> }, waitMs = 0) => {
-  await act(async () => {
-    void editor.current.buyPlus()
-    await vi.advanceTimersByTimeAsync(waitMs)
-  })
+const comeBack = () => {
+  useProfileStyleStore.getState().save('user-1', draft)
+  window.history.replaceState(null, '', '/account/style?checkout=paid')
 }
+
+const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms))
 
 beforeEach(() => {
   vi.useFakeTimers()
   vi.stubGlobal('fetch', request)
   useProfileStyleStore.setState({ saved: {} })
+  window.history.replaceState(null, '', '/account/style')
 })
 afterEach(() => {
   cleanup()
@@ -81,19 +82,13 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-describe('buying Plus in the editor', () => {
-  it('waits for Plus, saves the style in the account and shows it in the profile', async () => {
-    mocks.openCheckout.mockResolvedValue('paid')
-    plusArrivesOnCheck(3)
+describe('leaving to pay', () => {
+  it('goes to the payment of this account and keeps the design for later', () => {
+    mocks.openCheckout.mockReturnValue(true)
     const { result } = setup()
     expect(result.current.canBuy).toBe(true)
 
-    await buy(result, 3000)
-    expect(result.current.stage).toBe('activating')
-    expect(mocks.closeCheckout).not.toHaveBeenCalled()
-    expect(kept()).toEqual(draft)
-
-    await act(() => vi.advanceTimersByTimeAsync(1000))
+    act(() => result.current.buyPlus())
 
     expect(mocks.openCheckout).toHaveBeenCalledWith({
       userId: 'user-1',
@@ -101,61 +96,96 @@ describe('buying Plus in the editor', () => {
       locale: 'en',
       theme: 'dark'
     })
-    expect(mocks.closeCheckout).toHaveBeenCalledTimes(1)
+    expect(kept()).toEqual(draft)
+    expect(result.current.stage).toBe('paying')
+    expect(request).not.toHaveBeenCalled()
+  })
+
+  it('says so when the payment cannot be opened and leaves everything as it was', () => {
+    const earlier = { style: DEFAULT_STYLE, months: 0 }
+    useProfileStyleStore.getState().save('user-1', earlier)
+    mocks.openCheckout.mockReturnValue(false)
+    const { result } = setup()
+
+    act(() => result.current.buyPlus())
+
+    expect(toast.error).toHaveBeenCalledWith(texts.error)
+    expect(kept()).toEqual(earlier)
+    expect(result.current.stage).toBe('idle')
+  })
+
+  it('can be tried again after coming back without paying', () => {
+    mocks.openCheckout.mockReturnValue(true)
+    const { result } = setup()
+    act(() => result.current.buyPlus())
+
+    act(() => void window.dispatchEvent(new Event('pageshow')))
+
+    expect(result.current.stage).toBe('idle')
+    expect(result.current.canBuy).toBe(true)
+    expect(kept()).toEqual(draft)
+  })
+})
+
+describe('coming back from paying', () => {
+  it('waits for Plus, saves the design in the account and celebrates it before the profile', async () => {
+    comeBack()
+    plusArrivesOnCheck(3)
+    const { result } = setup()
+
+    await wait(3000)
+    expect(result.current.stage).toBe('activating')
+    expect(kept()).toEqual(draft)
+
+    await wait(1000)
+
     expect(styleRequests()).toEqual([
       [STYLE_URL, expect.objectContaining({ method: 'PUT', body: JSON.stringify(style) })]
     ])
     expect(result.current.user).toMatchObject({ plus, profileStyle: style })
     expect(result.current.canBuy).toBe(false)
     expect(kept()).toBeUndefined()
-    expect(toast.success).toHaveBeenCalledTimes(1)
-    expect(toast.success).toHaveBeenCalledWith(texts.thanks, { description: texts['thanks-description'] })
+    expect(toast.success).not.toHaveBeenCalled()
+    expect(result.current.celebrated).toMatchObject({ style })
+    expect(window.location.search).toBe('')
+    expect(mocks.replace).not.toHaveBeenCalled()
+
+    act(() => result.current.showProfile())
     expect(mocks.replace).toHaveBeenCalledWith('/people/ana')
   })
 
-  it('leaves everything as it was when the payment is closed', async () => {
-    mocks.openCheckout.mockResolvedValue('closed')
+  it('does not celebrate a design that could not be saved', async () => {
+    comeBack()
+    request.mockImplementation(async (url) =>
+      url === STYLE_URL ? new Response(null, { status: 500 }) : Response.json({ ...account, plus })
+    )
     const { result } = setup()
 
-    await buy(result)
+    await wait(1000)
 
-    expect(request).not.toHaveBeenCalled()
-    expect(kept()).toBeUndefined()
-    expect(result.current.stage).toBe('idle')
-    expect(result.current.canBuy).toBe(true)
-    expect(toast.error).not.toHaveBeenCalled()
+    expect(toast.error).toHaveBeenCalledWith(messages.Index.ProfileStyle['save-error'])
+    expect(result.current.celebrated).toBeNull()
+    expect(kept()).toEqual(draft)
   })
 
-  it('gives back the style that was kept before when the payment is closed', async () => {
-    const earlier = { style: DEFAULT_STYLE, months: 0 }
-    useProfileStyleStore.getState().save('user-1', earlier)
-    mocks.openCheckout.mockResolvedValue('closed')
-    const { result } = setup()
+  it('celebrates the design already in the account when none was kept in this browser', async () => {
+    window.history.replaceState(null, '', '/account/style?checkout=paid')
+    request.mockImplementation(async () => Response.json({ ...account, plus }))
+    const { result } = renderHook(() => useStudioSaving({ ...account, profileStyle: style }, draft), { wrapper: App })
 
-    await buy(result)
+    await wait(1000)
 
-    expect(kept()).toEqual(earlier)
-  })
-
-  it('says so when the payment cannot be opened', async () => {
-    mocks.openCheckout.mockResolvedValue('failed')
-    const { result } = setup()
-
-    await buy(result)
-
-    expect(toast.error).toHaveBeenCalledWith(texts.error)
-    expect(kept()).toBeUndefined()
-    expect(result.current.stage).toBe('idle')
+    expect(styleRequests()).toHaveLength(0)
+    expect(result.current.celebrated).toMatchObject({ style })
   })
 
   it('never offers to pay again while a finished payment is on its way', async () => {
-    mocks.openCheckout.mockResolvedValue('paid')
+    comeBack()
     plusArrivesOnCheck(Infinity)
     const { result } = setup()
 
-    await buy(result, 120_000)
+    await wait(120_000)
 
-    expect(mocks.closeCheckout).toHaveBeenCalledTimes(1)
     expect(toast.info).toHaveBeenCalledWith(
       texts.pending,
       expect.objectContaining({ description: texts['pending-description'] })
@@ -166,22 +196,29 @@ describe('buying Plus in the editor', () => {
     expect(mocks.replace).not.toHaveBeenCalled()
   })
 
-  it('saves the style without moving someone who already left the editor', async () => {
-    mocks.openCheckout.mockResolvedValue('paid')
+  it('saves the design without moving someone who already left the editor', async () => {
+    comeBack()
     plusArrivesOnCheck(2)
-    const editor = { current: {} as ReturnType<typeof useEditor> }
     function Editor() {
-      editor.current = useEditor()
+      useEditor()
       return null
     }
     const { rerender } = render(<Editor />, { wrapper: App })
 
-    await buy(editor)
+    await wait(0)
     rerender(<></>)
-    await act(() => vi.advanceTimersByTimeAsync(2000))
+    await wait(2000)
 
     expect(styleRequests()).toHaveLength(1)
     expect(mocks.replace).not.toHaveBeenCalled()
+  })
+
+  it('does nothing in a normal visit', async () => {
+    setup()
+
+    await wait(5000)
+
+    expect(request).not.toHaveBeenCalled()
   })
 })
 
