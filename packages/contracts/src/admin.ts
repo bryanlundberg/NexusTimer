@@ -12,6 +12,11 @@ export const GRANTED_ACHIEVEMENT_KEYS = [
   'winter-2026'
 ] as const
 
+export const PLUS_ACHIEVEMENT_KEY = 'public-sponsor' satisfies GrantedAchievementKey
+
+export const withPlusAchievement = (keys: string[], hasPlus: boolean) =>
+  hasPlus && !keys.includes(PLUS_ACHIEVEMENT_KEY) ? [...keys, PLUS_ACHIEVEMENT_KEY] : keys
+
 export type GrantedAchievementKey = (typeof GRANTED_ACHIEVEMENT_KEYS)[number]
 
 export const isGrantedAchievementKey = (key: string): key is GrantedAchievementKey =>

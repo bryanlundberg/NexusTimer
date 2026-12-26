@@ -143,7 +143,7 @@ describe('users setWca', () => {
       repository: { setWca: async () => result } as unknown as UsersRepository,
       profileCache: createProfileCache(redis.provider),
       statsCache: createStatsCache(redis.provider),
-      achievements: { grantedKeys: async () => [] }
+      achievements: { grantedKeys: async () => [], revoke: async () => 0 }
     })
     const cached = () => JSON.parse(redis.strings.get(`user:profile:${USER}`)!)
     redis.strings.set(`user:profile:${USER}`, JSON.stringify({ wcaId: 'OLD', wcaVerifiedAt: 0 }))

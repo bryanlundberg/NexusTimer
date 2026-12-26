@@ -2,6 +2,7 @@ import {
   type CurrentBackup,
   type FriendUser,
   type Plus,
+  PLUS_ACHIEVEMENT_KEY,
   type PrivacySettings,
   type ProfileStyle,
   type PublicProfile,
@@ -11,7 +12,8 @@ import {
   type UpdateProfileInput,
   USER_STATS_VERSION,
   type UserProfileResponse,
-  type UserStatsSummary
+  type UserStatsSummary,
+  withPlusAchievement
 } from '@nexustimer/contracts'
 import type { AchievementsService } from '../achievements/achievements.service'
 import type { HandleCache } from './handle.cache'
@@ -53,7 +55,7 @@ type UsersDeps = {
   profileCache: ProfileCache
   statsCache: StatsCache
   handleCache?: HandleCache
-  achievements: Pick<AchievementsService, 'grantedKeys'>
+  achievements: Pick<AchievementsService, 'grantedKeys' | 'revoke'>
 }
 
 export function buildProfileUpdate(input: Record<string, unknown>): ProfileUpdate | null {
@@ -100,7 +102,8 @@ export function createUsersService({
     const found = await repository.findProfile(id)
     if (!found) return null
 
-    const withAchievements = { ...found, grantedAchievements: await achievements.grantedKeys(id) }
+    const grantedAchievements = withPlusAchievement(await achievements.grantedKeys(id), !!found.plus)
+    const withAchievements = { ...found, grantedAchievements }
     await profileCache.set(id, withAchievements)
     return withAchievements
   }
@@ -243,6 +246,7 @@ export function createUsersService({
     },
 
     async revokePlus(id) {
+      await achievements.revoke(id, PLUS_ACHIEVEMENT_KEY)
       const removed = await repository.revokePlus(id)
       await profileCache.invalidate(id)
       return removed

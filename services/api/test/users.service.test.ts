@@ -33,7 +33,7 @@ describe('users service', () => {
       repository,
       profileCache: createProfileCache(redis.provider),
       statsCache: createStatsCache(redis.provider),
-      achievements: { grantedKeys: async () => [] }
+      achievements: { grantedKeys: async () => [], revoke: async () => 0 }
     }).publicProfiles(['u1', 'u2', 'u2'])
 
     expect(profiles.get('u1')).toEqual({ _id: 'u1', name: 'Ana', username: 'ana', image: 'a.png', country: 'MX' })
@@ -53,7 +53,7 @@ describe('users service', () => {
       repository,
       profileCache: createProfileCache(redis.provider),
       statsCache: createStatsCache(redis.provider),
-      achievements: { grantedKeys: async () => [] }
+      achievements: { grantedKeys: async () => [], revoke: async () => 0 }
     })
 
     expect((await users.publicProfiles(['u1'])).get('u1')?.username).toBe('ana')
@@ -72,7 +72,7 @@ describe('users service', () => {
       repository,
       profileCache: createProfileCache(redis.provider),
       statsCache: createStatsCache(redis.provider),
-      achievements: { grantedKeys: async () => [] }
+      achievements: { grantedKeys: async () => [], revoke: async () => 0 }
     }).publicProfiles(['u1'])
 
     expect([...profiles.keys()]).toEqual(['u1'])
@@ -88,7 +88,7 @@ describe('users service writes', () => {
       repository: repository as UsersRepository,
       profileCache: createProfileCache(redis.provider),
       statsCache: createStatsCache(redis.provider),
-      achievements: { grantedKeys: async () => [] }
+      achievements: { grantedKeys: async () => [], revoke: async () => 0 }
     })
     return { users, redis }
   }
@@ -187,7 +187,7 @@ describe('users service profiles and stats', () => {
       repository,
       profileCache: createProfileCache(redis.provider),
       statsCache: createStatsCache(redis.provider),
-      achievements: { grantedKeys: async () => ['early'] }
+      achievements: { grantedKeys: async () => ['early'], revoke: async () => 0 }
     })
     return { service, redis, calls }
   }
@@ -280,7 +280,7 @@ describe('users service username lookup', () => {
       profileCache: createProfileCache(redis.provider),
       statsCache: createStatsCache(redis.provider),
       handleCache: createHandleCache(redis.provider),
-      achievements: { grantedKeys: async () => [] }
+      achievements: { grantedKeys: async () => [], revoke: async () => 0 }
     })
     return { service, redis, calls, holders, profiles }
   }

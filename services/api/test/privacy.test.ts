@@ -87,7 +87,7 @@ describe('users service privacy', () => {
       repository,
       profileCache: createProfileCache(redis.provider),
       statsCache: createStatsCache(redis.provider),
-      achievements: { grantedKeys: async () => [] }
+      achievements: { grantedKeys: async () => [], revoke: async () => 0 }
     })
 
     expect(await users.updatePrivacy(ME, { typingIndicator: false })).toEqual({

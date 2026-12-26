@@ -65,14 +65,17 @@ describe('who sees a profile style', () => {
 })
 
 describe('saving a profile style', () => {
-  function setup(repository: Partial<UsersRepository>) {
+  function setup(repository: Partial<UsersRepository>, granted: string[] = []) {
     const redis = fakeRedis()
     redis.strings.set(`user:profile:${OWNER}`, JSON.stringify({ _id: OWNER, ...base, plus }))
     const users = createUsersService({
       repository: repository as UsersRepository,
       profileCache: createProfileCache(redis.provider),
       statsCache: createStatsCache(redis.provider),
-      achievements: { grantedKeys: async () => [] }
+      achievements: {
+        grantedKeys: async () => [...granted],
+        revoke: async (_, key) => granted.splice(0, granted.length, ...granted.filter((k) => k !== key)).length
+      }
     })
     const cached = () => JSON.parse(redis.strings.get(`user:profile:${OWNER}`) ?? 'null')
     return { users, cached }
@@ -102,6 +105,34 @@ describe('saving a profile style', () => {
     expect(await given.users.grantPlus(OWNER, 5)).toEqual({ since: 5 })
     expect(await removed.users.revokePlus(OWNER)).toBe(true)
     expect([given.cached(), removed.cached()]).toEqual([null, null])
+  })
+
+  it('shows the patron badge once while the account has Plus, and drops even a manual one with it', async () => {
+    let current: typeof plus | undefined = plus
+    const setupWith = (granted: string[]) =>
+      setup(
+        {
+          findProfile: async () => ({ _id: OWNER, ...base, plus: current }) as never,
+          revokePlus: async () => {
+            current = undefined
+            return true
+          }
+        },
+        granted
+      )
+    const badges = async ({ users }: ReturnType<typeof setup>) => {
+      await users.forgetProfile(OWNER)
+      return (await users.profile(OWNER))?.grantedAchievements
+    }
+    const bought = setupWith(['bug-hunter'])
+    const manual = setupWith(['public-sponsor'])
+
+    expect(await badges(bought)).toEqual(['bug-hunter', 'public-sponsor'])
+    expect(await badges(manual)).toEqual(['public-sponsor'])
+
+    await manual.users.revokePlus(OWNER)
+    expect(await badges(manual)).toEqual([])
+    expect(await badges(bought)).toEqual(['bug-hunter'])
   })
 })
 
