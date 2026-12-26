@@ -9,7 +9,7 @@ export const STUDIO_TABS = ['sets', 'color', 'plate', 'frame', 'name', 'emblem',
 export type StudioTab = (typeof STUDIO_TABS)[number]
 
 const firstDraft = ({ plus, profileStyle }: StyleOwner, kept?: StyledProfile): StyledProfile => ({
-  style: profileStyle ? normalizeStyle(profileStyle) : (kept?.style ?? DEFAULT_STYLE),
+  style: kept?.style ?? (profileStyle ? normalizeStyle(profileStyle) : DEFAULT_STYLE),
   months: plus ? plusMonths(plus.since) : (kept?.months ?? 0)
 })
 
