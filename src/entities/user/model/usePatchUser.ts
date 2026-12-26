@@ -8,7 +8,6 @@ export function usePatchUser({ _id, username }: Pick<UserDocument, '_id' | 'user
   return (changes: Partial<UserDocument>) =>
     mutate<UserDocument>(
       (key) => typeof key === 'string' && urls.includes(key),
-      (cached) => cached && { ...cached, ...changes },
-      { revalidate: false }
+      (cached) => cached && { ...cached, ...changes }
     )
 }
