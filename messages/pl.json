@@ -1760,8 +1760,10 @@
     "Plus": {
       "get": "Kup Plus za {price}",
       "offer": "Płacisz raz, plus podatek zależnie od kraju, i masz na zawsze. Wszyscy zobaczą Twój styl, a Ty pomagasz utrzymać NexusTimer.",
-      "legal": "Kupując Plus, akceptujesz nasze <terms>Warunki korzystania</terms> i <refund>Politykę zwrotów</refund>.",
+      "legal": "Zakup jest ostateczny, więc najpierw wypróbuj swój styl. Kupując Plus, akceptujesz nasze <terms>Warunki korzystania</terms> i <refund>Politykę zwrotów</refund>.",
       "activating": "Aktywowanie Plus…",
+      "last-turn": "Został tylko jeden ruch",
+      "last-turn-hint": "Dotknij kostki, aby odsłonić swój Plus.",
       "thanks": "Dziękujemy za wsparcie NexusTimer!",
       "thanks-description": "Plus jest Twój na zawsze, a styl został zapisany. W rankingach może to potrwać do godziny.",
       "pending": "Płatność zakończona",
@@ -2123,11 +2125,11 @@
     "facts": {
       "payment": {
         "title": "Jedna płatność",
-        "text": "{price} plus podatek, zależnie od kraju. Łączną kwotę widzisz przed potwierdzeniem. Płacisz kartą lub przez PayPal, a pełny numer Twojej karty nigdy do nas nie trafia."
+        "text": "{price} plus podatek, zależnie od kraju. Łączną kwotę widzisz przed potwierdzeniem. Płacisz kartą, a pełny numer Twojej karty nigdy do nas nie trafia."
       },
       "seller": {
-        "title": "Sprzedawcą jest Paddle",
-        "text": "Paddle pobiera płatność, wysyła potwierdzenie i to jego nazwę zobaczysz na wyciągu. Zajmuje się też zwrotami, zgodnie z <policy>polityką zwrotów</policy>. Jeśli nie masz 18 lat, zapytaj rodziców przed zakupem."
+        "title": "Sprzedawcą jest Polar",
+        "text": "Polar pobiera płatność i wysyła potwierdzenie. Zakup jest ostateczny, zobacz <policy>politykę zwrotów</policy>. Jeśli nie masz 18 lat, zapytaj rodziców przed zakupem."
       },
       "keep": {
         "title": "Zostaje na Twoim koncie",
