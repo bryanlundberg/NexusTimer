@@ -1783,7 +1783,7 @@
     },
     "Plus": {
       "get": "以 {price} 获取 Plus",
-      "offer": "一次付款，永久拥有。所有人都能看到你的风格，你也在帮助 NexusTimer 持续运行。",
+      "offer": "一次付款（税费视国家或地区另计），永久拥有。所有人都能看到你的风格，你也在帮助 NexusTimer 持续运行。",
       "legal": "购买 Plus 即表示你同意我们的<terms>服务条款</terms>和<refund>退款政策</refund>。",
       "activating": "正在激活 Plus…",
       "thanks": "感谢你支持 NexusTimer！",
@@ -2083,7 +2083,7 @@
     "facts": {
       "payment": {
         "title": "只付一次",
-        "text": "{price}，已含税。可用银行卡或 PayPal 付款。我们不会收到你的完整卡号。"
+        "text": "{price}，税费另计，视你所在的国家或地区而定。确认前可看到总额。可用银行卡或 PayPal 付款。我们不会收到你的完整卡号。"
       },
       "seller": {
         "title": "由 Paddle 销售",
