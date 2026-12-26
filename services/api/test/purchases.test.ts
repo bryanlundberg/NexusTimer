@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { isSignedByPaddle } from '../src/infra/paddle'
+import { isSignedByPolar } from '../src/infra/polar'
 import { PurchaseModel } from '../src/modules/purchases/purchases.model'
 import {
   type Payment,
@@ -13,44 +13,44 @@ import { createPurchasesService } from '../src/modules/purchases/purchases.servi
 import { buildTestApp, testEnv } from './helpers'
 
 const USER = '64b7f0c2a1b2c3d4e5f60718'
-const PRICE = 'pri_plus'
-const SECRET = 'pdl_ntfset_test'
+const PRODUCT = 'prod_plus'
+const SECRET = `whsec_${Buffer.from('a key only for tests').toString('base64')}`
+const NOTICE_ID = 'evt_1'
 const PAID_AT = '2026-12-25T10:18:48.294633Z'
 const PAID_AT_MS = Date.parse(PAID_AT)
 
-const sale = (id = 'txn_1', { priceId = PRICE, customData = { userId: USER } as unknown } = {}) => ({
-  event_id: 'evt_1',
-  event_type: 'transaction.completed',
-  occurred_at: '2026-12-25T10:18:50.155553Z',
+const sale = (id = 'order_1', { productId = PRODUCT, metadata = { reference_id: USER } as unknown } = {}) => ({
+  type: 'order.paid',
+  timestamp: '2026-12-25T10:18:50.155553Z',
   data: {
     id,
-    status: 'completed',
-    custom_data: customData,
-    currency_code: 'USD',
-    billed_at: PAID_AT,
-    items: [{ price: { id: priceId }, quantity: 1 }],
-    details: { totals: { grand_total: '1190', tax: '190' } }
+    status: 'paid',
+    created_at: PAID_AT,
+    product_id: productId,
+    total_amount: 1160,
+    currency: 'usd',
+    metadata
   }
 })
 
-const adjustment = (change: Record<string, unknown> = {}, event = 'adjustment.updated') => ({
-  event_id: 'evt_2',
-  event_type: event,
-  occurred_at: '2026-12-26T08:54:10.646377Z',
-  data: {
-    id: 'adj_1',
-    transaction_id: 'txn_1',
-    action: 'refund',
-    type: 'full',
-    status: 'approved',
-    items: [{ type: 'full' }],
-    ...change
-  }
+const refund = (id = 'order_1', status = 'refunded') => ({
+  type: 'order.refunded',
+  timestamp: '2026-12-26T08:54:10.646377Z',
+  data: { ...sale(id).data, status }
 })
 
-const sign = (body: string, at: number, secret = SECRET) => {
-  const ts = Math.floor(at / 1000)
-  return `ts=${ts};h1=${createHmac('sha256', secret).update(`${ts}:${body}`).digest('hex')}`
+const dispute = (status: string, type = 'dispute.updated') => ({
+  type,
+  timestamp: '2026-12-26T08:54:10.646377Z',
+  data: { id: 'dispute_1', order_id: 'order_1', status }
+})
+
+const standardKey = (secret: string) => Buffer.from(secret.replace('whsec_', ''), 'base64')
+
+const sign = (body: string, at: number, key: string | Buffer = standardKey(SECRET)) => {
+  const timestamp = String(Math.floor(at / 1000))
+  const digest = createHmac('sha256', key).update(`${NOTICE_ID}.${timestamp}.${body}`).digest('base64')
+  return { id: NOTICE_ID, timestamp, signature: `v1,${digest}` }
 }
 
 beforeEach(() => {
@@ -62,58 +62,72 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-describe('paddle signature', () => {
+describe('polar signature', () => {
   const now = Date.parse('2026-12-25T10:18:51Z')
   const body = JSON.stringify(sale())
+  const signed = sign(body, now)
 
   it('accepts a notice signed with the secret', () => {
-    expect(isSignedByPaddle({ signature: sign(body, now), body, now }, SECRET)).toBe(true)
+    expect(isSignedByPolar({ ...signed, body, now }, SECRET)).toBe(true)
   })
 
-  it('accepts any of the signatures sent while the secret rotates', () => {
-    const [ts, valid] = sign(body, now).split(';')
-    expect(isSignedByPaddle({ signature: `${ts};h1=${'0'.repeat(64)};${valid}`, body, now }, SECRET)).toBe(true)
+  it('accepts the secret used as plain text, like the one the local tool gives', () => {
+    const secret = '6t3c8ce2247c493a3ade20uea4484d64'
+
+    expect(isSignedByPolar({ ...sign(body, now, secret), body, now }, secret)).toBe(true)
   })
 
-  it('rejects a changed body, another secret and a missing or broken signature', () => {
-    const signature = sign(body, now)
+  it('accepts any of the signatures sent', () => {
+    const signature = `v1,${'A'.repeat(43)}= ${signed.signature}`
 
-    expect(isSignedByPaddle({ signature, body: body.replace(USER, 'f'.repeat(24)), now }, SECRET)).toBe(false)
-    expect(isSignedByPaddle({ signature, body, now }, 'pdl_ntfset_other')).toBe(false)
-    expect(isSignedByPaddle({ signature: undefined, body, now }, SECRET)).toBe(false)
-    expect(isSignedByPaddle({ signature: 'h1=', body, now }, SECRET)).toBe(false)
-    expect(isSignedByPaddle({ signature: signature.split(';')[0], body, now }, SECRET)).toBe(false)
+    expect(isSignedByPolar({ ...signed, signature, body, now }, SECRET)).toBe(true)
+  })
+
+  it('rejects a changed notice, another secret and a missing or broken signature', () => {
+    expect(isSignedByPolar({ ...signed, body: body.replace(USER, 'f'.repeat(24)), now }, SECRET)).toBe(false)
+    expect(isSignedByPolar({ ...signed, id: 'evt_2', body, now }, SECRET)).toBe(false)
+    expect(isSignedByPolar({ ...signed, body, now }, 'whsec_b3RoZXI=')).toBe(false)
+    for (const signature of [undefined, '', 'v1,', 'v1', signed.signature.replace('v1', 'v2')]) {
+      expect(isSignedByPolar({ ...signed, signature, body, now }, SECRET)).toBe(false)
+    }
+    expect(isSignedByPolar({ ...signed, id: undefined, body, now }, SECRET)).toBe(false)
+    expect(isSignedByPolar({ ...signed, timestamp: 'soon', body, now }, SECRET)).toBe(false)
   })
 
   it('rejects a notice signed long ago', () => {
-    expect(isSignedByPaddle({ signature: sign(body, now), body, now: now + 60_000 }, SECRET)).toBe(true)
-    expect(isSignedByPaddle({ signature: sign(body, now), body, now: now + 3_600_000 }, SECRET)).toBe(false)
+    expect(isSignedByPolar({ ...signed, body, now: now + 60_000 }, SECRET)).toBe(true)
+    expect(isSignedByPolar({ ...signed, body, now: now + 3_600_000 }, SECRET)).toBe(false)
   })
 })
 
-describe('POST /api/v1/paddle/webhook', () => {
-  const configured = testEnv({ PADDLE_WEBHOOK_SECRET: SECRET, PADDLE_PRICE_ID: PRICE })
+describe('POST /api/v1/polar/webhook', () => {
+  const configured = testEnv({ POLAR_WEBHOOK_SECRET: SECRET, POLAR_PRODUCT_ID: PRODUCT })
 
   function post(app: ReturnType<typeof buildTestApp>, notice: unknown, signature?: string) {
     const body = JSON.stringify(notice)
-    const headers = { 'paddle-signature': signature ?? sign(body, Date.now()) }
-    return app.request('/api/v1/paddle/webhook', { method: 'POST', headers, body })
+    const signed = sign(body, Date.now())
+    const headers = {
+      'webhook-id': signed.id,
+      'webhook-timestamp': signed.timestamp,
+      'webhook-signature': signature ?? signed.signature
+    }
+    return app.request('/api/v1/polar/webhook', { method: 'POST', headers, body })
   }
 
   it('stays closed until both keys are set', async () => {
     const handle = vi.fn()
 
-    for (const env of [testEnv(), testEnv({ PADDLE_WEBHOOK_SECRET: SECRET }), testEnv({ PADDLE_PRICE_ID: PRICE })]) {
+    for (const env of [testEnv(), testEnv({ POLAR_WEBHOOK_SECRET: SECRET }), testEnv({ POLAR_PRODUCT_ID: PRODUCT })]) {
       expect((await post(buildTestApp({ env, purchases: { handle } }), sale())).status).toBe(503)
     }
     expect(handle).not.toHaveBeenCalled()
   })
 
-  it('rejects a notice that paddle did not sign', async () => {
+  it('rejects a notice that polar did not sign', async () => {
     const handle = vi.fn()
     const app = buildTestApp({ env: configured, purchases: { handle } })
 
-    expect((await post(app, sale(), sign('{}', Date.now()))).status).toBe(401)
+    expect((await post(app, sale(), sign('{}', Date.now()).signature)).status).toBe(401)
     expect((await post(app, sale(), '')).status).toBe(401)
     expect(handle).not.toHaveBeenCalled()
   })
@@ -123,10 +137,10 @@ describe('POST /api/v1/paddle/webhook', () => {
     const response = await post(buildTestApp({ env: configured, purchases: { handle } }), sale())
 
     expect(response.status).toBe(200)
-    expect(handle).toHaveBeenCalledWith(sale(), PRICE)
+    expect(handle).toHaveBeenCalledWith(sale(), PRODUCT)
   })
 
-  it('answers 500 when it fails, so paddle tries again', async () => {
+  it('answers 500 when it fails, so polar tries again', async () => {
     const handle = vi.fn().mockRejectedValue(new Error('mongo is down'))
 
     expect((await post(buildTestApp({ env: configured, purchases: { handle } }), sale())).status).toBe(500)
@@ -164,7 +178,7 @@ function setup({ accounts = [USER] } = {}) {
   }
 
   const service = createPurchasesService({ repository, users })
-  return { purchases, plus, send: (notice: unknown) => service.handle(notice, PRICE) }
+  return { purchases, plus, send: (notice: unknown) => service.handle(notice, PRODUCT) }
 }
 
 describe('purchases service', () => {
@@ -174,9 +188,9 @@ describe('purchases service', () => {
     await send(sale())
 
     expect(plus.get(USER)).toBe(PAID_AT_MS)
-    expect(purchases.get('txn_1')).toEqual({
+    expect(purchases.get('order_1')).toEqual({
       userId: USER,
-      amount: 1190,
+      amount: 1160,
       currency: 'USD',
       paidAt: new Date(PAID_AT),
       status: 'completed'
@@ -196,7 +210,7 @@ describe('purchases service', () => {
   it('gives nothing for another product', async () => {
     const { purchases, plus, send } = setup()
 
-    await send(sale('txn_1', { priceId: 'pri_other' }))
+    await send(sale('order_1', { productId: 'prod_other' }))
 
     expect(purchases.size).toBe(0)
     expect(plus.size).toBe(0)
@@ -206,100 +220,99 @@ describe('purchases service', () => {
     const { plus, send } = setup({ accounts: [] })
     const report = vi.spyOn(console, 'error')
 
-    await send(sale('txn_1', { customData: null }))
-    await send(sale('txn_2', { customData: { userId: 'nobody' } }))
-    await send(sale('txn_3'))
+    await send(sale('order_1', { metadata: null }))
+    await send(sale('order_2', { metadata: { reference_id: 'nobody' } }))
+    await send(sale('order_3'))
 
     expect(plus.size).toBe(0)
     expect(report).toHaveBeenCalledTimes(3)
-    expect(report.mock.calls.map(([line]) => JSON.parse(line as string).transactionId)).toEqual([
-      'txn_1',
-      'txn_2',
-      'txn_3'
+    expect(report.mock.calls.map(([line]) => JSON.parse(line as string).orderId)).toEqual([
+      'order_1',
+      'order_2',
+      'order_3'
     ])
   })
 
-  it.each(['adjustment.created', 'adjustment.updated'])('takes plus away on an approved refund (%s)', async (event) => {
+  it('takes plus away on a full refund', async () => {
     const { purchases, plus, send } = setup()
     await send(sale())
 
-    await send(adjustment({}, event))
+    await send(refund())
 
     expect(plus.has(USER)).toBe(false)
-    expect(purchases.get('txn_1')).toMatchObject({ status: 'refunded', userId: USER })
+    expect(purchases.get('order_1')).toMatchObject({ status: 'refunded', userId: USER })
   })
 
-  it.each([{ action: 'chargeback', type: 'partial', items: [] }, { type: 'partial' }, { type: null }])(
-    'takes plus away when all the money returns, however paddle labels it: %o',
-    async (change) => {
+  it.each([dispute('lost'), dispute('prevented'), dispute('prevented', 'dispute.created')])(
+    'takes plus away when a dispute returns the money: $type $data.status',
+    async (notice) => {
       const { plus, send } = setup()
       await send(sale())
 
-      await send(adjustment(change))
+      await send(notice)
 
       expect(plus.has(USER)).toBe(false)
     }
   )
 
   it.each([
-    { status: 'pending_approval' },
-    { status: 'rejected' },
-    { status: 'reversed' },
-    { action: 'credit' },
-    { action: 'chargeback_warning' },
-    { type: 'partial', items: [{ type: 'partial' }] }
-  ])('keeps plus while the money is not returned: %o', async (change) => {
+    refund('order_1', 'partially_refunded'),
+    dispute('early_warning', 'dispute.created'),
+    dispute('needs_response'),
+    dispute('under_review'),
+    dispute('won')
+  ])('keeps plus while the money is not returned: $type $data.status', async (notice) => {
     const { purchases, plus, send } = setup()
     await send(sale())
 
-    await send(adjustment(change))
+    await send(notice)
 
     expect(plus.has(USER)).toBe(true)
-    expect(purchases.get('txn_1')?.status).toBe('completed')
+    expect(purchases.get('order_1')?.status).toBe('completed')
   })
 
   it('keeps plus when the account paid twice and only one payment is returned', async () => {
     const { plus, send } = setup()
-    await send(sale('txn_1'))
-    await send(sale('txn_2'))
+    await send(sale('order_1'))
+    await send(sale('order_2'))
 
-    await send(adjustment())
+    await send(refund('order_1'))
     expect(plus.has(USER)).toBe(true)
 
-    await send(adjustment({ transaction_id: 'txn_2' }))
+    await send(refund('order_2'))
     expect(plus.has(USER)).toBe(false)
   })
 
   it('does not give plus back when the sale notice arrives after its refund', async () => {
     const { purchases, plus, send } = setup()
 
-    await send(adjustment())
+    await send(refund())
     await send(sale())
 
     expect(plus.has(USER)).toBe(false)
-    expect(purchases.get('txn_1')).toMatchObject({ status: 'refunded', userId: USER })
+    expect(purchases.get('order_1')).toMatchObject({ status: 'refunded', userId: USER })
   })
 
   it('ignores other notices and fails on a sale it cannot read', async () => {
     const { purchases, send } = setup()
 
-    await send({ event_type: 'customer.created', data: { id: 'ctm_1' } })
+    await send({ type: 'customer.created', data: { id: 'customer_1' } })
     expect(purchases.size).toBe(0)
 
-    await expect(send({ event_type: 'transaction.completed', data: { id: 'txn_1' } })).rejects.toThrow()
+    await expect(send({ type: 'order.paid', data: { id: 'order_1' } })).rejects.toThrow()
   })
 })
 
 describe('purchases repository', () => {
   const stored = (doc: unknown) => ({ lean: async () => doc }) as never
-  const payment = { userId: USER, amount: 1190, currency: 'USD', paidAt: new Date(PAID_AT) }
+  const payment = { userId: USER, amount: 1160, currency: 'USD', paidAt: new Date(PAID_AT) }
 
   it('never reopens a refunded purchase when the sale is recorded again', async () => {
     const update = vi.spyOn(PurchaseModel, 'findByIdAndUpdate').mockReturnValue(stored({ status: 'refunded' }))
 
-    expect(await purchasesRepository.record('txn_1', payment)).toBe('refunded')
+    expect(await purchasesRepository.record('order_1', payment)).toBe('refunded')
     expect(update).toHaveBeenCalledWith(
-      'txn_1',
+      'order_1',
       { $set: payment, $setOnInsert: { status: 'completed' } },
       { upsert: true, returnDocument: 'after' }
     )
@@ -307,10 +320,10 @@ describe('purchases repository', () => {
 
   it('answers whose purchase was refunded, if it knows it', async () => {
     const update = vi.spyOn(PurchaseModel, 'findByIdAndUpdate').mockReturnValue(stored({ userId: USER }))
-    expect(await purchasesRepository.refund('txn_1')).toBe(USER)
+    expect(await purchasesRepository.refund('order_1')).toBe(USER)
 
     update.mockReturnValue(stored({}))
-    expect(await purchasesRepository.refund('txn_1')).toBeNull()
+    expect(await purchasesRepository.refund('order_1')).toBeNull()
   })
 
   it('goes away with the account', async () => {
