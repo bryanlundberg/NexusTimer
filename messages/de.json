@@ -1768,7 +1768,7 @@
       },
       "emblem-growth": "Dein Emblem wird mit der Zeit gelöst",
       "emblem-growth-description": "Je länger du Plus hast, desto mehr Stufen leuchten auf. Tippe auf eine, um sie anzusehen.",
-      "emblem-label": "{count, plural, =0 {Plus seit weniger als einem Monat} one {Plus seit # Monat} other {Plus seit # Monaten}}: {tier}",
+      "emblem-label": "{count, plural, =0 {Plus seit weniger als einem Monat} one {Plus seit # Monat} other {Plus seit # Monaten}}",
       "months": "{count, plural, =0 {Ab Tag 1} one {# Monat} other {# Monate}}",
       "effects": {
         "none": "Keine Animation",
@@ -2075,7 +2075,7 @@
         "note": "Läuft einmal, wenn jemand mit der Maus über deine Karte fährt."
       }
     },
-    "emblem-note": "Es beginnt mit dem Cross, und je länger du Plus hast, desto mehr Stufen leuchten auf. Die letzte kommt nach drei Jahren.",
+    "emblem-note": "Je länger du Plus hast, desto mehr Stufen leuchten auf. Die letzte kommt nach drei Jahren.",
     "free": {
       "title": "Womit du übst, bleibt kostenlos",
       "text": "Timer, Statistiken, Algorithmen, Trainer, Live-Räume und Cloud-Backups sind kostenlos und ohne Werbung. Plus ändert nur, wie dein Profil aussieht, und hilft, NexusTimer am Laufen zu halten."
