@@ -7,7 +7,6 @@ import { STYLE_COMBINATIONS } from '@/entities/profile-style/model/types'
 import type { UserDocument } from '@/entities/user/model/user'
 import { PlusOffer } from '@/features/buy-plus/ui/PlusOffer'
 import { STUDIO_TABS, type StudioTab, useStyleStudio } from '@/features/profile-style-studio/model/useStyleStudio'
-import { CommunityPreviewSwitch } from '@/features/profile-style-studio/ui/CommunityPreviewSwitch'
 import { PlusActions } from '@/features/profile-style-studio/ui/PlusActions'
 import { StudioActions } from '@/features/profile-style-studio/ui/StudioActions'
 import { StudioPanel } from '@/features/profile-style-studio/ui/StudioPanel'
@@ -52,7 +51,6 @@ export function StyleStudio({ user }: { user: UserDocument }) {
           <StylePreview user={user} styled={draft} layoutId="style-studio-view" />
           {actions}
           {offer}
-          <CommunityPreviewSwitch />
         </aside>
 
         <div className="sticky top-0 z-30 -mx-3 flex flex-col gap-3 border-b border-border/60 bg-background px-3 py-3 sm:-mx-4 sm:px-4 md:top-14 lg:hidden">
@@ -87,8 +85,6 @@ export function StyleStudio({ user }: { user: UserDocument }) {
             />
           </TabsContent>
         </Tabs>
-
-        <CommunityPreviewSwitch className="lg:hidden" />
       </div>
     </>
   )
