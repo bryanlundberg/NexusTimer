@@ -11,7 +11,7 @@ interface PlateBackdropProps {
 
 export function PlateBackdrop({ plate, seed, wide = false, className }: PlateBackdropProps) {
   return (
-    <div aria-hidden className={cn('pointer-events-none absolute overflow-hidden', className)}>
+    <div aria-hidden data-style-plate="" className={cn('pointer-events-none absolute overflow-hidden', className)}>
       {plate === 'none' ? (
         <div className="size-full bg-linear-to-br from-(--st-a) to-(--st-c)" />
       ) : (
