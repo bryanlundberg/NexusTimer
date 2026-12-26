@@ -11,6 +11,7 @@ import PlatformSection from './PlatformSection'
 import UnifiedSection from './UnifiedSection'
 import TestimonialRotator from './TestimonialRotator'
 import FeatureGrid from './FeatureGrid'
+import PlusSection from './PlusSection'
 import OpenSourceSection from './OpenSourceSection'
 import FaqSection from './FaqSection'
 import ClosingPanel from './ClosingPanel'
@@ -73,6 +74,8 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
                         <VelocityMarquee />
                         <FeatureGrid />
                         <SectionBand variant="hatch" />
+                        <PlusSection />
+                        <SectionBand />
                         <OpenSourceSection />
                         <SectionBand />
                         <TestimonialRotator />

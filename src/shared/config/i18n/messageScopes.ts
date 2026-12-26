@@ -3,7 +3,18 @@ import type { AbstractIntlMessages } from 'next-intl'
 
 const SHELL = ['Cookies', 'Index.Offline']
 
-const LANDING = ['LandingPage', 'Metadata.pages']
+const LANDING = [
+  'LandingPage',
+  'Metadata.pages',
+  'PricingPage.closing',
+  'PricingPage.intro',
+  'PricingPage.cta',
+  'PricingPage.hint',
+  'PricingPage.try',
+  'PricingPage.parts',
+  'PricingPage.facts.payment.title',
+  'Index.ProfileStyle.emblem-label'
+]
 
 const PRICING = [
   'PricingPage',
