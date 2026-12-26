@@ -32,7 +32,7 @@ import { healthRoutes, type HealthChecks } from './modules/health/health.routes'
 import { profilesRoutes } from './modules/profiles/profiles.routes'
 import type { ProfilesService } from './modules/profiles/profiles.service'
 import type { ProductsService } from './modules/products/products.service'
-import { paddleRoutes } from './modules/purchases/paddle.routes'
+import { polarRoutes } from './modules/purchases/polar.routes'
 import type { PurchasesService } from './modules/purchases/purchases.service'
 import { presenceRoutes } from './modules/realtime/presence.routes'
 import type { PresenceStore } from './modules/realtime/presence.store'
@@ -127,8 +127,8 @@ export function createApp(deps: AppDeps) {
   app.route('/v1/blocks', blocksRoutes(deps.blocks, signedIn))
   app.route('/v1/privacy', privacyRoutes(deps.privacy, signedIn))
   app.route(
-    '/v1/paddle',
-    paddleRoutes({ secret: env.PADDLE_WEBHOOK_SECRET, priceId: env.PADDLE_PRICE_ID }, deps.purchases)
+    '/v1/polar',
+    polarRoutes({ secret: env.POLAR_WEBHOOK_SECRET, productId: env.POLAR_PRODUCT_ID }, deps.purchases)
   )
   app.route('/v1/presence', presenceRoutes(deps.presence, signedIn))
   app.route('/v1/chats', chatsRoutes(deps.chats, signedIn))
