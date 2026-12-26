@@ -13,12 +13,11 @@ export function StyleEmblem({ shape, months, className }: StyleEmblemProps) {
   const t = useTranslations('Index.ProfileStyle')
   if (shape === 'none') return null
 
-  const tier = emblemTierFor(months)
-  const label = t('emblem-label', { tier: tier.label, count: months })
+  const label = t('emblem-label', { count: months })
 
   return (
     <span role="img" aria-label={label} title={label} className="relative z-10 flex shrink-0">
-      <EmblemGem shape={shape} level={tier.level} className={className} />
+      <EmblemGem shape={shape} level={emblemTierFor(months).level} className={className} />
     </span>
   )
 }
