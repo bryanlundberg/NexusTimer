@@ -1759,7 +1759,7 @@
     },
     "Plus": {
       "get": "Dapatkan Plus seharga {price}",
-      "offer": "Sekali bayar, jadi milikmu selamanya. Semua orang melihat gayamu dan kamu membantu NexusTimer tetap berjalan.",
+      "offer": "Sekali bayar, ditambah pajak sesuai negaramu, dan jadi milikmu selamanya. Semua orang melihat gayamu dan kamu membantu NexusTimer tetap berjalan.",
       "legal": "Dengan membeli Plus, kamu menyetujui <terms>Ketentuan Layanan</terms> dan <refund>Kebijakan Pengembalian Dana</refund> kami.",
       "activating": "Mengaktifkan Plus…",
       "thanks": "Terima kasih sudah mendukung NexusTimer!",
@@ -2123,7 +2123,7 @@
     "facts": {
       "payment": {
         "title": "Sekali bayar",
-        "text": "{price}, sudah termasuk pajak. Bayar dengan kartu atau PayPal. Nomor lengkap kartumu tidak pernah sampai ke kami."
+        "text": "{price} ditambah pajak, tergantung negaramu. Kamu melihat totalnya sebelum mengonfirmasi. Bayar dengan kartu atau PayPal. Nomor lengkap kartumu tidak pernah sampai ke kami."
       },
       "seller": {
         "title": "Dijual oleh Paddle",
