@@ -1,9 +1,8 @@
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ThemeProvider } from '@/components/theme-provider'
 import { DEFAULT_STYLE } from '@/entities/profile-style/lib/normalizeStyle'
 import { type ProfileStyle, STYLE_EFFECTS } from '@/entities/profile-style/model/types'
-import { useProfileStyleStore } from '@/entities/profile-style/model/useProfileStyleStore'
 import type { UserDocument } from '@/entities/user/model/user'
 import { ProfileScene } from '@/widgets/people/ui/ProfileScene'
 
@@ -14,13 +13,16 @@ const animate = vi.fn(function (this: Element, _frames: unknown, _timing: unknow
 const user = { _id: 'user-1', name: 'Ana', username: 'ana', image: '' } as UserDocument
 const root = document.documentElement
 
-const wear = (style: Partial<ProfileStyle>) =>
-  useProfileStyleStore.getState().save(user._id, { style: { ...DEFAULT_STYLE, ...style }, months: 3 })
+let owner = user
+
+const wear = (style: Partial<ProfileStyle>) => {
+  owner = { ...user, plus: { since: Date.now() }, profileStyle: { ...DEFAULT_STYLE, ...style } }
+}
 
 const app = (isProfileOpen = true) => (
   <ThemeProvider attribute="class" defaultTheme="light">
     {isProfileOpen && (
-      <ProfileScene user={user} header={<header>Header</header>}>
+      <ProfileScene user={owner} header={<header>Header</header>}>
         <p>About</p>
       </ProfileScene>
     )}
@@ -38,7 +40,7 @@ beforeEach(() => {
   vi.clearAllMocks()
   localStorage.setItem('theme', 'light')
   root.className = 'light'
-  useProfileStyleStore.setState({ saved: {} })
+  owner = user
   vi.stubGlobal('matchMedia', () => ({ matches: false, addListener() {}, removeListener() {} }))
   vi.stubGlobal('CSS', { registerProperty: vi.fn() })
   Object.assign(Element.prototype, { animate })
@@ -80,10 +82,11 @@ describe('profile that dresses the app', () => {
 
   it('follows a style that changes while the profile is open', () => {
     wear({ plastic: 'black' })
-    render(app())
+    const { rerender } = render(app())
     const before = themeSheet()?.textContent
 
-    act(() => wear({ plastic: 'white' }))
+    wear({ plastic: 'white' })
+    rerender(app())
 
     expect(themeSheet()?.textContent).not.toBe(before)
     expect(root.classList.contains('light')).toBe(true)
@@ -91,14 +94,16 @@ describe('profile that dresses the app', () => {
 
   it('tells the glass over the art which plastic it has to cover', () => {
     wear({ plastic: 'black' })
-    const { container } = render(app())
+    const { container, rerender } = render(app())
     const plastic = () => container.querySelector('[data-plastic]')?.getAttribute('data-plastic')
     expect(plastic()).toBe('black')
 
-    act(() => wear({ plastic: 'white' }))
+    wear({ plastic: 'white' })
+    rerender(app())
     expect(plastic()).toBe('white')
 
-    act(() => useProfileStyleStore.getState().remove(user._id))
+    owner = user
+    rerender(app())
     expect(plastic()).toBeUndefined()
   })
 
@@ -165,7 +170,7 @@ describe('change of colors around a profile', () => {
     wear({ plastic: 'black' })
     render(
       <ThemeProvider attribute="class" defaultTheme="light">
-        <ProfileScene user={user} header={null}>
+        <ProfileScene user={owner} header={null}>
           <button className="field" id="action" />
           <div data-slot="tabs">
             <button className="field" id="filter" />
@@ -183,7 +188,7 @@ describe('change of colors around a profile', () => {
     const { rerender } = render(app())
     animate.mockClear()
 
-    act(() => wear({ plastic: 'black' }))
+    wear({ plastic: 'black' })
     rerender(app())
 
     expect(animate).not.toHaveBeenCalled()
