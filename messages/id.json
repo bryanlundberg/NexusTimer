@@ -1688,7 +1688,7 @@
     },
     "ProfileStyle": {
       "title": "Gaya profil",
-      "description": "Hias kartu, profil, dan barismu di peringkat. Ada {count} kombinasi.",
+      "description": "Hias kartu, barismu di peringkat, dan seluruh aplikasi di profilmu. Ada {count} kombinasi.",
       "edit": "Edit gaya",
       "scramble": "Acak",
       "cancel": "Batal",
@@ -1712,7 +1712,8 @@
         "frame": "Bingkai",
         "name": "Nama",
         "emblem": "Emblem",
-        "finish": "Lapisan"
+        "finish": "Lapisan",
+        "effect": "Animasi"
       },
       "plastic": "Plastik",
       "plastics": {
@@ -1735,14 +1736,26 @@
         "frosted": "Frosted",
         "gloss": "Mengilap",
         "uv": "Lapisan UV",
-        "led": "LED"
+        "led": "LED",
+        "glitter": "Glitter",
+        "brushed": "Logam sikat",
+        "holo": "Holografik",
+        "crystal": "Kristal"
       },
       "emblem-growth": "Emblemmu terselesaikan seiring waktu",
       "emblem-growth-description": "Tiap tahap menyala makin lama kamu memiliki Plus. Ketuk salah satu untuk melihatnya.",
       "emblem-label": "{count, plural, =0 {Plus kurang dari sebulan} other {Plus selama # bulan}}: {tier}",
       "months": "{count, plural, =0 {Sejak hari pertama} other {# bulan}}",
-      "community": "Tampilkan semua orang dengan gaya",
-      "community-description": "Memberi contoh gaya untuk setiap orang di komunitas dan peringkat. Hanya kamu yang melihatnya, di perangkat ini."
+      "effects": {
+        "none": "Tanpa animasi",
+        "shine": "Kilau",
+        "turn": "Putaran layer",
+        "wave": "Gelombang stiker",
+        "burst": "Ledakan",
+        "chase": "Cahaya tepi",
+        "spin": "Putaran bingkai",
+        "snap": "Magnet"
+      }
     },
     "Plus": {
       "get": "Dapatkan Plus seharga {price}",
@@ -2067,7 +2080,7 @@
   },
   "PricingPage": {
     "title": "Plus: {price},\nsekali bayar, selamanya",
-    "intro": "Plus menghias kartu, profil, dan barismu di peringkat. Kamu bayar sekali saja, tanpa langganan, dan membantu NexusTimer tetap berjalan.",
+    "intro": "Plus menghias kartu dan barismu di peringkat, dan siapa pun yang membuka profilmu melihat seluruh aplikasi dengan gayamu. Kamu bayar sekali saja, tanpa langganan, dan membantu NexusTimer tetap berjalan.",
     "cta": "Rancang gayaku",
     "hint": "Mencobanya gratis. Kamu baru membayar saat ingin semua orang melihatnya.",
     "try": "Coba gaya lain",
@@ -2096,6 +2109,10 @@
       "emblems": {
         "title": "Emblem",
         "note": "Satu per puzzle, di samping namamu."
+      },
+      "effects": {
+        "title": "Animasi",
+        "note": "Bergerak sekali saat kartumu disorot kursor."
       }
     },
     "emblem-note": "Dimulai dari cross, dan tiap tahap menyala makin lama kamu memiliki Plus, hingga tiga tahun.",
@@ -2110,15 +2127,11 @@
       },
       "seller": {
         "title": "Dijual oleh Paddle",
-        "text": "Paddle memproses pembayaran, mengirim struk, dan namanya yang muncul di tagihanmu. Jika kamu masih di bawah umur, minta izin orang tua sebelum membeli."
+        "text": "Paddle memproses pembayaran, mengirim struk, dan namanya yang muncul di tagihanmu. Paddle juga menangani pengembalian dana, sesuai <policy>kebijakan pengembalian dana</policy>. Jika kamu masih di bawah umur, minta izin orang tua sebelum membeli."
       },
       "keep": {
         "title": "Tersimpan di akunmu",
         "text": "Aktif dalam hitungan detik dan jadi milikmu selama NexusTimer ada. Ganti gaya kapan saja, sesering yang kamu mau."
-      },
-      "refund": {
-        "title": "{days} hari untuk berubah pikiran",
-        "text": "Kalau tidak cocok, semua uangmu kami kembalikan, tanpa pertanyaan. Baca <policy>kebijakan pengembalian dana</policy>."
       }
     },
     "closing": "Akan seperti apa profilmu?"
