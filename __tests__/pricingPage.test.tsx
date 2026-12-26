@@ -7,7 +7,7 @@ import messages from '../messages/en.json'
 import RefundPolicyPage, { metadata as refundMetadata } from '@/app/[locale]/(legal)/refund-policy/page'
 import { PlusOffer } from '@/features/buy-plus/ui/PlusOffer'
 import { pricingMessages } from '@/shared/config/i18n/messageScopes'
-import { PLUS_PRICE, REFUND_DAYS } from '@/shared/config/plus'
+import { PLUS_PRICE } from '@/shared/config/plus'
 import { PRICING_SETS } from '@/widgets/pricing/model/sampleProfile'
 import { PricingShowcase } from '@/widgets/pricing/ui/PricingShowcase'
 
@@ -132,24 +132,25 @@ describe('before paying', () => {
 })
 
 describe('refund policy', () => {
-  it('gives the same days everywhere, never fewer than the 14 Paddle asks for', () => {
+  it('says that sales are final and offers no days to change your mind', () => {
     const { container } = show(<RefundPolicyPage />)
 
-    expect(REFUND_DAYS).toBeGreaterThanOrEqual(14)
-    expect(screen.getByRole('heading', { level: 2, name: `After ${REFUND_DAYS} days` })).toBeInTheDocument()
-    expect(container).toHaveTextContent(`within ${REFUND_DAYS} days of your purchase`)
-    expect(refundMetadata.description).toContain(`${REFUND_DAYS} days`)
+    expect(container).toHaveTextContent('all sales are final')
+    expect(container).not.toHaveTextContent(/days of your purchase/)
+    expect(refundMetadata.description).toContain('final sale')
     expect([...refundMetadata.description!].length).toBeLessThanOrEqual(160)
   })
 
-  it('leaves each request to Paddle, without promising the money or ruling a refund out', () => {
+  it('keeps the cases where the money must be returned', () => {
     const { container } = show(<RefundPolicyPage />)
 
-    expect(screen.getAllByRole('link', { name: 'paddle.net' })[0]).toHaveAttribute('href', 'https://paddle.net')
-    expect(screen.getByRole('link', { name: 'Refund Policy' })).toHaveAttribute(
+    expect(container).toHaveTextContent('charged twice')
+    expect(container).toHaveTextContent('does not work as described')
+    expect(container).toHaveTextContent('Nothing in this policy limits the rights you have')
+    expect(screen.getByRole('link', { name: 'Buyer Terms' })).toHaveAttribute(
       'href',
-      'https://www.paddle.com/legal/refund-policy'
+      'https://polar.sh/legal/checkout-buyer-terms'
     )
-    expect(container).not.toHaveTextContent(/all your money|no questions|final sale|sales are final|no refunds/i)
+    expect(container).not.toHaveTextContent(/all your money|no questions/i)
   })
 })
