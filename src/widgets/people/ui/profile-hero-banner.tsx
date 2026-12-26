@@ -9,7 +9,6 @@ import { WcaBadge } from '@/shared/ui/wca-badge/WcaBadge'
 import { CountryFlag } from '@/shared/ui/country-flag/CountryFlag'
 import { getCountryName } from '@/shared/lib/getCountryName'
 import { ProfileTraits } from '@/entities/user/ui/ProfileTraits'
-import { replayFrame } from '@/entities/profile-style/lib/replayFrame'
 import { useProfileStyle } from '@/entities/profile-style/model/useProfileStyle'
 import { FramedAvatar } from '@/entities/profile-style/ui/FramedAvatar'
 import { StyledName } from '@/entities/profile-style/ui/StyledName'
@@ -82,7 +81,6 @@ export function ProfileHeroBanner({ user, aside, corner, children }: Props) {
         >
           <div
             data-style-play={styled ? '' : undefined}
-            onPointerEnter={styled ? replayFrame : undefined}
             className={cn('relative shrink-0', styled && '@2xl/profile:mx-6')}
           >
             <FramedAvatar frame={styled?.style.frame ?? 'none'} seed={user._id}>
