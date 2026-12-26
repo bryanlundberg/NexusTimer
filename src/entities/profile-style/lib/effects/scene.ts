@@ -49,7 +49,7 @@ export function findScene(surface: Element): EffectScene | null {
   }
 }
 
-export function readColors({ stage }: EffectScene) {
+export function readColors({ stage }: Pick<EffectScene, 'stage'>) {
   const css = getComputedStyle(stage)
   const read = (name: string) => css.getPropertyValue(`--st-${name}`).trim()
   const accents = ['a', 'b', 'c', 'd'].map(read)
