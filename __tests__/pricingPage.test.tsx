@@ -88,8 +88,8 @@ describe('pricing page', () => {
       [parts.frames.title, 41],
       [parts.plates.title, 50],
       [parts.colors.title, 36],
-      [parts.names.title, 15],
-      [parts.finishes.title, 16],
+      [parts.names.title, 14],
+      [parts.finishes.title, 15],
       [parts.effects.title, 23],
       [parts.emblems.title, 6]
     ]) {

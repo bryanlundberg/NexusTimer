@@ -10,8 +10,7 @@
 .split,
 .horizon,
 .stripes,
-.facets,
-.halftone {
+.facets {
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -73,15 +72,6 @@
     1.5em 100%,
     1.1em 100%;
 }
-.halftone {
-  background-color: var(--st-ink);
-  background-image:
-    linear-gradient(transparent 62%, var(--st-text-a) 78%),
-    radial-gradient(circle, var(--st-text-a) 44%, transparent 50%);
-  background-size:
-    auto,
-    0.17em 0.17em;
-}
 .block {
   color: var(--st-ink);
   text-shadow:
@@ -135,7 +125,6 @@
   .horizon,
   .stripes,
   .facets,
-  .halftone,
   .marker {
     background-image: none;
     -webkit-text-fill-color: currentcolor;

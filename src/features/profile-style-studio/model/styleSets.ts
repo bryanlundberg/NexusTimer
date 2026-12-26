@@ -43,7 +43,7 @@ export const STYLE_SETS: readonly StyleSet[] = [
   set('Fairy ring', 'tinted', 'orchid', 'glow-shrooms', 'moth', 'glow', 'skewb', 'matte', 'fireflies'),
   set('Full moon', 'black', 'sunset', 'moon-valley', 'kitsune', 'foil', 'cube', 'matte', 'paper-flock'),
   set('Quicksilver', 'black', 'arctic', 'chrome', 'mercury', 'split', 'square1', 'crystal', 'shatter'),
-  set('Paper theater', 'pastel', 'arcade', 'cutouts', 'jester', 'block', 'square1', 'crumpled', 'brush-ribbon'),
+  set('Paper theater', 'pastel', 'arcade', 'cutouts', 'jester', 'block', 'square1', 'comic', 'brush-ribbon'),
   set('Rose garden', 'black', 'watermelon', 'peacock', 'briar', 'duo', 'megaminx', 'leak', 'bloom'),
   set('World record', 'black', 'gold', 'isometric', 'laurel', 'foil', 'cube', 'gloss', 'burst'),
   set('Neon sign', 'black', 'orchid', 'tps', 'halo', 'glow', 'cube', 'led', 'chase'),

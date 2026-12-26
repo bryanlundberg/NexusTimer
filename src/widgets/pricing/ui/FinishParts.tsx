@@ -10,7 +10,7 @@ export function FinishParts({ profileStyle }: PartsProps) {
   const t = useTranslations('Index.ProfileStyle')
 
   return (
-    <PartsTray profileStyle={profileStyle} className="grid grid-cols-2 gap-1.5 p-1.5 lg:grid-cols-4">
+    <PartsTray profileStyle={profileStyle} className="grid grid-cols-3 gap-1.5 p-1.5 lg:grid-cols-5">
       {STYLE_FINISHES.map((finish) => (
         <span key={finish}>
           <span className="relative isolate block aspect-[8/5] overflow-hidden bg-background">

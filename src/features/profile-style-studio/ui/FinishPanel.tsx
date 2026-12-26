@@ -9,7 +9,7 @@ export function FinishPanel({ user, style, onChange }: StylePanelProps) {
   const t = useTranslations('Index.ProfileStyle')
 
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
       {STYLE_FINISHES.map((finish) => (
         <StyleTile
           key={finish}

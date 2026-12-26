@@ -8,7 +8,7 @@ export function NamePanel({ user, style, onChange }: StylePanelProps) {
   const t = useTranslations('Index.ProfileStyle')
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-3 sm:grid-cols-3">
       {STYLE_NAMES.map((name) => (
         <StyleTile
           key={name}
