@@ -1760,8 +1760,10 @@
     "Plus": {
       "get": "Nhận Plus với giá {price}",
       "offer": "Trả một lần, cộng thuế tùy theo quốc gia, dùng mãi mãi. Mọi người đều thấy phong cách của bạn và bạn giúp duy trì NexusTimer.",
-      "legal": "Khi mua Plus, bạn đồng ý với <terms>Điều khoản dịch vụ</terms> và <refund>Chính sách hoàn tiền</refund> của chúng tôi.",
+      "legal": "Giao dịch mua là cuối cùng, nên hãy thử phong cách của bạn trước. Khi mua Plus, bạn đồng ý với <terms>Điều khoản dịch vụ</terms> và <refund>Chính sách hoàn tiền</refund> của chúng tôi.",
       "activating": "Đang kích hoạt Plus…",
+      "last-turn": "Chỉ còn một lượt xoay",
+      "last-turn-hint": "Chạm vào khối rubik để mở Plus của bạn.",
       "thanks": "Cảm ơn bạn đã ủng hộ NexusTimer!",
       "thanks-description": "Plus là của bạn mãi mãi và phong cách đã được lưu. Trên bảng xếp hạng có thể mất tới một giờ mới hiện.",
       "pending": "Đã thanh toán xong",
@@ -2123,11 +2125,11 @@
     "facts": {
       "payment": {
         "title": "Chỉ trả một lần",
-        "text": "{price} cộng thuế, tùy theo quốc gia của bạn. Bạn thấy tổng số tiền trước khi xác nhận. Thanh toán bằng thẻ hoặc PayPal. Chúng tôi không bao giờ nhận được số thẻ đầy đủ của bạn."
+        "text": "{price} cộng thuế, tùy theo quốc gia của bạn. Bạn thấy tổng số tiền trước khi xác nhận. Thanh toán bằng thẻ. Chúng tôi không bao giờ nhận được số thẻ đầy đủ của bạn."
       },
       "seller": {
-        "title": "Paddle là bên bán",
-        "text": "Paddle thu tiền, gửi biên lai và là tên bạn sẽ thấy trên sao kê. Paddle cũng xử lý việc hoàn tiền theo <policy>chính sách hoàn tiền</policy>. Nếu bạn chưa đủ 18 tuổi, hãy hỏi ý kiến bố mẹ trước khi mua."
+        "title": "Polar là bên bán",
+        "text": "Polar thu tiền và gửi biên lai. Giao dịch mua là cuối cùng, xem <policy>chính sách hoàn tiền</policy>. Nếu bạn chưa đủ 18 tuổi, hãy hỏi ý kiến bố mẹ trước khi mua."
       },
       "keep": {
         "title": "Luôn ở trong tài khoản của bạn",
