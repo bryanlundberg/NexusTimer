@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import { englishPageMetadata } from '@/shared/config/i18n/pageMetadata'
-import { REFUND_DAYS } from '@/shared/config/plus'
 import { H2, LegalBody, Li, Para } from '@/shared/ui/typography/Typography'
 import LegalHero from '@/app/[locale]/(legal)/_components/LegalHero'
+import { SUPPORT_EMAIL } from '@/shared/config/support'
 
 export const metadata: Metadata = englishPageMetadata(
   '/terms-of-service',
@@ -13,7 +13,7 @@ export const metadata: Metadata = englishPageMetadata(
 export default function TosPage() {
   return (
     <>
-      <LegalHero title="Terms of Service" intro="Last updated: December 25, 2026" />
+      <LegalHero title="Terms of Service" intro="Last updated: December 26, 2026" />
 
       <LegalBody>
         <Para>
@@ -61,8 +61,7 @@ export default function TosPage() {
           </Li>
           <Li>Do not sell, rent or transfer your account.</Li>
           <Li>
-            Tell us at contact.nexustimer@gmail.com if you believe someone else has accessed your account, and change
-            your password.
+            Tell us at {SUPPORT_EMAIL} if you believe someone else has accessed your account, and change your password.
           </Li>
         </ul>
         <Para>
@@ -129,7 +128,7 @@ export default function TosPage() {
           Direct messages are private between the people in the conversation, and we do not monitor them. We may review
           content that is reported to us, or when it is necessary to enforce these Terms, protect our users or comply
           with the law, and we may remove content that breaks these Terms. You can block other users at any time, and
-          report abuse by emailing contact.nexustimer@gmail.com.
+          report abuse by emailing {SUPPORT_EMAIL}.
         </Para>
         <Para>
           You are responsible for your interactions with other users. We are not required to get involved in disputes
@@ -147,7 +146,7 @@ export default function TosPage() {
         <H2>9. Third-party services and hardware</H2>
         <Para>
           The Service lets you use or link to services and devices run by others, including sign-in with Google or
-          Discord, WCA account linking, payments through Paddle, links on user profiles, Discord and GitHub, and smart
+          Discord, WCA account linking, payments through Polar, links on user profiles, Discord and GitHub, and smart
           cubes and timers made by third parties. Their own terms and policies apply, and we are not responsible for
           them. NexusTimer is not affiliated with the WCA or with any cube or timer manufacturer, and we do not
           guarantee that any particular device will work with the Service.
@@ -164,21 +163,19 @@ export default function TosPage() {
           <a className="underline" href="/pricing">
             Pricing
           </a>{' '}
-          page does not include taxes. Paddle adds them depending on your country, and you see the total before you pay.
+          page does not include taxes. Polar adds them depending on your country, and you see the total before you pay.
         </Para>
         <Para>
-          Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all
-          our orders. Paddle provides all customer service inquiries and handles returns. When you buy, you also accept
-          Paddle’s{' '}
-          <a className="underline" href="https://www.paddle.com/legal/buyer-terms" target="_blank" rel="noreferrer">
+          Plus is sold by Polar Software, Inc., the authorized reseller and Merchant of Record for all our orders. Polar
+          charges you, collects the taxes and sends your receipt. When you buy, you also accept Polar’s{' '}
+          <a className="underline" href="https://polar.sh/legal/checkout-buyer-terms" target="_blank" rel="noreferrer">
             Buyer Terms
           </a>
-          . You can also email us about any purchase at contact.nexustimer@gmail.com.
+          . For help with a purchase, email us at {SUPPORT_EMAIL}.
         </Para>
         <ul className="list-disc pl-6">
           <Li>
-            <strong>Refunds.</strong> You can ask Paddle for a refund within {REFUND_DAYS} days of your purchase, and
-            Paddle reviews each request. See our{' '}
+            <strong>Refunds.</strong> All sales are final. The few cases where a payment is returned are in our{' '}
             <a className="underline" href="/refund-policy">
               Refund Policy
             </a>
@@ -283,7 +280,7 @@ export default function TosPage() {
         </ul>
 
         <H2>Contact</H2>
-        <Para>If you have any question about these Terms, email us at contact.nexustimer@gmail.com.</Para>
+        <Para>If you have any question about these Terms, email us at {SUPPORT_EMAIL}.</Para>
       </LegalBody>
     </>
   )
