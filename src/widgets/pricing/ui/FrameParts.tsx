@@ -13,7 +13,7 @@ export function FrameParts({ profileStyle }: PartsProps) {
       className="flex flex-wrap justify-center gap-y-6 px-2 py-6 sm:gap-y-8 sm:py-8"
     >
       {FRAMES.map((frame) => (
-        <span key={frame} aria-hidden className="flex w-1/5 justify-center lg:w-1/8">
+        <span key={frame} aria-hidden className="flex w-1/5 justify-center lg:w-1/7">
           <StudioAvatar user={SAMPLE_PROFILE} frame={frame} className="size-10 sm:size-14" />
         </span>
       ))}

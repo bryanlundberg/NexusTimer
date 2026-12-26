@@ -1,10 +1,11 @@
-import type { ComponentType } from 'react'
+import { type ComponentType, Suspense } from 'react'
 import type { StyleFrame } from '../model/types'
-import type { FrameArtProps } from './frames/types'
+import type { FrameArtProps, LayeredFrameProps } from './frames/types'
 import { CoreFrame } from './frames/CoreFrame'
 import { HaloFrame } from './frames/HaloFrame'
 import { LaurelFrame } from './frames/LaurelFrame'
 import { LayerFrame } from './frames/LayerFrame'
+import { LAZY_FRAMES } from './frames/lazyFrames'
 import { MaglevFrame } from './frames/MaglevFrame'
 import { MegaminxFrame } from './frames/MegaminxFrame'
 import { NexusFrame } from './frames/NexusFrame'
@@ -34,6 +35,8 @@ const RINGS: Partial<Record<StyleFrame, ComponentType<FrameArtProps>>> = {
   shards: ShardsFrame
 }
 
+const LAYERED: Partial<Record<StyleFrame, ComponentType<LayeredFrameProps>>> = { orbit: OrbitFrame, ...LAZY_FRAMES }
+
 interface AvatarFrameProps {
   frame: StyleFrame
   layer: 'back' | 'front'
@@ -41,7 +44,14 @@ interface AvatarFrameProps {
 }
 
 export function AvatarFrame({ frame, layer, seed }: AvatarFrameProps) {
-  if (frame === 'orbit') return <OrbitFrame layer={layer} />
+  const Layered = LAYERED[frame]
+  if (Layered) {
+    return (
+      <Suspense>
+        <Layered layer={layer} />
+      </Suspense>
+    )
+  }
   if (layer === 'front') return null
 
   const Ring = RINGS[frame]

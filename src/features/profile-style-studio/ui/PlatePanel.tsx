@@ -7,7 +7,7 @@ import { StyleTile } from './StyleTile'
 
 export function PlatePanel({ user, style, onChange }: StylePanelProps) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
       {STYLE_PLATES.map((plate) => (
         <div key={plate} className={cn('grid', plate === 'none' && 'col-span-full')}>
           <StyleTile

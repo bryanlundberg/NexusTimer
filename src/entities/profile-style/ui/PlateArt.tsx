@@ -1,4 +1,4 @@
-import type { ComponentType } from 'react'
+import { type ComponentType, Suspense } from 'react'
 import type { StylePlate } from '../model/types'
 import type { PlateArtProps } from './plates/types'
 import { BlueprintPlate } from './plates/BlueprintPlate'
@@ -11,11 +11,13 @@ import { GlassPlate } from './plates/GlassPlate'
 import { HalftonePlate } from './plates/HalftonePlate'
 import { IsometricPlate } from './plates/IsometricPlate'
 import { KaleidoPlate } from './plates/KaleidoPlate'
+import { LAZY_PLATES } from './plates/lazyPlates'
 import { LoopsPlate } from './plates/LoopsPlate'
 import { MosaicPlate } from './plates/MosaicPlate'
 import { NetsPlate } from './plates/NetsPlate'
 import { NotationPlate } from './plates/NotationPlate'
 import { PentaPlate } from './plates/PentaPlate'
+import { PlateFade } from './plates/PlateFade'
 import { PopPlate } from './plates/PopPlate'
 import { PrismPlate } from './plates/PrismPlate'
 import { RushPlate } from './plates/RushPlate'
@@ -50,7 +52,8 @@ const PLATES: Partial<Record<StylePlate, ComponentType<PlateArtProps>>> = {
   kaleido: KaleidoPlate,
   tape: TapePlate,
   silk: SilkPlate,
-  glass: GlassPlate
+  glass: GlassPlate,
+  ...LAZY_PLATES
 }
 
 interface PlateArtComponentProps extends PlateArtProps {
@@ -59,5 +62,5 @@ interface PlateArtComponentProps extends PlateArtProps {
 
 export function PlateArt({ plate, seed, width }: PlateArtComponentProps) {
   const Plate = PLATES[plate]
-  return Plate ? <Plate seed={seed} width={width} /> : null
+  return <Suspense fallback={<PlateFade />}>{Plate ? <Plate seed={seed} width={width} /> : <PlateFade />}</Suspense>
 }

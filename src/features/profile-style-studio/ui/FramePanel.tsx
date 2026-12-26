@@ -9,7 +9,7 @@ export function FramePanel({ user, style, onChange }: StylePanelProps) {
   const t = useTranslations('Index.ProfileStyle')
 
   return (
-    <div className="grid grid-cols-3 gap-3 sm:grid-cols-4">
+    <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
       {STYLE_FRAMES.map((frame) => (
         <StyleTile
           key={frame}

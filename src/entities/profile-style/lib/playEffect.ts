@@ -1,23 +1,8 @@
 import type { MouseEvent, PointerEvent } from 'react'
 import type { StyleEffect } from '../model/types'
-import { burst } from './effects/burst'
-import { chase } from './effects/chase'
-import { type Effect, type EffectRun, findScene } from './effects/scene'
-import { shine, sweepFinish } from './effects/shine'
-import { snap } from './effects/snap'
-import { spin } from './effects/spin'
-import { turn } from './effects/turn'
-import { wave } from './effects/wave'
-
-const EFFECTS: Record<Exclude<StyleEffect, 'none'>, { play: Effect; pose: number }> = {
-  shine: { play: shine, pose: 780 },
-  turn: { play: turn, pose: 400 },
-  wave: { play: wave, pose: 860 },
-  burst: { play: burst, pose: 380 },
-  chase: { play: chase, pose: 900 },
-  spin: { play: spin, pose: 130 },
-  snap: { play: snap, pose: 960 }
-}
+import { EFFECT_POSES, loadEffect, readyEffect } from './effects/catalog'
+import { type EffectRun, findScene } from './effects/scene'
+import { sweepFinish } from './effects/shine'
 
 const running = new WeakMap<Element, EffectRun>()
 const stills = new WeakMap<Element, { show: (duration: number) => void; hide: () => void }>()
@@ -30,7 +15,7 @@ const start = (surface: Element, effect: StyleEffect): EffectRun | null => {
   const light = effect === 'shine' && surface.querySelector('[data-style-light]')
   if (light) return sweepFinish(light)
   const scene = findScene(surface)
-  return scene && EFFECTS[effect].play(scene)
+  return (scene && readyEffect(effect)?.(scene)) ?? null
 }
 
 const end = ({ animations, layer }: EffectRun) => {
@@ -42,6 +27,10 @@ export function playEffect(surface: Element | null, effect: StyleEffect) {
   const host = hostOf(surface)
   if (!surface || !host || running.has(host)) return
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  if (effect !== 'none' && !readyEffect(effect)) {
+    void loadEffect(effect).then((loaded) => loaded && surface.isConnected && playEffect(surface, effect))
+    return
+  }
 
   stills.get(host)?.hide()
   const run = start(surface, effect)
@@ -80,16 +69,21 @@ export function poseEffect(stage: Element | null, effect: StyleEffect) {
     still = start(surface, effect)
     still?.animations.forEach((animation) => {
       animation.pause()
-      animation.currentTime = EFFECTS[effect].pose
+      animation.currentTime = EFFECT_POSES[effect]
     })
     if (duration) still?.layer?.animate({ opacity: [0, 1] }, duration)
   }
   const observer = new ResizeObserver(() => running.has(stage) || show(0))
 
-  stills.set(stage, { show, hide })
-  observer.observe(stage)
+  let isGone = false
+  void loadEffect(effect).then((loaded) => {
+    if (!loaded || isGone) return
+    stills.set(stage, { show, hide })
+    observer.observe(stage)
+  })
 
   return () => {
+    isGone = true
     observer.disconnect()
     stills.delete(stage)
     hide()

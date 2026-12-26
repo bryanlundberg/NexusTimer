@@ -33,6 +33,18 @@ const set = (
 })
 
 export const STYLE_SETS: readonly StyleSet[] = [
+  set('Molten gold', 'black', 'gold', 'marble', 'deco', 'horizon', 'cube', 'engraved', 'curtain'),
+  set('Northern lights', 'black', 'jade', 'aurora', 'zodiac', 'glow', 'skewb', 'matte', 'comet'),
+  set('Dragon lair', 'black', 'jade', 'dragon-gaze', 'dragon', 'duo', 'megaminx', 'matte', 'thunder'),
+  set('Event horizon', 'black', 'ember', 'black-hole', 'eclipse', 'foil', 'cube', 'matte', 'vortex'),
+  set('Deep water', 'tinted', 'galaxy', 'reef', 'kraken', 'layers', 'pyraminx', 'dew', 'tide'),
+  set('Koi garden', 'ivory', 'phoenix', 'koi-pond', 'koi', 'duo', 'skewb', 'dew', 'rain'),
+  set('Downtown', 'black', 'arcade', 'neon-rain', 'neon-sign', 'glitch', 'cube', 'scanlines', 'glitch'),
+  set('Fairy ring', 'tinted', 'orchid', 'glow-shrooms', 'moth', 'glow', 'skewb', 'matte', 'fireflies'),
+  set('Full moon', 'black', 'sunset', 'moon-valley', 'kitsune', 'foil', 'cube', 'matte', 'paper-flock'),
+  set('Quicksilver', 'black', 'arctic', 'chrome', 'mercury', 'split', 'square1', 'crystal', 'shatter'),
+  set('Paper theater', 'pastel', 'arcade', 'cutouts', 'jester', 'block', 'square1', 'crumpled', 'brush-ribbon'),
+  set('Rose garden', 'black', 'watermelon', 'peacock', 'briar', 'duo', 'megaminx', 'leak', 'bloom'),
   set('World record', 'black', 'gold', 'isometric', 'laurel', 'foil', 'cube', 'gloss', 'burst'),
   set('Neon sign', 'black', 'orchid', 'tps', 'halo', 'glow', 'cube', 'led', 'chase'),
   set('Race day', 'white', 'crimson', 'carbon', 'stackmat', 'plain', 'clock', 'gloss', 'shine'),

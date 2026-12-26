@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
-import { createElement } from 'react'
+import { createElement, type ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { prerender } from 'react-dom/static'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { accountStyle, plusMonths } from '@/entities/profile-style/lib/accountStyle'
 import { DEFAULT_STYLE, normalizeSaved, normalizeStyle } from '@/entities/profile-style/lib/normalizeStyle'
@@ -11,12 +12,16 @@ import { styleTokens } from '@/entities/profile-style/model/style-tokens'
 import {
   STYLE_COLORS,
   STYLE_COMBINATIONS,
+  STYLE_EFFECTS,
   STYLE_FINISHES,
+  STYLE_FRAMES,
   STYLE_OPTIONS,
   STYLE_PLASTICS,
   STYLE_PLATES,
   type StyleSlot
 } from '@/entities/profile-style/model/types'
+import { EFFECT_POSES, loadEffect } from '@/entities/profile-style/lib/effects/catalog'
+import { AvatarFrame } from '@/entities/profile-style/ui/AvatarFrame'
 import { FinishLayer } from '@/entities/profile-style/ui/FinishLayer'
 import { PlateArt } from '@/entities/profile-style/ui/PlateArt'
 import { STYLE_SETS } from '@/features/profile-style-studio/model/styleSets'
@@ -27,6 +32,8 @@ const parse = (css: string) => {
   if (!match) throw new Error(`Unexpected color ${css}`)
   return { l: Number(match[1]), c: Number(match[2]), h: Number(match[3]) }
 }
+
+const drawn = async (art: ReactElement) => new Response((await prerender(art)).prelude).text()
 
 const LOOKS = STYLE_PLASTICS.flatMap((plastic) => STYLE_COLORS.map((color) => [plastic, color] as const))
 const slots = Object.keys(STYLE_OPTIONS) as StyleSlot[]
@@ -75,25 +82,43 @@ describe('profile styles', () => {
     for (const set of STYLE_SETS) expect(normalizeStyle(set.style)).toEqual(set.style)
     expect(new Set(STYLE_SETS.map((set) => JSON.stringify(set.style))).size).toBe(STYLE_SETS.length)
     expect(new Set(STYLE_SETS.map((set) => set.id)).size).toBe(STYLE_SETS.length)
-    expect(STYLE_SETS).toHaveLength(24)
+    expect(STYLE_SETS).toHaveLength(36)
   })
 })
 
 describe('textures', () => {
   const plates = STYLE_PLATES.filter((plate) => plate !== 'none')
   const draw = (plate: (typeof plates)[number], seed: string, width = 400) =>
-    renderToStaticMarkup(createElement(PlateArt, { plate, seed, width }))
+    drawn(createElement(PlateArt, { plate, seed, width }))
 
-  it('fills the four and six column grids', () => {
-    expect(plates.length % 12).toBe(0)
+  it('fills the five column grids', () => {
+    expect(plates.length % 5).toBe(0)
   })
 
-  it.each(plates)('draws %s the same way every time and without broken numbers', (plate) => {
-    const art = draw(plate, 'user-1')
+  it.each(plates)('draws %s the same way every time and without broken numbers', async (plate) => {
+    const art = await draw(plate, 'user-1')
 
     expect(art).toContain('<svg')
-    expect(art).toBe(draw(plate, 'user-1'))
-    expect(`${art}${draw(plate, 'user-2', 960)}`).not.toMatch(/NaN|undefined|Infinity/)
+    expect(art).toBe(await draw(plate, 'user-1'))
+    expect(`${art}${await draw(plate, 'user-2', 960)}`).not.toMatch(/NaN|undefined|Infinity/)
+  })
+})
+
+describe('frames', () => {
+  it.each(STYLE_FRAMES.filter((frame) => frame !== 'none'))('draws %s without broken numbers', async (frame) => {
+    const layers = await Promise.all(
+      (['back', 'front'] as const).map((layer) => drawn(createElement(AvatarFrame, { frame, layer, seed: 'user-1' })))
+    )
+
+    expect(layers.join('')).toContain('<svg')
+    expect(layers.join('')).not.toMatch(/NaN|undefined|Infinity/)
+  })
+})
+
+describe('animations', () => {
+  it.each(STYLE_EFFECTS.filter((effect) => effect !== 'none'))('loads %s', async (effect) => {
+    expect(await loadEffect(effect)).toBeTypeOf('function')
+    expect(EFFECT_POSES[effect]).toBeGreaterThan(0)
   })
 })
 

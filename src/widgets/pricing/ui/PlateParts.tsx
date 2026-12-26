@@ -8,7 +8,7 @@ export const PLATES = STYLE_PLATES.filter((plate) => plate !== 'none')
 
 export function PlateParts({ profileStyle }: PartsProps) {
   return (
-    <PartsTray profileStyle={profileStyle} className="grid grid-cols-4 gap-1.5 p-1.5 lg:grid-cols-6">
+    <PartsTray profileStyle={profileStyle} className="grid grid-cols-5 gap-1.5 p-1.5">
       {PLATES.map((plate) => (
         <span key={plate} className="relative aspect-[4/3] overflow-hidden bg-background">
           <PlateBackdrop plate={plate} seed={SAMPLE_PROFILE._id} className="inset-0" />
