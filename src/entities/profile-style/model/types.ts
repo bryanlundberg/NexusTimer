@@ -1,6 +1,7 @@
 import {
   type ProfileStyle,
   STYLE_COLORS,
+  STYLE_EFFECTS,
   STYLE_EMBLEMS,
   STYLE_FINISHES,
   STYLE_FRAMES,
@@ -12,6 +13,7 @@ import {
 export {
   type ProfileStyle,
   STYLE_COLORS,
+  STYLE_EFFECTS,
   STYLE_EMBLEMS,
   STYLE_FINISHES,
   STYLE_FRAMES,
@@ -19,6 +21,7 @@ export {
   STYLE_PLASTICS,
   STYLE_PLATES,
   type StyleColor,
+  type StyleEffect,
   type StyleEmblem,
   type StyleFinish,
   type StyleFrame,
@@ -41,7 +44,8 @@ export const STYLE_OPTIONS = {
   frame: STYLE_FRAMES,
   name: STYLE_NAMES,
   emblem: STYLE_EMBLEMS,
-  finish: STYLE_FINISHES
+  finish: STYLE_FINISHES,
+  effect: STYLE_EFFECTS
 } as const satisfies { [Slot in StyleSlot]: readonly ProfileStyle[Slot][] }
 
 export const STYLE_COMBINATIONS = Object.values(STYLE_OPTIONS).reduce((total, options) => total * options.length, 1)
