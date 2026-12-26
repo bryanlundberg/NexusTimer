@@ -1744,7 +1744,7 @@
       },
       "emblem-growth": "Huy hiệu của bạn được giải dần theo thời gian",
       "emblem-growth-description": "Có Plus càng lâu, càng nhiều giai đoạn sáng lên. Chạm vào một giai đoạn để xem.",
-      "emblem-label": "{count, plural, =0 {Có Plus chưa đầy một tháng} other {Có Plus được # tháng}}: {tier}",
+      "emblem-label": "{count, plural, =0 {Có Plus chưa đầy một tháng} other {Có Plus được # tháng}}",
       "months": "{count, plural, =0 {Từ ngày đầu} other {# tháng}}",
       "effects": {
         "none": "Không hiệu ứng",
@@ -2115,7 +2115,7 @@
         "note": "Chạy một lần khi rê chuột lên thẻ của bạn."
       }
     },
-    "emblem-note": "Bắt đầu từ cross, và có Plus càng lâu thì càng nhiều giai đoạn sáng lên, cho đến ba năm.",
+    "emblem-note": "Có Plus càng lâu thì càng nhiều giai đoạn sáng lên, cho đến ba năm.",
     "free": {
       "title": "Những gì bạn dùng để luyện tập vẫn miễn phí",
       "text": "Đồng hồ, thống kê, thuật toán, trình luyện, phòng trực tiếp và sao lưu đám mây đều miễn phí và không có quảng cáo. Plus chỉ thay đổi vẻ ngoài hồ sơ của bạn và giúp duy trì NexusTimer."
