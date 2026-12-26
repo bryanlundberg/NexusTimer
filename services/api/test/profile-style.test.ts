@@ -1,4 +1,4 @@
-import { profileStyleSchema, type ProfileStyle } from '@nexustimer/contracts'
+import { profileStyleSchema, type ProfileStyle, STYLED_USERS_LIMIT } from '@nexustimer/contracts'
 import { Types } from 'mongoose'
 import { describe, expect, it, vi } from 'vitest'
 import { createProfilesService } from '../src/modules/profiles/profiles.service'
@@ -108,7 +108,7 @@ describe('saving a profile style', () => {
 describe('profile style routes', () => {
   const URL = '/api/v1/users/profile-style'
   const appWith = (saveStyle: ProfileStyleService['saveStyle'], userId: string | null = OWNER) =>
-    buildTestApp({ sessions: testSessions(userId), profileStyle: { saveStyle } })
+    buildTestApp({ sessions: testSessions(userId), profileStyle: { saveStyle, publicProfiles: vi.fn() } })
   const put = (body: unknown) => ({
     method: 'PUT',
     headers: { 'content-type': 'application/json' },
@@ -157,6 +157,34 @@ describe('profile style routes', () => {
 
     expect(statuses).toEqual([400, 400, 400, 400])
     expect(saveStyle).not.toHaveBeenCalled()
+  })
+
+  it('gives anyone the styles of several people in one go, and only the styles', async () => {
+    const publicProfiles = vi.fn<ProfileStyleService['publicProfiles']>(
+      async () =>
+        new Map([
+          [OWNER, toPublicUser(OWNER, { ...base, goal: 'sub-10', plus, profileStyle })],
+          [STRANGER, toPublicUser(STRANGER, { ...base, plus })]
+        ])
+    )
+    const app = buildTestApp({ sessions: testSessions(null), profileStyle: { saveStyle: vi.fn(), publicProfiles } })
+
+    const response = await app.request(`${URL}?ids=${OWNER},${STRANGER}`)
+
+    expect(await response.json()).toEqual([{ _id: OWNER, plus, profileStyle }])
+    expect(publicProfiles).toHaveBeenCalledWith([OWNER, STRANGER])
+  })
+
+  it('turns down a list of people that is missing, broken or too long', async () => {
+    const publicProfiles = vi.fn<ProfileStyleService['publicProfiles']>()
+    const app = buildTestApp({ profileStyle: { saveStyle: vi.fn(), publicProfiles } })
+    const tooMany = Array.from({ length: STYLED_USERS_LIMIT + 1 }, () => OWNER).join(',')
+
+    const queries = ['', '?ids=', '?ids=ana', `?ids=${OWNER},`, `?ids=${tooMany}`]
+    const statuses = await Promise.all(queries.map(async (query) => (await app.request(URL + query)).status))
+
+    expect(statuses).toEqual([400, 400, 400, 400, 400])
+    expect(publicProfiles).not.toHaveBeenCalled()
   })
 
   it('keeps Plus out of the regular profile form', async () => {
