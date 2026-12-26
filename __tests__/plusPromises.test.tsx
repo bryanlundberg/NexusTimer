@@ -54,6 +54,15 @@ describe('what the site says about Plus', () => {
     expect(container).not.toHaveTextContent(/does not offer purchases|because the service is free/i)
   })
 
+  it('says that taxes are added to the price', () => {
+    const { container } = show(<TosPage />)
+
+    expect(container).toHaveTextContent('page does not include taxes')
+    for (const text of [messages.PricingPage.facts.payment.text, messages.Index.Plus.offer]) {
+      expect(text).toContain('plus tax')
+    }
+  })
+
   it('numbers the sections of the terms in order', () => {
     show(<TosPage />)
     const numbers = screen
