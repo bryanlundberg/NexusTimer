@@ -14,6 +14,7 @@ import { StyleTile } from '@/features/profile-style-studio/ui/StyleTile'
 const animate = vi.fn<(keyframes: Keyframe[], options: KeyframeAnimationOptions) => Animation>()
 let finish: (() => void)[] = []
 let reducedMotion = false
+let cardWidth = 240
 
 const shiny = (over: Partial<ProfileStyle> = {}): ProfileStyle => ({
   ...DEFAULT_STYLE,
@@ -38,6 +39,8 @@ const tile = () => {
 beforeEach(() => {
   finish = []
   reducedMotion = false
+  cardWidth = 240
+  vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(() => cardWidth)
   animate.mockReset()
   animate.mockImplementation(() => {
     const finished = new Promise<void>((resolve) => finish.push(resolve))
@@ -77,6 +80,12 @@ describe('animation of a style', () => {
 
   it('does nothing when the style has no animation', () => {
     fireEvent.pointerEnter(card({ effect: 'none' }))
+    expect(animate).not.toHaveBeenCalled()
+  })
+
+  it('does nothing on a card that is not on screen', () => {
+    cardWidth = 0
+    fireEvent.pointerEnter(card({ effect: 'chase' }))
     expect(animate).not.toHaveBeenCalled()
   })
 
