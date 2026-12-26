@@ -1,0 +1,128 @@
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes settle {
+  from {
+    background-color: transparent;
+    backdrop-filter: none;
+  }
+}
+
+@keyframes clear {
+  from,
+  60% {
+    background: none;
+    backdrop-filter: none;
+  }
+}
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  --art-glass: 88%;
+  --header-glass: 82%;
+  --on-art-a: color-mix(in oklab, var(--st-text-a) 72%, var(--st-ink));
+  --on-art-b: color-mix(in oklab, var(--st-text-b) 72%, var(--st-ink));
+  --on-art-primary: color-mix(in oklab, var(--primary) 72%, var(--st-ink));
+  --on-art-muted: color-mix(in oklab, var(--st-ink) 82%, var(--background));
+}
+
+.scene[data-plastic='black'] {
+  --art-glass: 62%;
+  --header-glass: 76%;
+}
+
+.scene[data-plastic='white'] {
+  --art-glass: 80%;
+  --header-glass: 70%;
+}
+
+.header {
+  --glass-opacity: var(--header-glass);
+  --muted-foreground: var(--on-art-muted);
+}
+
+.cover {
+  height: 11rem;
+  --finish-fade: 172px;
+  animation: arrive 900ms ease backwards;
+}
+
+.scene [class*='glass-'] {
+  animation: clear 900ms ease backwards;
+}
+
+.scene :global(.surface):not([data-slot='tabs'] *)::before,
+.header [class*='glass-'],
+.panel,
+.veil {
+  animation: settle 900ms ease backwards;
+}
+
+.veil {
+  display: none;
+}
+
+@media (min-width: 48rem) {
+  .cover {
+    --cover-solid: 50%;
+    --finish-fade: 234px;
+    top: -3.5rem;
+    height: 15rem;
+  }
+}
+
+@container (min-width: 42rem) {
+  .cover {
+    --cover-solid: 40%;
+    --finish-fade: 360px;
+    height: 22.5rem;
+  }
+
+  .onArt {
+    --st-text-a: var(--on-art-a);
+    --st-text-b: var(--on-art-b);
+    --primary: var(--on-art-primary);
+    --muted-foreground: var(--on-art-muted);
+  }
+
+  .veil {
+    position: absolute;
+    z-index: -1;
+    inset: -4.25rem -5.5rem -3.5rem -7rem;
+    display: block;
+    pointer-events: none;
+    mask-image:
+      linear-gradient(
+        90deg,
+        transparent,
+        rgb(0 0 0 / 0.16) 1.5rem,
+        rgb(0 0 0 / 0.84) 5.25rem,
+        black 7rem calc(100% - 5.5rem),
+        rgb(0 0 0 / 0.84) calc(100% - 4rem),
+        rgb(0 0 0 / 0.16) calc(100% - 1rem),
+        transparent
+      ),
+      linear-gradient(
+        transparent,
+        rgb(0 0 0 / 0.16) 0.75rem,
+        rgb(0 0 0 / 0.84) 3.25rem,
+        black 4.25rem calc(100% - 3.5rem),
+        transparent
+      );
+    mask-composite: intersect;
+  }
+}
+
+@media (min-width: 48rem) {
+  @container (min-width: 42rem) {
+    .cover {
+      --cover-solid: 46%;
+      --finish-fade: 416px;
+      height: 26rem;
+    }
+  }
+}
