@@ -6,12 +6,13 @@ import SplitReveal from './SplitReveal'
 import Reveal from './Reveal'
 import CornerHandles from './CornerHandles'
 import PlanColumn from './PlanColumn'
-import { SUPPORT_EMAIL } from '@/shared/config/support'
+import { PLUS_PRICE } from '@/shared/config/plus'
 
-const SPONSOR_MAIL = `mailto:${SUPPORT_EMAIL}?subject=Sponsor%20NexusTimer`
+const PLUS_PARTS = ['frames', 'plates', 'colors', 'names', 'finishes', 'emblems', 'effects'] as const
 
 export default function OpenSourceSection() {
   const t = useTranslations('LandingPage')
+  const tPlus = useTranslations('PricingPage')
   const tPages = useTranslations('Metadata.pages')
 
   return (
@@ -52,11 +53,11 @@ export default function OpenSourceSection() {
           action={{ href: '/app', label: t('hero.cta-primary') }}
         />
         <PlanColumn
-          name={t('free.sponsor-name')}
-          sub={t('free.sponsor-sub')}
-          value={t('free.sponsor-value')}
-          chips={[t('free.chip-badge'), t('free.chip-servers'), t('free.chip-features')]}
-          action={{ href: SPONSOR_MAIL, label: t('free.sponsor-cta') }}
+          name="Plus"
+          sub={tPlus('facts.payment.title')}
+          value={PLUS_PRICE}
+          chips={PLUS_PARTS.map((part) => tPlus(`parts.${part}.title`))}
+          action={{ href: '/pricing', label: tPlus('parts.title') }}
         />
       </div>
     </section>
