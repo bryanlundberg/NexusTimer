@@ -1,5 +1,9 @@
 import type { ReactNode } from 'react'
 import type { LeaderboardSolve } from '@nexustimer/contracts'
+import { ROW_TEXT } from '@/entities/profile-style/lib/rowText'
+import { styleTokens } from '@/entities/profile-style/model/style-tokens'
+import { useProfileStyle } from '@/entities/profile-style/model/useProfileStyle'
+import { RowBackdrop } from '@/entities/profile-style/ui/RowBackdrop'
 import formatTime from '@/shared/lib/formatTime'
 import { cn } from '@/shared/lib/utils'
 import { PODIUM_TEXT } from '@/shared/const/podium'
@@ -37,23 +41,29 @@ export default function LeaderboardRow({
   action,
   onOpen
 }: LeaderboardRowProps) {
+  const styled = useProfileStyle(user)
+
   return (
     <li
       id={id}
       onClick={onOpen}
+      data-style-scope={styled ? '' : undefined}
+      style={styled ? styleTokens(styled.style.plastic, styled.style.color) : undefined}
       className={cn(
         'flex min-h-16 items-center gap-3 px-3 py-2 transition-colors sm:gap-4',
         onOpen && 'cursor-pointer hover:bg-foreground/5 active:bg-foreground/10',
-        isViewer && 'bg-foreground/10'
+        isViewer && 'bg-foreground/10',
+        styled && 'relative isolate text-foreground'
       )}
     >
+      {styled && <RowBackdrop profileStyle={styled.style} seed={user._id} wide className="inset-x-0 inset-y-1" />}
       <span
         className={cn(
           'w-9 shrink-0 text-center font-display text-xl font-semibold leading-none tabular-nums select-none',
-          PODIUM_TEXT[rank - 1] ?? 'text-muted-foreground'
+          !styled && (PODIUM_TEXT[rank - 1] ?? 'text-muted-foreground')
         )}
       >
-        {rank}
+        <span className={cn(styled && ROW_TEXT)}>{rank}</span>
       </span>
 
       <div className="min-w-0 flex-1">
@@ -65,15 +75,23 @@ export default function LeaderboardRow({
           key={i}
           className={cn('hidden shrink-0 text-right text-sm tabular-nums sm:block', cell.wide ? 'w-28' : 'w-20')}
         >
-          {cell.value} {cell.unit && <span className="text-muted-foreground">{cell.unit}</span>}
+          {cell.value && (
+            <span className={cn(styled && ROW_TEXT)}>
+              {cell.value} {cell.unit && <span className={cn(!styled && 'text-muted-foreground')}>{cell.unit}</span>}
+            </span>
+          )}
         </span>
       ))}
 
       <div className="flex shrink-0 items-center justify-end gap-2 sm:min-w-32">
-        {marker}
-        <TimeDisplay value={formatTime(time)} isRecord={rank === 1} />
+        <span className={cn('flex items-center gap-2', styled && ROW_TEXT)}>
+          {marker}
+          <TimeDisplay value={formatTime(time)} isRecord={rank === 1 && !styled} />
+        </span>
       </div>
-      {action}
+      <span className={cn('flex shrink-0', styled && ROW_TEXT, styled && 'before:-inset-x-0 before:inset-y-1')}>
+        {action}
+      </span>
     </li>
   )
 }

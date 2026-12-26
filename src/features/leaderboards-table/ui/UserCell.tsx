@@ -1,10 +1,10 @@
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Link } from '@/shared/config/i18n/navigation'
 import { type LeaderboardSolve, profilePath } from '@nexustimer/contracts'
+import { ROW_TEXT } from '@/entities/profile-style/lib/rowText'
 import { styleTokens } from '@/entities/profile-style/model/style-tokens'
 import { useProfileStyle } from '@/entities/profile-style/model/useProfileStyle'
 import { FramedAvatar } from '@/entities/profile-style/ui/FramedAvatar'
-import { NameplateBackdrop } from '@/entities/profile-style/ui/NameplateBackdrop'
 import { StyledName } from '@/entities/profile-style/ui/StyledName'
 import { StyleEmblem } from '@/entities/profile-style/ui/StyleEmblem'
 import { UserHoverCard } from '@/features/leaderboards-table/ui/UserHoverCard'
@@ -26,10 +26,8 @@ export function UserCell({ user, meta }: UserCellProps) {
         data-style-scope={styled ? '' : undefined}
         style={styled ? styleTokens(styled.style.plastic, styled.style.color) : undefined}
         className={cn(
-          'group/user flex min-w-0 max-w-full flex-row items-center gap-3 outline-none',
-          styled
-            ? 'relative isolate h-12 w-full pl-2 text-foreground focus-visible:ring-2 focus-visible:ring-ring sm:w-72'
-            : 'w-fit'
+          'group/user flex w-fit min-w-0 max-w-full flex-row items-center gap-3 outline-none',
+          styled && 'h-12 gap-5 pl-2 text-foreground focus-visible:ring-2 focus-visible:ring-ring'
         )}
       >
         <FramedAvatar frame={styled?.style.frame ?? 'none'} seed={user._id}>
@@ -38,16 +36,19 @@ export function UserCell({ user, meta }: UserCellProps) {
             <AvatarFallback className="text-xs">{user.name.slice(0, 2)}</AvatarFallback>
           </Avatar>
         </FramedAvatar>
-        <span className="flex min-w-0 flex-col">
+        <span className={cn('flex min-w-0 flex-col', styled && ROW_TEXT)}>
           <span className="flex min-w-0 items-center gap-1.5 text-base font-semibold group-hover/user:underline group-focus-visible/user:underline">
             <StyledName variant={styled?.style.name ?? 'plain'} className="truncate">
               {user.name}
             </StyledName>
             {styled && <StyleEmblem shape={styled.style.emblem} months={styled.months} className="size-4.5" />}
           </span>
-          {meta && <span className="truncate text-[13px] text-muted-foreground tabular-nums sm:hidden">{meta}</span>}
+          {meta && (
+            <span className={cn('truncate text-[13px] tabular-nums sm:hidden', !styled && 'text-muted-foreground')}>
+              {meta}
+            </span>
+          )}
         </span>
-        {styled && <NameplateBackdrop profileStyle={styled.style} seed={user._id} />}
       </Link>
     </UserHoverCard>
   )
