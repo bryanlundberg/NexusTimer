@@ -1,3 +1,4 @@
+import { EffectStage } from '@/entities/profile-style/ui/EffectStage'
 import { FinishLayer } from '@/entities/profile-style/ui/FinishLayer'
 import { PlateBackdrop } from '@/entities/profile-style/ui/PlateBackdrop'
 import { StyledName } from '@/entities/profile-style/ui/StyledName'
@@ -26,7 +27,8 @@ export function SetsPanel({ user, style, onPick }: SetsPanelProps) {
           profileStyle={set.style}
           selected={isSame(set.style, style)}
           onSelect={() => onPick(set.style)}
-          className="h-40 flex-col gap-5 pt-3"
+          effect={set.style.effect}
+          className="h-40 flex-col gap-5 pt-3 [--finish-fade:108px]"
         >
           <PlateBackdrop
             plate={set.style.plate}
@@ -34,6 +36,7 @@ export function SetsPanel({ user, style, onPick }: SetsPanelProps) {
             className="inset-x-0 top-0 h-28 [mask-image:linear-gradient(black_50%,transparent)]"
           />
           <FinishLayer finish={set.style.finish} />
+          <EffectStage />
           <StudioAvatar user={user} frame={set.style.frame} className="size-15" />
           <span className="relative flex max-w-full justify-center px-3 text-sm font-semibold">
             <StyledName variant={set.style.name} className="truncate">
