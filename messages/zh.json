@@ -536,7 +536,27 @@
         "filter-locked": "未解锁",
         "all-unlocked": "已解锁全部成就。",
         "view-all": "查看全部",
-        "rarity": "{pct}% 的用户"
+        "rarity": "{pct}% 的用户",
+        "level-of": "第 {level} 级，共 {total} 级",
+        "shelf-count": "{count}/{total}",
+        "ladder": "等级",
+        "earned": "已获得",
+        "not-earned": "尚未获得",
+        "next-level": "距离第 {level} 级",
+        "kinds": {
+          "special": "特别",
+          "speed": "速度",
+          "volume": "数量",
+          "dedication": "坚持",
+          "explorer": "探索"
+        },
+        "materials": {
+          "special": "特别",
+          "uv": "UV",
+          "gold": "金",
+          "silver": "银",
+          "bronze": "铜"
+        }
       },
       "stats-hidden": "{name} 的统计和公式不公开。",
       "clear-filters": "清除筛选",
@@ -1689,6 +1709,90 @@
       "title": "这个页面被打乱了",
       "description": "我们找遍了每一层都没有找到。它可能已被移动，或者从未存在过。",
       "home": "前往首页"
+    },
+    "ProfileStyle": {
+      "title": "个人资料风格",
+      "description": "装扮你的卡片、排行榜中的那一行，以及你个人资料页上的整个应用。共有 {count} 种组合。",
+      "edit": "编辑风格",
+      "scramble": "打乱",
+      "cancel": "取消",
+      "save": "保存",
+      "saved": "风格已保存",
+      "try-only": "随意尝试各种风格。目前不会保存。",
+      "saved-rankings": "排行榜最多需要一小时才会显示。",
+      "save-error": "无法保存更改，请重试。",
+      "remove": "移除风格",
+      "removed": "风格已移除",
+      "preview": "预览",
+      "views": {
+        "card": "卡片",
+        "profile": "个人资料",
+        "ranking": "排行榜"
+      },
+      "tabs": {
+        "sets": "套装",
+        "color": "颜色",
+        "plate": "背景",
+        "frame": "边框",
+        "name": "名字",
+        "emblem": "徽记",
+        "finish": "表面",
+        "effect": "动画"
+      },
+      "plastic": "塑料",
+      "plastics": {
+        "black": "黑色",
+        "white": "白色",
+        "stickerless": "无贴纸"
+      },
+      "colorway": "颜色",
+      "none": "无",
+      "names": {
+        "plain": "纯色",
+        "duo": "双色",
+        "layers": "分层",
+        "foil": "箔面",
+        "glow": "霓虹",
+        "sticker": "贴纸"
+      },
+      "finishes": {
+        "matte": "哑光",
+        "frosted": "磨砂",
+        "gloss": "亮面",
+        "uv": "UV 涂层",
+        "led": "LED",
+        "glitter": "闪粉",
+        "brushed": "拉丝金属",
+        "holo": "全息",
+        "crystal": "水晶"
+      },
+      "emblem-growth": "你的徽记会随时间逐步还原",
+      "emblem-growth-description": "拥有 Plus 越久，点亮的阶段越多。点按任一阶段即可预览。",
+      "emblem-label": "{count, plural, =0 {拥有 Plus 不足一个月} other {拥有 Plus # 个月}}",
+      "months": "{count, plural, =0 {从第一天起} other {# 个月}}",
+      "effects": {
+        "none": "无动画",
+        "shine": "闪光",
+        "turn": "层转",
+        "wave": "贴纸波浪",
+        "burst": "迸发",
+        "chase": "边缘流光",
+        "spin": "边框旋转",
+        "snap": "磁铁"
+      }
+    },
+    "Plus": {
+      "get": "以 {price} 获取 Plus",
+      "offer": "一次付款（税费视国家或地区另计），永久拥有。所有人都能看到你的风格，你也在帮助 NexusTimer 持续运行。",
+      "legal": "购买后不可取消，请先试用你的风格。购买 Plus 即表示你同意我们的<terms>服务条款</terms>和<refund>退款政策</refund>。",
+      "activating": "正在激活 Plus…",
+      "last-turn": "只差最后一转",
+      "last-turn-hint": "点按魔方，揭晓你的 Plus。",
+      "thanks": "感谢你支持 NexusTimer！",
+      "thanks-description": "Plus 永久归你所有，风格也已保存。排行榜最多需要一小时才会显示。",
+      "pending": "付款已完成",
+      "pending-description": "Plus 可能需要几分钟才能激活。你的风格仍保存在此浏览器中。",
+      "error": "无法打开付款页面。请检查网络连接后重试。"
     }
   },
   "Multiplayer": {
@@ -1859,6 +1963,7 @@
       "contact": "联系我们",
       "privacy": "隐私政策",
       "terms": "服务条款",
+      "refunds": "退款政策",
       "account-deletion": "删除账户",
       "community": "社区",
       "discord": "Discord 服务器",
@@ -1898,7 +2003,7 @@
     },
     "free": {
       "title": "对每位魔友免费",
-      "subtitle": "没有广告，没有付费套餐。只有计时器和围绕它的一切。",
+      "subtitle": "没有广告，练习所需的一切都在这里。<plus>Plus</plus> 是可选的，只改变个人资料的外观。",
       "free-name": "免费",
       "free-sub": "面向每位魔友",
       "forever": "永久",
@@ -1916,7 +2021,7 @@
     "faq": {
       "title": "常见问题",
       "q1": "NexusTimer 免费吗？",
-      "a1": "是的。所有功能都免费，没有广告，也没有付费套餐。NexusTimer 还以 GPL-3.0 许可证开源，任何人都可以阅读和改进代码。",
+      "a1": "是的。你练习时用到的一切都免费，也没有广告：计时器、统计、公式、训练器、实时房间和云端备份。我们只出售 Plus，这是可选的一次性付款，用来改变个人资料的外观。NexusTimer 还以 GPL-3.0 许可证开源，任何人都可以阅读和改进代码。",
       "q2": "需要注册账号吗？",
       "a2": "不需要。你可以直接开始计时，所有数据都保存在你的设备上。注册账号后可以使用云端备份、公开主页、多人房间，以及与其他魔友互发消息。",
       "q3": "可以离线使用吗？",
@@ -1934,6 +2039,64 @@
       "new": "新",
       "text": "所有比赛的统计数据"
     }
+  },
+  "PricingPage": {
+    "title": "Plus：{price}，\n一次付款，\n永久拥有",
+    "intro": "Plus 为你的卡片和排行榜中的那一行换上新装，任何人打开你的个人资料，整个应用都会变成你的风格。只需付款一次，没有订阅，同时帮助 NexusTimer 持续运行。",
+    "cta": "设计我的风格",
+    "hint": "试用免费。想让所有人看到时再付款。",
+    "try": "试试其他风格",
+    "parts": {
+      "title": "你将获得",
+      "frames": {
+        "title": "边框",
+        "note": "环绕你的头像。"
+      },
+      "plates": {
+        "title": "背景",
+        "note": "位于卡片和个人资料后方。"
+      },
+      "colors": {
+        "title": "颜色",
+        "note": "可搭配黑色、白色或无贴纸塑料。"
+      },
+      "names": {
+        "title": "特效",
+        "note": "用于你的名字，排行榜中也会显示。"
+      },
+      "finishes": {
+        "title": "表面",
+        "note": "覆盖在最上面的一层。"
+      },
+      "emblems": {
+        "title": "徽记",
+        "note": "每种魔方一个，显示在名字旁边。"
+      },
+      "effects": {
+        "title": "动画",
+        "note": "鼠标悬停在你的卡片上时播放一次。"
+      }
+    },
+    "emblem-note": "拥有 Plus 越久，点亮的阶段越多，最后一个阶段需要三年。",
+    "free": {
+      "title": "练习所需的一切始终免费",
+      "text": "计时器、统计、公式、训练器、实时房间和云端备份全部免费，没有广告。Plus 只改变个人资料的外观，并帮助 NexusTimer 持续运行。"
+    },
+    "facts": {
+      "payment": {
+        "title": "只付一次",
+        "text": "{price}，税费另计，视你所在的国家或地区而定。确认前可看到总额。可用银行卡付款。我们不会收到你的完整卡号。"
+      },
+      "seller": {
+        "title": "由 Polar 销售",
+        "text": "Polar 负责收款和发送收据。购买后不可取消，详见<policy>退款政策</policy>。如果你未成年，购买前请先征得家长同意。"
+      },
+      "keep": {
+        "title": "一直保留在你的账号中",
+        "text": "几秒内即可启用，只要 NexusTimer 还在，它就是你的。风格随时可换，次数不限。"
+      }
+    },
+    "closing": "你的个人资料会是什么样子？"
   },
   "Cookies": {
     "title": "我们使用 Google Analytics",
@@ -1990,6 +2153,11 @@
       "free-play": {
         "title": "多人在线魔方计时器：实时对战",
         "description": "与其他魔友在线实时对战。创建或加入房间，每一轮所有人都解同一个打乱。免费游玩。"
+      },
+      "pricing": {
+        "title": "价格",
+        "meta-title": "Plus：一次付款，永久拥有",
+        "description": "用边框、背景、颜色和名字特效装扮你的 NexusTimer 个人资料。一次付款，无需订阅。计时器始终免费。"
       }
     },
     "algorithm-set": {

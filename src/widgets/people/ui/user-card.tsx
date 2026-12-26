@@ -3,12 +3,15 @@
 import { useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { profilePath } from '@nexustimer/contracts'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button, buttonVariants } from '@/components/ui/button'
 import { CheckGlyph, CompareGlyph } from '@/components/ui/glyph-icons'
 import { friendshipOf } from '@/entities/friendship/lib/friendshipOf'
 import { useFriends } from '@/entities/friendship/model/useFriends'
+import { useProfileStyle } from '@/entities/profile-style/model/useProfileStyle'
+import { ProfileCardIdentity } from '@/entities/profile-style/ui/ProfileCardIdentity'
+import { ProfileCardSurface } from '@/entities/profile-style/ui/ProfileCardSurface'
 import type { UserDocument } from '@/entities/user/model/user'
+import UserCardTraits from '@/entities/user/ui/UserCardTraits'
 import { useCompareUsersStore } from '@/features/compare-users/model/useCompareUsersStore'
 import { FlyingAvatar } from '@/features/compare-users/ui/FlyingAvatar'
 import { QuickFriendButton } from '@/features/friends/ui/QuickFriendButton'
@@ -18,13 +21,12 @@ import { PresenceIndicator } from '@/features/presence/ui/PresenceIndicator'
 import { Link } from '@/shared/config/i18n/navigation'
 import { cn } from '@/shared/lib/utils'
 import { useSession } from '@/shared/model/useSession'
-import { CountryFlag } from '@/shared/ui/country-flag/CountryFlag'
-import UserCardTraits from '@/widgets/people/ui/user-card-traits'
 
 export default function UserCard({ user }: { user: UserDocument }) {
   const t = useTranslations('Index.PeoplePage.user-card')
   const { data: session, status } = useSession()
   const { data: friends } = useFriends()
+  const styled = useProfileStyle(user)
   const isSignedIn = status === 'authenticated'
   const { ref, presence } = usePresenceInView(isSignedIn ? user._id : null)
   const addUser = useCompareUsersStore((state) => state.addUser)
@@ -51,41 +53,31 @@ export default function UserCard({ user }: { user: UserDocument }) {
   const presenceDisplay = resolvePresenceDisplay(presence)
 
   return (
-    <article
+    <ProfileCardSurface
       ref={ref}
-      className="surface relative flex min-w-0 flex-col items-center px-3 pt-6 pb-3 text-center transition-transform duration-150 has-[a:active]:scale-[0.98]"
+      profileStyle={styled?.style ?? null}
+      seed={user._id}
+      image={user.image}
+      className="transition-transform duration-150 has-[a:active]:scale-[0.98]"
     >
       {startPos && <FlyingAvatar src={user.image} startPos={startPos} onComplete={() => setStartPos(null)} />}
 
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-px top-px h-28 overflow-hidden [mask-image:linear-gradient(black,transparent)]"
-      >
-        <img src={user.image} alt="" loading="lazy" className="size-full scale-150 object-cover opacity-45 blur-2xl" />
-      </div>
-
-      <div ref={avatarRef} className="relative">
-        <Avatar className="size-20 rounded-full">
-          <AvatarImage className="object-cover" src={user.image} alt="" />
-          <AvatarFallback className="rounded-full text-lg font-bold">
-            {user.name.substring(0, 2).toUpperCase()}
-          </AvatarFallback>
-        </Avatar>
-        {isSignedIn && presenceDisplay !== 'offline' && presenceDisplay !== 'unknown' && (
-          <PresenceIndicator
-            state={presenceDisplay}
-            className="absolute right-0.5 bottom-0.5 rounded-full bg-background p-0.5"
-            dotClassName="size-3"
-          />
-        )}
-      </div>
-
-      <h2 className="relative mt-3 max-w-full truncate text-base leading-tight font-semibold">{user.name}</h2>
-
-      <p className="relative mt-1 flex max-w-full items-center gap-1.5 text-[13px] text-muted-foreground">
-        {user.country && <CountryFlag code={user.country} className="shrink-0" />}
-        {user.username && <span className="truncate">@{user.username}</span>}
-      </p>
+      <ProfileCardIdentity
+        user={user}
+        styled={styled}
+        avatarRef={avatarRef}
+        badge={
+          isSignedIn &&
+          presenceDisplay !== 'offline' &&
+          presenceDisplay !== 'unknown' && (
+            <PresenceIndicator
+              state={presenceDisplay}
+              className="absolute right-0.5 bottom-0.5 z-20 rounded-full bg-background p-0.5"
+              dotClassName="size-3"
+            />
+          )
+        }
+      />
 
       <UserCardTraits user={user} />
 
@@ -132,12 +124,13 @@ export default function UserCard({ user }: { user: UserDocument }) {
           title={t('compare')}
           className={cn(
             'absolute top-1.5 right-1.5 size-10 pointer-coarse:size-11',
-            !isAdded && 'text-foreground/70 hover:text-foreground'
+            !isAdded && 'text-foreground/70 hover:text-foreground',
+            !isAdded && styled && 'bg-background/75 text-foreground'
           )}
         >
           {compareIcon}
         </Button>
       )}
-    </article>
+    </ProfileCardSurface>
   )
 }

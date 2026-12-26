@@ -1,11 +1,12 @@
 import type * as React from 'react'
 import { Skeleton } from '@/components/ui/skeleton'
+import { BackButton } from '@/shared/ui/back-bar/BackButton'
 import { ProfileAsideSkeleton } from '@/shared/ui/skeletons/profile-aside-skeleton'
 
 /** Matches CoreHeader: sticky 12-height bar. */
 export function CoreHeaderSkeleton() {
   return (
-    <div className="w-full">
+    <div className="w-full max-md:hidden">
       <div className="h-12 border-b px-2 flex items-center gap-2">
         <Skeleton className="size-8 shrink-0" />
         <div className="h-4 w-px bg-border shrink-0" />
@@ -19,7 +20,8 @@ export function CoreHeaderSkeleton() {
 
 export function HeroBannerSkeleton() {
   return (
-    <div className="flex w-full min-w-0 flex-col items-center gap-4 px-4 pt-8 pb-5 md:px-6 @2xl/profile:flex-row @2xl/profile:items-start @2xl/profile:gap-6 @2xl/profile:pt-10">
+    <div className="relative flex w-full min-w-0 flex-col items-center gap-4 px-4 pt-8 pb-5 md:px-6 @2xl/profile:flex-row @2xl/profile:items-start @2xl/profile:gap-6 @2xl/profile:pt-10">
+      <BackButton href="/people" className="absolute top-2 left-2 md:hidden" />
       <Skeleton className="size-28 shrink-0 rounded-full @2xl/profile:size-36" />
       <div className="flex w-full min-w-0 flex-1 flex-col items-center gap-2 @2xl/profile:items-start">
         <Skeleton className="h-8 w-48 max-w-full @2xl/profile:w-64" />
@@ -39,7 +41,10 @@ export function BadgesStripSkeleton() {
       </div>
       <div className="flex gap-2.5 overflow-hidden py-1.5">
         {Array.from({ length: 8 }).map((_, i) => (
-          <Skeleton key={i} className="size-12 shrink-0 rounded-full" />
+          <Skeleton
+            key={i}
+            className="size-16 shrink-0 [clip-path:polygon(50%_0,93%_25%,93%_75%,50%_100%,7%_75%,7%_25%)]"
+          />
         ))}
       </div>
     </div>

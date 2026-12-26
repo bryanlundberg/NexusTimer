@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button'
 import { SpinnerGlyph } from '@/components/ui/glyph-icons'
 import EmptyGrid from '@/features/solves-grid/ui/EmptyGrid'
 import { Link } from '@/shared/config/i18n/navigation'
+import { BackBar } from '@/shared/ui/back-bar/BackBar'
 import CoreHeader from '@/shared/ui/core-header/ui/CoreHeader'
 import useTransferSolves from '@/widgets/transfer-solves/model/useTransferSolves'
 import CubeSelect from '@/widgets/transfer-solves/ui/CubeSelect'
@@ -35,9 +36,10 @@ export default function TransferSolvesPage() {
   return (
     <div className="flex h-dvh min-h-0 flex-col">
       <CoreHeader breadcrumbs={[{ label: t('title'), href: '/transfer-solves' }]} />
+      <BackBar href="/solves" title={t('title')} />
 
       <div className="mx-auto flex min-h-0 w-full max-w-3xl flex-1 flex-col">
-        <div className="flex flex-col gap-3 px-3 pt-4 sm:flex-row">
+        <div className="flex flex-col gap-3 px-3 pt-2 sm:flex-row md:pt-4">
           <CubeSelect
             id="transfer-source"
             label={t('collection-origin')}

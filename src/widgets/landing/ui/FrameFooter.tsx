@@ -32,6 +32,7 @@ export default async function FrameFooter() {
         { href: '/algorithms/trainer', label: tPages('trainer.title') },
         { href: '/leaderboards', label: tPages('leaderboards.title') },
         { href: '/people', label: tPages('community.title') },
+        { href: '/pricing', label: tPages('pricing.title') },
         { href: wcaAnalysisUrl(locale), label: 'WCA Analysis', external: true, badge: tLanding('announcement.new') }
       ]
     },
@@ -78,6 +79,7 @@ export default async function FrameFooter() {
   const legal: FooterLink[] = [
     { href: '/privacy-policy', label: t('privacy') },
     { href: '/terms-of-service', label: t('terms') },
+    { href: '/refund-policy', label: t('refunds') },
     { href: '/account-deletion', label: t('account-deletion') },
     { href: `${REPO_URL}/blob/main/LICENSE`, label: 'GPL-3.0', external: true },
     { href: '/third-party-licenses.txt', label: t('third-party'), external: true }

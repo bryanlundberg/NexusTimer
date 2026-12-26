@@ -3,6 +3,7 @@ import {
   discoveredProductsSchema,
   GRANTED_ACHIEVEMENT_KEYS,
   grantAchievementSchema,
+  grantPlusSchema,
   ingestProductsSchema,
   isGrantedAchievementKey,
   pendingProductsQuerySchema,
@@ -60,6 +61,26 @@ export function adminRoutes(
         return result ? ok(result) : notFound(USER_NOT_FOUND)
       } catch (error) {
         return serverError('admin/achievements:DELETE', error)
+      }
+    })
+    .post('/plus', async (c) => {
+      try {
+        const body = await parseJson(c.req.raw, grantPlusSchema)
+        if (body instanceof Response) return body
+        const result = await admin.grantPlus(body.email)
+        return result ? ok(result) : notFound(USER_NOT_FOUND)
+      } catch (error) {
+        return serverError('admin/plus:POST', error)
+      }
+    })
+    .delete('/plus', async (c) => {
+      try {
+        const email = emailParam(c.req.query('email'))
+        if (!email) return badRequest('email query param is required')
+        const result = await admin.revokePlus(email)
+        return result ? ok(result) : notFound(USER_NOT_FOUND)
+      } catch (error) {
+        return serverError('admin/plus:DELETE', error)
       }
     })
     .post('/rarity', async (c) => {

@@ -1,21 +1,48 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { MoreNavIcon } from '@/components/ui/nav-icons-solid'
+import { cn } from '@/shared/lib/utils'
+import { useBackDismiss } from '@/shared/model/useBackDismiss'
 import { triggerHaptic } from '@/shared/model/useHaptics'
 import { useMoreNavItems } from '@/widgets/mobile-bottom-nav/model/useMoreNavItems'
+import { useMoreUser } from '@/widgets/mobile-bottom-nav/model/useMoreUser'
 import { MobileBottomNavTab } from '@/widgets/mobile-bottom-nav/ui/MobileBottomNavTab'
-import { MobileMoreMenuItem } from '@/widgets/mobile-bottom-nav/ui/MobileMoreMenuItem'
+import { MobileMoreAccount } from '@/widgets/mobile-bottom-nav/ui/MobileMoreAccount'
+import { MobileMoreHome } from '@/widgets/mobile-bottom-nav/ui/MobileMoreHome'
 
-export function MobileMoreMenu() {
+const PANE =
+  'min-w-0 transition-[translate,opacity] duration-200 ease-out [grid-area:1/1] motion-reduce:transition-none'
+const HIDDEN_PANE = 'invisible opacity-0 transition-[translate,opacity,visibility]'
+
+export function MobileMoreMenu({ onInstall }: { onInstall?: () => void }) {
   const t = useTranslations('Index.NavMain')
   const [open, setOpen] = useState(false)
+  const [isAccountOpen, setAccountOpen] = useState(false)
+  const accountRef = useRef<HTMLButtonElement>(null)
+  const backRef = useRef<HTMLButtonElement>(null)
+  const wasAccountOpen = useRef(false)
   const { items, activeUrl, hasBadge } = useMoreNavItems()
+  const { user, isLoading } = useMoreUser()
+
+  const toggle = (next: boolean) => {
+    if (next) setAccountOpen(false)
+    setOpen(next)
+  }
+
+  useBackDismiss({ open: open && isAccountOpen, onOpenChange: setAccountOpen })
+
+  useEffect(() => {
+    if (!open) return
+    if (isAccountOpen) backRef.current?.focus({ preventScroll: true })
+    else if (wasAccountOpen.current) accountRef.current?.focus({ preventScroll: true })
+    wasAccountOpen.current = isAccountOpen
+  }, [open, isAccountOpen])
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={toggle}>
       <DialogTrigger asChild>
         <button
           type="button"
@@ -25,16 +52,28 @@ export function MobileMoreMenu() {
           <MobileBottomNavTab icon={MoreNavIcon} label={t('more')} active={activeUrl !== null} hasBadge={hasBadge} />
         </button>
       </DialogTrigger>
-      <DialogContent className="p-3 pt-3">
+      <DialogContent className="p-0">
         <DialogTitle className="sr-only">{t('more')}</DialogTitle>
         <DialogDescription className="sr-only" />
-        <ul className="grid grid-cols-3 gap-2">
-          {items.map((item) => (
-            <li key={item.url} className="flex min-w-0">
-              <MobileMoreMenuItem item={item} active={item.url === activeUrl} onSelect={() => setOpen(false)} />
-            </li>
-          ))}
-        </ul>
+        <div className="grid overflow-x-clip">
+          <div inert={isAccountOpen} className={cn(PANE, isAccountOpen && [HIDDEN_PANE, '-translate-x-8'])}>
+            <MobileMoreHome
+              user={user}
+              isLoadingUser={isLoading}
+              items={items}
+              activeUrl={activeUrl}
+              onOpenAccount={() => setAccountOpen(true)}
+              onInstall={onInstall}
+              onClose={() => setOpen(false)}
+              accountRef={accountRef}
+            />
+          </div>
+          {user && (
+            <div inert={!isAccountOpen} className={cn(PANE, !isAccountOpen && [HIDDEN_PANE, 'translate-x-8'])}>
+              <MobileMoreAccount user={user} onBack={() => setAccountOpen(false)} backRef={backRef} />
+            </div>
+          )}
+        </div>
       </DialogContent>
     </Dialog>
   )

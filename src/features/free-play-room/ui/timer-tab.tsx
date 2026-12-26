@@ -187,7 +187,7 @@ export default function TimerTab({ event, inspectionEnabled, onInspectionChange 
         <p
           aria-live="polite"
           className={cn(
-            'shrink-0 text-center transition-opacity [@media(max-height:480px)]:max-h-full [@media(max-height:480px)]:basis-1/2 [@media(max-height:480px)]:overflow-y-auto',
+            'scrollbar-hide shrink-0 text-center transition-opacity [@media(max-height:480px)]:max-h-full [@media(max-height:480px)]:basis-1/2 [@media(max-height:480px)]:overflow-y-auto',
             isLong ? 'max-w-5xl grow content-center' : 'max-w-3xl text-balance',
             disableTimer
               ? 'text-base text-balance text-muted-foreground'

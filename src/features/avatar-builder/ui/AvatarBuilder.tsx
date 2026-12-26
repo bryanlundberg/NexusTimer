@@ -32,7 +32,7 @@ export function AvatarBuilder() {
       <PageHeader title={t('title')} description={t('description')} className="max-lg:hidden" />
 
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-8">
-        <aside className="sticky top-14 z-30 -mx-3 flex shrink-0 flex-col gap-2 border-b border-border/60 bg-background px-3 py-3 sm:-mx-4 sm:px-4 lg:top-20 lg:mx-0 lg:w-64 lg:gap-4 lg:border-0 lg:bg-transparent lg:p-0">
+        <aside className="sticky top-0 z-30 -mx-3 flex shrink-0 flex-col gap-2 border-b border-border/60 bg-background px-3 py-3 sm:-mx-4 sm:px-4 md:top-14 lg:top-20 lg:mx-0 lg:w-64 lg:gap-4 lg:border-0 lg:bg-transparent lg:p-0">
           <div className="flex items-center gap-3 lg:flex-col lg:items-stretch lg:gap-4">
             <AvatarPreview recipe={recipe} />
             <div className="ml-auto grid grid-cols-2 gap-2 max-lg:max-w-64 max-lg:flex-1 lg:ml-0">

@@ -9,6 +9,7 @@ import SetGuide from '@/features/algorithms-list/ui/set-guide'
 import { ALGORITHMS_GITHUB_URL } from '@/shared/const/algorithms-github-url'
 import { cubeCollection } from '@/shared/const/cube-collection'
 import { getLocale, getTranslations } from 'next-intl/server'
+import { BackBar } from '@/shared/ui/back-bar/BackBar'
 import CoreHeader from '@/shared/ui/core-header/ui/CoreHeader'
 import { PageBody } from '@/shared/ui/page-body/PageBody'
 import { PageHeader } from '@/shared/ui/page-header/PageHeader'
@@ -141,10 +142,11 @@ export default async function AlgorithmsMethodPage({ params }: Props) {
           { label: collection.title, href: `/algorithms/${slug}` }
         ]}
       />
+      <BackBar href="/algorithms" />
 
       <PageBody
         variant="hero"
-        className="pt-5 md:pt-8 px-3 pb-3 sm:px-4 sm:pb-4 md:px-8 md:pb-8 lg:px-12 lg:pb-12 max-w-4xl mx-auto"
+        className="pt-1 md:pt-8 px-3 pb-3 sm:px-4 sm:pb-4 md:px-8 md:pb-8 lg:px-12 lg:pb-12 max-w-4xl mx-auto"
       >
         <PageHeader
           title={`${collection.title} - ${t('title')}`}

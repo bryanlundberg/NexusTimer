@@ -3,8 +3,8 @@ import { englishPageMetadata } from '@/shared/config/i18n/pageMetadata'
 import { Link } from '@/shared/config/i18n/navigation'
 import { ArrowUpRightGlyph, BugGlyph, BulbGlyph, MessagesGlyph } from '@/components/ui/glyph-icons'
 import LegalHero from '@/app/[locale]/(legal)/_components/LegalHero'
+import { SUPPORT_EMAIL } from '@/shared/config/support'
 
-const SUPPORT_EMAIL = 'contact.nexustimer@gmail.com'
 const REPO_URL = 'https://github.com/bryanlundberg/NexusTimer'
 const DISCORD_URL = 'https://discord.gg/eCgTKcavec'
 

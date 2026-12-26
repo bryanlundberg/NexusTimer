@@ -182,6 +182,23 @@ export function VersusNavIcon(props: IconProps) {
   )
 }
 
+export function FeedbackNavIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M10.5 5.5a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM6.75 10.75v2.5h2v-2.5zM12.25 10.75v2.5h2v-2.5zM6.25 15h8.5a4.25 4.25 0 0 1-8.5 0z" />
+      <path d="M18.25 1.75h2V4h2.25v2h-2.25v2.25h-2V6H16V4h2.25z" />
+    </Svg>
+  )
+}
+
+export function InstallNavIcon(props: IconProps) {
+  return (
+    <Svg {...props}>
+      <path d="M5.5 2h13v20h-13zM11 5.5v5.25H7.75L12 15.5l4.25-4.75H13V5.5zM9.5 18v1.75h5V18z" />
+    </Svg>
+  )
+}
+
 export function MoreNavIcon(props: IconProps) {
   return (
     <Svg {...props}>

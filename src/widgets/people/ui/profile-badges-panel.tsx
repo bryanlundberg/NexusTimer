@@ -31,9 +31,10 @@ export function ProfileBadgesPanel({ badges }: { badges: UserBadgesResult }) {
             key={family.id}
             type="button"
             onClick={() => set(PeopleTabs.ACHIEVEMENTS)}
-            className="flex cursor-pointer justify-center"
+            data-medal-scope=""
+            className="cursor-pointer outline-none transition-transform focus-visible:ring-2 focus-visible:ring-ring active:scale-95"
           >
-            <AchievementItem achievement={family} level={family.level} maxLevel={family.maxLevel} />
+            <AchievementItem family={family} className="w-full" />
           </button>
         ))}
       </div>

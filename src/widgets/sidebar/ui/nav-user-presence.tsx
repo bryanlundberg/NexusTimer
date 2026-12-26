@@ -20,7 +20,7 @@ export function NavUserPresence() {
 
   return (
     <div className="flex items-center justify-between gap-2 border-y border-border px-3 py-2">
-      <span className="truncate font-display text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+      <span className="truncate font-display text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase pointer-coarse:font-sans pointer-coarse:text-[15px] pointer-coarse:font-medium pointer-coarse:tracking-normal pointer-coarse:text-foreground pointer-coarse:normal-case">
         {t(status)}
       </span>
       <div className="flex shrink-0 gap-1">
@@ -33,7 +33,7 @@ export function NavUserPresence() {
             aria-pressed={status === value}
             onClick={() => setStatus(value)}
             className={cn(
-              'flex size-7 cursor-pointer items-center justify-center transition-colors pointer-coarse:size-10',
+              'flex size-7 cursor-pointer items-center justify-center transition-colors pointer-coarse:size-11',
               status === value ? 'bg-foreground/10' : 'hover:bg-accent'
             )}
           >

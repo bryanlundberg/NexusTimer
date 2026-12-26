@@ -3,7 +3,7 @@ import path from 'node:path'
 import { toMerged } from 'es-toolkit'
 import { get } from 'es-toolkit/compat'
 import type { AbstractIntlMessages } from 'next-intl'
-import { appMessages, landingMessages, shellMessages } from '@/shared/config/i18n/messageScopes'
+import { appMessages, landingMessages, pricingMessages, shellMessages } from '@/shared/config/i18n/messageScopes'
 
 const SRC = path.resolve(__dirname, '../src')
 const ROUTES = path.join(SRC, 'app', '[locale]')
@@ -16,6 +16,7 @@ const shell = shellMessages(en)
 const SCOPES = {
   shell,
   landing: toMerged(shell, landingMessages(en)),
+  pricing: toMerged(shell, pricingMessages(en)),
   app: toMerged(shell, appMessages(en))
 }
 
@@ -24,6 +25,7 @@ type Scope = keyof typeof SCOPES
 const scopeOf = (route: string): Scope => {
   const [first, ...rest] = path.relative(ROUTES, route).split(path.sep)
   if (first === '(with-sidebar)') return 'app'
+  if (first === 'pricing') return 'pricing'
   if (first === 'page.tsx' && rest.length === 0) return 'landing'
   return 'shell'
 }
@@ -172,7 +174,7 @@ describe('client message scopes', () => {
 
   it('finds client translations in every scope', () => {
     const scopes = new Set(routes.filter((route) => clientUsages(route).length > 0).map(scopeOf))
-    expect([...scopes].sort()).toEqual(['app', 'landing', 'shell'])
+    expect([...scopes].sort()).toEqual(['app', 'landing', 'pricing', 'shell'])
   })
 
   it('keeps server-only messages out of the app scope', () => {

@@ -1,4 +1,17 @@
-import { CUBING_METHODS, FACE_COLORS, FRIEND_REQUEST_POLICIES, STATS_VISIBILITIES } from '@nexustimer/contracts'
+import {
+  CUBING_METHODS,
+  FACE_COLORS,
+  FRIEND_REQUEST_POLICIES,
+  STATS_VISIBILITIES,
+  STYLE_COLORS,
+  STYLE_EFFECTS,
+  STYLE_EMBLEMS,
+  STYLE_FINISHES,
+  STYLE_FRAMES,
+  STYLE_NAMES,
+  STYLE_PLASTICS,
+  STYLE_PLATES
+} from '@nexustimer/contracts'
 import { Schema, model } from 'mongoose'
 
 const userSchema = new Schema(
@@ -18,6 +31,25 @@ const userSchema = new Schema(
     links: { type: [String], default: undefined },
     wcaId: { type: String },
     wcaVerifiedAt: { type: Number },
+    plus: {
+      type: {
+        since: { type: Number, required: true }
+      },
+      _id: false
+    },
+    profileStyle: {
+      type: {
+        plastic: { type: String, enum: STYLE_PLASTICS, required: true },
+        color: { type: String, enum: STYLE_COLORS, required: true },
+        plate: { type: String, enum: STYLE_PLATES, required: true },
+        frame: { type: String, enum: STYLE_FRAMES, required: true },
+        name: { type: String, enum: STYLE_NAMES, required: true },
+        emblem: { type: String, enum: STYLE_EMBLEMS, required: true },
+        finish: { type: String, enum: STYLE_FINISHES, required: true },
+        effect: { type: String, enum: STYLE_EFFECTS, default: 'shine' }
+      },
+      _id: false
+    },
     backup: {
       type: {
         url: { type: String },

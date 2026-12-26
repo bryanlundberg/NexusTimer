@@ -21,6 +21,8 @@ import type { UserStatsSummary } from '@/entities/user-stats/model/types'
 import useUserBadges from '@/entities/achievement/model/useUserBadges'
 import { useUserLearned } from '@/entities/trainer-learned/model/useUserLearned'
 import { useTranslations } from 'next-intl'
+import { useProfileStyle } from '@/entities/profile-style/model/useProfileStyle'
+import { cn } from '@/shared/lib/utils'
 import { useSession } from '@/shared/model/useSession'
 import { useRelationship } from '@/entities/friendship/model/useFriends'
 import { FriendButton } from '@/features/friends/ui/FriendButton'
@@ -28,6 +30,7 @@ import { MutualFriends } from '@/features/friends/ui/MutualFriends'
 import { useUserSharedSolves } from '@/entities/shared-solve/model/useUserSharedSolves'
 import SharedTabContent from '@/widgets/people/ui/shared-tab-content'
 import { ProfileMonthActivity } from '@/widgets/people/ui/profile-month-activity'
+import styles from './profile-scene.module.css'
 
 interface PeopleTabsProps {
   user: UserProfile
@@ -38,6 +41,12 @@ interface PeopleTabsProps {
 const NO_DAILY_SOLVES: Record<string, number> = {}
 
 const tabs = [PTabs.OVERVIEW, PTabs.CUBES, PTabs.TIMELINE, PTabs.ALGORITHMS, PTabs.ACHIEVEMENTS, PTabs.SHARED] as const
+
+const GLASS_PANEL = cn(
+  styles.onArt,
+  styles.panel,
+  'border border-border bg-background/(--art-glass) p-5 backdrop-blur-xl notch-bl-tr dark:backdrop-brightness-65'
+)
 
 export function PeopleTabs({ user, stats, isLoadingStats = false }: PeopleTabsProps) {
   const t = useTranslations('Index.PeoplePage.tabs')
@@ -51,6 +60,7 @@ export function PeopleTabs({ user, stats, isLoadingStats = false }: PeopleTabsPr
   const { data: relationship } = useRelationship(user._id)
   const hasIncomingRequest = relationship?.status === 'pending_in'
   const statsHidden = !!user.statsHidden
+  const isStyled = !!useProfileStyle(user)
 
   const { value, set } = usePeopleTab()
 
@@ -81,7 +91,7 @@ export function PeopleTabs({ user, stats, isLoadingStats = false }: PeopleTabsPr
   const dailySolves = stats?.dailySolves ?? NO_DAILY_SOLVES
 
   return (
-    <div className="@container/profile w-full">
+    <div className="@container/profile relative w-full">
       <div className="flex flex-col @5xl/profile:grid @5xl/profile:grid-cols-[minmax(0,1fr)_17rem]">
         <div className="flex min-w-0 flex-col">
           <ProfileHeroBanner
@@ -100,7 +110,10 @@ export function PeopleTabs({ user, stats, isLoadingStats = false }: PeopleTabsPr
                   key={user._id}
                   dailySolves={dailySolves}
                   timezone={timezone}
-                  className="mt-8 hidden shrink-0 @4xl/profile:flex @5xl/profile:hidden"
+                  className={cn(
+                    'hidden shrink-0 @4xl/profile:flex @5xl/profile:hidden',
+                    isStyled ? GLASS_PANEL : 'mt-8'
+                  )}
                 />
               )
             }
@@ -131,7 +144,7 @@ export function PeopleTabs({ user, stats, isLoadingStats = false }: PeopleTabsPr
           )}
 
           <Tabs value={value} onValueChange={(e) => set(e as PTabs)} className="w-full mb-5">
-            <div className="sticky top-14 z-30 mt-3 border-b border-border/60 bg-background/90 px-4 py-2 backdrop-blur-md md:px-6">
+            <div className="sticky top-0 z-30 mt-3 border-b border-border/60 glass-90 px-4 py-2 backdrop-blur-md md:top-14 md:px-6">
               <ProfileTabBar
                 items={tabs.map((tab) => ({
                   value: tab,
@@ -158,7 +171,14 @@ export function PeopleTabs({ user, stats, isLoadingStats = false }: PeopleTabsPr
         </div>
 
         {(showStats || shared.items.length > 0) && (
-          <aside className="sticky top-16 hidden flex-col gap-8 self-start border-l border-border/40 py-6 pr-4 pl-6 md:pr-6 @5xl/profile:flex">
+          <aside
+            className={cn(
+              'sticky hidden flex-col gap-8 self-start @5xl/profile:flex',
+              isStyled
+                ? [GLASS_PANEL, 'top-20 mt-6 mr-6 @[75rem]/scene:mr-0 @[75rem]/scene:ml-6']
+                : 'top-16 border-l border-border/40 py-6 pr-4 pl-6 md:pr-6'
+            )}
+          >
             {showStats && <ProfileStatsPanel stats={stats} algorithmsLearned={learned?.total} layout="rows" />}
             {showStats && <ProfileBadgesPanel badges={userBadges} />}
             <ProfileSharedPanel items={shared.items} total={shared.total} />

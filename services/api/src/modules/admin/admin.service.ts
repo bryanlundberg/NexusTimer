@@ -1,4 +1,4 @@
-import type { AchievementRarityInput, RarityUsersPage } from '@nexustimer/contracts'
+import type { AchievementRarityInput, Plus, RarityUsersPage } from '@nexustimer/contracts'
 import type { Storage } from '../../infra/storage'
 import type { UserDocuments, UserRef } from '../../infra/user-documents'
 import { logger, serializeError } from '../../lib/logger'
@@ -17,6 +17,8 @@ type UserIdentity = { _id: string; email: string }
 export type UserAchievementsResult = { user: UserIdentity & { name: string }; achievements: GrantedAchievement[] }
 export type GrantResult = { granted: GrantedAchievement; user: UserIdentity }
 export type RevokeResult = { removed: { key: string; deletedCount: number }; user: UserIdentity }
+export type PlusGrantResult = { plus: Plus; user: UserIdentity }
+export type PlusRevokeResult = { removed: boolean; user: UserIdentity }
 export type UserSummaryResult = {
   user: UserIdentity & { name: string; createdAt: string; hasBackupFile: boolean }
   counts: Record<string, number>
@@ -27,6 +29,8 @@ export type AdminService = {
   achievements(email: string): Promise<UserAchievementsResult | null>
   grant(email: string, key: string): Promise<GrantResult | null>
   revoke(email: string, key: string): Promise<RevokeResult | null>
+  grantPlus(email: string): Promise<PlusGrantResult | null>
+  revokePlus(email: string): Promise<PlusRevokeResult | null>
   saveRarity(stats: AchievementRarityInput): Promise<{ badges: number; computedAt: Date }>
   rarityUsers(after: string | undefined, limit: number): Promise<RarityUsersPage>
   userSummary(email: string): Promise<UserSummaryResult | null>
@@ -34,7 +38,7 @@ export type AdminService = {
 }
 
 type AdminDeps = {
-  users: Pick<UsersService, 'findByEmail' | 'forgetProfile' | 'forgetCaches'>
+  users: Pick<UsersService, 'findByEmail' | 'forgetProfile' | 'forgetCaches' | 'grantPlus' | 'revokePlus'>
   achievements: Pick<AchievementsService, 'list' | 'grant' | 'revoke' | 'saveRarity'>
   rarityUsers: RarityUsersRepository
   userData: Record<string, UserDocuments>
@@ -44,6 +48,7 @@ type AdminDeps = {
   sharedSolves: Pick<SharedSolvesService, 'forgetUser'>
   social: Pick<SocialService, 'friendIds'>
   friendsCache: Pick<FriendsCache, 'invalidate'>
+  now?: () => number
 }
 
 export function createAdminService({
@@ -56,7 +61,8 @@ export function createAdminService({
   presence,
   sharedSolves,
   social,
-  friendsCache
+  friendsCache,
+  now = Date.now
 }: AdminDeps): AdminService {
   async function eachUserData(action: (data: UserDocuments) => Promise<number>) {
     return Object.fromEntries(
@@ -102,6 +108,19 @@ export function createAdminService({
       const deletedCount = await achievements.revoke(user.id, key)
       await users.forgetProfile(user.id)
       return { removed: { key, deletedCount }, user: { _id: user.id, email: user.email } }
+    },
+
+    async grantPlus(email) {
+      const user = await users.findByEmail(email)
+      if (!user) return null
+      const plus = await users.grantPlus(user.id, now())
+      return plus ? { plus, user: { _id: user.id, email: user.email } } : null
+    },
+
+    async revokePlus(email) {
+      const user = await users.findByEmail(email)
+      if (!user) return null
+      return { removed: await users.revokePlus(user.id), user: { _id: user.id, email: user.email } }
     },
 
     async saveRarity(stats) {

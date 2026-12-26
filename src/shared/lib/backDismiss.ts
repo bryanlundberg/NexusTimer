@@ -9,7 +9,7 @@ let skipping = false
 let scheduled = false
 let installed = false
 
-function historyDepth() {
+export function historyDepth() {
   return Number(window.history.state?.[DEPTH_KEY]) || 0
 }
 

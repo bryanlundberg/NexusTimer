@@ -6,6 +6,7 @@ import { Link } from '@/shared/config/i18n/navigation'
 import { ExternalGlyph, EyeGlyph } from '@/components/ui/glyph-icons'
 import { buttonVariants } from '@/components/ui/button'
 import { AvatarUploader } from '@/features/update-user-avatar/ui/AvatarUploader'
+import { EditStyleLink } from '@/features/account-profile/ui/EditStyleLink'
 import { WcaBadge } from '@/shared/ui/wca-badge/WcaBadge'
 import { CountryFlag } from '@/shared/ui/country-flag/CountryFlag'
 import { getCountryName } from '@/shared/lib/getCountryName'
@@ -78,6 +79,7 @@ export default function ProfileHero({
           {t('go-to-profile')}
           <ExternalGlyph className="size-4" />
         </Link>
+        <EditStyleLink />
         {isPreview && (
           <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium">
             <EyeGlyph className="size-4" aria-hidden />

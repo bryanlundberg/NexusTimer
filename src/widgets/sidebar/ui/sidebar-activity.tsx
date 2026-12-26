@@ -26,11 +26,13 @@ export function SidebarActivity() {
         onClick={toggle}
         aria-expanded={isOpen}
         aria-controls={calendarId}
-        className="group flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left"
+        className="group flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2 text-left pointer-coarse:min-h-12"
       >
         <span className="flex min-w-0 items-baseline gap-1.5">
           <span className="font-display text-lg leading-none tabular-nums">{streak}</span>
-          <span className="truncate text-[11px] text-muted-foreground">{t('streak-days', { count: streak })}</span>
+          <span className="truncate text-[11px] text-muted-foreground pointer-coarse:text-sm">
+            {t('streak-days', { count: streak })}
+          </span>
         </span>
         <span className="flex shrink-0 items-center gap-2">
           {!isOpen && (
@@ -67,7 +69,9 @@ export function SidebarActivity() {
             className="overflow-hidden"
           >
             <div className="border-t px-3 pt-2.5 pb-3">
-              <SidebarMonthActivity />
+              <div className="mx-auto max-w-64">
+                <SidebarMonthActivity />
+              </div>
             </div>
           </motion.div>
         )}

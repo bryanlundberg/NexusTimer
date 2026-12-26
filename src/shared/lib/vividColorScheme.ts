@@ -46,7 +46,7 @@ const TEXT_TARGET = 6
 const minContrast = (color: Oklch, surfaces: Oklch[]): number =>
   Math.min(...surfaces.map((surface) => contrastRatio(color, surface)))
 
-const clearing = (color: Oklch, surfaces: Oklch[], target: number, toward: 0 | 1): Oklch => {
+export const clearing = (color: Oklch, surfaces: Oklch[], target: number, toward: 0 | 1): Oklch => {
   if (minContrast(color, surfaces) >= target) return color
 
   const at = (l: number): Oklch => ok(l, color.c, color.h)
@@ -60,11 +60,11 @@ const clearing = (color: Oklch, surfaces: Oklch[], target: number, toward: 0 | 1
   return at(pass)
 }
 
-const textFor = (seed: Oklch, polarity: ColorSchemeMode): Oklch =>
+export const textFor = (seed: Oklch, polarity: ColorSchemeMode): Oklch =>
   polarity === 'dark' ? ok(0.985, Math.min(seed.c * 0.06, 0.02), seed.h) : ok(0.2, Math.min(seed.c * 0.4, 0.08), seed.h)
 
 /** Moves the seed's lightness, never its hue or chroma, until text clears on every surface. */
-const vividBase = (seed: Oklch, polarity: ColorSchemeMode): Oklch => {
+export const vividBase = (seed: Oklch, polarity: ColorSchemeMode): Oklch => {
   const text = textFor(seed, polarity)
   const worst = (l: number): Oklch => ok(polarity === 'dark' ? l + SUBTLE_STEP : l, seed.c, seed.h)
   if (contrastRatio(text, worst(seed.l)) >= TEXT_TARGET) return seed
@@ -89,7 +89,7 @@ const vividBackdrop = (polarity: ColorSchemeMode): string =>
   `linear-gradient(135deg, transparent, ${toCss(ok(polarity === 'dark' ? 0 : 1, 0, 0), BACKDROP_SHADE)})`
 
 /** Past this drop the accent turns muddy (yellow into olive, amber into brown). */
-const MAX_DARKENING = 0.3
+export const MAX_DARKENING = 0.3
 
 /**
  * Light text is preferred because a deep surface is the look vivid is for; only

@@ -1,8 +1,9 @@
+import type { ReactNode } from 'react'
 import { toast } from 'sonner'
 import { EventToast } from '@/features/events/ui/EventToast'
 
 type ShowEventToastOptions = {
-  icon: string
+  icon: ReactNode
   title: string
   description: string
   actionLabel?: string

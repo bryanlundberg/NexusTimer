@@ -4,6 +4,12 @@
   }
 }
 
+@media (max-width: 767.98px) {
+  .list section {
+    scroll-margin-top: 4.5rem;
+  }
+}
+
 @media (max-width: 639.98px) {
   .list section > :global(.surface-panel) {
     margin-inline: -0.75rem;

@@ -17,6 +17,7 @@ import {
 import { EMPTY_SHARED_SOLVES_PAGE, type SharedSolvesService } from '../shared-solves/shared-solves.service'
 import type { SocialService } from '../social/social.service'
 import type { TrainerService } from '../trainer/trainer.service'
+import { visibleStyle } from '../users/public-user'
 import type { UsersService } from '../users/users.service'
 
 export type ProfilesListQuery = { name: string; country: string; page: number }
@@ -39,8 +40,12 @@ type ProfilesDeps = {
 }
 
 function withoutOwnerFields<T extends PublicProfile>(profile: T): T {
-  const { backup, usernameChangedAt: _, ...rest } = profile
-  return { ...rest, ...(backup ? { backup: { updatedAt: backup.updatedAt } } : {}) } as T
+  const { backup, usernameChangedAt: _, plus, profileStyle, ...rest } = profile
+  return {
+    ...rest,
+    ...visibleStyle({ plus, profileStyle }),
+    ...(backup ? { backup: { updatedAt: backup.updatedAt } } : {})
+  } as T
 }
 
 export function withoutStats<T extends PublicProfile>(profile: T): T & { statsHidden: true } {

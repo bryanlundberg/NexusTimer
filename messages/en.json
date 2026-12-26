@@ -498,7 +498,27 @@
         "filter-locked": "Locked",
         "all-unlocked": "All achievements unlocked.",
         "view-all": "View all",
-        "rarity": "{pct}% of users"
+        "rarity": "{pct}% of users",
+        "level-of": "Level {level} of {total}",
+        "shelf-count": "{count} of {total}",
+        "ladder": "Levels",
+        "earned": "Earned",
+        "kinds": {
+          "special": "Special",
+          "speed": "Speed",
+          "volume": "Volume",
+          "dedication": "Consistency",
+          "explorer": "Exploration"
+        },
+        "materials": {
+          "special": "Special",
+          "uv": "UV",
+          "gold": "Gold",
+          "silver": "Silver",
+          "bronze": "Bronze"
+        },
+        "not-earned": "Not earned yet",
+        "next-level": "To reach level {level}"
       },
       "edit-profile": "Edit profile",
       "no-backup-data": "This user hasn't created a backup of their data yet, so there's nothing to display.",
@@ -1665,6 +1685,90 @@
       "title": "This page got scrambled",
       "description": "We looked in every layer and couldn't find it. It may have moved or never existed.",
       "home": "Go to the home page"
+    },
+    "ProfileStyle": {
+      "title": "Profile style",
+      "description": "Dress up your card, your row in the rankings and the whole app on your profile. There are {count} combinations.",
+      "edit": "Edit style",
+      "scramble": "Scramble",
+      "cancel": "Cancel",
+      "save": "Save",
+      "saved": "Style saved",
+      "try-only": "Try as many styles as you like. For now, they are not saved.",
+      "saved-rankings": "It can take up to an hour to show in the rankings.",
+      "save-error": "Could not save the change. Try again.",
+      "remove": "Remove style",
+      "removed": "Style removed",
+      "preview": "Preview",
+      "views": {
+        "card": "Card",
+        "profile": "Profile",
+        "ranking": "Ranking"
+      },
+      "tabs": {
+        "sets": "Sets",
+        "color": "Color",
+        "plate": "Background",
+        "frame": "Frame",
+        "name": "Name",
+        "emblem": "Emblem",
+        "finish": "Finish",
+        "effect": "Animation"
+      },
+      "plastic": "Plastic",
+      "plastics": {
+        "black": "Black",
+        "white": "White",
+        "stickerless": "Stickerless"
+      },
+      "colorway": "Color",
+      "none": "None",
+      "names": {
+        "plain": "Plain",
+        "duo": "Two-tone",
+        "layers": "Layers",
+        "foil": "Foil",
+        "glow": "Neon",
+        "sticker": "Sticker"
+      },
+      "finishes": {
+        "matte": "Matte",
+        "frosted": "Frosted",
+        "gloss": "Glossy",
+        "uv": "UV coated",
+        "led": "LED",
+        "glitter": "Glitter",
+        "brushed": "Brushed metal",
+        "holo": "Holographic",
+        "crystal": "Crystal"
+      },
+      "emblem-growth": "Your emblem gets solved over time",
+      "emblem-growth-description": "Each stage lights up the longer you have Plus. Tap one to preview it.",
+      "emblem-label": "{count, plural, =0 {Plus for less than a month} one {Plus for # month} other {Plus for # months}}",
+      "months": "{count, plural, =0 {From day 1} one {# month} other {# months}}",
+      "effects": {
+        "none": "No animation",
+        "shine": "Shine",
+        "turn": "Layer turn",
+        "wave": "Sticker wave",
+        "burst": "Burst",
+        "chase": "Running lights",
+        "spin": "Frame spin",
+        "snap": "Magnets"
+      }
+    },
+    "Plus": {
+      "get": "Get Plus for {price}",
+      "offer": "One payment, plus tax depending on your country, and it is yours forever. Everyone sees your style, and you help keep NexusTimer running.",
+      "legal": "All sales are final, so try your style first. By buying Plus, you accept our <terms>Terms of Service</terms> and <refund>Refund Policy</refund>.",
+      "activating": "Activating Plus…",
+      "last-turn": "Just one turn left",
+      "last-turn-hint": "Tap the cube to unveil your Plus.",
+      "thanks": "Thank you for supporting NexusTimer!",
+      "thanks-description": "Plus is yours forever and your style is saved. It can take up to an hour to show in the rankings.",
+      "pending": "Your payment went through",
+      "pending-description": "Plus can take a few minutes to activate. Your style is still saved in this browser.",
+      "error": "Could not open the payment. Check your connection and try again."
     }
   },
   "Metadata": {
@@ -1715,6 +1819,11 @@
       "free-play": {
         "title": "Multiplayer Cube Timer: Race Friends Live",
         "description": "Race other cubers online in real time. Open a room or join one, and everyone solves the same scramble each round. Free to play."
+      },
+      "pricing": {
+        "title": "Pricing",
+        "meta-title": "Plus: One Payment, Yours Forever",
+        "description": "Dress up your NexusTimer profile with frames, backgrounds, colors and name effects. One payment, no subscription. The timer stays free."
       }
     },
     "algorithm-set": {
@@ -1894,6 +2003,7 @@
       "contact": "Contact Us",
       "privacy": "Privacy Policy",
       "terms": "Terms of Service",
+      "refunds": "Refund Policy",
       "account-deletion": "Delete Account",
       "community": "Community",
       "discord": "Discord Server",
@@ -1933,7 +2043,7 @@
     },
     "free": {
       "title": "Free for every cuber",
-      "subtitle": "No ads, no paid plans. Just the timer and everything around it.",
+      "subtitle": "No ads, and everything you need to practice. <plus>Plus</plus> is optional and only changes how your profile looks.",
       "free-name": "Free",
       "free-sub": "for every cuber",
       "forever": "forever",
@@ -1951,7 +2061,7 @@
     "faq": {
       "title": "Frequently asked questions",
       "q1": "Is NexusTimer free?",
-      "a1": "Yes. Every feature is free, with no ads and no paid plans. NexusTimer is also open source under the GPL-3.0 license, so anyone can read and improve the code.",
+      "a1": "Yes. Everything you practice with is free and has no ads: the timer, statistics, algorithms, trainer, live rooms and cloud backups. The only thing we sell is Plus, an optional one-time payment that changes how your profile looks. NexusTimer is also open source under the GPL-3.0 license, so anyone can read and improve the code.",
       "q2": "Do I need an account?",
       "a2": "No. You can time solves right away and everything is saved on your device. An account adds cloud backups, a public profile, multiplayer rooms and messages with other cubers.",
       "q3": "Does it work offline?",
@@ -1969,6 +2079,64 @@
       "new": "New",
       "text": "Stats from every competition"
     }
+  },
+  "PricingPage": {
+    "title": "Plus: {price},\nonce and forever",
+    "intro": "Plus dresses up your card and your row in the rankings, and anyone who opens your profile sees the whole app in your style. You pay once, with no subscription, and you help keep NexusTimer running.",
+    "cta": "Design my style",
+    "hint": "Trying it is free. You only pay when you want everyone to see it.",
+    "try": "Try another style",
+    "parts": {
+      "title": "Everything you get",
+      "frames": {
+        "title": "Frames",
+        "note": "Around your avatar."
+      },
+      "plates": {
+        "title": "Backgrounds",
+        "note": "Behind your card and your profile."
+      },
+      "colors": {
+        "title": "Colors",
+        "note": "On black, white or stickerless plastic."
+      },
+      "names": {
+        "title": "Effects",
+        "note": "For your name, in the rankings too."
+      },
+      "finishes": {
+        "title": "Finishes",
+        "note": "The last layer, on top of everything."
+      },
+      "emblems": {
+        "title": "Emblems",
+        "note": "One per puzzle, next to your name."
+      },
+      "effects": {
+        "title": "Animations",
+        "note": "Plays once when someone points at your card."
+      }
+    },
+    "emblem-note": "Each stage lights up the longer you have Plus, up to three years.",
+    "free": {
+      "title": "Everything you practice with stays free",
+      "text": "The timer, statistics, algorithms, trainer, live rooms and cloud backups are free, with no ads. Plus only changes how your profile looks, and it helps keep NexusTimer running."
+    },
+    "facts": {
+      "payment": {
+        "title": "One payment",
+        "text": "{price} plus tax, depending on your country. You see the total before you confirm. You pay by card, and your full card number never reaches us."
+      },
+      "seller": {
+        "title": "Sold by Polar",
+        "text": "Polar charges you and sends your receipt. All sales are final, see our <policy>refund policy</policy>. If you are a minor, ask a parent before you buy."
+      },
+      "keep": {
+        "title": "It stays in your account",
+        "text": "It turns on in seconds and is yours for as long as NexusTimer exists. Change your style whenever you want, as often as you want."
+      }
+    },
+    "closing": "What will your profile look like?"
   },
   "Cookies": {
     "title": "We use Google Analytics",

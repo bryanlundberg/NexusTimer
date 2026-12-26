@@ -1,0 +1,233 @@
+.medal {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+}
+
+.body {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.track,
+.filled,
+.segment {
+  fill: none;
+  stroke-width: 3.4;
+}
+
+.track {
+  stroke: currentColor;
+  stroke-opacity: 0.2;
+}
+
+.filled {
+  stroke: var(--metal-track);
+}
+
+.edge {
+  fill: none;
+  stroke: var(--metal-5);
+  stroke-width: 1;
+}
+
+.face {
+  fill: var(--enamel);
+}
+
+.glyph {
+  position: relative;
+  width: 40%;
+  height: 40%;
+  color: var(--glyph);
+  filter: drop-shadow(0 0.09em 0 var(--glyph-shadow));
+}
+
+.dedication .glyph {
+  translate: 0 -10%;
+}
+
+.special {
+  --enamel: color-mix(in oklab, var(--medal-color) 88%, black);
+}
+
+.speed {
+  --enamel: #0b5cf0;
+}
+
+.volume {
+  --enamel: #6a2be0;
+}
+
+.dedication {
+  --enamel: #d3174f;
+}
+
+.explorer {
+  --enamel: #0a8f5c;
+}
+
+.bronze {
+  --metal-1: #ffdcb8;
+  --metal-2: #eda36a;
+  --metal-3: #c0703a;
+  --metal-4: #874621;
+  --metal-5: #42200e;
+  --metal-track: #d98a50;
+}
+
+.silver {
+  --metal-1: #ffffff;
+  --metal-2: #dde5ee;
+  --metal-3: #a5b1c0;
+  --metal-4: #67748a;
+  --metal-5: #2f3846;
+  --metal-track: #c3ceda;
+}
+
+.gold {
+  --metal-1: #fff6c4;
+  --metal-2: #ffd95c;
+  --metal-3: #eaa31b;
+  --metal-4: #a56206;
+  --metal-5: #4f2c03;
+  --metal-track: #f7bc36;
+}
+
+.uv {
+  --metal-1: #ffffff;
+  --metal-2: #e6f4ff;
+  --metal-3: #a9bfe8;
+  --metal-4: #5b5fa8;
+  --metal-5: #1c1740;
+  --metal-track: #ffffff;
+}
+
+.special.gold {
+  --metal-1: color-mix(in oklab, var(--medal-color), white 78%);
+  --metal-2: color-mix(in oklab, var(--medal-color), white 48%);
+  --metal-3: color-mix(in oklab, var(--medal-color), white 14%);
+  --metal-4: color-mix(in oklab, var(--medal-color), black 34%);
+  --metal-5: color-mix(in oklab, var(--medal-color), black 70%);
+  --metal-track: color-mix(in oklab, var(--medal-color), white 20%);
+}
+
+.medal.preview {
+  --ice: color-mix(in oklab, var(--medal-color, #b9c6d4) 14%, #b9c6d4);
+  --enamel: color-mix(in oklab, var(--ice) 84%, #4d6684);
+  --metal-1: color-mix(in oklab, var(--ice), white 85%);
+  --metal-2: color-mix(in oklab, var(--ice), white 55%);
+  --metal-3: color-mix(in oklab, var(--ice), white 10%);
+  --metal-4: color-mix(in oklab, var(--ice), #2f4a68 38%);
+  --metal-5: color-mix(in oklab, var(--ice), #14304f 72%);
+}
+
+.preview .filled {
+  stroke: currentColor;
+}
+
+.bronze,
+.silver,
+.gold,
+.uv {
+  --glyph: var(--metal-1);
+  --glyph-shadow: color-mix(in oklab, var(--enamel), black 55%);
+}
+
+.locked {
+  --glyph: color-mix(in oklab, currentColor 46%, transparent);
+  --glyph-shadow: transparent;
+  --metal-track: currentColor;
+}
+
+.locked .edge {
+  stroke: currentColor;
+  stroke-opacity: 0.3;
+}
+
+.locked .face {
+  fill: currentColor;
+  fill-opacity: 0.07;
+}
+
+.gleam {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gleam::after {
+  content: '';
+  position: absolute;
+  inset: -20% 30%;
+  rotate: 24deg;
+  translate: -190% 0;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.6), transparent);
+}
+
+.showcase::before {
+  content: '';
+  position: absolute;
+  inset: -21%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--metal-track) 34%, transparent), transparent);
+}
+
+.showcase.uv::before {
+  background: conic-gradient(from 210deg, #1fc3ee, #5a86ff, #a266ff, #f45bcb, #ff8f45, #1fce9b, #1fc3ee);
+  mask-image: radial-gradient(closest-side, rgb(0 0 0 / 0.4), transparent);
+}
+
+.showcase.locked::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview .filled {
+    transition: stroke-dasharray 700ms cubic-bezier(0.3, 0.7, 0.2, 1);
+
+    @starting-style {
+      stroke-dasharray: 0 1;
+    }
+  }
+
+  .medal:hover .gleam::after,
+  :global([data-medal-scope]):hover .gleam::after,
+  :global([data-medal-scope]):focus-visible .gleam::after {
+    animation: gleam 800ms cubic-bezier(0.3, 0.6, 0.3, 1);
+  }
+
+  .showcase {
+    perspective: 480px;
+  }
+
+  .showcase .body {
+    animation: turn 760ms cubic-bezier(0.2, 0.8, 0.25, 1) backwards;
+  }
+
+  .showcase .gleam::after {
+    animation: gleam 900ms cubic-bezier(0.3, 0.6, 0.3, 1) 520ms;
+  }
+}
+
+@keyframes gleam {
+  to {
+    translate: 190% 0;
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: rotateY(-200deg) scale(0.72);
+  }
+}

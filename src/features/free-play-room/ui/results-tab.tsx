@@ -6,9 +6,13 @@ import { useTranslations } from 'next-intl'
 import { motion } from 'motion/react'
 import { cn } from '@/shared/lib/utils'
 import { PODIUM_CHIP } from '@/shared/const/podium'
+import { FramedAvatar } from '@/entities/profile-style/ui/FramedAvatar'
 import { calcAoFromWindow } from '@/shared/lib/statistics/getAoTolerance'
 import { useRoomStore } from '@/features/free-play-room/model/useRoomStore'
+import { useRoomStyles } from '@/features/free-play-room/model/useRoomStyles'
 import { toPresence, toSolvesByUser } from '@/features/free-play-room/model/room-view'
+import PlayerName from '@/features/free-play-room/ui/player-name'
+import PlayerPlate from '@/features/free-play-room/ui/player-plate'
 
 const ROUNDS_TO_SHOW = 5
 const AVERAGE_OF = 5
@@ -22,6 +26,7 @@ export default function ResultsTab() {
   const knownPlayers = useRoomStore((state) => state.knownPlayers)
   const onlineUsers = useMemo(() => toPresence(room), [room])
   const solves = useMemo(() => toSolvesByUser(room, knownPlayers), [room, knownPlayers])
+  const styles = useRoomStyles()
   const currentRound = room?.round.index ?? 1
 
   // Compute the highest round index seen across all solves (for rooms created before round tracking)
@@ -105,69 +110,86 @@ export default function ResultsTab() {
       </div>
 
       <ol>
-        {rankedUsers.map((player, i) => (
-          <motion.li
-            key={player.userId}
-            layout="position"
-            className="flex flex-wrap items-center gap-x-3 gap-y-2.5 border-b border-border/50 py-3.5 last:border-b-0 @min-[44rem]:flex-nowrap @min-[44rem]:gap-2.5"
-          >
-            <span className="flex min-w-0 flex-1 items-center gap-3">
-              <span
-                className={cn(
-                  'grid size-7 shrink-0 place-items-center font-display text-sm font-bold tabular-nums',
-                  PODIUM_CHIP[i] ?? 'text-muted-foreground'
-                )}
-              >
-                {i + 1}
-              </span>
-              {player.userImage ? (
-                <img src={player.userImage} alt="" className="size-10 max-w-none shrink-0 rounded-full object-cover" />
-              ) : (
-                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-muted text-sm font-semibold">
-                  {(player.userName ?? '?')[0].toUpperCase()}
+        {rankedUsers.map((player, i) => {
+          const styled = styles.get(player.userId)
+          return (
+            <motion.li
+              key={player.userId}
+              layout="position"
+              className="flex flex-wrap items-center gap-x-3 gap-y-2.5 border-b border-border/50 py-3.5 last:border-b-0 @min-[44rem]:flex-nowrap @min-[44rem]:gap-2.5"
+            >
+              <span className="flex min-w-0 flex-1 items-center gap-3">
+                <span
+                  className={cn(
+                    'grid size-7 shrink-0 place-items-center font-display text-sm font-bold tabular-nums',
+                    PODIUM_CHIP[i] ?? 'text-muted-foreground'
+                  )}
+                >
+                  {i + 1}
                 </span>
-              )}
-              <span className="truncate text-base font-semibold">{player.userName}</span>
-            </span>
-
-            <span className="order-last flex w-full justify-between gap-2 @min-[44rem]:order-none @min-[44rem]:w-auto @min-[44rem]:gap-2.5">
-              {visibleRounds.map((round) => {
-                const solve = player.solveByRound[round]
-                const { text, missed, dnf } = formatSolve(solve)
-                const isRoundWinner = !!solve && !solve.dnf && solve.time === roundWinnerTime[round]
-                return (
-                  <span
-                    key={round}
-                    className="flex min-w-0 flex-1 flex-col text-sm @min-[44rem]:w-13 @min-[44rem]:flex-none @min-[44rem]:text-right"
-                  >
-                    <span className="text-xs text-muted-foreground tabular-nums @min-[44rem]:sr-only">R{round}</span>
-                    <span
-                      className={cn(
-                        'tabular-nums',
-                        missed && 'text-muted-foreground/50',
-                        dnf && 'text-destructive',
-                        isRoundWinner && 'font-semibold text-record'
-                      )}
-                    >
-                      {text}
-                    </span>
+                <PlayerPlate
+                  playerId={player.userId}
+                  styled={styled}
+                  className={cn('gap-3 text-base font-semibold', styles.size > 0 && 'pl-2', styled && 'h-12 flex-1')}
+                >
+                  <FramedAvatar frame={styled?.style.frame ?? 'none'} seed={player.userId}>
+                    {player.userImage ? (
+                      <img
+                        src={player.userImage}
+                        alt=""
+                        className="size-10 max-w-none shrink-0 rounded-full object-cover"
+                      />
+                    ) : (
+                      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-muted text-sm font-semibold">
+                        {(player.userName ?? '?')[0].toUpperCase()}
+                      </span>
+                    )}
+                  </FramedAvatar>
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    <PlayerName name={player.userName} styled={styled} />
                   </span>
-                )
-              })}
-            </span>
-
-            <span className="flex shrink-0 flex-col items-end @min-[44rem]:w-13">
-              <span className="text-xs text-muted-foreground @min-[44rem]:sr-only">{t('best')}</span>
-              <span className="text-base tabular-nums">{player.best != null ? formatTime(player.best) : '-'}</span>
-            </span>
-            <span className="flex shrink-0 flex-col items-end @min-[44rem]:w-13">
-              <span className="text-xs text-muted-foreground @min-[44rem]:sr-only">{t('average')}</span>
-              <span className="text-base font-semibold tabular-nums">
-                {player.avg === null ? '-' : player.avg === DNF_AVERAGE ? 'DNF' : formatTime(player.avg)}
+                </PlayerPlate>
               </span>
-            </span>
-          </motion.li>
-        ))}
+
+              <span className="order-last flex w-full justify-between gap-2 @min-[44rem]:order-none @min-[44rem]:w-auto @min-[44rem]:gap-2.5">
+                {visibleRounds.map((round) => {
+                  const solve = player.solveByRound[round]
+                  const { text, missed, dnf } = formatSolve(solve)
+                  const isRoundWinner = !!solve && !solve.dnf && solve.time === roundWinnerTime[round]
+                  return (
+                    <span
+                      key={round}
+                      className="flex min-w-0 flex-1 flex-col text-sm @min-[44rem]:w-13 @min-[44rem]:flex-none @min-[44rem]:text-right"
+                    >
+                      <span className="text-xs text-muted-foreground tabular-nums @min-[44rem]:sr-only">R{round}</span>
+                      <span
+                        className={cn(
+                          'tabular-nums',
+                          missed && 'text-muted-foreground/50',
+                          dnf && 'text-destructive',
+                          isRoundWinner && 'font-semibold text-record'
+                        )}
+                      >
+                        {text}
+                      </span>
+                    </span>
+                  )
+                })}
+              </span>
+
+              <span className="flex shrink-0 flex-col items-end @min-[44rem]:w-13">
+                <span className="text-xs text-muted-foreground @min-[44rem]:sr-only">{t('best')}</span>
+                <span className="text-base tabular-nums">{player.best != null ? formatTime(player.best) : '-'}</span>
+              </span>
+              <span className="flex shrink-0 flex-col items-end @min-[44rem]:w-13">
+                <span className="text-xs text-muted-foreground @min-[44rem]:sr-only">{t('average')}</span>
+                <span className="text-base font-semibold tabular-nums">
+                  {player.avg === null ? '-' : player.avg === DNF_AVERAGE ? 'DNF' : formatTime(player.avg)}
+                </span>
+              </span>
+            </motion.li>
+          )
+        })}
       </ol>
     </div>
   )

@@ -8,6 +8,7 @@ import { generateMetadata as algorithmSet } from '@/app/[locale]/(with-sidebar)/
 import { generateMetadata as freePlay } from '@/app/[locale]/(with-sidebar)/(multiplayer)/layout'
 import { generateMetadata as room } from '@/app/[locale]/(with-sidebar)/(multiplayer)/free-play/[roomId]/layout'
 import { generateMetadata as timer } from '@/app/[locale]/(with-sidebar)/(core-timer)/app/layout'
+import { generateMetadata as pricing } from '@/app/[locale]/pricing/page'
 import { metadata as about } from '@/app/[locale]/about-us/page'
 import { metadata as privacy } from '@/app/[locale]/(legal)/privacy-policy/page'
 
@@ -34,7 +35,8 @@ const pages: [string, () => Promise<Metadata>][] = [
   ['/algorithms', algorithms],
   ['/algorithms/pll', pll],
   ['/free-play', freePlay],
-  ['/app', timer]
+  ['/app', timer],
+  ['/pricing', pricing]
 ]
 
 beforeEach(() => {

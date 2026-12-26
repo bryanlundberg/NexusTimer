@@ -43,6 +43,14 @@ function adminSetup({ found = true, failFiles = false } = {}) {
       },
       forgetCaches: async (id) => {
         calls.push(`forgetCaches:${id}`)
+      },
+      grantPlus: async (id, since) => {
+        calls.push(`grantPlus:${id}`)
+        return { since }
+      },
+      revokePlus: async (id) => {
+        calls.push(`revokePlus:${id}`)
+        return true
       }
     },
     achievements: {
@@ -100,7 +108,8 @@ function adminSetup({ found = true, failFiles = false } = {}) {
       invalidate: async (...ids) => {
         calls.push(`friendsCache:${ids.join(',')}`)
       }
-    }
+    },
+    now: () => 1_798_156_800_000
   })
 
   return { service, calls }
@@ -124,6 +133,17 @@ describe('admin service', () => {
     })
     expect(calls).toEqual([`forgetProfile:${USER}`, `forgetProfile:${USER}`])
     expect(await service.grant('nobody@test.dev', 'bug-hunter')).toBeNull()
+  })
+
+  it('gives and removes Plus by email, dated when it is given', async () => {
+    const { service, calls } = adminSetup()
+    const user = { _id: USER, email: 'ana@test.dev' }
+
+    expect(await service.grantPlus('ana@test.dev')).toEqual({ plus: { since: 1_798_156_800_000 }, user })
+    expect(await service.revokePlus('ana@test.dev')).toEqual({ removed: true, user })
+    expect(calls).toEqual([`grantPlus:${USER}`, `revokePlus:${USER}`])
+    expect(await service.grantPlus('nobody@test.dev')).toBeNull()
+    expect(await service.revokePlus('nobody@test.dev')).toBeNull()
   })
 
   it('summarizes what a user owns, auth records included', async () => {
@@ -271,6 +291,8 @@ describe('admin routes', () => {
         achievements: unused,
         grant: unused,
         revoke: unused,
+        grantPlus: unused,
+        revokePlus: unused,
         saveRarity: unused,
         rarityUsers: unused,
         userSummary: unused,
@@ -321,6 +343,30 @@ describe('admin routes', () => {
     expect(await missing.json()).toEqual({ message: 'email query param is required' })
     expect(notFound.status).toBe(404)
     expect(userSummary).toHaveBeenCalledWith('ana@test.dev')
+  })
+
+  it('gives and removes Plus only for admins, with a normalized email', async () => {
+    const grantPlus = vi.fn<AdminService['grantPlus']>(async (email) => ({
+      plus: { since: 1 },
+      user: { _id: USER, email }
+    }))
+    const revokePlus = vi.fn<AdminService['revokePlus']>(async () => null)
+    const app = appWith({ grantPlus, revokePlus })
+
+    const outsider = await app.request('/api/v1/admin/plus', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ email: 'ana@test.dev' })
+    })
+    const granted = await app.request('/api/v1/admin/plus', json('POST', { email: ' Ana@Test.DEV ' }))
+    const invalid = await app.request('/api/v1/admin/plus', json('POST', { email: 'ana' }))
+    const unnamed = await app.request('/api/v1/admin/plus', asAdmin({ method: 'DELETE' }))
+    const unknown = await app.request('/api/v1/admin/plus?email=nobody@test.dev', asAdmin({ method: 'DELETE' }))
+
+    expect(await granted.json()).toEqual({ plus: { since: 1 }, user: { _id: USER, email: 'ana@test.dev' } })
+    expect([outsider.status, invalid.status, unnamed.status, unknown.status]).toEqual([401, 400, 400, 404])
+    expect(grantPlus.mock.calls).toEqual([['ana@test.dev']])
+    expect(revokePlus.mock.calls).toEqual([['nobody@test.dev']])
   })
 
   it('only grants manual achievements', async () => {

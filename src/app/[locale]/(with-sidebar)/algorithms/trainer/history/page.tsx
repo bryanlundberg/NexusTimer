@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
+import { BackBar } from '@/shared/ui/back-bar/BackBar'
 import CoreHeader from '@/shared/ui/core-header/ui/CoreHeader'
 import { PageBody } from '@/shared/ui/page-body/PageBody'
 import { ScrollArea } from '@/components/ui/scroll-area'
@@ -23,6 +24,7 @@ export default async function TrainerHistoryPage() {
       <CoreHeader
         breadcrumbs={[{ label: tTrainer('breadcrumb'), href: '/algorithms/trainer' }, { label: t('breadcrumb') }]}
       />
+      <BackBar href="/algorithms/trainer" title={t('breadcrumb')} />
 
       <PageBody variant="data">
         <TrainerHistoryView />

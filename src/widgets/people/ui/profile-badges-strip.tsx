@@ -49,9 +49,10 @@ export function ProfileBadgesStrip({ badges }: Props) {
             key={family.id}
             type="button"
             onClick={() => set(PeopleTabs.ACHIEVEMENTS)}
-            className="shrink-0 cursor-pointer transition-transform active:scale-95"
+            data-medal-scope=""
+            className="shrink-0 cursor-pointer outline-none transition-transform focus-visible:ring-2 focus-visible:ring-ring active:scale-95"
           >
-            <AchievementItem achievement={family} level={family.level} maxLevel={family.maxLevel} />
+            <AchievementItem family={family} className="w-16" />
           </button>
         ))}
       </div>

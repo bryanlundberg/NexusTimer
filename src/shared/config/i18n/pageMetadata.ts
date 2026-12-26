@@ -4,7 +4,8 @@ import { localizedAlternates } from '@/shared/config/i18n/alternates'
 import { localizedPath } from '@/shared/config/i18n/locales'
 import { OG_IMAGES, shareMetadata } from '@/shared/config/seo/open-graph'
 
-export type SeoPage = 'home' | 'timer' | 'leaderboards' | 'community' | 'trainer' | 'algorithms' | 'free-play'
+export type SeoPage =
+  'home' | 'timer' | 'leaderboards' | 'community' | 'trainer' | 'algorithms' | 'free-play' | 'pricing'
 
 export async function localizedPathMetadata(path: string): Promise<Metadata> {
   return { alternates: localizedAlternates(await getLocale(), path) }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { englishPageMetadata } from '@/shared/config/i18n/pageMetadata'
 import { H2, LegalBody, Li, Para } from '@/shared/ui/typography/Typography'
 import LegalHero from '@/app/[locale]/(legal)/_components/LegalHero'
+import { SUPPORT_EMAIL } from '@/shared/config/support'
 
 export const metadata: Metadata = englishPageMetadata(
   '/privacy-policy',
@@ -12,7 +13,7 @@ export const metadata: Metadata = englishPageMetadata(
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <LegalHero title="Privacy Policy" intro="Last updated: October 25, 2026" />
+      <LegalHero title="Privacy Policy" intro="Last updated: December 26, 2026" />
 
       <LegalBody>
         <Para>
@@ -47,8 +48,16 @@ export default function PrivacyPolicyPage() {
           </Li>
           <Li>
             <strong>Profile.</strong> Anything you add to your profile: profile picture, bio, pronouns, country, goal,
-            cubing method, main colors and links. If you link your World Cube Association (WCA) account, we receive and
-            store only your WCA ID and the date it was verified.
+            cubing method, main colors, links and, if you have Plus, the style you save. If you link your World Cube
+            Association (WCA) account, we receive and store only your WCA ID and the date it was verified.
+          </Li>
+          <Li>
+            <strong>Purchases.</strong> If you buy Plus, Polar sells it to you and collects your payment details. We
+            send Polar your email address, your language and your account identifier so the purchase reaches the right
+            account. Polar then tells us the order number, amount, currency and date, and whether the purchase was
+            refunded or disputed, and we store the order and its status with your account. In our Polar account we can
+            also see details such as your name, email address and country, and the type and last four digits of your
+            card, but never the full card number.
           </Li>
           <Li>
             <strong>Solves and progress.</strong> Cloud backups of your local data, statistics we calculate from your
@@ -70,7 +79,7 @@ export default function PrivacyPolicyPage() {
             information in them.
           </Li>
           <Li>
-            <strong>Support.</strong> Anything you send to contact.nexustimer@gmail.com.
+            <strong>Support.</strong> Anything you send to {SUPPORT_EMAIL}.
           </Li>
         </ul>
 
@@ -117,6 +126,10 @@ export default function PrivacyPolicyPage() {
             Local storage, IndexedDB and the service worker cache, which keep your data, settings, theme and cookie
             choice, and the files the app needs to work offline.
           </Li>
+          <Li>
+            Polar’s payment page, which you only visit if you press the button to buy Plus. Polar and its payment
+            processor may set their own cookies there.
+          </Li>
         </ul>
 
         <Para>We do not show ads and do not use advertising cookies.</Para>
@@ -141,6 +154,10 @@ export default function PrivacyPolicyPage() {
             to nobody in your privacy settings.
           </Li>
           <Li>Leaderboard entries show your name, profile picture, country and the solve.</Li>
+          <Li>
+            If you have Plus and save a style, everyone can see that style, your Plus badge and how long you have had
+            Plus.
+          </Li>
           <Li>Shared solves can be viewed by anyone with the link.</Li>
           <Li>
             Friends can see your online status and, unless either of you turns them off, read receipts and typing
@@ -161,6 +178,7 @@ export default function PrivacyPolicyPage() {
             To send the emails the Service needs: verification codes, password resets, a welcome email and friend
             request notices. You can turn off friend request emails in your privacy settings.
           </Li>
+          <Li>To give you Plus, handle refunds and help with your purchase.</Li>
           <Li>To keep the Service secure, prevent abuse and fix errors.</Li>
           <Li>To understand how the Service is used and improve it, only with your consent for analytics.</Li>
           <Li>To answer your support requests and feedback.</Li>
@@ -172,9 +190,9 @@ export default function PrivacyPolicyPage() {
 
         <Para>
           If you are in the European Economic Area, the United Kingdom or a similar jurisdiction, we process your
-          information to provide the Service you asked for (performance of a contract), for our legitimate interests in
-          keeping the Service secure and working, with your consent for analytics (which you can withdraw at any time),
-          and when required by law.
+          information to provide the Service you asked for and anything you buy (performance of a contract), for our
+          legitimate interests in keeping the Service secure and working, with your consent for analytics (which you can
+          withdraw at any time), and when required by law.
         </Para>
 
         <H2>Service providers</H2>
@@ -183,6 +201,10 @@ export default function PrivacyPolicyPage() {
 
         <ul className="list-disc pl-6">
           <Li>Cloudflare, which hosts the website and handles all requests to it.</Li>
+          <Li>
+            Cloudflare, which forwards the emails you send to {SUPPORT_EMAIL}, and Google (Gmail), where we receive
+            them.
+          </Li>
           <Li>Koyeb, which runs our API.</Li>
           <Li>MongoDB Atlas, which stores account, profile, solve and social data.</Li>
           <Li>Oracle Cloud, which hosts our realtime server, cache and product search.</Li>
@@ -190,9 +212,19 @@ export default function PrivacyPolicyPage() {
           <Li>Google Analytics, for usage analytics with your consent.</Li>
           <Li>Resend and Brevo, which send our emails.</Li>
           <Li>GitHub, which hosts algorithm suggestions as public issues.</Li>
+          <Li>Polar, which sells Plus and takes the payment, if you buy it.</Li>
           <Li>Google and Discord, if you sign in with them.</Li>
           <Li>The World Cube Association, if you link your WCA account.</Li>
         </ul>
+
+        <Para>
+          Polar sells Plus as the Merchant of Record and decides on its own how it uses the information you give it when
+          you pay. Its{' '}
+          <a className="underline" href="https://polar.sh/legal/privacy-policy" target="_blank" rel="noreferrer">
+            Privacy Policy
+          </a>{' '}
+          explains how.
+        </Para>
 
         <Para>
           These providers may process information in the United States and other countries outside your own. Where the
@@ -215,6 +247,7 @@ export default function PrivacyPolicyPage() {
         <ul className="list-disc pl-6">
           <Li>Account, profile, solve and social data: until you delete it or your account.</Li>
           <Li>Cloud backups: your 10 most recent; older ones are deleted automatically.</Li>
+          <Li>Purchases of Plus: until you delete your account. Polar keeps its own records of the sale.</Li>
           <Li>Sign-in sessions: up to 30 days.</Li>
           <Li>Declined friend requests: 90 days.</Li>
           <Li>Last seen time: up to 30 days.</Li>
@@ -256,8 +289,8 @@ export default function PrivacyPolicyPage() {
         </ul>
 
         <Para>
-          To make a request, email contact.nexustimer@gmail.com from the address registered on your account. We answer
-          within 30 days, we do not charge for these requests, and we will not treat you differently for making them.
+          To make a request, email {SUPPORT_EMAIL} from the address registered on your account. We answer within 30
+          days, we do not charge for these requests, and we will not treat you differently for making them.
         </Para>
 
         <H2>Children</H2>
@@ -284,7 +317,7 @@ export default function PrivacyPolicyPage() {
 
         <H2>Contact</H2>
 
-        <Para>For any question about this policy or your information, email us at contact.nexustimer@gmail.com.</Para>
+        <Para>For any question about this policy or your information, email us at {SUPPORT_EMAIL}.</Para>
       </LegalBody>
     </>
   )

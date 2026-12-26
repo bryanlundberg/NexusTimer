@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { cn } from '@/shared/lib/utils'
@@ -9,6 +8,7 @@ import { LIGHT_COLORS } from '@/features/events/lib/festive'
 import { noise } from '@/features/events/lib/noise'
 import { useEventModalStore } from '@/features/events/model/useEventModalStore'
 import { useEventStatus } from '@/features/events/model/useEventStatus'
+import { LazyEventMedal } from '@/features/events/ui/LazyEventMedal'
 
 type EventSidebarPreviewProps = {
   onOpen?: () => void
@@ -141,7 +141,7 @@ export function EventSidebarPreview({ onOpen }: EventSidebarPreviewProps) {
           transition={{ type: 'spring', stiffness: 300, damping: 12 }}
         >
           <motion.span
-            className="block"
+            className="block size-12"
             animate={live ? (ready ? { y: [0, -3, 0], rotate: [0, -10, 10, -6, 0] } : { y: [0, -2, 0] }) : undefined}
             transition={
               ready
@@ -152,14 +152,11 @@ export function EventSidebarPreview({ onOpen }: EventSidebarPreviewProps) {
                 : { duration: 3.5, repeat: Infinity, ease: 'easeInOut' }
             }
           >
-            <Image
-              src={`/achievements/badge-${event.badgeKey}.svg`}
-              unoptimized
-              alt=""
-              width={48}
-              height={48}
-              className="size-12 drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)]"
-              draggable={false}
+            <LazyEventMedal
+              event={event}
+              claimed={claimed}
+              earned={Boolean(status?.badgeGranted)}
+              className="w-full drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)]"
             />
           </motion.span>
         </motion.span>

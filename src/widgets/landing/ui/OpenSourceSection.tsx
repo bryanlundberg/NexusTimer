@@ -1,12 +1,14 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
+import { Link } from '@/shared/config/i18n/navigation'
 import SplitReveal from './SplitReveal'
 import Reveal from './Reveal'
 import CornerHandles from './CornerHandles'
 import PlanColumn from './PlanColumn'
+import { SUPPORT_EMAIL } from '@/shared/config/support'
 
-const SPONSOR_MAIL = 'mailto:contact.nexustimer@gmail.com?subject=Sponsor%20NexusTimer'
+const SPONSOR_MAIL = `mailto:${SUPPORT_EMAIL}?subject=Sponsor%20NexusTimer`
 
 export default function OpenSourceSection() {
   const t = useTranslations('LandingPage')
@@ -19,7 +21,15 @@ export default function OpenSourceSection() {
           <SplitReveal segments={[{ text: t('free.title') }]} onView />
         </h2>
         <Reveal delay={0.25}>
-          <p className="mt-5 text-pretty text-base text-muted-foreground md:text-lg">{t('free.subtitle')}</p>
+          <p className="mt-5 text-balance text-base text-muted-foreground md:text-lg">
+            {t.rich('free.subtitle', {
+              plus: (text) => (
+                <Link href="/pricing" className="text-foreground underline underline-offset-4">
+                  {text}
+                </Link>
+              )
+            })}
+          </p>
         </Reveal>
       </div>
 

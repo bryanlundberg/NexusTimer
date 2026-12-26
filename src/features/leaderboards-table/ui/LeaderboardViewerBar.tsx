@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { ChevronDownGlyph } from '@/components/ui/glyph-icons'
 import formatTime from '@/shared/lib/formatTime'
 import { cn } from '@/shared/lib/utils'
+import { useIsMobile } from '@/shared/model/use-mobile'
 import { TimeDisplay } from '@/features/leaderboards-table/ui/TimeDisplay'
 
 interface LeaderboardViewerBarProps {
@@ -14,10 +15,12 @@ interface LeaderboardViewerBarProps {
 }
 
 const VISIBLE_AREA = '-56px 0px -72px 0px'
+const VISIBLE_AREA_MOBILE = '0px 0px -72px 0px'
 
 export default function LeaderboardViewerBar({ rank, time, rowId }: LeaderboardViewerBarProps) {
   const t = useTranslations('Index.LeaderboardsPage')
   const [position, setPosition] = useState<'above' | 'visible' | 'below'>('visible')
+  const isMobile = useIsMobile()
 
   useEffect(() => {
     const row = document.getElementById(rowId)
@@ -25,11 +28,11 @@ export default function LeaderboardViewerBar({ rank, time, rowId }: LeaderboardV
     const observer = new IntersectionObserver(
       ([entry]) =>
         setPosition(entry.isIntersecting ? 'visible' : entry.boundingClientRect.top < 100 ? 'above' : 'below'),
-      { rootMargin: VISIBLE_AREA }
+      { rootMargin: isMobile ? VISIBLE_AREA_MOBILE : VISIBLE_AREA }
     )
     observer.observe(row)
     return () => observer.disconnect()
-  }, [rowId, rank, time])
+  }, [rowId, rank, time, isMobile])
 
   const jump = () => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches

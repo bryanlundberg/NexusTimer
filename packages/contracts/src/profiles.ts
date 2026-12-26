@@ -1,4 +1,6 @@
+import type { Plus } from './plus'
 import type { CubingMethod, Layers } from './profile'
+import type { ProfileStyle } from './profile-style'
 import type { SharedSolvesPage } from './shared-solves'
 import type { UserStatsSummary } from './user-stats'
 
@@ -19,6 +21,8 @@ export interface PublicProfile {
   links?: string[]
   wcaId?: string
   wcaVerifiedAt?: number
+  plus?: Plus
+  profileStyle?: ProfileStyle
   backup?: { url?: string; updatedAt?: number }
   createdAt: string
   updatedAt: string

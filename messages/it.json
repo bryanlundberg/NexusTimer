@@ -498,7 +498,27 @@
         "filter-locked": "Da sbloccare",
         "all-unlocked": "Tutti gli obiettivi sbloccati.",
         "view-all": "Vedi tutti",
-        "rarity": "{pct}% degli utenti"
+        "rarity": "{pct}% degli utenti",
+        "level-of": "Livello {level} di {total}",
+        "shelf-count": "{count} su {total}",
+        "ladder": "Livelli",
+        "earned": "Ottenuto",
+        "not-earned": "Da ottenere",
+        "next-level": "Per il livello {level}",
+        "kinds": {
+          "special": "Speciali",
+          "speed": "Velocità",
+          "volume": "Volume",
+          "dedication": "Costanza",
+          "explorer": "Esplorazione"
+        },
+        "materials": {
+          "special": "Speciale",
+          "uv": "UV",
+          "gold": "Oro",
+          "silver": "Argento",
+          "bronze": "Bronzo"
+        }
       },
       "edit-profile": "Modifica profilo",
       "no-backup-data": "Questo utente non ha ancora creato un backup dei propri dati, quindi non c'è nulla da mostrare.",
@@ -1665,6 +1685,90 @@
       "title": "Questa pagina si è mescolata",
       "description": "L’abbiamo cercata in ogni strato senza trovarla. Forse è stata spostata o non è mai esistita.",
       "home": "Vai alla pagina iniziale"
+    },
+    "ProfileStyle": {
+      "title": "Stile del profilo",
+      "description": "Vesti la tua scheda, la tua riga nelle classifiche e tutta l'app sul tuo profilo. Ci sono {count} combinazioni.",
+      "edit": "Modifica stile",
+      "scramble": "Mescola",
+      "cancel": "Annulla",
+      "save": "Salva",
+      "saved": "Stile salvato",
+      "try-only": "Prova tutti gli stili che vuoi. Per ora non vengono salvati.",
+      "saved-rankings": "Nelle classifiche può richiedere fino a un'ora.",
+      "save-error": "Impossibile salvare la modifica. Riprova.",
+      "remove": "Rimuovi stile",
+      "removed": "Stile rimosso",
+      "preview": "Anteprima",
+      "views": {
+        "card": "Scheda",
+        "profile": "Profilo",
+        "ranking": "Classifica"
+      },
+      "tabs": {
+        "sets": "Set",
+        "color": "Colore",
+        "plate": "Sfondo",
+        "frame": "Cornice",
+        "name": "Nome",
+        "emblem": "Emblema",
+        "finish": "Finitura",
+        "effect": "Animazione"
+      },
+      "plastic": "Plastica",
+      "plastics": {
+        "black": "Nero",
+        "white": "Bianco",
+        "stickerless": "Stickerless"
+      },
+      "colorway": "Colore",
+      "none": "Nessuno",
+      "names": {
+        "plain": "Semplice",
+        "duo": "Bicolore",
+        "layers": "Strati",
+        "foil": "Foil",
+        "glow": "Neon",
+        "sticker": "Adesivo"
+      },
+      "finishes": {
+        "matte": "Opaco",
+        "frosted": "Satinato",
+        "gloss": "Lucido",
+        "uv": "Rivestimento UV",
+        "led": "LED",
+        "glitter": "Glitterato",
+        "brushed": "Metallo spazzolato",
+        "holo": "Olografico",
+        "crystal": "Cristallo"
+      },
+      "emblem-growth": "Il tuo emblema si risolve col tempo",
+      "emblem-growth-description": "Ogni fase si accende man mano che passa il tempo con Plus. Tocca una fase per vederla.",
+      "emblem-label": "{count, plural, =0 {Plus da meno di un mese} one {Plus da # mese} other {Plus da # mesi}}",
+      "months": "{count, plural, =0 {Dal primo giorno} one {# mese} other {# mesi}}",
+      "effects": {
+        "none": "Nessuna animazione",
+        "shine": "Bagliore",
+        "turn": "Giro di strati",
+        "wave": "Onda di sticker",
+        "burst": "Esplosione",
+        "chase": "Luci sul bordo",
+        "spin": "Giro della cornice",
+        "snap": "Magneti"
+      }
+    },
+    "Plus": {
+      "get": "Ottieni Plus per {price}",
+      "offer": "Un solo pagamento, più le tasse in base al tuo paese, ed è tuo per sempre. Tutti vedranno il tuo stile e aiuti a mantenere NexusTimer.",
+      "legal": "L'acquisto è definitivo, quindi prova prima il tuo stile. Acquistando Plus accetti i nostri <terms>Termini di servizio</terms> e la <refund>Politica di rimborso</refund>.",
+      "activating": "Attivazione di Plus…",
+      "last-turn": "Manca solo una mossa",
+      "last-turn-hint": "Tocca il cubo per scoprire il tuo Plus.",
+      "thanks": "Grazie per il tuo sostegno a NexusTimer!",
+      "thanks-description": "Plus è tuo per sempre e il tuo stile è salvato. Nelle classifiche può richiedere fino a un'ora.",
+      "pending": "Pagamento effettuato",
+      "pending-description": "Plus può richiedere qualche minuto per attivarsi. Il tuo stile resta salvato in questo browser.",
+      "error": "Impossibile aprire il pagamento. Controlla la connessione e riprova."
     }
   },
   "Metadata": {
@@ -1715,6 +1819,11 @@
       "free-play": {
         "title": "Timer multiplayer per cubo: sfide dal vivo",
         "description": "Sfida altri cuber online in tempo reale. Crea una stanza o entra in una, e ogni round tutti risolvono lo stesso scramble. Gratis."
+      },
+      "pricing": {
+        "title": "Prezzi",
+        "meta-title": "Plus: un solo pagamento, per sempre",
+        "description": "Vesti il tuo profilo NexusTimer con cornici, sfondi, colori ed effetti per il nome. Un solo pagamento, senza abbonamento. Il timer resta gratis."
       }
     },
     "algorithm-set": {
@@ -1894,6 +2003,7 @@
       "contact": "Contattaci",
       "privacy": "Informativa sulla privacy",
       "terms": "Termini di servizio",
+      "refunds": "Politica di rimborso",
       "account-deletion": "Elimina account",
       "community": "Community",
       "discord": "Server Discord",
@@ -1933,7 +2043,7 @@
     },
     "free": {
       "title": "Gratis per ogni cuber",
-      "subtitle": "Niente pubblicità, niente piani a pagamento. Solo il timer e tutto ciò che gli ruota intorno.",
+      "subtitle": "Niente pubblicità e tutto ciò che ti serve per allenarti. <plus>Plus</plus> è facoltativo e cambia solo l'aspetto del tuo profilo.",
       "free-name": "Gratis",
       "free-sub": "per ogni cuber",
       "forever": "per sempre",
@@ -1951,7 +2061,7 @@
     "faq": {
       "title": "Domande frequenti",
       "q1": "NexusTimer è gratis?",
-      "a1": "Sì. Tutte le funzioni sono gratuite, senza pubblicità e senza piani a pagamento. NexusTimer è anche open source con licenza GPL-3.0, quindi chiunque può leggere e migliorare il codice.",
+      "a1": "Sì. Tutto ciò che usi per allenarti è gratis e senza pubblicità: il timer, le statistiche, gli algoritmi, il trainer, le stanze dal vivo e i backup nel cloud. L'unica cosa che vendiamo è Plus, un pagamento unico e facoltativo che cambia l'aspetto del tuo profilo. NexusTimer è anche open source con licenza GPL-3.0, quindi chiunque può leggere e migliorare il codice.",
       "q2": "Mi serve un account?",
       "a2": "No. Puoi cronometrare subito e tutto viene salvato sul tuo dispositivo. Con un account ottieni backup nel cloud, un profilo pubblico, stanze multiplayer e messaggi con altri cuber.",
       "q3": "Funziona offline?",
@@ -1969,6 +2079,64 @@
       "new": "Novità",
       "text": "Le statistiche delle gare"
     }
+  },
+  "PricingPage": {
+    "title": "Plus: {price},\nuna volta e per sempre",
+    "intro": "Plus veste la tua scheda e la tua riga nelle classifiche, e chi apre il tuo profilo vede tutta l'app con il tuo stile. Paghi una sola volta, senza abbonamento, e aiuti a mantenere NexusTimer.",
+    "cta": "Crea il mio stile",
+    "hint": "Provarlo è gratis. Paghi solo quando vuoi che lo vedano tutti.",
+    "try": "Prova un altro stile",
+    "parts": {
+      "title": "Tutto quello che include",
+      "frames": {
+        "title": "Cornici",
+        "note": "Intorno al tuo avatar."
+      },
+      "plates": {
+        "title": "Sfondi",
+        "note": "Dietro la tua scheda e il tuo profilo."
+      },
+      "colors": {
+        "title": "Colori",
+        "note": "Su plastica nera, bianca o stickerless."
+      },
+      "names": {
+        "title": "Effetti",
+        "note": "Per il tuo nome, anche nelle classifiche."
+      },
+      "finishes": {
+        "title": "Finiture",
+        "note": "L'ultimo strato, sopra a tutto."
+      },
+      "emblems": {
+        "title": "Emblemi",
+        "note": "Uno per puzzle, accanto al tuo nome."
+      },
+      "effects": {
+        "title": "Animazioni",
+        "note": "Si vede una volta, al passaggio del cursore sulla tua scheda."
+      }
+    },
+    "emblem-note": "Ogni fase si accende man mano che passa il tempo con Plus, fino a tre anni.",
+    "free": {
+      "title": "Quello che usi per allenarti resta gratis",
+      "text": "Il timer, le statistiche, gli algoritmi, il trainer, le stanze dal vivo e i tuoi backup nel cloud sono gratis e senza pubblicità. Plus cambia solo l'aspetto del tuo profilo e aiuta a mantenere NexusTimer."
+    },
+    "facts": {
+      "payment": {
+        "title": "Un solo pagamento",
+        "text": "{price} più le tasse, in base al tuo paese. Vedi il totale prima di confermare. Paghi con carta, e il numero completo della tua carta non arriva mai a noi."
+      },
+      "seller": {
+        "title": "Venduto da Polar",
+        "text": "Polar riscuote il pagamento e ti invia la ricevuta. L'acquisto è definitivo, consulta la <policy>politica di rimborso</policy>. Se sei minorenne, chiedi il permesso a casa prima di comprare."
+      },
+      "keep": {
+        "title": "Resta nel tuo account",
+        "text": "Si attiva in pochi secondi ed è tuo finché NexusTimer esiste. Cambia stile quando vuoi, tutte le volte che vuoi."
+      }
+    },
+    "closing": "Come sarà il tuo profilo?"
   },
   "Cookies": {
     "title": "Usiamo Google Analytics",

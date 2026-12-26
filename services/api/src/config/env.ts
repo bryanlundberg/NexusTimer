@@ -42,6 +42,8 @@ const envSchema = z
     ADMIN_TOKEN: optionalSecret,
     WCA_CLIENT_ID: optionalSecret,
     WCA_CLIENT_SECRET: optionalSecret,
+    POLAR_WEBHOOK_SECRET: optionalSecret,
+    POLAR_PRODUCT_ID: optionalSecret,
     GITHUB_APP_ID: optionalSecret,
     GITHUB_APP_PRIVATE_KEY: optionalSecret,
     GITHUB_APP_INSTALLATION_ID: optionalSecret,

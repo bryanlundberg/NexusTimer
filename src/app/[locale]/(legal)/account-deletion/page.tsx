@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { englishPageMetadata } from '@/shared/config/i18n/pageMetadata'
 import { H2, LegalBody, Li, Para } from '@/shared/ui/typography/Typography'
 import LegalHero from '@/app/[locale]/(legal)/_components/LegalHero'
+import { SUPPORT_EMAIL } from '@/shared/config/support'
 
 export const metadata: Metadata = englishPageMetadata(
   '/account-deletion',
@@ -9,7 +10,6 @@ export const metadata: Metadata = englishPageMetadata(
   'Request the permanent deletion of your NexusTimer account and all associated data.'
 )
 
-const SUPPORT_EMAIL = 'contact.nexustimer@gmail.com'
 const DEFAULT_MESSAGE = 'I request the permanent deletion of my NexusTimer account and all associated data.'
 
 export default function AccountDeletionPage() {
@@ -51,6 +51,7 @@ export default function AccountDeletionPage() {
             Your sign-in methods, password, active sessions, and pending verification and password reset requests.
           </Li>
           <Li>All solves submitted to leaderboards, your shared solves and your statistics.</Li>
+          <Li>If you bought Plus, your style and our record of the purchase.</Li>
           <Li>Your trainer progress, learned algorithms and achievements.</Li>
           <Li>All cloud backups and your profile picture, from our file storage provider.</Li>
           <Li>Your friends, pending friend requests and blocks, in both directions.</Li>
@@ -79,6 +80,14 @@ export default function AccountDeletionPage() {
             their own schedule.
           </Li>
           <Li>Deletion is permanent and cannot be undone.</Li>
+          <Li>
+            Plus ends with your account and does not move to a new one. Deleting your account does not refund it; for
+            that, see our{' '}
+            <a className="underline" href="/refund-policy">
+              Refund Policy
+            </a>
+            . Polar, which sells Plus, keeps its own records of the sale.
+          </Li>
           <Li>Algorithm suggestions already published on GitHub never included your account, so they stay public.</Li>
           <Li>If you sign in again with the same provider after deletion, a new empty account will be created.</Li>
           <Li>

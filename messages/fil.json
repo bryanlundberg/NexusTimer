@@ -498,7 +498,27 @@
         "filter-locked": "Naka-lock",
         "all-unlocked": "Na-unlock na ang lahat ng achievement.",
         "view-all": "Tingnan lahat",
-        "rarity": "{pct}% ng mga user"
+        "rarity": "{pct}% ng mga user",
+        "level-of": "Level {level} sa {total}",
+        "shelf-count": "{count} sa {total}",
+        "ladder": "Mga level",
+        "earned": "Nakuha na",
+        "not-earned": "Hindi pa nakukuha",
+        "next-level": "Para sa level {level}",
+        "kinds": {
+          "special": "Espesyal",
+          "speed": "Bilis",
+          "volume": "Dami",
+          "dedication": "Tiyaga",
+          "explorer": "Paggalugad"
+        },
+        "materials": {
+          "special": "Espesyal",
+          "uv": "UV",
+          "gold": "Ginto",
+          "silver": "Pilak",
+          "bronze": "Tanso"
+        }
       },
       "edit-profile": "I-edit ang profile",
       "no-backup-data": "Hindi pa gumagawa ng backup ng kanyang data ang user na ito, kaya walang maipapakita.",
@@ -1665,6 +1685,90 @@
       "title": "Nagulo ang page na ito",
       "description": "Hinanap namin sa bawat layer pero wala. Baka nalipat o hindi talaga umiral.",
       "home": "Pumunta sa home page"
+    },
+    "ProfileStyle": {
+      "title": "Estilo ng profile",
+      "description": "Bihisan ang iyong card, ang hanay mo sa mga ranking at ang buong app sa iyong profile. May {count} kombinasyon.",
+      "edit": "I-edit ang estilo",
+      "scramble": "Haluin",
+      "cancel": "Kanselahin",
+      "save": "I-save",
+      "saved": "Na-save ang estilo",
+      "try-only": "Subukan ang lahat ng estilong gusto mo. Sa ngayon, hindi pa ito nase-save.",
+      "saved-rankings": "Maaaring abutin ng isang oras bago lumabas sa mga ranking.",
+      "save-error": "Hindi na-save ang pagbabago. Subukan ulit.",
+      "remove": "Alisin ang estilo",
+      "removed": "Naalis ang estilo",
+      "preview": "Preview",
+      "views": {
+        "card": "Card",
+        "profile": "Profile",
+        "ranking": "Ranking"
+      },
+      "tabs": {
+        "sets": "Mga set",
+        "color": "Kulay",
+        "plate": "Background",
+        "frame": "Frame",
+        "name": "Pangalan",
+        "emblem": "Emblem",
+        "finish": "Finish",
+        "effect": "Animation"
+      },
+      "plastic": "Plastik",
+      "plastics": {
+        "black": "Itim",
+        "white": "Puti",
+        "stickerless": "Stickerless"
+      },
+      "colorway": "Kulay",
+      "none": "Wala",
+      "names": {
+        "plain": "Simple",
+        "duo": "Dalawang kulay",
+        "layers": "Mga layer",
+        "foil": "Foil",
+        "glow": "Neon",
+        "sticker": "Sticker"
+      },
+      "finishes": {
+        "matte": "Matte",
+        "frosted": "Frosted",
+        "gloss": "Makintab",
+        "uv": "UV coated",
+        "led": "LED",
+        "glitter": "Glitter",
+        "brushed": "Brushed metal",
+        "holo": "Holographic",
+        "crystal": "Kristal"
+      },
+      "emblem-growth": "Nasosolve ang emblem mo sa paglipas ng panahon",
+      "emblem-growth-description": "Umiilaw ang bawat yugto habang tumatagal ang iyong Plus. I-tap ang isa para makita.",
+      "emblem-label": "{count, plural, =0 {Wala pang isang buwan sa Plus} one {# buwan na sa Plus} other {# buwan na sa Plus}}",
+      "months": "{count, plural, =0 {Mula unang araw} one {# buwan} other {# buwan}}",
+      "effects": {
+        "none": "Walang animation",
+        "shine": "Kislap",
+        "turn": "Ikot ng layer",
+        "wave": "Alon ng sticker",
+        "burst": "Pagsabog",
+        "chase": "Tumatakbong ilaw",
+        "spin": "Ikot ng frame",
+        "snap": "Mga magnet"
+      }
+    },
+    "Plus": {
+      "get": "Kunin ang Plus sa {price}",
+      "offer": "Isang bayad lang, dagdag ang buwis ayon sa bansa mo, at sa iyo na habambuhay. Makikita ng lahat ang estilo mo at nakakatulong ka sa NexusTimer.",
+      "legal": "Pinal ang lahat ng bili, kaya subukan muna ang estilo mo. Sa pagbili ng Plus, tinatanggap mo ang aming <terms>Terms of Service</terms> at <refund>Refund Policy</refund>.",
+      "activating": "Ina-activate ang Plus…",
+      "last-turn": "Isang ikot na lang",
+      "last-turn-hint": "I-tap ang cube para makita ang Plus mo.",
+      "thanks": "Salamat sa pagsuporta sa NexusTimer!",
+      "thanks-description": "Sa iyo na ang Plus habambuhay at naka-save na ang estilo mo. Maaaring abutin ng isang oras bago lumabas sa mga ranking.",
+      "pending": "Tapos na ang bayad mo",
+      "pending-description": "Maaaring abutin ng ilang minuto bago ma-activate ang Plus. Naka-save pa rin ang estilo mo sa browser na ito.",
+      "error": "Hindi mabuksan ang pagbabayad. Tingnan ang koneksyon mo at subukan ulit."
     }
   },
   "Metadata": {
@@ -1715,6 +1819,11 @@
       "free-play": {
         "title": "Multiplayer Cube Timer: Live na Karera",
         "description": "Makipagkarera online sa ibang cuber nang real-time. Gumawa o sumali sa isang room, at pare-pareho ang scramble sa bawat round. Libre."
+      },
+      "pricing": {
+        "title": "Presyo",
+        "meta-title": "Plus: isang bayad, habambuhay",
+        "description": "Bihisan ang NexusTimer profile mo ng mga frame, background, kulay at name effect. Isang bayad, walang subscription. Libre pa rin ang timer."
       }
     },
     "algorithm-set": {
@@ -1894,6 +2003,7 @@
       "contact": "Makipag-ugnayan",
       "privacy": "Privacy Policy",
       "terms": "Terms of Service",
+      "refunds": "Refund Policy",
       "account-deletion": "Burahin ang Account",
       "community": "Komunidad",
       "discord": "Discord Server",
@@ -1933,7 +2043,7 @@
     },
     "free": {
       "title": "Libre para sa bawat cuber",
-      "subtitle": "Walang ads, walang bayad na plano. Ang timer lang at lahat ng nakapaligid dito.",
+      "subtitle": "Walang ads, at narito ang lahat ng kailangan mo sa pagsasanay. Opsyonal ang <plus>Plus</plus> at itsura lang ng profile mo ang binabago nito.",
       "free-name": "Libre",
       "free-sub": "para sa bawat cuber",
       "forever": "habambuhay",
@@ -1951,7 +2061,7 @@
     "faq": {
       "title": "Mga madalas itanong",
       "q1": "Libre ba ang NexusTimer?",
-      "a1": "Oo. Libre ang bawat feature, walang ads at walang bayad na plano. Open source din ang NexusTimer sa ilalim ng GPL-3.0 license, kaya kahit sino ay puwedeng magbasa at magpaganda ng code.",
+      "a1": "Oo. Libre at walang ads ang lahat ng ginagamit mo sa pagsasanay: ang timer, statistics, algorithms, trainer, mga live room at cloud backups. Plus lang ang ibinebenta namin, isang opsyonal at isang beses na bayad na nagbabago sa itsura ng profile mo. Open source din ang NexusTimer sa ilalim ng GPL-3.0 license, kaya kahit sino ay puwedeng magbasa at magpaganda ng code.",
       "q2": "Kailangan ko ba ng account?",
       "a2": "Hindi. Puwede kang mag-time ng solves agad at naka-save ang lahat sa iyong device. Sa isang account, makakakuha ka ng cloud backups, public profile, multiplayer rooms at messages sa ibang cubers.",
       "q3": "Gumagana ba ito offline?",
@@ -1969,6 +2079,64 @@
       "new": "Bago",
       "text": "Stats ng bawat kompetisyon"
     }
+  },
+  "PricingPage": {
+    "title": "Plus: {price},\nisang bayad, habambuhay",
+    "intro": "Binibihisan ng Plus ang card at hanay mo sa mga ranking, at makikita ng sinumang magbukas ng profile mo ang buong app sa istilo mo. Isang beses ka lang magbabayad, walang subscription, at nakakatulong ka sa NexusTimer.",
+    "cta": "Idisenyo ang estilo ko",
+    "hint": "Libre itong subukan. Magbabayad ka lang kapag gusto mong makita ito ng lahat.",
+    "try": "Subukan ang ibang estilo",
+    "parts": {
+      "title": "Lahat ng makukuha mo",
+      "frames": {
+        "title": "Mga frame",
+        "note": "Sa paligid ng avatar mo."
+      },
+      "plates": {
+        "title": "Mga background",
+        "note": "Sa likod ng card at profile mo."
+      },
+      "colors": {
+        "title": "Mga kulay",
+        "note": "Sa itim, puti o stickerless na plastic."
+      },
+      "names": {
+        "title": "Mga effect",
+        "note": "Para sa pangalan mo, pati sa mga ranking."
+      },
+      "finishes": {
+        "title": "Mga finish",
+        "note": "Ang huling layer, sa ibabaw ng lahat."
+      },
+      "emblems": {
+        "title": "Mga emblem",
+        "note": "Isa bawat puzzle, sa tabi ng pangalan mo."
+      },
+      "effects": {
+        "title": "Mga animation",
+        "note": "Isang beses gagalaw kapag tinapatan ng cursor ang card mo."
+      }
+    },
+    "emblem-note": "Umiilaw ang bawat yugto habang tumatagal ang iyong Plus, hanggang tatlong taon.",
+    "free": {
+      "title": "Libre pa rin ang ginagamit mo sa pagsasanay",
+      "text": "Libre at walang ads ang timer, statistics, algorithms, trainer, mga live room at cloud backups. Itsura lang ng profile mo ang binabago ng Plus, at nakakatulong ito sa NexusTimer."
+    },
+    "facts": {
+      "payment": {
+        "title": "Isang bayad lang",
+        "text": "{price} at dagdag na buwis, depende sa bansa mo. Makikita mo ang kabuuan bago ka magkumpirma. Magbayad gamit ang card. Hindi namin kailanman natatanggap ang buong numero ng card mo."
+      },
+      "seller": {
+        "title": "Polar ang nagbebenta",
+        "text": "Polar ang sisingil at magpapadala ng resibo. Pinal ang lahat ng bili, tingnan ang <policy>refund policy</policy>. Kung menor de edad ka, magpaalam muna sa magulang bago bumili."
+      },
+      "keep": {
+        "title": "Nananatili sa account mo",
+        "text": "Gagana ito sa loob ng ilang segundo at sa iyo na habang may NexusTimer. Magpalit ng estilo kahit kailan, kahit ilang beses."
+      }
+    },
+    "closing": "Ano ang magiging itsura ng profile mo?"
   },
   "Cookies": {
     "title": "Gumagamit kami ng Google Analytics",

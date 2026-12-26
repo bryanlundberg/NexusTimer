@@ -34,13 +34,13 @@ export const MOTIVATION = {
     },
     {
       icon: 'gift',
-      title: 'Free access to all features',
-      text: 'Every feature is available to every user at no cost. Any future paid option will be voluntary, never a requirement to access a feature.'
+      title: 'Free to practice',
+      text: 'Everything you practice with is available to every user at no cost. Plus, the only thing we sell, is voluntary and only changes how your profile looks.'
     },
     {
       icon: 'shield',
       title: 'No data sales',
-      text: 'Your data is never sold, shared with third parties or commercialized in any form.'
+      text: 'Your data is never sold or commercialized in any form. We only share what the providers that run the service need, and our Privacy Policy lists all of them.'
     },
     {
       icon: 'quality',

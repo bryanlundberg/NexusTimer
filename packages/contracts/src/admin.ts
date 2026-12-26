@@ -22,6 +22,8 @@ export const grantAchievementSchema = z.object({
   key: z.string().trim().min(1)
 })
 
+export const grantPlusSchema = grantAchievementSchema.pick({ email: true })
+
 export const achievementRarityStatsSchema = z.object({
   registeredUsers: z.number().int().nonnegative(),
   scannedUsers: z.number().int().nonnegative(),

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { englishPageMetadata } from '@/shared/config/i18n/pageMetadata'
 import { H2, LegalBody, Li, Para } from '@/shared/ui/typography/Typography'
 import LegalHero from '@/app/[locale]/(legal)/_components/LegalHero'
+import { SUPPORT_EMAIL } from '@/shared/config/support'
 
 export const metadata: Metadata = englishPageMetadata(
   '/terms-of-service',
@@ -12,7 +13,7 @@ export const metadata: Metadata = englishPageMetadata(
 export default function TosPage() {
   return (
     <>
-      <LegalHero title="Terms of Service" intro="Last updated: October 15, 2026" />
+      <LegalHero title="Terms of Service" intro="Last updated: December 26, 2026" />
 
       <LegalBody>
         <Para>
@@ -44,7 +45,7 @@ export default function TosPage() {
         <Para>
           You must be at least 13 years old to create an account or use the online features of the Service. If you are
           under the age of majority where you live, you confirm that your parent or legal guardian has reviewed and
-          agreed to these Terms.
+          agreed to these Terms, and that you have their permission before you buy anything.
         </Para>
 
         <H2>3. Your account</H2>
@@ -60,8 +61,7 @@ export default function TosPage() {
           </Li>
           <Li>Do not sell, rent or transfer your account.</Li>
           <Li>
-            Tell us at contact.nexustimer@gmail.com if you believe someone else has accessed your account, and change
-            your password.
+            Tell us at {SUPPORT_EMAIL} if you believe someone else has accessed your account, and change your password.
           </Li>
         </ul>
         <Para>
@@ -128,7 +128,7 @@ export default function TosPage() {
           Direct messages are private between the people in the conversation, and we do not monitor them. We may review
           content that is reported to us, or when it is necessary to enforce these Terms, protect our users or comply
           with the law, and we may remove content that breaks these Terms. You can block other users at any time, and
-          report abuse by emailing contact.nexustimer@gmail.com.
+          report abuse by emailing {SUPPORT_EMAIL}.
         </Para>
         <Para>
           You are responsible for your interactions with other users. We are not required to get involved in disputes
@@ -146,20 +146,62 @@ export default function TosPage() {
         <H2>9. Third-party services and hardware</H2>
         <Para>
           The Service lets you use or link to services and devices run by others, including sign-in with Google or
-          Discord, WCA account linking, links on user profiles, Discord and GitHub, and smart cubes and timers made by
-          third parties. Their own terms and policies apply, and we are not responsible for them. NexusTimer is not
-          affiliated with the WCA or with any cube or timer manufacturer, and we do not guarantee that any particular
-          device will work with the Service.
+          Discord, WCA account linking, payments through Polar, links on user profiles, Discord and GitHub, and smart
+          cubes and timers made by third parties. Their own terms and policies apply, and we are not responsible for
+          them. NexusTimer is not affiliated with the WCA or with any cube or timer manufacturer, and we do not
+          guarantee that any particular device will work with the Service.
         </Para>
 
-        <H2>10. A free and evolving service</H2>
+        <H2>10. Plus and purchases</H2>
         <Para>
-          The Service is free and does not offer purchases. It changes over time: we may add, change or remove features,
-          or stop offering the Service, at any time. If we decide to shut the Service down, we will try to give notice
-          so you can export your data.
+          The timer and everything you practice with are free. Plus is optional: it lets everyone see the style you
+          design for your card, your profile and your row in the rankings, and it adds a badge next to your name. It
+          gives you no advantage in times, rankings or achievements.
+        </Para>
+        <Para>
+          You pay for Plus once. There is no subscription and nothing renews. The price on our{' '}
+          <a className="underline" href="/pricing">
+            Pricing
+          </a>{' '}
+          page does not include taxes. Polar adds them depending on your country, and you see the total before you pay.
+        </Para>
+        <Para>
+          Plus is sold by Polar Software, Inc., the authorized reseller and Merchant of Record for all our orders. Polar
+          charges you, collects the taxes and sends your receipt. When you buy, you also accept Polar’s{' '}
+          <a className="underline" href="https://polar.sh/legal/checkout-buyer-terms" target="_blank" rel="noreferrer">
+            Buyer Terms
+          </a>
+          . For help with a purchase, email us at {SUPPORT_EMAIL}.
+        </Para>
+        <ul className="list-disc pl-6">
+          <Li>
+            <strong>Refunds.</strong> All sales are final. The few cases where a payment is returned are in our{' '}
+            <a className="underline" href="/refund-policy">
+              Refund Policy
+            </a>
+            .
+          </Li>
+          <Li>
+            <strong>One account.</strong> Plus belongs to the account you buy it with. You cannot resell it or move it
+            to another account.
+          </Li>
+          <Li>
+            <strong>How long it lasts.</strong> Plus is yours for as long as the Service exists and you keep your
+            account. We may change or replace individual designs.
+          </Li>
+          <Li>
+            <strong>When it ends.</strong> You lose Plus if your payment is refunded or reversed, if you delete your
+            account, or if we close it because you broke these Terms.
+          </Li>
+        </ul>
+
+        <H2>11. An evolving service</H2>
+        <Para>
+          The Service changes over time: we may add, change or remove features, or stop offering the Service, at any
+          time. If we decide to shut the Service down, we will try to give notice so you can export your data.
         </Para>
 
-        <H2>11. Suspension and termination</H2>
+        <H2>12. Suspension and termination</H2>
         <Para>
           You can stop using the Service at any time and request the deletion of your account as described on our{' '}
           <a className="underline" href="/account-deletion">
@@ -172,7 +214,7 @@ export default function TosPage() {
           the Service creates a risk or legal exposure for us or for other users, or if we are required to by law.
         </Para>
 
-        <H2>12. Disclaimer of warranties</H2>
+        <H2>13. Disclaimer of warranties</H2>
         <Para>
           THE SERVICE IS PROVIDED “AS IS” AND “AS AVAILABLE”, WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED,
           INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. WE DO NOT
@@ -184,12 +226,13 @@ export default function TosPage() {
           to you.
         </Para>
 
-        <H2>13. Limitation of liability</H2>
+        <H2>14. Limitation of liability</H2>
         <Para>
           TO THE FULLEST EXTENT PERMITTED BY LAW, NEXUSTIMER AND ITS MAINTAINERS AND CONTRIBUTORS WILL NOT BE LIABLE FOR
           ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF DATA, ARISING OUT OF
-          OR RELATING TO THESE TERMS OR THE SERVICE. BECAUSE THE SERVICE IS FREE, YOUR SOLE REMEDY FOR ANY DISPUTE WITH
-          US IS TO STOP USING THE SERVICE AND DELETE YOUR ACCOUNT.
+          OR RELATING TO THESE TERMS OR THE SERVICE. IF YOU HAVE NOT BOUGHT PLUS, YOUR SOLE REMEDY FOR ANY DISPUTE WITH
+          US IS TO STOP USING THE SERVICE AND DELETE YOUR ACCOUNT. IF YOU HAVE BOUGHT PLUS, OUR TOTAL LIABILITY TO YOU
+          IS LIMITED TO THE AMOUNT YOU PAID FOR IT.
         </Para>
         <Para>
           Nothing in these Terms excludes or limits liability that cannot be excluded or limited by law, such as
@@ -197,25 +240,25 @@ export default function TosPage() {
           as a consumer under applicable law.
         </Para>
 
-        <H2>14. Indemnity</H2>
+        <H2>15. Indemnity</H2>
         <Para>
           You agree to defend and indemnify NexusTimer against any third-party claims, damages and reasonable legal
           costs arising from your content or from your breach of these Terms, to the extent they are caused by your
           intentional or negligent conduct.
         </Para>
 
-        <H2>15. Changes to these Terms</H2>
+        <H2>16. Changes to these Terms</H2>
         <Para>
           We may update these Terms as the Service changes. We will change the date at the top of this page, and for
           significant changes we will try to let you know in advance, for example in the app or by email. If you keep
           using the Service after the changes take effect, you accept the updated Terms.
         </Para>
 
-        <H2>16. General</H2>
+        <H2>17. General</H2>
         <ul className="list-disc pl-6">
           <Li>
-            <strong>Entire agreement.</strong> These Terms and the Privacy Policy are the entire agreement between you
-            and us about the Service.
+            <strong>Entire agreement.</strong> These Terms, the Privacy Policy and the Refund Policy are the entire
+            agreement between you and us about the Service.
           </Li>
           <Li>
             <strong>Severability.</strong> If any part of these Terms is found unenforceable, the rest remains in
@@ -237,7 +280,7 @@ export default function TosPage() {
         </ul>
 
         <H2>Contact</H2>
-        <Para>If you have any question about these Terms, email us at contact.nexustimer@gmail.com.</Para>
+        <Para>If you have any question about these Terms, email us at {SUPPORT_EMAIL}.</Para>
       </LegalBody>
     </>
   )

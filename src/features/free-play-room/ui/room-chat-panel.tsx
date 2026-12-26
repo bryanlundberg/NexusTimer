@@ -13,6 +13,8 @@ import { MessageText } from '@/entities/chat/ui/MessageText'
 import { sendRoomChat } from '@/features/free-play-room/model/room-actions'
 import { useRoomChatMessages } from '@/features/free-play-room/model/useRoomChatMessages'
 import { useRoomStore } from '@/features/free-play-room/model/useRoomStore'
+import { useRoomStyles } from '@/features/free-play-room/model/useRoomStyles'
+import ChatAuthor from '@/features/free-play-room/ui/chat-author'
 
 const GROUP_WINDOW_MS = 2 * 60_000
 const STICK_TO_BOTTOM_PX = 48
@@ -26,6 +28,7 @@ export default function RoomChatPanel({ selfId, className }: RoomChatPanelProps)
   const t = useTranslations('Multiplayer.chat')
   const locale = useLocale()
   const { messages } = useRoomChatMessages(selfId)
+  const styles = useRoomStyles()
   const markChatRead = useRoomStore((state) => state.markChatRead)
   const [text, setText] = useState('')
   const [visible, setVisible] = useState(false)
@@ -73,7 +76,7 @@ export default function RoomChatPanel({ selfId, className }: RoomChatPanelProps)
           const list = event.currentTarget
           stuckToBottom.current = list.scrollHeight - list.scrollTop - list.clientHeight < STICK_TO_BOTTOM_PX
         }}
-        className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto py-2"
+        className="scrollbar-hide flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto py-2"
       >
         {messages.length === 0 ? (
           <p className="m-auto px-2 text-center text-sm text-muted-foreground">{t('empty')}</p>
@@ -89,9 +92,7 @@ export default function RoomChatPanel({ selfId, className }: RoomChatPanelProps)
               >
                 {!grouped && (
                   <div className="flex items-baseline gap-1.5">
-                    <span className={cn('truncate text-[13px] font-semibold', isOwn && 'text-primary')}>
-                      {message.name}
-                    </span>
+                    <ChatAuthor name={message.name} isOwn={isOwn} styled={styles.get(message.userId)} />
                     <time
                       dateTime={new Date(message.sentAt).toISOString()}
                       className="shrink-0 text-[11px] tabular-nums text-muted-foreground"

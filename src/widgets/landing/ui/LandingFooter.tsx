@@ -32,7 +32,8 @@ export default async function LandingFooter() {
         { href: '/algorithms', label: t('algorithms') },
         { href: '/algorithms/trainer', label: tPages('trainer.title') },
         { href: '/leaderboards', label: tPages('leaderboards.title') },
-        { href: '/people', label: tPages('community.title') }
+        { href: '/people', label: tPages('community.title') },
+        { href: '/pricing', label: tPages('pricing.title') }
       ]
     },
     {
@@ -43,6 +44,7 @@ export default async function LandingFooter() {
         { href: '/contact-us', label: t('contact') },
         { href: '/privacy-policy', label: t('privacy') },
         { href: '/terms-of-service', label: t('terms') },
+        { href: '/refund-policy', label: t('refunds') },
         { href: '/account-deletion', label: t('account-deletion') },
         { href: '/third-party-licenses.txt', label: t('third-party'), external: true },
         { href: REPO_URL, label: t('github'), external: true }

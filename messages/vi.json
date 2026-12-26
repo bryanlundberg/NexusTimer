@@ -498,7 +498,27 @@
         "filter-locked": "Chưa mở khóa",
         "all-unlocked": "Đã mở khóa tất cả thành tích.",
         "view-all": "Xem tất cả",
-        "rarity": "{pct}% người dùng"
+        "rarity": "{pct}% người dùng",
+        "level-of": "Cấp {level}/{total}",
+        "shelf-count": "{count}/{total}",
+        "ladder": "Các cấp",
+        "earned": "Đã đạt",
+        "not-earned": "Chưa đạt",
+        "next-level": "Để lên cấp {level}",
+        "kinds": {
+          "special": "Đặc biệt",
+          "speed": "Tốc độ",
+          "volume": "Số lượng",
+          "dedication": "Bền bỉ",
+          "explorer": "Khám phá"
+        },
+        "materials": {
+          "special": "Đặc biệt",
+          "uv": "UV",
+          "gold": "Vàng",
+          "silver": "Bạc",
+          "bronze": "Đồng"
+        }
       },
       "edit-profile": "Chỉnh sửa hồ sơ",
       "no-backup-data": "Người dùng này chưa tạo bản sao lưu dữ liệu của mình, nên không có gì để hiển thị.",
@@ -1665,6 +1685,90 @@
       "title": "Trang này bị xáo trộn rồi",
       "description": "Chúng tôi đã tìm ở mọi tầng nhưng không thấy. Có thể trang đã được chuyển đi hoặc chưa từng tồn tại.",
       "home": "Về trang chủ"
+    },
+    "ProfileStyle": {
+      "title": "Phong cách hồ sơ",
+      "description": "Trang trí thẻ, hàng của bạn trong bảng xếp hạng và cả ứng dụng trên hồ sơ của bạn. Có {count} cách kết hợp.",
+      "edit": "Chỉnh phong cách",
+      "scramble": "Xáo trộn",
+      "cancel": "Hủy",
+      "save": "Lưu",
+      "saved": "Đã lưu phong cách",
+      "try-only": "Hãy thử bao nhiêu phong cách tùy thích. Hiện tại chúng chưa được lưu.",
+      "saved-rankings": "Trên bảng xếp hạng có thể mất tới một giờ mới hiện.",
+      "save-error": "Không thể lưu thay đổi. Hãy thử lại.",
+      "remove": "Gỡ phong cách",
+      "removed": "Đã gỡ phong cách",
+      "preview": "Xem trước",
+      "views": {
+        "card": "Thẻ",
+        "profile": "Hồ sơ",
+        "ranking": "Xếp hạng"
+      },
+      "tabs": {
+        "sets": "Bộ",
+        "color": "Màu",
+        "plate": "Nền",
+        "frame": "Khung",
+        "name": "Tên",
+        "emblem": "Huy hiệu",
+        "finish": "Bề mặt",
+        "effect": "Hiệu ứng"
+      },
+      "plastic": "Nhựa",
+      "plastics": {
+        "black": "Đen",
+        "white": "Trắng",
+        "stickerless": "Stickerless"
+      },
+      "colorway": "Màu",
+      "none": "Không có",
+      "names": {
+        "plain": "Trơn",
+        "duo": "Hai màu",
+        "layers": "Lớp",
+        "foil": "Ánh kim",
+        "glow": "Neon",
+        "sticker": "Nhãn dán"
+      },
+      "finishes": {
+        "matte": "Nhám",
+        "frosted": "Mờ",
+        "gloss": "Bóng",
+        "uv": "Phủ UV",
+        "led": "LED",
+        "glitter": "Kim tuyến",
+        "brushed": "Kim loại xước",
+        "holo": "Hologram",
+        "crystal": "Pha lê"
+      },
+      "emblem-growth": "Huy hiệu của bạn được giải dần theo thời gian",
+      "emblem-growth-description": "Có Plus càng lâu, càng nhiều giai đoạn sáng lên. Chạm vào một giai đoạn để xem.",
+      "emblem-label": "{count, plural, =0 {Có Plus chưa đầy một tháng} other {Có Plus được # tháng}}",
+      "months": "{count, plural, =0 {Từ ngày đầu} other {# tháng}}",
+      "effects": {
+        "none": "Không hiệu ứng",
+        "shine": "Ánh lóe",
+        "turn": "Xoay lớp",
+        "wave": "Sóng sticker",
+        "burst": "Bùng nổ",
+        "chase": "Đèn chạy viền",
+        "spin": "Xoay khung",
+        "snap": "Nam châm"
+      }
+    },
+    "Plus": {
+      "get": "Nhận Plus với giá {price}",
+      "offer": "Trả một lần, cộng thuế tùy theo quốc gia, dùng mãi mãi. Mọi người đều thấy phong cách của bạn và bạn giúp duy trì NexusTimer.",
+      "legal": "Giao dịch mua là cuối cùng, nên hãy thử phong cách của bạn trước. Khi mua Plus, bạn đồng ý với <terms>Điều khoản dịch vụ</terms> và <refund>Chính sách hoàn tiền</refund> của chúng tôi.",
+      "activating": "Đang kích hoạt Plus…",
+      "last-turn": "Chỉ còn một lượt xoay",
+      "last-turn-hint": "Chạm vào khối rubik để mở Plus của bạn.",
+      "thanks": "Cảm ơn bạn đã ủng hộ NexusTimer!",
+      "thanks-description": "Plus là của bạn mãi mãi và phong cách đã được lưu. Trên bảng xếp hạng có thể mất tới một giờ mới hiện.",
+      "pending": "Đã thanh toán xong",
+      "pending-description": "Plus có thể mất vài phút để kích hoạt. Phong cách của bạn vẫn được lưu trong trình duyệt này.",
+      "error": "Không thể mở trang thanh toán. Hãy kiểm tra kết nối và thử lại."
     }
   },
   "Metadata": {
@@ -1715,6 +1819,11 @@
       "free-play": {
         "title": "Đồng hồ Rubik nhiều người chơi: đua live",
         "description": "Đua trực tuyến với các cuber khác theo thời gian thực. Tạo phòng hoặc tham gia, và mỗi vòng mọi người giải cùng một scramble. Miễn phí."
+      },
+      "pricing": {
+        "title": "Giá",
+        "meta-title": "Plus: trả một lần, dùng mãi mãi",
+        "description": "Trang trí hồ sơ NexusTimer bằng khung, nền, màu sắc và hiệu ứng tên. Trả một lần, không đăng ký định kỳ. Đồng hồ vẫn miễn phí."
       }
     },
     "algorithm-set": {
@@ -1894,6 +2003,7 @@
       "contact": "Liên hệ",
       "privacy": "Chính sách bảo mật",
       "terms": "Điều khoản dịch vụ",
+      "refunds": "Chính sách hoàn tiền",
       "account-deletion": "Xóa tài khoản",
       "community": "Cộng đồng",
       "discord": "Máy chủ Discord",
@@ -1933,7 +2043,7 @@
     },
     "free": {
       "title": "Miễn phí cho mọi cuber",
-      "subtitle": "Không quảng cáo, không gói trả phí. Chỉ có bộ bấm giờ và mọi thứ xoay quanh nó.",
+      "subtitle": "Không quảng cáo, có đủ mọi thứ bạn cần để luyện tập. <plus>Plus</plus> là tùy chọn và chỉ thay đổi vẻ ngoài hồ sơ của bạn.",
       "free-name": "Miễn phí",
       "free-sub": "cho mọi cuber",
       "forever": "mãi mãi",
@@ -1951,7 +2061,7 @@
     "faq": {
       "title": "Câu hỏi thường gặp",
       "q1": "NexusTimer có miễn phí không?",
-      "a1": "Có. Mọi tính năng đều miễn phí, không quảng cáo và không có gói trả phí. NexusTimer còn là mã nguồn mở theo giấy phép GPL-3.0, nên ai cũng có thể đọc và cải thiện mã nguồn.",
+      "a1": "Có. Mọi thứ bạn dùng để luyện tập đều miễn phí và không có quảng cáo: bộ bấm giờ, thống kê, thuật toán, trình luyện, phòng trực tiếp và sao lưu đám mây. Thứ duy nhất chúng tôi bán là Plus, một khoản thanh toán một lần, không bắt buộc, giúp thay đổi vẻ ngoài hồ sơ của bạn. NexusTimer còn là mã nguồn mở theo giấy phép GPL-3.0, nên ai cũng có thể đọc và cải thiện mã nguồn.",
       "q2": "Tôi có cần tài khoản không?",
       "a2": "Không. Bạn có thể bấm giờ ngay và mọi thứ được lưu trên thiết bị của bạn. Có tài khoản, bạn sẽ có sao lưu đám mây, hồ sơ công khai, phòng nhiều người chơi và nhắn tin với các cuber khác.",
       "q3": "Ứng dụng có chạy ngoại tuyến không?",
@@ -1969,6 +2079,64 @@
       "new": "Mới",
       "text": "Thống kê mọi giải đấu"
     }
+  },
+  "PricingPage": {
+    "title": "Plus: {price},\ntrả một lần, dùng mãi mãi",
+    "intro": "Plus trang trí thẻ và hàng của bạn trong bảng xếp hạng, và ai mở hồ sơ của bạn sẽ thấy cả ứng dụng theo phong cách của bạn. Bạn chỉ trả một lần, không đăng ký định kỳ, và giúp duy trì NexusTimer.",
+    "cta": "Thiết kế phong cách của tôi",
+    "hint": "Dùng thử miễn phí. Bạn chỉ trả tiền khi muốn mọi người nhìn thấy.",
+    "try": "Thử phong cách khác",
+    "parts": {
+      "title": "Mọi thứ bạn nhận được",
+      "frames": {
+        "title": "Khung",
+        "note": "Bao quanh ảnh đại diện của bạn."
+      },
+      "plates": {
+        "title": "Nền",
+        "note": "Phía sau thẻ và hồ sơ của bạn."
+      },
+      "colors": {
+        "title": "Màu",
+        "note": "Trên nhựa đen, trắng hoặc stickerless."
+      },
+      "names": {
+        "title": "Hiệu ứng",
+        "note": "Cho tên của bạn, cả trên bảng xếp hạng."
+      },
+      "finishes": {
+        "title": "Bề mặt",
+        "note": "Lớp cuối cùng, phủ lên tất cả."
+      },
+      "emblems": {
+        "title": "Huy hiệu",
+        "note": "Mỗi puzzle một huy hiệu, cạnh tên của bạn."
+      },
+      "effects": {
+        "title": "Hiệu ứng",
+        "note": "Chạy một lần khi rê chuột lên thẻ của bạn."
+      }
+    },
+    "emblem-note": "Có Plus càng lâu thì càng nhiều giai đoạn sáng lên, cho đến ba năm.",
+    "free": {
+      "title": "Những gì bạn dùng để luyện tập vẫn miễn phí",
+      "text": "Đồng hồ, thống kê, thuật toán, trình luyện, phòng trực tiếp và sao lưu đám mây đều miễn phí và không có quảng cáo. Plus chỉ thay đổi vẻ ngoài hồ sơ của bạn và giúp duy trì NexusTimer."
+    },
+    "facts": {
+      "payment": {
+        "title": "Chỉ trả một lần",
+        "text": "{price} cộng thuế, tùy theo quốc gia của bạn. Bạn thấy tổng số tiền trước khi xác nhận. Thanh toán bằng thẻ. Chúng tôi không bao giờ nhận được số thẻ đầy đủ của bạn."
+      },
+      "seller": {
+        "title": "Polar là bên bán",
+        "text": "Polar thu tiền và gửi biên lai. Giao dịch mua là cuối cùng, xem <policy>chính sách hoàn tiền</policy>. Nếu bạn chưa đủ 18 tuổi, hãy hỏi ý kiến bố mẹ trước khi mua."
+      },
+      "keep": {
+        "title": "Luôn ở trong tài khoản của bạn",
+        "text": "Kích hoạt trong vài giây và là của bạn chừng nào NexusTimer còn tồn tại. Đổi phong cách bất cứ lúc nào, bao nhiêu lần tùy thích."
+      }
+    },
+    "closing": "Hồ sơ của bạn sẽ trông thế nào?"
   },
   "Cookies": {
     "title": "Chúng tôi sử dụng Google Analytics",

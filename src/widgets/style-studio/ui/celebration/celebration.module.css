@@ -1,0 +1,123 @@
+.scene {
+  background-image: radial-gradient(
+    circle at 50% 42%,
+    color-mix(in oklab, var(--st-a) 26%, transparent),
+    transparent 62%
+  );
+}
+
+.cube {
+  display: block;
+}
+
+.ring {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 40vmax;
+  aspect-ratio: 1;
+  border: 2vmax solid var(--st-b);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% -50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene {
+    animation: appear 260ms ease-out;
+  }
+
+  .cube {
+    animation: hover 3.2s ease-in-out infinite;
+  }
+
+  .solved {
+    animation: pop 340ms cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
+  }
+
+  .flood {
+    animation: flood 900ms cubic-bezier(0.2, 0.7, 0.1, 1) backwards;
+  }
+
+  .ring {
+    animation: ring 800ms cubic-bezier(0.1, 0.7, 0.2, 1);
+  }
+
+  .stage {
+    perspective: 900px;
+  }
+
+  .card {
+    animation: land 1000ms cubic-bezier(0.2, 1.25, 0.35, 1) backwards;
+  }
+
+  .words {
+    animation: rise 520ms cubic-bezier(0.16, 1, 0.3, 1) 620ms backwards;
+  }
+
+  .action {
+    animation: rise 520ms cubic-bezier(0.16, 1, 0.3, 1) 820ms backwards;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hover {
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+@keyframes pop {
+  45% {
+    scale: 0.84;
+    opacity: 1;
+  }
+  to {
+    scale: 1.7;
+    opacity: 0;
+  }
+}
+
+@keyframes flood {
+  from {
+    clip-path: circle(0 at 50% 42%);
+  }
+  to {
+    clip-path: circle(120vmax at 50% 42%);
+  }
+}
+
+@keyframes ring {
+  from {
+    opacity: 1;
+    scale: 0.1;
+  }
+  to {
+    border-width: 0;
+    opacity: 0;
+    scale: 3;
+  }
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: rotateY(-210deg) scale(0.25);
+  }
+  35% {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}

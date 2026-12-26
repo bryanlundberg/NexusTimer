@@ -498,7 +498,27 @@
         "filter-locked": "Terkunci",
         "all-unlocked": "Semua pencapaian sudah terbuka.",
         "view-all": "Lihat semua",
-        "rarity": "{pct}% pengguna"
+        "rarity": "{pct}% pengguna",
+        "level-of": "Level {level} dari {total}",
+        "shelf-count": "{count} dari {total}",
+        "ladder": "Level",
+        "earned": "Diraih",
+        "not-earned": "Belum diraih",
+        "next-level": "Menuju level {level}",
+        "kinds": {
+          "special": "Spesial",
+          "speed": "Kecepatan",
+          "volume": "Volume",
+          "dedication": "Konsistensi",
+          "explorer": "Eksplorasi"
+        },
+        "materials": {
+          "special": "Spesial",
+          "uv": "UV",
+          "gold": "Emas",
+          "silver": "Perak",
+          "bronze": "Perunggu"
+        }
       },
       "edit-profile": "Edit profil",
       "no-backup-data": "Pengguna ini belum membuat cadangan datanya, jadi tidak ada yang bisa ditampilkan.",
@@ -1665,6 +1685,90 @@
       "title": "Halaman ini teracak",
       "description": "Kami mencari di setiap lapisan tapi tidak menemukannya. Mungkin sudah dipindah atau memang tidak pernah ada.",
       "home": "Ke halaman utama"
+    },
+    "ProfileStyle": {
+      "title": "Gaya profil",
+      "description": "Hias kartu, barismu di peringkat, dan seluruh aplikasi di profilmu. Ada {count} kombinasi.",
+      "edit": "Edit gaya",
+      "scramble": "Acak",
+      "cancel": "Batal",
+      "save": "Simpan",
+      "saved": "Gaya disimpan",
+      "try-only": "Coba gaya sebanyak yang kamu mau. Untuk sekarang, gaya itu tidak disimpan.",
+      "saved-rankings": "Di peringkat, perlu waktu hingga satu jam untuk muncul.",
+      "save-error": "Perubahan tidak bisa disimpan. Coba lagi.",
+      "remove": "Hapus gaya",
+      "removed": "Gaya dihapus",
+      "preview": "Pratinjau",
+      "views": {
+        "card": "Kartu",
+        "profile": "Profil",
+        "ranking": "Peringkat"
+      },
+      "tabs": {
+        "sets": "Set",
+        "color": "Warna",
+        "plate": "Latar",
+        "frame": "Bingkai",
+        "name": "Nama",
+        "emblem": "Emblem",
+        "finish": "Lapisan",
+        "effect": "Animasi"
+      },
+      "plastic": "Plastik",
+      "plastics": {
+        "black": "Hitam",
+        "white": "Putih",
+        "stickerless": "Stickerless"
+      },
+      "colorway": "Warna",
+      "none": "Tidak ada",
+      "names": {
+        "plain": "Polos",
+        "duo": "Dua warna",
+        "layers": "Lapis",
+        "foil": "Foil",
+        "glow": "Neon",
+        "sticker": "Stiker"
+      },
+      "finishes": {
+        "matte": "Matte",
+        "frosted": "Frosted",
+        "gloss": "Mengilap",
+        "uv": "Lapisan UV",
+        "led": "LED",
+        "glitter": "Glitter",
+        "brushed": "Logam sikat",
+        "holo": "Holografik",
+        "crystal": "Kristal"
+      },
+      "emblem-growth": "Emblemmu terselesaikan seiring waktu",
+      "emblem-growth-description": "Tiap tahap menyala makin lama kamu memiliki Plus. Ketuk salah satu untuk melihatnya.",
+      "emblem-label": "{count, plural, =0 {Plus kurang dari sebulan} other {Plus selama # bulan}}",
+      "months": "{count, plural, =0 {Sejak hari pertama} other {# bulan}}",
+      "effects": {
+        "none": "Tanpa animasi",
+        "shine": "Kilau",
+        "turn": "Putaran layer",
+        "wave": "Gelombang stiker",
+        "burst": "Ledakan",
+        "chase": "Cahaya tepi",
+        "spin": "Putaran bingkai",
+        "snap": "Magnet"
+      }
+    },
+    "Plus": {
+      "get": "Dapatkan Plus seharga {price}",
+      "offer": "Sekali bayar, ditambah pajak sesuai negaramu, dan jadi milikmu selamanya. Semua orang melihat gayamu dan kamu membantu NexusTimer tetap berjalan.",
+      "legal": "Semua pembelian bersifat final, jadi coba dulu gayamu. Dengan membeli Plus, kamu menyetujui <terms>Ketentuan Layanan</terms> dan <refund>Kebijakan Pengembalian Dana</refund> kami.",
+      "activating": "Mengaktifkan Plus…",
+      "last-turn": "Tinggal satu putaran",
+      "last-turn-hint": "Ketuk kubus untuk membuka Plus milikmu.",
+      "thanks": "Terima kasih sudah mendukung NexusTimer!",
+      "thanks-description": "Plus jadi milikmu selamanya dan gayamu sudah disimpan. Di peringkat, perlu waktu hingga satu jam untuk muncul.",
+      "pending": "Pembayaranmu berhasil",
+      "pending-description": "Plus mungkin perlu beberapa menit untuk aktif. Gayamu tetap tersimpan di browser ini.",
+      "error": "Pembayaran tidak bisa dibuka. Periksa koneksimu dan coba lagi."
     }
   },
   "Metadata": {
@@ -1715,6 +1819,11 @@
       "free-play": {
         "title": "Timer Kubus Multiplayer: Balapan Langsung",
         "description": "Balapan online dengan cuber lain secara waktu nyata. Buat ruang atau gabung, dan semua menyelesaikan scramble yang sama di setiap ronde. Gratis."
+      },
+      "pricing": {
+        "title": "Harga",
+        "meta-title": "Plus: sekali bayar, selamanya",
+        "description": "Hias profil NexusTimer-mu dengan bingkai, latar, warna, dan efek nama. Sekali bayar, tanpa langganan. Timer tetap gratis."
       }
     },
     "algorithm-set": {
@@ -1894,6 +2003,7 @@
       "contact": "Hubungi Kami",
       "privacy": "Kebijakan Privasi",
       "terms": "Ketentuan Layanan",
+      "refunds": "Pengembalian Dana",
       "account-deletion": "Hapus Akun",
       "community": "Komunitas",
       "discord": "Server Discord",
@@ -1933,7 +2043,7 @@
     },
     "free": {
       "title": "Gratis untuk semua cuber",
-      "subtitle": "Tanpa iklan, tanpa paket berbayar. Hanya timer dan semua yang ada di sekitarnya.",
+      "subtitle": "Tanpa iklan, dengan semua yang kamu butuhkan untuk berlatih. <plus>Plus</plus> bersifat opsional dan hanya mengubah tampilan profilmu.",
       "free-name": "Gratis",
       "free-sub": "untuk semua cuber",
       "forever": "selamanya",
@@ -1951,7 +2061,7 @@
     "faq": {
       "title": "Pertanyaan yang sering diajukan",
       "q1": "Apakah NexusTimer gratis?",
-      "a1": "Ya. Semua fitur gratis, tanpa iklan dan tanpa paket berbayar. NexusTimer juga open source dengan lisensi GPL-3.0, jadi siapa pun bisa membaca dan memperbaiki kodenya.",
+      "a1": "Ya. Semua yang kamu pakai untuk berlatih gratis dan tanpa iklan: timer, statistik, algoritma, pelatih, ruang langsung, dan cadangan cloud. Satu-satunya yang kami jual adalah Plus, pembayaran sekali yang opsional dan mengubah tampilan profilmu. NexusTimer juga open source dengan lisensi GPL-3.0, jadi siapa pun bisa membaca dan memperbaiki kodenya.",
       "q2": "Apakah saya perlu akun?",
       "a2": "Tidak. Kamu bisa langsung mencatat waktu solve dan semuanya tersimpan di perangkatmu. Dengan akun, kamu mendapat cadangan cloud, profil publik, ruang multiplayer dan pesan dengan cuber lain.",
       "q3": "Apakah bisa dipakai offline?",
@@ -1969,6 +2079,64 @@
       "new": "Baru",
       "text": "Statistik setiap kompetisi"
     }
+  },
+  "PricingPage": {
+    "title": "Plus: {price},\nsekali bayar, selamanya",
+    "intro": "Plus menghias kartu dan barismu di peringkat, dan siapa pun yang membuka profilmu melihat seluruh aplikasi dengan gayamu. Kamu bayar sekali saja, tanpa langganan, dan membantu NexusTimer tetap berjalan.",
+    "cta": "Rancang gayaku",
+    "hint": "Mencobanya gratis. Kamu baru membayar saat ingin semua orang melihatnya.",
+    "try": "Coba gaya lain",
+    "parts": {
+      "title": "Semua yang kamu dapat",
+      "frames": {
+        "title": "Bingkai",
+        "note": "Di sekeliling avatarmu."
+      },
+      "plates": {
+        "title": "Latar",
+        "note": "Di belakang kartu dan profilmu."
+      },
+      "colors": {
+        "title": "Warna",
+        "note": "Pada plastik hitam, putih, atau stickerless."
+      },
+      "names": {
+        "title": "Efek",
+        "note": "Untuk namamu, juga di peringkat."
+      },
+      "finishes": {
+        "title": "Lapisan",
+        "note": "Sentuhan terakhir, di atas semuanya."
+      },
+      "emblems": {
+        "title": "Emblem",
+        "note": "Satu per puzzle, di samping namamu."
+      },
+      "effects": {
+        "title": "Animasi",
+        "note": "Bergerak sekali saat kartumu disorot kursor."
+      }
+    },
+    "emblem-note": "Tiap tahap menyala makin lama kamu memiliki Plus, hingga tiga tahun.",
+    "free": {
+      "title": "Yang kamu pakai untuk berlatih tetap gratis",
+      "text": "Timer, statistik, algoritma, pelatih, ruang langsung, dan cadangan cloud gratis dan tanpa iklan. Plus hanya mengubah tampilan profilmu, dan membantu NexusTimer tetap berjalan."
+    },
+    "facts": {
+      "payment": {
+        "title": "Sekali bayar",
+        "text": "{price} ditambah pajak, tergantung negaramu. Kamu melihat totalnya sebelum mengonfirmasi. Bayar dengan kartu. Nomor lengkap kartumu tidak pernah sampai ke kami."
+      },
+      "seller": {
+        "title": "Dijual oleh Polar",
+        "text": "Polar memproses pembayaran dan mengirim struk. Semua pembelian bersifat final, lihat <policy>kebijakan pengembalian dana</policy>. Jika kamu masih di bawah umur, minta izin orang tua sebelum membeli."
+      },
+      "keep": {
+        "title": "Tersimpan di akunmu",
+        "text": "Aktif dalam hitungan detik dan jadi milikmu selama NexusTimer ada. Ganti gaya kapan saja, sesering yang kamu mau."
+      }
+    },
+    "closing": "Akan seperti apa profilmu?"
   },
   "Cookies": {
     "title": "Kami menggunakan Google Analytics",
