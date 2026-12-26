@@ -40,6 +40,17 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
+beforeEach(() => {
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    }
+  )
+})
+
 describe('pricing page', () => {
   it('says the price once and sends people to try it before paying', () => {
     showPage()
@@ -75,10 +86,11 @@ describe('pricing page', () => {
 
     for (const [title, count] of [
       [parts.frames.title, 15],
-      [parts.plates.title, 12],
+      [parts.plates.title, 24],
       [parts.colors.title, 16],
       [parts.names.title, 5],
-      [parts.finishes.title, 4],
+      [parts.finishes.title, 8],
+      [parts.effects.title, 7],
       [parts.emblems.title, 6]
     ]) {
       expect(screen.getByRole('heading', { level: 3, name: `${title} ${count}` })).toBeInTheDocument()
@@ -89,17 +101,16 @@ describe('pricing page', () => {
 describe.each(locales)('pricing texts (%s)', (file) => {
   const texts = JSON.parse(readFileSync(path.join(messagesDir, file), 'utf8')) as typeof messages
 
-  it('take the price and the refund days from the settings', () => {
+  it('take the price from the settings', () => {
     const { title, facts } = texts.PricingPage
 
     expect(title).toContain('{price}')
     expect(facts.payment.text).toContain('{price}')
-    expect(facts.refund.title).toContain('{days}')
     expect(JSON.stringify([texts.PricingPage, texts.Index.Plus, texts.Metadata.pages.pricing])).not.toMatch(/\d+\s*USD/)
   })
 
   it('link the refund policy and the terms', () => {
-    expect(texts.PricingPage.facts.refund.text).toMatch(/<policy>[^<]+<\/policy>/)
+    expect(texts.PricingPage.facts.seller.text).toMatch(/<policy>[^<]+<\/policy>/)
     expect(texts.Index.Plus.legal).toMatch(/<terms>[^<]+<\/terms>/)
     expect(texts.Index.Plus.legal).toMatch(/<refund>[^<]+<\/refund>/)
   })
@@ -121,12 +132,24 @@ describe('before paying', () => {
 })
 
 describe('refund policy', () => {
-  it('promises the same days everywhere', () => {
+  it('gives the same days everywhere, never fewer than the 14 Paddle asks for', () => {
     const { container } = show(<RefundPolicyPage />)
 
+    expect(REFUND_DAYS).toBeGreaterThanOrEqual(14)
     expect(screen.getByRole('heading', { level: 2, name: `After ${REFUND_DAYS} days` })).toBeInTheDocument()
     expect(container).toHaveTextContent(`within ${REFUND_DAYS} days of your purchase`)
     expect(refundMetadata.description).toContain(`${REFUND_DAYS} days`)
     expect([...refundMetadata.description!].length).toBeLessThanOrEqual(160)
+  })
+
+  it('leaves each request to Paddle, without promising the money or ruling a refund out', () => {
+    const { container } = show(<RefundPolicyPage />)
+
+    expect(screen.getAllByRole('link', { name: 'paddle.net' })[0]).toHaveAttribute('href', 'https://paddle.net')
+    expect(screen.getByRole('link', { name: 'Refund Policy' })).toHaveAttribute(
+      'href',
+      'https://www.paddle.com/legal/refund-policy'
+    )
+    expect(container).not.toHaveTextContent(/all your money|no questions|final sale|sales are final|no refunds/i)
   })
 })
