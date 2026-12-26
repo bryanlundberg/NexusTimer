@@ -184,3 +184,27 @@ describe('buying Plus in the editor', () => {
     expect(mocks.replace).not.toHaveBeenCalled()
   })
 })
+
+describe('removing the style in the editor', () => {
+  const remove = async (status: number) => {
+    request.mockResolvedValue(new Response(null, { status }))
+    const { result } = renderHook(() => useStudioSaving({ ...account, plus, profileStyle: style }, draft), {
+      wrapper: App
+    })
+    await act(() => result.current.remove())
+  }
+
+  it('shows the profile, already without it', async () => {
+    await remove(204)
+
+    expect(styleRequests()).toEqual([[STYLE_URL, { method: 'DELETE' }]])
+    expect(mocks.replace).toHaveBeenCalledWith('/people/ana')
+  })
+
+  it('stays in the editor when it could not be removed', async () => {
+    await remove(500)
+
+    expect(toast.error).toHaveBeenCalledWith(messages.Index.ProfileStyle['save-error'])
+    expect(mocks.replace).not.toHaveBeenCalled()
+  })
+})
