@@ -1783,7 +1783,7 @@
     },
     "Plus": {
       "get": "{price}에 Plus 받기",
-      "offer": "한 번만 결제하면 평생 내 것입니다. 모두가 내 스타일을 볼 수 있고, NexusTimer 운영에도 도움이 됩니다.",
+      "offer": "한 번만 결제하면(국가별 세금 별도) 평생 내 것입니다. 모두가 내 스타일을 볼 수 있고, NexusTimer 운영에도 도움이 됩니다.",
       "legal": "Plus를 구매하면 <terms>서비스 약관</terms>과 <refund>환불 정책</refund>에 동의하는 것으로 간주됩니다.",
       "activating": "Plus 활성화 중…",
       "thanks": "NexusTimer를 후원해 주셔서 감사합니다!",
@@ -2083,7 +2083,7 @@
     "facts": {
       "payment": {
         "title": "한 번만 결제",
-        "text": "{price}, 세금 포함. 카드나 PayPal로 결제합니다. 카드 번호 전체는 저희에게 전달되지 않습니다."
+        "text": "{price}에 국가별 세금이 더해집니다. 확정하기 전에 총액을 확인할 수 있습니다. 카드나 PayPal로 결제합니다. 카드 번호 전체는 저희에게 전달되지 않습니다."
       },
       "seller": {
         "title": "판매자는 Paddle입니다",
