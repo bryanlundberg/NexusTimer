@@ -38,10 +38,7 @@ export function EmblemTimeline({ style, shape, months, onMonthsChange }: EmblemT
               )}
             >
               <EmblemGem shape={shape} level={tier.level} className="size-11" />
-              <span className="flex max-w-full flex-col items-center">
-                <span className="max-w-full truncate text-sm font-semibold">{tier.label}</span>
-                <span className="text-[13px] text-muted-foreground">{t('months', { count: tier.months })}</span>
-              </span>
+              <span className="text-center text-sm font-semibold">{t('months', { count: tier.months })}</span>
             </button>
           )
         })}
