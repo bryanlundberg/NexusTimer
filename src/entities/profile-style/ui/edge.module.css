@@ -1,0 +1,14 @@
+.edge {
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--st-a), var(--st-a)), linear-gradient(var(--st-b), var(--st-b)),
+    linear-gradient(var(--st-a), var(--st-b)), linear-gradient(var(--st-a), var(--st-b));
+  background-repeat: no-repeat;
+  background-size:
+    100% 2px,
+    100% 2px,
+    2px 100%,
+    2px 100%;
+  background-position: top, bottom, left, right;
+}
