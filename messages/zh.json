@@ -1784,8 +1784,10 @@
     "Plus": {
       "get": "以 {price} 获取 Plus",
       "offer": "一次付款（税费视国家或地区另计），永久拥有。所有人都能看到你的风格，你也在帮助 NexusTimer 持续运行。",
-      "legal": "购买 Plus 即表示你同意我们的<terms>服务条款</terms>和<refund>退款政策</refund>。",
+      "legal": "购买后不可取消，请先试用你的风格。购买 Plus 即表示你同意我们的<terms>服务条款</terms>和<refund>退款政策</refund>。",
       "activating": "正在激活 Plus…",
+      "last-turn": "只差最后一转",
+      "last-turn-hint": "点按魔方，揭晓你的 Plus。",
       "thanks": "感谢你支持 NexusTimer！",
       "thanks-description": "Plus 永久归你所有，风格也已保存。排行榜最多需要一小时才会显示。",
       "pending": "付款已完成",
@@ -2083,11 +2085,11 @@
     "facts": {
       "payment": {
         "title": "只付一次",
-        "text": "{price}，税费另计，视你所在的国家或地区而定。确认前可看到总额。可用银行卡或 PayPal 付款。我们不会收到你的完整卡号。"
+        "text": "{price}，税费另计，视你所在的国家或地区而定。确认前可看到总额。可用银行卡付款。我们不会收到你的完整卡号。"
       },
       "seller": {
-        "title": "由 Paddle 销售",
-        "text": "Paddle 负责收款和发送收据，账单上也会显示它的名称。退款同样由 Paddle 按照<policy>退款政策</policy>处理。如果你未成年，购买前请先征得家长同意。"
+        "title": "由 Polar 销售",
+        "text": "Polar 负责收款和发送收据。购买后不可取消，详见<policy>退款政策</policy>。如果你未成年，购买前请先征得家长同意。"
       },
       "keep": {
         "title": "一直保留在你的账号中",
