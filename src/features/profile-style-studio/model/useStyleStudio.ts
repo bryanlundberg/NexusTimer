@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { plusMonths, type StyleOwner } from '@/entities/profile-style/lib/accountStyle'
 import { DEFAULT_STYLE, normalizeStyle } from '@/entities/profile-style/lib/normalizeStyle'
-import { randomStyle } from '@/entities/profile-style/lib/styleFromSeed'
+import { randomStyle } from '@/entities/profile-style/lib/randomStyle'
 import type { ProfileStyle, StyleSlot, StyledProfile } from '@/entities/profile-style/model/types'
 import { useProfileStyleStore } from '@/entities/profile-style/model/useProfileStyleStore'
 
-export const STUDIO_TABS = ['sets', 'color', 'plate', 'frame', 'name', 'emblem', 'finish'] as const
+export const STUDIO_TABS = ['sets', 'color', 'plate', 'frame', 'name', 'emblem', 'finish', 'effect'] as const
 export type StudioTab = (typeof STUDIO_TABS)[number]
 
 const firstDraft = ({ plus, profileStyle }: StyleOwner, kept?: StyledProfile): StyledProfile => ({
