@@ -6,3 +6,5 @@ export const lighten = (color: AccentVar, amount = 28) => `color-mix(in oklab, v
 
 export const darken = (color: AccentVar, amount = 28) =>
   `color-mix(in oklab, var(${color}), var(--st-shade) ${amount}%)`
+
+export const deepen = (color: AccentVar, amount: number) => `color-mix(in oklab, var(${color}), black ${amount}%)`
