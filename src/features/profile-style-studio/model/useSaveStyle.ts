@@ -8,8 +8,6 @@ import { usePatchUser } from '@/entities/user/model/usePatchUser'
 import type { UserDocument } from '@/entities/user/model/user'
 import loader from '@/shared/lib/loader'
 
-type Outcome = 'saved' | 'needs-plus' | 'failed'
-
 const STYLE_URL = '/api/v1/users/profile-style'
 
 const requestFor = (style: ProfileStyle | null): RequestInit =>
@@ -17,33 +15,34 @@ const requestFor = (style: ProfileStyle | null): RequestInit =>
     ? { method: 'PUT', headers: { 'content-type': 'application/json' }, body: JSON.stringify(style) }
     : { method: 'DELETE' }
 
-async function sendStyle(style: ProfileStyle | null): Promise<Outcome> {
+async function sendStyle(style: ProfileStyle | null) {
   try {
-    const response = await fetch(STYLE_URL, requestFor(style))
-    if (response.ok) return 'saved'
-    return response.status === 403 ? 'needs-plus' : 'failed'
+    return (await fetch(STYLE_URL, requestFor(style))).ok
   } catch {
-    return 'failed'
+    return false
   }
 }
 
 export function useSaveStyle(user: UserDocument) {
   const t = useTranslations('Index')
   const patchUser = usePatchUser(user)
-  const hasDraft = useProfileStyleStore((state) => !!state.saved[user._id])
   const keepDraft = useProfileStyleStore((state) => state.save)
   const forgetDraft = useProfileStyleStore((state) => state.remove)
   const [isSaving, setIsSaving] = useState(false)
 
-  const store = async (style: ProfileStyle | null, plus = user.plus): Promise<Outcome> => {
-    if (!plus) return 'needs-plus'
+  const store = async (style: ProfileStyle | null) => {
     setIsSaving(true)
     loader.start()
-    const outcome = await sendStyle(style)
-    if (outcome === 'saved') await patchUser({ profileStyle: style ?? undefined })
+    const isStored = await sendStyle(style)
+    if (isStored) {
+      await patchUser({ profileStyle: style ?? undefined })
+      forgetDraft(user._id)
+    } else {
+      toast.error(t('ProfileStyle.save-error'))
+    }
     loader.stop()
     setIsSaving(false)
-    return outcome
+    return isStored
   }
 
   const keep = (styled: StyledProfile) => {
@@ -53,34 +52,17 @@ export function useSaveStyle(user: UserDocument) {
   }
 
   const save = async (styled: StyledProfile, purchased?: Plus) => {
-    const outcome = await store(styled.style, purchased)
-    if (outcome === 'failed') {
-      toast.error(t('ProfileStyle.save-error'))
-      return false
-    }
-    if (outcome === 'needs-plus') {
-      keepDraft(user._id, styled)
-      toast.success(t('ProfileStyle.saved-here'))
-      return true
-    }
-    forgetDraft(user._id)
-    if (purchased) toast.success(t('Plus.thanks'), { description: t('Plus.thanks-description') })
-    else toast.success(t('ProfileStyle.saved'), { description: t('ProfileStyle.saved-rankings') })
-    return true
+    const isStored = await store(styled.style)
+    if (isStored && purchased) toast.success(t('Plus.thanks'), { description: t('Plus.thanks-description') })
+    else if (isStored) toast.success(t('ProfileStyle.saved'), { description: t('ProfileStyle.saved-rankings') })
+    return isStored
   }
 
   const remove = async () => {
-    const outcome = await store(null)
-    if (outcome === 'failed') {
-      toast.error(t('ProfileStyle.save-error'))
-      return false
-    }
-    forgetDraft(user._id)
-    toast.success(t('ProfileStyle.removed'), {
-      description: outcome === 'saved' ? t('ProfileStyle.saved-rankings') : undefined
-    })
-    return true
+    const isStored = await store(null)
+    if (isStored) toast.success(t('ProfileStyle.removed'), { description: t('ProfileStyle.saved-rankings') })
+    return isStored
   }
 
-  return { save, keep, remove, isSaving, canRemove: !!user.profileStyle || hasDraft }
+  return { save, keep, remove, isSaving, canRemove: !!user.profileStyle }
 }
