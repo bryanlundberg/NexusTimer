@@ -159,16 +159,8 @@ describe('style kept in the account', () => {
 
 describe('emblemTierFor', () => {
   it('holds each stage until the next threshold', () => {
-    expect([0, 1, 2, 3, 11, 12, 35, 36, 90].map((months) => emblemTierFor(months).label)).toEqual([
-      'Cross',
-      'Cross',
-      'Cross',
-      'F2L',
-      'OLL',
-      'PLL',
-      'Solved',
-      'World class',
-      'World class'
+    expect([0, 1, 2, 3, 11, 12, 35, 36, 90].map((months) => emblemTierFor(months).level)).toEqual([
+      1, 1, 1, 2, 3, 4, 5, 6, 6
     ])
   })
 
