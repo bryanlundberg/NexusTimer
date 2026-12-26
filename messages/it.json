@@ -1759,7 +1759,7 @@
     },
     "Plus": {
       "get": "Ottieni Plus per {price}",
-      "offer": "Un solo pagamento ed è tuo per sempre. Tutti vedranno il tuo stile e aiuti a mantenere NexusTimer.",
+      "offer": "Un solo pagamento, più le tasse in base al tuo paese, ed è tuo per sempre. Tutti vedranno il tuo stile e aiuti a mantenere NexusTimer.",
       "legal": "Acquistando Plus accetti i nostri <terms>Termini di servizio</terms> e la <refund>Politica di rimborso</refund>.",
       "activating": "Attivazione di Plus…",
       "thanks": "Grazie per il tuo sostegno a NexusTimer!",
@@ -2123,7 +2123,7 @@
     "facts": {
       "payment": {
         "title": "Un solo pagamento",
-        "text": "{price}, tasse incluse. Paghi con carta o PayPal, e il numero completo della tua carta non arriva mai a noi."
+        "text": "{price} più le tasse, in base al tuo paese. Vedi il totale prima di confermare. Paghi con carta o PayPal, e il numero completo della tua carta non arriva mai a noi."
       },
       "seller": {
         "title": "Venduto da Paddle",
