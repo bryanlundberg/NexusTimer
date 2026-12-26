@@ -7,7 +7,8 @@ export const DEFAULT_STYLE: ProfileStyle = {
   frame: 'nexus',
   name: 'plain',
   emblem: 'cube',
-  finish: 'matte'
+  finish: 'matte',
+  effect: 'shine'
 }
 
 const SLOTS = Object.keys(STYLE_OPTIONS) as StyleSlot[]
