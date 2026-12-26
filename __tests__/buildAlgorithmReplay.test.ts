@@ -1,3 +1,4 @@
+import { cube } from '@nexustimer/cubelet/nxn'
 import { square1, type Square1State } from '@nexustimer/cubelet/square1'
 import { buildAlgorithmReplay } from '@/features/solve-replay/lib/buildAlgorithmReplay'
 import { cleanMoves, invertAlgorithm, isSquare1Alg } from '@/features/trainer/lib/trainerUtils'
@@ -51,6 +52,24 @@ describe('buildAlgorithmReplay', () => {
     }
 
     expect(failures).toEqual([])
+  })
+
+  it('plays the B2 alternative for the 2x2 PBL adjacent top swap', () => {
+    const pbl = ALGORITHM_SETS.find((set) => set.slug === 'pbl')!
+    const adjacentTop = pbl.algorithms.find((collection) => collection.name === 'Adjacent Swap on Top')!
+    const alternative = adjacentTop.algs.find(({ moves }) => moves === "R' F R' B2 R F' R' B2 R2")
+    expect(alternative).toBeDefined()
+
+    const replay = buildAlgorithmReplay(alternative!.moves, pbl.puzzle, MOVE_MS)!
+    const puzzle = cube(2)
+    const solved = puzzle.solved()
+    // The existing algorithm's case has a different viewing angle.
+    const setup = solved.apply(puzzle.compile(`z2 ${invertAlgorithm(adjacentTop.algs[0]!.moves)} y2`))
+    const play = (state: ReturnType<typeof puzzle.solved>) =>
+      replay.moves.reduce((current, { m }) => current.apply(puzzle.compile(m)), state)
+
+    expect(play(setup).isSolved()).toBe(true)
+    expect(play(solved.apply(puzzle.compile(replay.scramble))).isSolved()).toBe(true)
   })
 
   it('still flattens NxN grouping parentheses into single moves', () => {
