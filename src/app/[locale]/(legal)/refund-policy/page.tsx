@@ -7,7 +7,7 @@ import LegalHero from '@/app/[locale]/(legal)/_components/LegalHero'
 export const metadata: Metadata = englishPageMetadata(
   '/refund-policy',
   'Refund Policy - Nexus Timer',
-  `Get all your money back within ${REFUND_DAYS} days of buying NexusTimer Plus. How to ask for a refund, what happens next and who to contact.`
+  `How refunds work for NexusTimer Plus: ${REFUND_DAYS} days from your purchase to ask Paddle, what happens after a refund and who to contact.`
 )
 
 const SUPPORT_EMAIL = 'contact.nexustimer@gmail.com'
@@ -24,35 +24,36 @@ export default function RefundPolicyPage() {
           <a className="underline" href="/pricing">
             Plus
           </a>{' '}
-          is a one-time purchase that changes how your NexusTimer profile looks. If you change your mind, you can get
-          all your money back within {REFUND_DAYS} days of your purchase. You do not have to give a reason.
+          is a one-time purchase that changes how your NexusTimer profile looks. You can design and try every style for
+          free, so please do that before you buy. If you still change your mind, you can ask for a refund within{' '}
+          {REFUND_DAYS} days of your purchase.
         </Para>
 
         <H2>How to ask for a refund</H2>
-        <Para>Use whichever is easier for you:</Para>
-        <ul className="list-disc pl-6">
-          <Li>
-            Email us at{' '}
-            <a className="underline" href={mailto}>
-              {SUPPORT_EMAIL}
-            </a>{' '}
-            from the address you used to pay, or include the order number from your receipt so we can find your
-            purchase.
-          </Li>
-          <Li>
-            Ask Paddle, the company that processes the payment, at{' '}
-            <a className="underline" href="https://paddle.net" target="_blank" rel="noreferrer">
-              paddle.net
-            </a>{' '}
-            or through the support link in your receipt.
-          </Li>
-        </ul>
+        <Para>
+          Ask Paddle, the company that sells Plus, at{' '}
+          <a className="underline" href="https://paddle.net" target="_blank" rel="noreferrer">
+            paddle.net
+          </a>{' '}
+          or through the support link in your receipt. If you cannot find your purchase, email us at{' '}
+          <a className="underline" href={mailto}>
+            {SUPPORT_EMAIL}
+          </a>{' '}
+          with the order number or the address you used to pay, and we will help you find it.
+        </Para>
+        <Para>
+          Paddle reviews each request under its{' '}
+          <a className="underline" href="https://www.paddle.com/legal/refund-policy" target="_blank" rel="noreferrer">
+            Refund Policy
+          </a>{' '}
+          and the law where you live. Asking for a refund does not guarantee that you will get one.
+        </Para>
 
-        <H2>What happens next</H2>
+        <H2>What happens after a refund</H2>
         <ul className="list-disc pl-6">
           <Li>
-            You get back the full amount you paid, taxes included, to the same payment method whenever possible. It can
-            take up to 14 days after the refund is approved.
+            The money goes back to the same payment method whenever possible. It can take up to 14 days after the refund
+            is approved.
           </Li>
           <Li>Plus is removed from your account and other people stop seeing your style.</Li>
           <Li>Your account, solves, statistics, friends and backups stay as they are.</Li>
@@ -60,21 +61,15 @@ export default function RefundPolicyPage() {
 
         <H2>{`After ${REFUND_DAYS} days`}</H2>
         <Para>
-          After {REFUND_DAYS} days the purchase is final, unless Plus does not work as described and we cannot fix it,
-          or the law where you live gives you the right to a refund.
-        </Para>
-
-        <H2>Fraud and abuse</H2>
-        <Para>
-          We can refuse a refund when there is evidence of fraud, or when someone keeps buying Plus and asking for the
-          money back.
+          After {REFUND_DAYS} days you can only get a refund if Plus does not work as described and we cannot fix it, or
+          if the law where you live gives you the right to one.
         </Para>
 
         <H2>Your legal rights</H2>
         <Para>
           Some places give you a legal right to withdraw from an online purchase, for example within 14 days in the
-          European Union and the United Kingdom. This policy adds to the rights you have as a consumer where you live
-          and never limits them.
+          European Union and the United Kingdom. Nothing in this policy limits the rights you have as a consumer where
+          you live.
         </Para>
 
         <H2>Charges you do not recognize</H2>
@@ -90,15 +85,11 @@ export default function RefundPolicyPage() {
         <H2>Who sells Plus</H2>
         <Para>
           Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all
-          our orders: it charges you, sends your receipt and issues the refund. Its{' '}
+          our orders: it charges you, sends your receipt and issues refunds. Its{' '}
           <a className="underline" href="https://www.paddle.com/legal/buyer-terms" target="_blank" rel="noreferrer">
             Buyer Terms
           </a>{' '}
-          and{' '}
-          <a className="underline" href="https://www.paddle.com/legal/refund-policy" target="_blank" rel="noreferrer">
-            Refund Policy
-          </a>{' '}
-          also apply to your purchase. Where our policy gives you more time or more rights, ours applies.
+          also apply to your purchase.
         </Para>
 
         <H2>Contact</H2>
