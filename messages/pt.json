@@ -1784,8 +1784,10 @@
     "Plus": {
       "get": "Obter o Plus por {price}",
       "offer": "Um único pagamento, mais impostos conforme o seu país, e é seu para sempre. Todos vão ver seu estilo e você ajuda a manter o NexusTimer.",
-      "legal": "Ao comprar o Plus, você aceita os <terms>Termos de serviço</terms> e a <refund>Política de reembolso</refund>.",
+      "legal": "A compra é definitiva, então experimente seu estilo antes. Ao comprar o Plus, você aceita os <terms>Termos de serviço</terms> e a <refund>Política de reembolso</refund>.",
       "activating": "Ativando o Plus…",
+      "last-turn": "Só falta um giro",
+      "last-turn-hint": "Toque no cubo para estrear o seu Plus.",
       "thanks": "Obrigado por apoiar o NexusTimer!",
       "thanks-description": "O Plus é seu para sempre e seu estilo já está salvo. Nos rankings pode levar até uma hora para aparecer.",
       "pending": "Pagamento concluído",
@@ -2083,11 +2085,11 @@
     "facts": {
       "payment": {
         "title": "Um único pagamento",
-        "text": "{price} mais impostos, conforme o seu país. Você vê o total antes de confirmar. Você paga com cartão ou PayPal, e o número completo do seu cartão nunca chega até nós."
+        "text": "{price} mais impostos, conforme o seu país. Você vê o total antes de confirmar. Você paga com cartão, e o número completo do seu cartão nunca chega até nós."
       },
       "seller": {
-        "title": "Quem vende é a Paddle",
-        "text": "A Paddle faz a cobrança, envia o recibo e é o nome que você vai ver na fatura. Ela também cuida dos reembolsos, conforme a <policy>política de reembolso</policy>. Se você é menor de idade, peça permissão em casa antes de comprar."
+        "title": "Quem vende é a Polar",
+        "text": "A Polar faz a cobrança e envia o recibo. A compra é definitiva, consulte a <policy>política de reembolso</policy>. Se você é menor de idade, peça permissão em casa antes de comprar."
       },
       "keep": {
         "title": "Fica na sua conta",
