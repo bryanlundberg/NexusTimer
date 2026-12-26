@@ -73,7 +73,7 @@ const buy = async (editor: { current: ReturnType<typeof useEditor> }, waitMs = 0
 beforeEach(() => {
   vi.useFakeTimers()
   vi.stubGlobal('fetch', request)
-  useProfileStyleStore.setState({ saved: {}, community: false })
+  useProfileStyleStore.setState({ saved: {} })
 })
 afterEach(() => {
   cleanup()
