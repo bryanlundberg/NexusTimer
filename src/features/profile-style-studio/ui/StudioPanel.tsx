@@ -2,6 +2,7 @@ import type { StyledProfile } from '@/entities/profile-style/model/types'
 import type { StudioTab } from '../model/useStyleStudio'
 import type { StudioUser, StylePanelProps } from './panel-types'
 import { ColorPanel } from './ColorPanel'
+import { EffectPanel } from './EffectPanel'
 import { EmblemPanel } from './EmblemPanel'
 import { FinishPanel } from './FinishPanel'
 import { FramePanel } from './FramePanel'
@@ -36,5 +37,7 @@ export function StudioPanel({ tab, user, draft, onChange, onPickSet, onMonthsCha
       return <EmblemPanel {...panel} months={draft.months} onMonthsChange={onMonthsChange} />
     case 'finish':
       return <FinishPanel {...panel} />
+    case 'effect':
+      return <EffectPanel {...panel} />
   }
 }
