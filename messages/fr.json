@@ -1712,7 +1712,7 @@
     },
     "ProfileStyle": {
       "title": "Style du profil",
-      "description": "Habille ta carte, ton profil et ta ligne dans les classements. Il y a {count} combinaisons.",
+      "description": "Habille ta carte, ta ligne dans les classements et toute l'app sur ton profil. Il y a {count} combinaisons.",
       "edit": "Modifier le style",
       "scramble": "Mélanger",
       "cancel": "Annuler",
@@ -1736,7 +1736,8 @@
         "frame": "Cadre",
         "name": "Nom",
         "emblem": "Emblème",
-        "finish": "Finition"
+        "finish": "Finition",
+        "effect": "Animation"
       },
       "plastic": "Plastique",
       "plastics": {
@@ -1759,14 +1760,26 @@
         "frosted": "Givré",
         "gloss": "Brillant",
         "uv": "Revêtement UV",
-        "led": "LED"
+        "led": "LED",
+        "glitter": "Pailleté",
+        "brushed": "Métal brossé",
+        "holo": "Holographique",
+        "crystal": "Cristal"
       },
       "emblem-growth": "Ton emblème se résout avec le temps",
       "emblem-growth-description": "Chaque étape s'allume avec le temps passé avec Plus. Touche-en une pour la voir.",
       "emblem-label": "{count, plural, =0 {Plus depuis moins d'un mois} one {Plus depuis # mois} other {Plus depuis # mois}} : {tier}",
       "months": "{count, plural, =0 {Dès le 1er jour} one {# mois} other {# mois}}",
-      "community": "Voir tout le monde avec un style",
-      "community-description": "Donne un style d'exemple à chaque personne dans la communauté et les classements. Toi seul le vois, sur cet appareil."
+      "effects": {
+        "none": "Sans animation",
+        "shine": "Éclat",
+        "turn": "Rotation des couches",
+        "wave": "Vague de stickers",
+        "burst": "Explosion",
+        "chase": "Lumières du bord",
+        "spin": "Rotation du cadre",
+        "snap": "Aimants"
+      }
     },
     "Plus": {
       "get": "Obtenir Plus pour {price}",
@@ -2027,7 +2040,7 @@
   },
   "PricingPage": {
     "title": "Plus : {price},\nune seule fois et pour toujours",
-    "intro": "Plus habille ta carte, ton profil et ta ligne dans les classements. Tu paies une seule fois, sans abonnement, et tu aides NexusTimer à continuer.",
+    "intro": "Plus habille ta carte et ta ligne dans les classements, et toute l'app prend ton style quand quelqu'un ouvre ton profil. Tu paies une seule fois, sans abonnement, et tu aides NexusTimer à continuer.",
     "cta": "Créer mon style",
     "hint": "L'essayer est gratuit. Tu ne paies que lorsque tu veux que tout le monde le voie.",
     "try": "Essaie un autre style",
@@ -2056,6 +2069,10 @@
       "emblems": {
         "title": "Emblèmes",
         "note": "Un par puzzle, à côté de ton nom."
+      },
+      "effects": {
+        "title": "Animations",
+        "note": "Se joue une fois, au survol de ta carte."
       }
     },
     "emblem-note": "Il commence par la cross, et chaque étape s'allume avec le temps passé avec Plus, jusqu'à trois ans.",
@@ -2070,15 +2087,11 @@
       },
       "seller": {
         "title": "Vendu par Paddle",
-        "text": "Paddle encaisse le paiement, t'envoie le reçu, et c'est son nom que tu verras sur ton relevé. Si tu as moins de 18 ans, demande à tes parents avant d'acheter."
+        "text": "Paddle encaisse le paiement, t'envoie le reçu, et c'est son nom que tu verras sur ton relevé. Paddle gère aussi les remboursements, selon la <policy>politique de remboursement</policy>. Si tu as moins de 18 ans, demande à tes parents avant d'acheter."
       },
       "keep": {
         "title": "Il reste sur ton compte",
         "text": "Il s'active en quelques secondes et il est à toi tant que NexusTimer existe. Change de style quand tu veux, autant de fois que tu veux."
-      },
-      "refund": {
-        "title": "{days} jours pour changer d'avis",
-        "text": "Si ça ne te plaît pas, nous te rendons tout ton argent, sans poser de questions. Lis la <policy>politique de remboursement</policy>."
       }
     },
     "closing": "À quoi va ressembler ton profil ?"
