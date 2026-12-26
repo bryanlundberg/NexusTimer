@@ -4,6 +4,7 @@ import {
   FRIEND_REQUEST_POLICIES,
   STATS_VISIBILITIES,
   STYLE_COLORS,
+  STYLE_EFFECTS,
   STYLE_EMBLEMS,
   STYLE_FINISHES,
   STYLE_FRAMES,
@@ -44,7 +45,8 @@ const userSchema = new Schema(
         frame: { type: String, enum: STYLE_FRAMES, required: true },
         name: { type: String, enum: STYLE_NAMES, required: true },
         emblem: { type: String, enum: STYLE_EMBLEMS, required: true },
-        finish: { type: String, enum: STYLE_FINISHES, required: true }
+        finish: { type: String, enum: STYLE_FINISHES, required: true },
+        effect: { type: String, enum: STYLE_EFFECTS, default: 'shine' }
       },
       _id: false
     },
