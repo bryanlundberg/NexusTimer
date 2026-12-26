@@ -13,6 +13,11 @@ export const polar = (radius: number, degrees: number): Point => {
   return [CENTER + radius * Math.cos(angle), CENTER + radius * Math.sin(angle)]
 }
 
+export const spoke = (radius: number, degrees: number): Point => {
+  const angle = ((degrees - 90) * Math.PI) / 180
+  return [radius * Math.cos(angle), radius * Math.sin(angle)]
+}
+
 export const lerp = (from: Point, to: Point, amount: number): Point => [
   from[0] + (to[0] - from[0]) * amount,
   from[1] + (to[1] - from[1]) * amount
