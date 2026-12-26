@@ -6,8 +6,9 @@ import SplitReveal from './SplitReveal'
 import Reveal from './Reveal'
 import CornerHandles from './CornerHandles'
 import PlanColumn from './PlanColumn'
+import { SUPPORT_EMAIL } from '@/shared/config/support'
 
-const SPONSOR_MAIL = 'mailto:contact.nexustimer@gmail.com?subject=Sponsor%20NexusTimer'
+const SPONSOR_MAIL = `mailto:${SUPPORT_EMAIL}?subject=Sponsor%20NexusTimer`
 
 export default function OpenSourceSection() {
   const t = useTranslations('LandingPage')
