@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { Button, buttonVariants } from '@/components/ui/button'
-import { ShuffleGlyph } from '@/components/ui/glyph-icons'
 import { Link } from '@/shared/config/i18n/navigation'
+import { ScrambleButton } from './ScrambleButton'
 
 interface StudioActionsProps {
   canRemove: boolean
@@ -16,10 +16,7 @@ export function StudioActions({ canRemove, isSaving, onScramble, onSave, onRemov
 
   return (
     <div className="grid grid-cols-[1fr_auto_1fr] gap-2 lg:grid-cols-2">
-      <Button type="button" variant="outline" onClick={onScramble} className="h-11 gap-2 lg:col-span-2">
-        <ShuffleGlyph className="size-4" />
-        {t('scramble')}
-      </Button>
+      <ScrambleButton onScramble={onScramble} className="lg:col-span-2" />
       {canRemove ? (
         <Button type="button" variant="ghost" onClick={onRemove} disabled={isSaving} className="h-11">
           {t('remove')}
