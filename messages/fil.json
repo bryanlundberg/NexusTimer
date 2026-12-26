@@ -1759,7 +1759,7 @@
     },
     "Plus": {
       "get": "Kunin ang Plus sa {price}",
-      "offer": "Isang bayad lang, sa iyo na habambuhay. Makikita ng lahat ang estilo mo at nakakatulong ka sa NexusTimer.",
+      "offer": "Isang bayad lang, dagdag ang buwis ayon sa bansa mo, at sa iyo na habambuhay. Makikita ng lahat ang estilo mo at nakakatulong ka sa NexusTimer.",
       "legal": "Sa pagbili ng Plus, tinatanggap mo ang aming <terms>Terms of Service</terms> at <refund>Refund Policy</refund>.",
       "activating": "Ina-activate ang Plus…",
       "thanks": "Salamat sa pagsuporta sa NexusTimer!",
@@ -2123,7 +2123,7 @@
     "facts": {
       "payment": {
         "title": "Isang bayad lang",
-        "text": "{price}, kasama na ang buwis. Magbayad gamit ang card o PayPal. Hindi namin kailanman natatanggap ang buong numero ng card mo."
+        "text": "{price} at dagdag na buwis, depende sa bansa mo. Makikita mo ang kabuuan bago ka magkumpirma. Magbayad gamit ang card o PayPal. Hindi namin kailanman natatanggap ang buong numero ng card mo."
       },
       "seller": {
         "title": "Paddle ang nagbebenta",
