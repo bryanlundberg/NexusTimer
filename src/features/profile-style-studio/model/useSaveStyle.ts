@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import type { Plus } from '@nexustimer/contracts'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 import type { ProfileStyle, StyledProfile } from '@/entities/profile-style/model/types'
@@ -51,10 +50,10 @@ export function useSaveStyle(user: UserDocument) {
     return () => (previous ? keepDraft(user._id, previous) : forgetDraft(user._id))
   }
 
-  const save = async (styled: StyledProfile, purchased?: Plus) => {
+  const save = async (styled: StyledProfile, isPurchase = false) => {
     const isStored = await store(styled.style)
-    if (isStored && purchased) toast.success(t('Plus.thanks'), { description: t('Plus.thanks-description') })
-    else if (isStored) toast.success(t('ProfileStyle.saved'), { description: t('ProfileStyle.saved-rankings') })
+    if (isStored && !isPurchase)
+      toast.success(t('ProfileStyle.saved'), { description: t('ProfileStyle.saved-rankings') })
     return isStored
   }
 
