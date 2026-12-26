@@ -42,5 +42,8 @@ export function useStudioSaving(user: UserDocument, draft: StyledProfile) {
     }
   }
 
-  return { saveDraft, buyPlus, remove, stage, isSaving, canRemove, canBuy: !!paddleConfig && !user.plus }
+  const canSave = !!user.plus
+  const canBuy = !!paddleConfig && !canSave
+
+  return { saveDraft, buyPlus, remove, stage, isSaving, canRemove, canSave, canBuy }
 }
