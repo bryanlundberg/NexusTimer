@@ -1,0 +1,33 @@
+.fire {
+  transform-origin: 60px 60px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .fire {
+      animation: flicker 1.1s ease-in-out;
+    }
+    .fire.counter {
+      animation-duration: 0.95s;
+      animation-direction: reverse;
+    }
+    .fire.quick {
+      animation-duration: 0.8s;
+    }
+  }
+}
+
+@keyframes flicker {
+  25% {
+    scale: 1.05 1.1;
+    rotate: 2deg;
+  }
+  50% {
+    scale: 0.97 1.02;
+    rotate: -2.5deg;
+  }
+  75% {
+    scale: 1.04 1.12;
+    rotate: 1.5deg;
+  }
+}

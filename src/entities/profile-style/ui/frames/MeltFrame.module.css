@@ -1,0 +1,18 @@
+.drip {
+  transform-box: fill-box;
+  transform-origin: top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .drip {
+      animation: drip 1s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+    }
+  }
+}
+
+@keyframes drip {
+  from {
+    scale: 1 0.15;
+  }
+}

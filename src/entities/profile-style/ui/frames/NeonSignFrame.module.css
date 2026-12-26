@@ -1,0 +1,42 @@
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .flick {
+      animation: flick 900ms linear backwards;
+    }
+    .second {
+      animation-delay: 220ms;
+    }
+    .third {
+      animation-delay: 380ms;
+    }
+    .fourth {
+      animation-delay: 560ms;
+    }
+  }
+}
+
+@keyframes flick {
+  0%,
+  8% {
+    opacity: 0;
+  }
+  10%,
+  16% {
+    opacity: 1;
+  }
+  18%,
+  34% {
+    opacity: 0.08;
+  }
+  36%,
+  42% {
+    opacity: 0.9;
+  }
+  44%,
+  52% {
+    opacity: 0.15;
+  }
+  56% {
+    opacity: 1;
+  }
+}

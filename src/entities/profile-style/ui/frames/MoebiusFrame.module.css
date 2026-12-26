@@ -1,0 +1,23 @@
+.gyro {
+  transform-origin: 60px 60px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .gyro {
+      animation: gyro 1.7s cubic-bezier(0.45, 0, 0.2, 1);
+    }
+  }
+}
+
+@keyframes gyro {
+  40% {
+    transform: rotate(150deg) scale(0.8, 1.08);
+  }
+  70% {
+    transform: rotate(290deg) scale(1.07, 0.92);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

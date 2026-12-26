@@ -1,0 +1,21 @@
+.tear {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .tear {
+      animation: tear 700ms steps(3, end);
+    }
+  }
+}
+
+@keyframes tear {
+  33% {
+    translate: 7px;
+  }
+  66% {
+    translate: -6px;
+  }
+}

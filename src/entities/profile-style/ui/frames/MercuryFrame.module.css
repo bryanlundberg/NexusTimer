@@ -1,0 +1,44 @@
+.wobble {
+  transform-origin: 60px 60px;
+}
+.drop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .wobble {
+      animation: wobble 1.7s ease-in-out;
+    }
+    .drop {
+      animation: drop 1.3s cubic-bezier(0.5, 0, 0.3, 1) backwards;
+    }
+  }
+}
+
+@keyframes wobble {
+  20% {
+    scale: 0.95 1.05;
+    rotate: 12deg;
+  }
+  45% {
+    scale: 1.06 0.95;
+    rotate: -14deg;
+  }
+  70% {
+    scale: 0.98 1.03;
+    rotate: 6deg;
+  }
+}
+@keyframes drop {
+  40%,
+  50% {
+    translate: var(--pull-x) var(--pull-y);
+    scale: 0.5;
+  }
+  78% {
+    translate: calc(var(--pull-x) * -0.18) calc(var(--pull-y) * -0.18);
+    scale: 1.12;
+  }
+}

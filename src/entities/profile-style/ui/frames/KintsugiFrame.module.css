@@ -1,0 +1,44 @@
+.shard {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .shard {
+      animation: shard 1.5s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+    }
+    .gold {
+      animation: gold 1.7s ease-out;
+    }
+    .shine {
+      animation: shine 1.7s linear;
+    }
+  }
+}
+
+@keyframes shard {
+  35%,
+  45% {
+    translate: var(--push-x) var(--push-y);
+    rotate: var(--spin);
+  }
+}
+@keyframes gold {
+  0%,
+  70% {
+    filter: none;
+  }
+  80% {
+    filter: brightness(1.5);
+  }
+}
+@keyframes shine {
+  0% {
+    opacity: 1;
+  }
+  6%,
+  80% {
+    opacity: 0;
+  }
+}

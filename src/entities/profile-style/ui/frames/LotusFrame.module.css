@@ -1,0 +1,18 @@
+.bloom {
+  transform-origin: 60px 60px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .bloom {
+      animation: bloom 900ms cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+    }
+  }
+}
+
+@keyframes bloom {
+  from {
+    scale: 0.7;
+    rotate: -24deg;
+  }
+}

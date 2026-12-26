@@ -1,0 +1,42 @@
+.fore,
+.hind {
+  transform-origin: 60px 60px;
+}
+.feeler {
+  transform-origin: 54px 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .fore {
+      animation: flap 1.3s ease-in-out;
+    }
+    .hind {
+      animation: flap 1.3s 70ms ease-in-out;
+    }
+    .feeler {
+      animation: feeler 1.3s ease-in-out;
+    }
+  }
+}
+
+@keyframes flap {
+  22%,
+  62% {
+    scale: 0.72 1.03;
+  }
+  42% {
+    scale: 1.05 1;
+  }
+  82% {
+    scale: 1.02 1;
+  }
+}
+@keyframes feeler {
+  30% {
+    rotate: -9deg;
+  }
+  65% {
+    rotate: 6deg;
+  }
+}

@@ -1,0 +1,31 @@
+.disc {
+  transform-origin: 60px 60px;
+}
+.tonearm {
+  transform-origin: 121px 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .disc {
+      animation: disc 2.2s cubic-bezier(0.35, 0, 0.2, 1);
+    }
+    .tonearm {
+      animation: tonearm 2.2s ease-in-out;
+    }
+  }
+}
+
+@keyframes disc {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes tonearm {
+  18% {
+    rotate: -22deg;
+  }
+  36% {
+    rotate: 0deg;
+  }
+}

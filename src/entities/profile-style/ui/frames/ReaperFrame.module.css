@@ -1,0 +1,48 @@
+.cloak {
+  transform-origin: 60px 60px;
+}
+.clasp {
+  transform-origin: 60px 108px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .tap {
+      animation: tap 480ms ease-in-out 2;
+    }
+    .cloak {
+      animation: cloak 1.4s ease-in-out;
+    }
+    .clasp {
+      animation: chatter 700ms 300ms ease-in-out;
+    }
+  }
+}
+
+@keyframes tap {
+  45% {
+    rotate: -13deg;
+  }
+}
+@keyframes cloak {
+  30% {
+    scale: 1.04 1.02;
+    rotate: -2.5deg;
+  }
+  65% {
+    scale: 1.02;
+    rotate: 2deg;
+  }
+}
+@keyframes chatter {
+  20%,
+  60% {
+    translate: 0 1.6px;
+    rotate: -7deg;
+  }
+  40%,
+  80% {
+    translate: 0 -0.6px;
+    rotate: 6deg;
+  }
+}

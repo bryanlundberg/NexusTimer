@@ -1,0 +1,29 @@
+.coil {
+  transform-origin: 60px 60px;
+}
+.bite {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .coil {
+      animation: coil 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .bite {
+      animation: bite 500ms 1.35s ease-out;
+    }
+  }
+}
+
+@keyframes coil {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes bite {
+  40% {
+    scale: 1.2;
+  }
+}

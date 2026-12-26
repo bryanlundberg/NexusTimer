@@ -1,0 +1,70 @@
+.rear {
+  transform-origin: 50px 8px;
+}
+.whip {
+  transform-origin: 112px 40px;
+}
+.pearl {
+  transform-origin: 0 0;
+}
+.sheen {
+  opacity: 0;
+  stroke-dasharray: 0.16 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .rear {
+      animation: rear 1.2s ease-in-out;
+    }
+    .whip {
+      animation: whip 1.1s ease-in-out;
+    }
+    .pearl {
+      animation: pearl 1.2s 200ms ease-in-out;
+    }
+    .sheen {
+      animation: sheen 1.2s ease-in-out;
+    }
+  }
+}
+
+@keyframes rear {
+  30% {
+    rotate: -6deg;
+    translate: -6px 2px;
+  }
+  55% {
+    rotate: 7deg;
+    translate: 5px 1px;
+  }
+  75% {
+    rotate: -2deg;
+  }
+}
+@keyframes whip {
+  30% {
+    rotate: 22deg;
+  }
+  60% {
+    rotate: -18deg;
+  }
+}
+@keyframes pearl {
+  45% {
+    scale: 1.4;
+  }
+}
+@keyframes sheen {
+  0% {
+    opacity: 0.9;
+    stroke-dashoffset: 0.16;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}

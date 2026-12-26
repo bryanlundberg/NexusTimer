@@ -1,0 +1,20 @@
+.wing {
+  transform-origin: 30px 86px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .wing {
+      animation: flap 900ms ease-in-out;
+    }
+  }
+}
+
+@keyframes flap {
+  30% {
+    rotate: -12deg;
+  }
+  60% {
+    rotate: 5deg;
+  }
+}

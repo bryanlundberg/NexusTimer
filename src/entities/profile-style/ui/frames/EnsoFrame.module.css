@@ -1,0 +1,33 @@
+.drop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .ink {
+      stroke-dasharray: 1;
+      animation: ink 1s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+    }
+    .drop {
+      animation: pop 900ms ease-out;
+    }
+  }
+}
+
+@keyframes ink {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes pop {
+  0% {
+    scale: 0;
+  }
+  55% {
+    scale: 1.45;
+  }
+}

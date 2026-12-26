@@ -1,0 +1,17 @@
+.turn {
+  transform-origin: 60px 60px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .turn {
+      animation: turn 1.5s cubic-bezier(0.6, 0, 0.2, 1);
+    }
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}

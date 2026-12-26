@@ -1,0 +1,31 @@
+.horn {
+  transform-origin: 38px 30px;
+}
+.tail {
+  transform-origin: 92px 90px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .horn {
+      animation: grow 700ms cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+    .tail {
+      animation: wag 900ms ease-in-out;
+    }
+  }
+}
+
+@keyframes grow {
+  from {
+    scale: 0.2;
+  }
+}
+@keyframes wag {
+  30% {
+    rotate: -13deg;
+  }
+  65% {
+    rotate: 9deg;
+  }
+}

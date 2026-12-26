@@ -1,0 +1,69 @@
+.jingle {
+  transform-origin: 0 0;
+}
+.ruff {
+  transform-origin: 60px 60px;
+}
+.lobe {
+  transform-origin: 40px 26px;
+}
+.peak {
+  transform-origin: 60px 24px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .lobe {
+      animation: lobe 1.3s ease-in-out;
+    }
+    .peak {
+      animation: swing 1.2s ease-in-out;
+    }
+    .jingle {
+      animation: jingle 1.3s ease-in-out;
+    }
+    .ruff {
+      animation: ruff 1.2s ease-in-out;
+    }
+  }
+}
+
+@keyframes lobe {
+  22% {
+    rotate: 9deg;
+  }
+  48% {
+    rotate: -8deg;
+  }
+  72% {
+    rotate: 4deg;
+  }
+}
+@keyframes swing {
+  20% {
+    rotate: 12deg;
+  }
+  45% {
+    rotate: -10deg;
+  }
+  70% {
+    rotate: 5deg;
+  }
+}
+@keyframes jingle {
+  15%,
+  45%,
+  75% {
+    rotate: 24deg;
+  }
+  30%,
+  60% {
+    rotate: -24deg;
+  }
+}
+@keyframes ruff {
+  40% {
+    scale: 1.07;
+    rotate: 6deg;
+  }
+}

@@ -1,0 +1,41 @@
+.swim,
+.tail,
+.ripple {
+  transform-origin: 60px 60px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .swim {
+      animation: swim 1.9s cubic-bezier(0.45, 0, 0.2, 1);
+    }
+    .tail {
+      animation: tail 1.9s ease-in-out;
+    }
+    .ripple {
+      animation: ripple 1.6s ease-out;
+    }
+  }
+}
+
+@keyframes swim {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes tail {
+  20%,
+  60% {
+    rotate: -4deg;
+  }
+  40%,
+  80% {
+    rotate: 4deg;
+  }
+}
+@keyframes ripple {
+  40% {
+    scale: 1.1;
+    opacity: 0.3;
+  }
+}

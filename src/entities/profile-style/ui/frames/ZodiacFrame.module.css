@@ -1,0 +1,33 @@
+.twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .twinkle {
+      animation: pop 620ms ease-out backwards;
+    }
+    .link {
+      stroke-dasharray: 1;
+      animation: draw 1s cubic-bezier(0.5, 0, 0.2, 1) backwards;
+    }
+  }
+}
+
+@keyframes pop {
+  0% {
+    scale: 0;
+  }
+  55% {
+    scale: 1.45;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

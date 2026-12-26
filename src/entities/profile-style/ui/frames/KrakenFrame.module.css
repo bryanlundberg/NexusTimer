@@ -1,0 +1,21 @@
+.arm {
+  transform-origin: 60px 60px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .arm {
+      animation: sway 1s ease-in-out;
+    }
+  }
+}
+
+@keyframes sway {
+  30% {
+    rotate: 7deg;
+    scale: 1.05;
+  }
+  65% {
+    rotate: -6deg;
+  }
+}

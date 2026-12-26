@@ -1,0 +1,17 @@
+.roll {
+  transform-origin: 60px 60px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .roll {
+      animation: roll 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+}
+
+@keyframes roll {
+  to {
+    rotate: 180deg;
+  }
+}

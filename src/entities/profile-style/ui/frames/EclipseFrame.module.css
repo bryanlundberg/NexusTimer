@@ -1,0 +1,33 @@
+.glint {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.flare {
+  transform-origin: 60px 60px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is([data-style-scope]:hover, [data-style-play]) {
+    .glint {
+      animation: pop 900ms ease-out;
+    }
+    .flare {
+      animation: flare 1.5s ease-out;
+    }
+  }
+}
+
+@keyframes pop {
+  0% {
+    scale: 0;
+  }
+  55% {
+    scale: 1.45;
+  }
+}
+@keyframes flare {
+  45% {
+    scale: 1.13;
+    rotate: 14deg;
+  }
+}
