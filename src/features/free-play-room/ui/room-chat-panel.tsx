@@ -92,7 +92,12 @@ export default function RoomChatPanel({ selfId, className }: RoomChatPanelProps)
               >
                 {!grouped && (
                   <div className="flex items-baseline gap-1.5">
-                    <ChatAuthor name={message.name} isOwn={isOwn} styled={styles.get(message.userId)} />
+                    <ChatAuthor
+                      userId={message.userId}
+                      name={message.name}
+                      isOwn={isOwn}
+                      styled={styles.get(message.userId)}
+                    />
                     <time
                       dateTime={new Date(message.sentAt).toISOString()}
                       className="shrink-0 text-[11px] tabular-nums text-muted-foreground"

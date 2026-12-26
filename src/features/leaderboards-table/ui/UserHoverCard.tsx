@@ -1,4 +1,4 @@
-import { type ReactNode, useCallback } from 'react'
+import { type ReactNode, useCallback, useState } from 'react'
 import type { PublicUser } from '@nexustimer/contracts'
 import { useLocale } from 'next-intl'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
@@ -12,17 +12,25 @@ import { getCountryName } from '@/shared/lib/getCountryName'
 interface UserHoverCardProps {
   user: PublicUser
   styled: StyledProfile | null
+  isReady?: boolean
+  onOpenChange?: (isOpen: boolean) => void
   children: ReactNode
 }
 
-export function UserHoverCard({ user, styled, children }: UserHoverCardProps) {
+export function UserHoverCard({ user, styled, isReady = true, onOpenChange, children }: UserHoverCardProps) {
   const locale = useLocale()
+  const [isOpen, setIsOpen] = useState(false)
   const effect = styled?.style.effect ?? 'none'
   const playOnOpen = useCallback((card: HTMLElement | null) => playEffect(card, effect), [effect])
   const about = [user.country && getCountryName(user.country, locale), user.pronoun].filter(Boolean).join(', ')
 
+  const changeOpen = (next: boolean) => {
+    setIsOpen(next)
+    onOpenChange?.(next)
+  }
+
   return (
-    <Tooltip delayDuration={150}>
+    <Tooltip delayDuration={150} open={isOpen && isReady} onOpenChange={changeOpen}>
       <TooltipTrigger asChild>{children}</TooltipTrigger>
       <TooltipContent
         aria-label={`${user.name} @${user.username}`}

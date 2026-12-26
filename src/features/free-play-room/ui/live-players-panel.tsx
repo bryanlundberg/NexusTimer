@@ -28,9 +28,9 @@ export default function LivePlayersPanel({ selfId }: { selfId: string }) {
         return (
           <li key={player.id} className={cn('flex min-w-0 items-center gap-3', styled ? 'py-1' : 'py-2')}>
             <PlayerPlate
-              playerId={player.id}
+              player={player}
               styled={styled}
-              className={cn('flex-1 gap-3', styles.size > 0 && 'pl-2', styled && 'h-12')}
+              className={cn('mr-auto gap-3 pr-2', styles.size > 0 && 'pl-2', styled && 'h-12 gap-5')}
             >
               <RoomPlayerAvatar player={player} styled={styled} className="size-9" />
               <span className="flex min-w-0 flex-col">

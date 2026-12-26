@@ -1,4 +1,4 @@
-import { act, cleanup, render, renderHook, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor } from '@testing-library/react'
 import { type RoomPlayer, type RoomSnapshot, STYLED_USERS_LIMIT, type StyledUser } from '@nexustimer/contracts'
 import { NextIntlClientProvider } from 'next-intl'
 import type { ReactNode } from 'react'
@@ -41,6 +41,10 @@ const room: RoomSnapshot = {
   version: 1
 }
 
+vi.mock('@/shared/config/i18n/navigation', () => ({
+  Link: ({ children, ...props }: React.ComponentProps<'a'>) => <a {...props}>{children}</a>
+}))
+
 const dressed = (_id: string): StyledUser => ({ _id, plus: { since: 0 }, profileStyle: DEFAULT_STYLE })
 const request = vi.fn<(url: string) => Promise<Response>>()
 const asked = () => request.mock.calls.map(([url]) => new URL(url, 'http://nexus').searchParams.get('ids')?.split(','))
@@ -60,6 +64,7 @@ const membersAre = (players: RoomPlayer[], version: number) =>
 beforeEach(() => {
   request.mockReset().mockImplementation(async () => Response.json([dressed('ana')]))
   vi.stubGlobal('fetch', request)
+  vi.stubGlobal('matchMedia', () => ({ matches: true }))
   useRoomStore.setState({ ...initialRoomState, roomId: 'room1', phase: 'joined', room, knownPlayers: {} })
 })
 afterEach(() => {
@@ -117,13 +122,30 @@ describe('styles in a live room', () => {
     expect(screen.getByText('DNF').className).not.toContain('text-destructive')
   })
 
+  it('loads and opens the card of a player only when someone points at them', async () => {
+    render(<LivePlayersPanel selfId="ana" />, { wrapper })
+    await waitFor(() => expect(plateOf('ana')).not.toBeNull())
+    const link = screen.getByText('ana').closest('a')!
+    expect(link.getAttribute('href')).toBe('/people/ana')
+    expect(link.getAttribute('target')).toBe('_blank')
+    expect(request).toHaveBeenCalledTimes(1)
+
+    request.mockImplementation(async () =>
+      Response.json({ _id: 'ana', name: 'ana', username: 'ana_cubes', image: '', goal: 'Sub 10' })
+    )
+    fireEvent.focus(link)
+
+    expect((await screen.findAllByText('Sub 10')).length).toBeGreaterThan(0)
+    expect(request.mock.calls.at(-1)?.[0]).toBe('/api/v1/users/ana')
+  })
+
   it('dresses the results and the names of the chat', async () => {
     render(<ResultsTab />, { wrapper })
     await waitFor(() => expect(plateOf('ana')).not.toBeNull())
     cleanup()
 
-    render(<ChatAuthor name="ana" isOwn styled={{ style: DEFAULT_STYLE, months: 3 }} />, { wrapper })
-    render(<ChatAuthor name="ben" isOwn={false} />, { wrapper })
+    render(<ChatAuthor userId="ana" name="ana" isOwn styled={{ style: DEFAULT_STYLE, months: 3 }} />, { wrapper })
+    render(<ChatAuthor userId="ben" name="ben" isOwn={false} />, { wrapper })
     expect(plateOf('ana')).not.toBeNull()
     expect(plateOf('ben')).toBeNull()
   })

@@ -29,11 +29,7 @@ export default function RoomPlayersStrip({ selfId, onInvite, className }: RoomPl
           const styled = styles.get(player.id)
           return (
             <li key={player.id} className="flex shrink-0">
-              <PlayerPlate
-                playerId={player.id}
-                styled={styled}
-                className={cn('gap-2', styled && 'h-10 gap-3 pr-3 pl-2')}
-              >
+              <PlayerPlate styled={styled} className={cn('gap-2', styled && 'h-10 gap-4 pl-2')}>
                 <RoomPlayerAvatar player={player} styled={styled} className="size-8" />
                 <span className={cn('flex min-w-0 flex-col leading-tight', styled ? 'max-w-24' : 'max-w-20')}>
                   <span

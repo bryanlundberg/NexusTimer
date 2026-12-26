@@ -128,9 +128,9 @@ export default function ResultsTab() {
                   {i + 1}
                 </span>
                 <PlayerPlate
-                  playerId={player.userId}
+                  player={{ id: player.userId, name: player.userName }}
                   styled={styled}
-                  className={cn('gap-3 text-base font-semibold', styles.size > 0 && 'pl-2', styled && 'h-12 flex-1')}
+                  className={cn('gap-3 text-base font-semibold', styles.size > 0 && 'pl-2', styled && 'h-12 gap-5')}
                 >
                   <FramedAvatar frame={styled?.style.frame ?? 'none'} seed={player.userId}>
                     {player.userImage ? (
