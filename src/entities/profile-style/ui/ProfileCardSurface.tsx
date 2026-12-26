@@ -1,8 +1,9 @@
 import type { ComponentProps } from 'react'
 import { cn } from '@/shared/lib/utils'
-import { sweepOnHover } from '../lib/sweepLight'
+import { playOnHover } from '../lib/playEffect'
 import { styleTokens } from '../model/style-tokens'
 import type { ProfileStyle } from '../model/types'
+import { EffectStage } from './EffectStage'
 import { FinishLayer } from './FinishLayer'
 import { PlateBackdrop } from './PlateBackdrop'
 
@@ -25,7 +26,7 @@ export function ProfileCardSurface({
       {...props}
       data-style-scope={profileStyle ? '' : undefined}
       style={profileStyle ? styleTokens(profileStyle.plastic, profileStyle.color) : undefined}
-      onPointerEnter={profileStyle ? sweepOnHover : undefined}
+      onPointerEnter={profileStyle ? playOnHover(profileStyle.effect) : undefined}
       className={cn(
         'surface relative flex min-w-0 flex-col items-center px-3 pb-3 text-center text-foreground',
         profileStyle ? 'pt-8 [--finish-fade:124px]' : 'pt-6',
@@ -40,6 +41,7 @@ export function ProfileCardSurface({
             className="inset-x-px top-px h-36 [mask-image:linear-gradient(black_46%,transparent_86%)]"
           />
           <FinishLayer finish={profileStyle.finish} />
+          <EffectStage />
         </>
       ) : (
         <div
