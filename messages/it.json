@@ -1688,7 +1688,7 @@
     },
     "ProfileStyle": {
       "title": "Stile del profilo",
-      "description": "Vesti la tua scheda, il tuo profilo e la tua riga nelle classifiche. Ci sono {count} combinazioni.",
+      "description": "Vesti la tua scheda, la tua riga nelle classifiche e tutta l'app sul tuo profilo. Ci sono {count} combinazioni.",
       "edit": "Modifica stile",
       "scramble": "Mescola",
       "cancel": "Annulla",
@@ -1712,7 +1712,8 @@
         "frame": "Cornice",
         "name": "Nome",
         "emblem": "Emblema",
-        "finish": "Finitura"
+        "finish": "Finitura",
+        "effect": "Animazione"
       },
       "plastic": "Plastica",
       "plastics": {
@@ -1735,14 +1736,26 @@
         "frosted": "Satinato",
         "gloss": "Lucido",
         "uv": "Rivestimento UV",
-        "led": "LED"
+        "led": "LED",
+        "glitter": "Glitterato",
+        "brushed": "Metallo spazzolato",
+        "holo": "Olografico",
+        "crystal": "Cristallo"
       },
       "emblem-growth": "Il tuo emblema si risolve col tempo",
       "emblem-growth-description": "Ogni fase si accende man mano che passa il tempo con Plus. Tocca una fase per vederla.",
       "emblem-label": "{count, plural, =0 {Plus da meno di un mese} one {Plus da # mese} other {Plus da # mesi}}: {tier}",
       "months": "{count, plural, =0 {Dal primo giorno} one {# mese} other {# mesi}}",
-      "community": "Mostra tutti con uno stile",
-      "community-description": "Assegna uno stile di esempio a ogni persona nella community e nelle classifiche. Lo vedi solo tu, su questo dispositivo."
+      "effects": {
+        "none": "Nessuna animazione",
+        "shine": "Bagliore",
+        "turn": "Giro di strati",
+        "wave": "Onda di sticker",
+        "burst": "Esplosione",
+        "chase": "Luci sul bordo",
+        "spin": "Giro della cornice",
+        "snap": "Magneti"
+      }
     },
     "Plus": {
       "get": "Ottieni Plus per {price}",
@@ -2067,7 +2080,7 @@
   },
   "PricingPage": {
     "title": "Plus: {price},\nuna volta e per sempre",
-    "intro": "Plus veste la tua scheda, il tuo profilo e la tua riga nelle classifiche. Paghi una sola volta, senza abbonamento, e aiuti a mantenere NexusTimer.",
+    "intro": "Plus veste la tua scheda e la tua riga nelle classifiche, e chi apre il tuo profilo vede tutta l'app con il tuo stile. Paghi una sola volta, senza abbonamento, e aiuti a mantenere NexusTimer.",
     "cta": "Crea il mio stile",
     "hint": "Provarlo è gratis. Paghi solo quando vuoi che lo vedano tutti.",
     "try": "Prova un altro stile",
@@ -2096,6 +2109,10 @@
       "emblems": {
         "title": "Emblemi",
         "note": "Uno per puzzle, accanto al tuo nome."
+      },
+      "effects": {
+        "title": "Animazioni",
+        "note": "Si vede una volta, al passaggio del cursore sulla tua scheda."
       }
     },
     "emblem-note": "Inizia dalla croce e ogni fase si accende man mano che passa il tempo con Plus, fino a tre anni.",
@@ -2110,15 +2127,11 @@
       },
       "seller": {
         "title": "Venduto da Paddle",
-        "text": "Paddle riscuote il pagamento, ti invia la ricevuta ed è il nome che vedrai nell'estratto conto. Se sei minorenne, chiedi il permesso a casa prima di comprare."
+        "text": "Paddle riscuote il pagamento, ti invia la ricevuta ed è il nome che vedrai nell'estratto conto. Gestisce anche i rimborsi, secondo la <policy>politica di rimborso</policy>. Se sei minorenne, chiedi il permesso a casa prima di comprare."
       },
       "keep": {
         "title": "Resta nel tuo account",
         "text": "Si attiva in pochi secondi ed è tuo finché NexusTimer esiste. Cambia stile quando vuoi, tutte le volte che vuoi."
-      },
-      "refund": {
-        "title": "{days} giorni per ripensarci",
-        "text": "Se non ti convince, ti restituiamo tutti i soldi, senza fare domande. Leggi la <policy>politica di rimborso</policy>."
       }
     },
     "closing": "Come sarà il tuo profilo?"
