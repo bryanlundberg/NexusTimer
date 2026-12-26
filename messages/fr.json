@@ -1768,7 +1768,7 @@
       },
       "emblem-growth": "Ton emblème se résout avec le temps",
       "emblem-growth-description": "Chaque étape s'allume avec le temps passé avec Plus. Touche-en une pour la voir.",
-      "emblem-label": "{count, plural, =0 {Plus depuis moins d'un mois} one {Plus depuis # mois} other {Plus depuis # mois}} : {tier}",
+      "emblem-label": "{count, plural, =0 {Plus depuis moins d'un mois} one {Plus depuis # mois} other {Plus depuis # mois}}",
       "months": "{count, plural, =0 {Dès le 1er jour} one {# mois} other {# mois}}",
       "effects": {
         "none": "Sans animation",
@@ -2075,7 +2075,7 @@
         "note": "Se joue une fois, au survol de ta carte."
       }
     },
-    "emblem-note": "Il commence par la cross, et chaque étape s'allume avec le temps passé avec Plus, jusqu'à trois ans.",
+    "emblem-note": "Chaque étape s'allume avec le temps passé avec Plus, jusqu'à trois ans.",
     "free": {
       "title": "Tout ce qui te sert à t'entraîner reste gratuit",
       "text": "Le timer, les statistiques, les algorithmes, l'entraîneur, les salons en direct et tes sauvegardes dans le cloud sont gratuits et sans publicité. Plus change seulement l'apparence de ton profil et aide NexusTimer à continuer."
