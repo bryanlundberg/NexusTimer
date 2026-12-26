@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from 'next-intl'
 import { SWRConfig } from 'swr'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import messages from '../messages/en.json'
+import { DEFAULT_STYLE } from '@/entities/profile-style/lib/normalizeStyle'
 import { useProfileStyleStore } from '@/entities/profile-style/model/useProfileStyleStore'
 import { EditStyleLink } from '@/features/account-profile/ui/EditStyleLink'
 import type { BuyStage } from '@/features/buy-plus/model/useBuyPlus'
@@ -31,7 +32,7 @@ const showActions = (stage: BuyStage) =>
 
 beforeEach(() => {
   payments.config = null
-  useProfileStyleStore.setState({ saved: {}, community: false })
+  useProfileStyleStore.setState({ saved: {} })
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ _id: 'user-1' })))
 })
 afterEach(() => {
@@ -59,7 +60,8 @@ describe('buy Plus button', () => {
 })
 
 describe('way into the editor', () => {
-  it('stays hidden without Plus until payments are on', () => {
+  it('stays hidden without Plus until payments are on, even with a draft in this browser', () => {
+    useProfileStyleStore.getState().save('user-1', { style: DEFAULT_STYLE, months: 0 })
     show(<EditStyleLink userId="user-1" />)
     expect(screen.queryByRole('link')).toBeNull()
 
