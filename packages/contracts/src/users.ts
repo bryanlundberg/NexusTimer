@@ -1,4 +1,5 @@
 import * as z from 'zod'
+import { objectIdSchema } from './common'
 import { plusSchema } from './plus'
 import { Layers, methodSchema } from './profile'
 import { profileStyleSchema } from './profile-style'
@@ -19,3 +20,14 @@ export const publicUserSchema = z.object({
 })
 
 export type PublicUser = z.infer<typeof publicUserSchema>
+
+export type StyledUser = Pick<PublicUser, '_id' | 'plus' | 'profileStyle'>
+
+export const STYLED_USERS_LIMIT = 50
+
+export const styledUsersQuerySchema = z.object({
+  ids: z
+    .string()
+    .transform((ids) => ids.split(','))
+    .pipe(z.array(objectIdSchema).max(STYLED_USERS_LIMIT))
+})
