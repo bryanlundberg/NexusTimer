@@ -177,8 +177,8 @@ export default function TosPage() {
         </Para>
         <ul className="list-disc pl-6">
           <Li>
-            <strong>Refunds.</strong> You can get all your money back within {REFUND_DAYS} days of your purchase, as
-            described in our{' '}
+            <strong>Refunds.</strong> You can ask Paddle for a refund within {REFUND_DAYS} days of your purchase, and
+            Paddle reviews each request. See our{' '}
             <a className="underline" href="/refund-policy">
               Refund Policy
             </a>
