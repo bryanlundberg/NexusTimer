@@ -45,13 +45,13 @@ describe('leaderboard row style', () => {
     cell(null, { plus: { since: dayjs().subtract(12, 'month').valueOf() }, profileStyle: DEFAULT_STYLE })
 
     expect(isStyled()).toBe(true)
-    expect(screen.getByRole('img', { name: 'Plus for 12 months: PLL' })).toBeTruthy()
+    expect(screen.getByRole('img', { name: 'Plus for 12 months' })).toBeTruthy()
   })
 
   it('starts the emblem on its first stage the day Plus is bought', () => {
     cell(null, { plus: { since: Date.now() }, profileStyle: DEFAULT_STYLE })
 
-    expect(screen.getByRole('img', { name: 'Plus for less than a month: Cross' })).toBeTruthy()
+    expect(screen.getByRole('img', { name: 'Plus for less than a month' })).toBeTruthy()
   })
 
   it('never dresses someone with the design kept while they pay', () => {
@@ -63,7 +63,7 @@ describe('leaderboard row style', () => {
 
   it('shows the draft being edited over the saved style, only for that person', () => {
     cell({ userId: 'user-1', styled: { ...styled, months: 1 } })
-    expect(screen.getByRole('img', { name: 'Plus for 1 month: Cross' })).toBeTruthy()
+    expect(screen.getByRole('img', { name: 'Plus for 1 month' })).toBeTruthy()
 
     cleanup()
     cell({ userId: 'someone-else', styled })
