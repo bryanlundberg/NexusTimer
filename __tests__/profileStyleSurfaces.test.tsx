@@ -30,7 +30,7 @@ const cell = (
 
 const isStyled = () => screen.getByRole('link').hasAttribute('data-style-scope')
 
-beforeEach(() => useProfileStyleStore.setState({ saved: {}, community: false }))
+beforeEach(() => useProfileStyleStore.setState({ saved: {} }))
 afterEach(cleanup)
 
 describe('leaderboard row style', () => {
@@ -74,13 +74,6 @@ describe('leaderboard row style', () => {
     cell()
 
     expect(isStyled()).toBe(false)
-  })
-
-  it('styles everyone while the community preview is on', () => {
-    useProfileStyleStore.getState().setCommunity(true)
-    cell()
-
-    expect(isStyled()).toBe(true)
   })
 
   it('shows the draft being edited over the saved style, only for that person', () => {
