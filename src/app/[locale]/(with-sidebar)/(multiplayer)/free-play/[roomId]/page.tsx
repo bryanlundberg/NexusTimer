@@ -195,7 +195,7 @@ export default function FreePlayRoomPage() {
               onInvite={handleInvite}
               className="lg:hidden [@media(max-height:480px)]:hidden"
             />
-            <div className="min-h-0 flex-1 overflow-y-auto">
+            <div className="scrollbar-hide min-h-0 flex-1 overflow-y-auto">
               <TimerTab
                 event={room.event}
                 inspectionEnabled={inspectionEnabled}
@@ -203,7 +203,12 @@ export default function FreePlayRoomPage() {
               />
             </div>
           </div>
-          <div className={cn('@container min-h-0 flex-1 overflow-y-auto', currentTab !== 'results' && 'hidden')}>
+          <div
+            className={cn(
+              'scrollbar-hide @container min-h-0 flex-1 overflow-y-auto',
+              currentTab !== 'results' && 'hidden'
+            )}
+          >
             <ResultsTab />
           </div>
           <div className={cn('min-h-0 flex-1 p-3 lg:hidden', currentTab !== 'chat' && 'hidden')}>
@@ -213,7 +218,7 @@ export default function FreePlayRoomPage() {
         </div>
 
         <aside className="hidden w-72 shrink-0 flex-col gap-3 border-l border-border/60 p-4 lg:flex">
-          <div className="max-h-[50%] shrink-0 overflow-y-auto">
+          <div className="scrollbar-hide max-h-[50%] shrink-0 overflow-y-auto">
             <LivePlayersPanel selfId={userId} />
           </div>
           <RoomChatPanel selfId={userId} className="flex-1 border-t border-border/60 pt-3" />
