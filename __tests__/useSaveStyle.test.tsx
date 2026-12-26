@@ -122,20 +122,38 @@ describe('useSaveStyle', () => {
     const result = setup({ ...withPlus, profileStyle: style })
     expect(result.current.canRemove).toBe(true)
 
-    await act(async () => void (await result.current.remove()))
+    let removed: boolean | undefined
+    await act(async () => void (removed = await result.current.remove()))
 
+    expect(removed).toBe(true)
     expect(request).toHaveBeenCalledWith(URL, { method: 'DELETE' })
     await waitFor(() => expect(result.current.byId?.profileStyle).toBeUndefined())
     expect(draft()).toBeUndefined()
-    expect(toast.success).toHaveBeenCalledWith(texts.removed)
+    expect(toast.success).toHaveBeenCalledWith(texts.removed, { description: texts['saved-rankings'] })
+  })
+
+  it('forgets the style of the browser, without talking about rankings, for an account without Plus', async () => {
+    useProfileStyleStore.getState().save('user-1', styled)
+    const result = setup(account)
+
+    let removed: boolean | undefined
+    await act(async () => void (removed = await result.current.remove()))
+
+    expect(removed).toBe(true)
+    expect(request).not.toHaveBeenCalled()
+    expect(draft()).toBeUndefined()
+    expect(result.current.canRemove).toBe(false)
+    expect(toast.success).toHaveBeenCalledWith(texts.removed, { description: undefined })
   })
 
   it('keeps the style when removing it fails', async () => {
     answer(500)
     const result = setup({ ...withPlus, profileStyle: style })
 
-    await act(async () => void (await result.current.remove()))
+    let removed: boolean | undefined
+    await act(async () => void (removed = await result.current.remove()))
 
+    expect(removed).toBe(false)
     expect(result.current.byId?.profileStyle).toEqual(style)
     expect(toast.error).toHaveBeenCalledWith(texts['save-error'])
   })
