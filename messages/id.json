@@ -1719,7 +1719,10 @@
       "plastics": {
         "black": "Hitam",
         "white": "Putih",
-        "stickerless": "Stickerless"
+        "stickerless": "Stickerless",
+        "tinted": "Berwarna",
+        "pastel": "Pastel",
+        "ivory": "Gading"
       },
       "colorway": "Warna",
       "none": "Tidak ada",
@@ -1729,7 +1732,17 @@
         "layers": "Lapis",
         "foil": "Foil",
         "glow": "Neon",
-        "sticker": "Stiker"
+        "sticker": "Stiker",
+        "split": "Terbelah",
+        "horizon": "Cakrawala",
+        "stripes": "Garis",
+        "facets": "Faset",
+        "halftone": "Titik raster",
+        "block": "Balok",
+        "echo": "Gema",
+        "glitch": "Glitch",
+        "marker": "Stabilo",
+        "tag": "Label"
       },
       "finishes": {
         "matte": "Matte",
@@ -1739,7 +1752,15 @@
         "led": "LED",
         "glitter": "Glitter",
         "brushed": "Logam sikat",
-        "crystal": "Kristal"
+        "crystal": "Kristal",
+        "dew": "Embun",
+        "crackle": "Retak",
+        "crumpled": "Kertas kusut",
+        "linen": "Linen",
+        "engraved": "Ukiran",
+        "comic": "Komik",
+        "scanlines": "Layar lama",
+        "leak": "Bocoran cahaya"
       },
       "emblem-growth": "Emblemmu terselesaikan seiring waktu",
       "emblem-growth-description": "Tiap tahap menyala makin lama kamu memiliki Plus. Ketuk salah satu untuk melihatnya.",
@@ -1753,7 +1774,23 @@
         "burst": "Ledakan",
         "chase": "Cahaya tepi",
         "spin": "Putaran bingkai",
-        "snap": "Magnet"
+        "snap": "Magnet",
+        "rain": "Hujan",
+        "thunder": "Petir",
+        "petals": "Kelopak",
+        "tide": "Air pasang",
+        "fireworks": "Kembang api",
+        "glitch": "Sinyal hilang",
+        "fireflies": "Kunang-kunang",
+        "vortex": "Pusaran",
+        "ink-splash": "Tinta",
+        "shatter": "Kaca pecah",
+        "comet": "Komet",
+        "paper-flock": "Burung kertas",
+        "bloom": "Sulur berbunga",
+        "portal": "Portal",
+        "curtain": "Tirai",
+        "brush-ribbon": "Sapuan kuas"
       }
     },
     "Plus": {
@@ -2090,7 +2127,7 @@
       },
       "colors": {
         "title": "Warna",
-        "note": "Pada plastik hitam, putih, atau stickerless."
+        "note": "Pada enam jenis plastik."
       },
       "names": {
         "title": "Efek",

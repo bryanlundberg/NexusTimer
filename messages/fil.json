@@ -1719,7 +1719,10 @@
       "plastics": {
         "black": "Itim",
         "white": "Puti",
-        "stickerless": "Stickerless"
+        "stickerless": "Stickerless",
+        "tinted": "May tint",
+        "pastel": "Pastel",
+        "ivory": "Garing"
       },
       "colorway": "Kulay",
       "none": "Wala",
@@ -1729,7 +1732,17 @@
         "layers": "Mga layer",
         "foil": "Foil",
         "glow": "Neon",
-        "sticker": "Sticker"
+        "sticker": "Sticker",
+        "split": "Hati",
+        "horizon": "Abot-tanaw",
+        "stripes": "Guhit",
+        "facets": "Mga faceta",
+        "halftone": "Tuldok",
+        "block": "Bloke",
+        "echo": "Alingawngaw",
+        "glitch": "Glitch",
+        "marker": "Marker",
+        "tag": "Etiketa"
       },
       "finishes": {
         "matte": "Matte",
@@ -1739,7 +1752,15 @@
         "led": "LED",
         "glitter": "Glitter",
         "brushed": "Brushed metal",
-        "crystal": "Kristal"
+        "crystal": "Kristal",
+        "dew": "Hamog",
+        "crackle": "Bitak-bitak",
+        "crumpled": "Lukot na papel",
+        "linen": "Lino",
+        "engraved": "Nakaukit",
+        "comic": "Komiks",
+        "scanlines": "Lumang screen",
+        "leak": "Sinag ng ilaw"
       },
       "emblem-growth": "Nasosolve ang emblem mo sa paglipas ng panahon",
       "emblem-growth-description": "Umiilaw ang bawat yugto habang tumatagal ang iyong Plus. I-tap ang isa para makita.",
@@ -1753,7 +1774,23 @@
         "burst": "Pagsabog",
         "chase": "Tumatakbong ilaw",
         "spin": "Ikot ng frame",
-        "snap": "Mga magnet"
+        "snap": "Mga magnet",
+        "rain": "Ulan",
+        "thunder": "Kidlat",
+        "petals": "Mga talulot",
+        "tide": "Alon ng dagat",
+        "fireworks": "Paputok",
+        "glitch": "Nawalang signal",
+        "fireflies": "Mga alitaptap",
+        "vortex": "Ipu-ipo",
+        "ink-splash": "Tinta",
+        "shatter": "Basag na salamin",
+        "comet": "Kometa",
+        "paper-flock": "Mga ibong papel",
+        "bloom": "Namumulaklak na baging",
+        "portal": "Portal",
+        "curtain": "Kurtina",
+        "brush-ribbon": "Hagod ng brotsa"
       }
     },
     "Plus": {
@@ -2090,7 +2127,7 @@
       },
       "colors": {
         "title": "Mga kulay",
-        "note": "Sa itim, puti o stickerless na plastic."
+        "note": "Sa anim na uri ng plastic."
       },
       "names": {
         "title": "Mga effect",

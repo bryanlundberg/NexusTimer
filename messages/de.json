@@ -1743,7 +1743,10 @@
       "plastics": {
         "black": "Schwarz",
         "white": "Weiß",
-        "stickerless": "Stickerless"
+        "stickerless": "Stickerless",
+        "tinted": "Getönt",
+        "pastel": "Pastell",
+        "ivory": "Elfenbein"
       },
       "colorway": "Farbe",
       "none": "Ohne",
@@ -1753,7 +1756,17 @@
         "layers": "Ebenen",
         "foil": "Folie",
         "glow": "Neon",
-        "sticker": "Sticker"
+        "sticker": "Sticker",
+        "split": "Geteilt",
+        "horizon": "Horizont",
+        "stripes": "Streifen",
+        "facets": "Facetten",
+        "halftone": "Rasterpunkte",
+        "block": "Block",
+        "echo": "Echo",
+        "glitch": "Störung",
+        "marker": "Textmarker",
+        "tag": "Etikett"
       },
       "finishes": {
         "matte": "Matt",
@@ -1763,7 +1776,15 @@
         "led": "LED",
         "glitter": "Glitzer",
         "brushed": "Gebürstetes Metall",
-        "crystal": "Kristall"
+        "crystal": "Kristall",
+        "dew": "Tautropfen",
+        "crackle": "Craquelé",
+        "crumpled": "Zerknittertes Papier",
+        "linen": "Leinen",
+        "engraved": "Graviert",
+        "comic": "Comic",
+        "scanlines": "Alter Bildschirm",
+        "leak": "Lichteinfall"
       },
       "emblem-growth": "Dein Emblem wird mit der Zeit gelöst",
       "emblem-growth-description": "Je länger du Plus hast, desto mehr Stufen leuchten auf. Tippe auf eine, um sie anzusehen.",
@@ -1777,7 +1798,23 @@
         "burst": "Explosion",
         "chase": "Lauflicht",
         "spin": "Rahmendrehung",
-        "snap": "Magnete"
+        "snap": "Magnete",
+        "rain": "Regen",
+        "thunder": "Blitz",
+        "petals": "Blütenblätter",
+        "tide": "Flut",
+        "fireworks": "Feuerwerk",
+        "glitch": "Signalstörung",
+        "fireflies": "Glühwürmchen",
+        "vortex": "Strudel",
+        "ink-splash": "Tinte",
+        "shatter": "Glasbruch",
+        "comet": "Komet",
+        "paper-flock": "Papiervögel",
+        "bloom": "Blühende Ranke",
+        "portal": "Portal",
+        "curtain": "Vorhang",
+        "brush-ribbon": "Pinselstrich"
       }
     },
     "Plus": {
@@ -2050,7 +2087,7 @@
       },
       "colors": {
         "title": "Farben",
-        "note": "Auf schwarzem, weißem oder Stickerless-Kunststoff."
+        "note": "Auf sechs Arten von Kunststoff."
       },
       "names": {
         "title": "Effekte",

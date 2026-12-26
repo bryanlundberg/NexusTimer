@@ -6,7 +6,12 @@
 
 .duo,
 .layers,
-.foil {
+.foil,
+.split,
+.horizon,
+.stripes,
+.facets,
+.halftone {
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -45,18 +50,112 @@
   margin-inline: -0.2em;
 }
 
+.split {
+  background-image: linear-gradient(172deg, var(--st-text-a) 51%, var(--st-text-b) 52%);
+}
+.horizon {
+  background-image: linear-gradient(
+    in oklab,
+    var(--st-text-b) 18%,
+    var(--st-ink) 50%,
+    var(--st-text-a) 52%,
+    var(--st-text-b) 86%
+  );
+}
+.stripes {
+  background-image: repeating-linear-gradient(115deg, var(--st-text-a) 0 0.3em, var(--st-ink) 0.3em 0.6em);
+}
+.facets {
+  background-image:
+    linear-gradient(62deg, var(--st-text-a) 50%, transparent 50%),
+    linear-gradient(-58deg, var(--st-text-b) 48%, var(--st-ink) 48%);
+  background-size:
+    1.5em 100%,
+    1.1em 100%;
+}
+.halftone {
+  background-color: var(--st-ink);
+  background-image:
+    linear-gradient(transparent 62%, var(--st-text-a) 78%),
+    radial-gradient(circle, var(--st-text-a) 44%, transparent 50%);
+  background-size:
+    auto,
+    0.17em 0.17em;
+}
+.block {
+  color: var(--st-ink);
+  text-shadow:
+    0.03em 0.03em var(--st-c),
+    0.06em 0.06em var(--st-c),
+    0.09em 0.09em var(--st-c),
+    0.12em 0.12em var(--st-c);
+  padding-inline-end: 0.14em;
+}
+.echo {
+  color: var(--st-ink);
+  text-shadow:
+    0.055em 0.055em var(--background),
+    0.115em 0.115em var(--st-a);
+  padding-inline-end: 0.14em;
+}
+.glitch {
+  color: var(--st-ink);
+  text-shadow:
+    -0.06em 0 var(--st-a),
+    0.06em 0 var(--st-c);
+  padding-inline: 0.1em;
+  margin-inline: -0.1em;
+}
+.marker {
+  background-image: linear-gradient(transparent 80%, var(--st-a) 80% 94%, transparent 94%);
+  padding-inline: 0.16em;
+  margin-inline: -0.16em;
+}
+.tag {
+  color: var(--st-on-a);
+  background-color: var(--st-a);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.36em), calc(100% - 0.36em) 100%, 0 100%);
+  padding-inline: 0.36em 0.46em;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   :is([data-style-scope]:hover, [data-style-play]) .foil {
     animation: foil 1.4s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  :is([data-style-scope]:hover, [data-style-play]) .glitch {
+    animation: glitch 520ms steps(1, end);
   }
 }
 
 @media (forced-colors: active) {
   .duo,
   .layers,
-  .foil {
+  .foil,
+  .split,
+  .horizon,
+  .stripes,
+  .facets,
+  .halftone,
+  .marker {
     background-image: none;
     -webkit-text-fill-color: currentcolor;
+  }
+}
+
+@keyframes glitch {
+  0%,
+  60% {
+    text-shadow:
+      -0.16em 0.04em var(--st-a),
+      0.16em -0.04em var(--st-c);
+  }
+  25% {
+    text-shadow:
+      0.12em 0 var(--st-a),
+      -0.12em 0 var(--st-c);
+  }
+  80% {
+    text-shadow: none;
   }
 }
 

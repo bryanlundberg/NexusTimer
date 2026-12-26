@@ -1743,7 +1743,10 @@
       "plastics": {
         "black": "黑色",
         "white": "白色",
-        "stickerless": "无贴纸"
+        "stickerless": "无贴纸",
+        "tinted": "染色",
+        "pastel": "粉彩",
+        "ivory": "象牙白"
       },
       "colorway": "颜色",
       "none": "无",
@@ -1753,7 +1756,17 @@
         "layers": "分层",
         "foil": "箔面",
         "glow": "霓虹",
-        "sticker": "贴纸"
+        "sticker": "贴纸",
+        "split": "分割",
+        "horizon": "地平线",
+        "stripes": "条纹",
+        "facets": "切面",
+        "halftone": "网点",
+        "block": "立体",
+        "echo": "回声",
+        "glitch": "故障",
+        "marker": "荧光笔",
+        "tag": "标签"
       },
       "finishes": {
         "matte": "哑光",
@@ -1763,7 +1776,15 @@
         "led": "LED",
         "glitter": "闪粉",
         "brushed": "拉丝金属",
-        "crystal": "水晶"
+        "crystal": "水晶",
+        "dew": "露珠",
+        "crackle": "裂纹",
+        "crumpled": "皱纸",
+        "linen": "亚麻",
+        "engraved": "雕刻",
+        "comic": "漫画",
+        "scanlines": "老式屏幕",
+        "leak": "漏光"
       },
       "emblem-growth": "你的徽记会随时间逐步还原",
       "emblem-growth-description": "拥有 Plus 越久，点亮的阶段越多。点按任一阶段即可预览。",
@@ -1777,7 +1798,23 @@
         "burst": "迸发",
         "chase": "边缘流光",
         "spin": "边框旋转",
-        "snap": "磁铁"
+        "snap": "磁铁",
+        "rain": "雨滴",
+        "thunder": "闪电",
+        "petals": "花瓣",
+        "tide": "潮汐",
+        "fireworks": "烟花",
+        "glitch": "信号丢失",
+        "fireflies": "萤火虫",
+        "vortex": "漩涡",
+        "ink-splash": "墨水",
+        "shatter": "碎玻璃",
+        "comet": "彗星",
+        "paper-flock": "纸鸟",
+        "bloom": "绽放藤蔓",
+        "portal": "传送门",
+        "curtain": "幕布",
+        "brush-ribbon": "挥毫"
       }
     },
     "Plus": {
@@ -2050,7 +2087,7 @@
       },
       "colors": {
         "title": "颜色",
-        "note": "可搭配黑色、白色或无贴纸塑料。"
+        "note": "可搭配六种塑料。"
       },
       "names": {
         "title": "特效",

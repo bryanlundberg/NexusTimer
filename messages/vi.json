@@ -1719,7 +1719,10 @@
       "plastics": {
         "black": "Đen",
         "white": "Trắng",
-        "stickerless": "Stickerless"
+        "stickerless": "Stickerless",
+        "tinted": "Nhuộm màu",
+        "pastel": "Pastel",
+        "ivory": "Trắng ngà"
       },
       "colorway": "Màu",
       "none": "Không có",
@@ -1729,7 +1732,17 @@
         "layers": "Lớp",
         "foil": "Ánh kim",
         "glow": "Neon",
-        "sticker": "Nhãn dán"
+        "sticker": "Nhãn dán",
+        "split": "Chia đôi",
+        "horizon": "Chân trời",
+        "stripes": "Sọc",
+        "facets": "Giác cắt",
+        "halftone": "Chấm in",
+        "block": "Khối",
+        "echo": "Tiếng vọng",
+        "glitch": "Nhiễu",
+        "marker": "Bút dạ quang",
+        "tag": "Nhãn tên"
       },
       "finishes": {
         "matte": "Nhám",
@@ -1739,7 +1752,15 @@
         "led": "LED",
         "glitter": "Kim tuyến",
         "brushed": "Kim loại xước",
-        "crystal": "Pha lê"
+        "crystal": "Pha lê",
+        "dew": "Giọt sương",
+        "crackle": "Rạn nứt",
+        "crumpled": "Giấy nhàu",
+        "linen": "Vải lanh",
+        "engraved": "Chạm khắc",
+        "comic": "Truyện tranh",
+        "scanlines": "Màn hình cũ",
+        "leak": "Lọt sáng"
       },
       "emblem-growth": "Huy hiệu của bạn được giải dần theo thời gian",
       "emblem-growth-description": "Có Plus càng lâu, càng nhiều giai đoạn sáng lên. Chạm vào một giai đoạn để xem.",
@@ -1753,7 +1774,23 @@
         "burst": "Bùng nổ",
         "chase": "Đèn chạy viền",
         "spin": "Xoay khung",
-        "snap": "Nam châm"
+        "snap": "Nam châm",
+        "rain": "Mưa",
+        "thunder": "Tia chớp",
+        "petals": "Cánh hoa",
+        "tide": "Thủy triều",
+        "fireworks": "Pháo hoa",
+        "glitch": "Mất tín hiệu",
+        "fireflies": "Đom đóm",
+        "vortex": "Xoáy nước",
+        "ink-splash": "Mực",
+        "shatter": "Kính vỡ",
+        "comet": "Sao chổi",
+        "paper-flock": "Chim giấy",
+        "bloom": "Dây leo nở hoa",
+        "portal": "Cổng dịch chuyển",
+        "curtain": "Màn sân khấu",
+        "brush-ribbon": "Nét cọ"
       }
     },
     "Plus": {
@@ -2090,7 +2127,7 @@
       },
       "colors": {
         "title": "Màu",
-        "note": "Trên nhựa đen, trắng hoặc stickerless."
+        "note": "Trên sáu loại nhựa."
       },
       "names": {
         "title": "Hiệu ứng",

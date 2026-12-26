@@ -30,6 +30,21 @@ const PLASTICS: Record<StylePlastic, (flood: Oklch) => Plastic> = {
     surfaces: [tint(0.985, flood, 0.006), tint(1, flood, 0), tint(0.95, flood, 0.014)],
     body: [tint(0.93, flood, 0.014), tint(1, flood, 0), tint(0.78, flood, 0.03)]
   }),
+  tinted: (flood) => ({
+    polarity: 'dark',
+    surfaces: [tint(0.23, flood, 0.075), tint(0.28, flood, 0.085), tint(0.34, flood, 0.095)],
+    body: [tint(0.33, flood, 0.09), tint(0.48, flood, 0.11), tint(0.18, flood, 0.06)]
+  }),
+  pastel: (flood) => ({
+    polarity: 'light',
+    surfaces: [tint(0.92, flood, 0.05), tint(0.955, flood, 0.03), tint(0.885, flood, 0.065)],
+    body: [tint(0.87, flood, 0.07), tint(0.97, flood, 0.02), tint(0.7, flood, 0.1)]
+  }),
+  ivory: () => ({
+    polarity: 'light',
+    surfaces: [ok(0.95, 0.03, 85), ok(0.975, 0.018, 88), ok(0.905, 0.042, 82)],
+    body: [ok(0.89, 0.045, 82), ok(0.98, 0.015, 88), ok(0.72, 0.06, 72)]
+  }),
   stickerless: (flood) => {
     const deep = vividBase(flood, 'dark')
     const polarity = flood.l - deep.l <= MAX_DARKENING ? 'dark' : 'light'

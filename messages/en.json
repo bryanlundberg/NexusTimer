@@ -1719,7 +1719,10 @@
       "plastics": {
         "black": "Black",
         "white": "White",
-        "stickerless": "Stickerless"
+        "stickerless": "Stickerless",
+        "tinted": "Tinted",
+        "pastel": "Pastel",
+        "ivory": "Ivory"
       },
       "colorway": "Color",
       "none": "None",
@@ -1729,7 +1732,17 @@
         "layers": "Layers",
         "foil": "Foil",
         "glow": "Neon",
-        "sticker": "Sticker"
+        "sticker": "Sticker",
+        "split": "Split",
+        "horizon": "Horizon",
+        "stripes": "Stripes",
+        "facets": "Facets",
+        "halftone": "Halftone",
+        "block": "Block",
+        "echo": "Echo",
+        "glitch": "Glitch",
+        "marker": "Marker",
+        "tag": "Label"
       },
       "finishes": {
         "matte": "Matte",
@@ -1739,7 +1752,15 @@
         "led": "LED",
         "glitter": "Glitter",
         "brushed": "Brushed metal",
-        "crystal": "Crystal"
+        "crystal": "Crystal",
+        "dew": "Dewdrops",
+        "crackle": "Crackle",
+        "crumpled": "Crumpled paper",
+        "linen": "Linen",
+        "engraved": "Engraved",
+        "comic": "Comic",
+        "scanlines": "Old screen",
+        "leak": "Light leak"
       },
       "emblem-growth": "Your emblem gets solved over time",
       "emblem-growth-description": "Each stage lights up the longer you have Plus. Tap one to preview it.",
@@ -1753,7 +1774,23 @@
         "burst": "Burst",
         "chase": "Running lights",
         "spin": "Frame spin",
-        "snap": "Magnets"
+        "snap": "Magnets",
+        "rain": "Rain",
+        "thunder": "Lightning",
+        "petals": "Petals",
+        "tide": "Tide",
+        "fireworks": "Fireworks",
+        "glitch": "Lost signal",
+        "fireflies": "Fireflies",
+        "vortex": "Vortex",
+        "ink-splash": "Ink",
+        "shatter": "Broken glass",
+        "comet": "Comet",
+        "paper-flock": "Paper birds",
+        "bloom": "Blooming vine",
+        "portal": "Portal",
+        "curtain": "Curtain",
+        "brush-ribbon": "Brush stroke"
       }
     },
     "Plus": {
@@ -2090,7 +2127,7 @@
       },
       "colors": {
         "title": "Colors",
-        "note": "On black, white or stickerless plastic."
+        "note": "On six kinds of plastic."
       },
       "names": {
         "title": "Effects",

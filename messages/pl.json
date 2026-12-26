@@ -1719,7 +1719,10 @@
       "plastics": {
         "black": "Czarny",
         "white": "Biały",
-        "stickerless": "Stickerless"
+        "stickerless": "Stickerless",
+        "tinted": "Barwiony",
+        "pastel": "Pastelowy",
+        "ivory": "Kość słoniowa"
       },
       "colorway": "Kolor",
       "none": "Brak",
@@ -1729,7 +1732,17 @@
         "layers": "Warstwy",
         "foil": "Folia",
         "glow": "Neon",
-        "sticker": "Naklejka"
+        "sticker": "Naklejka",
+        "split": "Podział",
+        "horizon": "Horyzont",
+        "stripes": "Paski",
+        "facets": "Fasety",
+        "halftone": "Raster",
+        "block": "Blok",
+        "echo": "Echo",
+        "glitch": "Zakłócenia",
+        "marker": "Zakreślacz",
+        "tag": "Etykieta"
       },
       "finishes": {
         "matte": "Mat",
@@ -1739,7 +1752,15 @@
         "led": "LED",
         "glitter": "Brokat",
         "brushed": "Szczotkowany metal",
-        "crystal": "Kryształ"
+        "crystal": "Kryształ",
+        "dew": "Krople rosy",
+        "crackle": "Spękania",
+        "crumpled": "Pognieciony papier",
+        "linen": "Len",
+        "engraved": "Grawer",
+        "comic": "Komiks",
+        "scanlines": "Stary ekran",
+        "leak": "Prześwietlenie"
       },
       "emblem-growth": "Twój emblemat układa się z czasem",
       "emblem-growth-description": "Im dłużej masz Plus, tym więcej etapów się zapala. Dotknij jednego, aby go zobaczyć.",
@@ -1753,7 +1774,23 @@
         "burst": "Wybuch",
         "chase": "Biegnące światła",
         "spin": "Obrót ramki",
-        "snap": "Magnesy"
+        "snap": "Magnesy",
+        "rain": "Deszcz",
+        "thunder": "Błyskawica",
+        "petals": "Płatki",
+        "tide": "Przypływ",
+        "fireworks": "Fajerwerki",
+        "glitch": "Utrata sygnału",
+        "fireflies": "Świetliki",
+        "vortex": "Wir",
+        "ink-splash": "Atrament",
+        "shatter": "Rozbite szkło",
+        "comet": "Kometa",
+        "paper-flock": "Papierowe ptaki",
+        "bloom": "Kwitnące pnącze",
+        "portal": "Portal",
+        "curtain": "Kurtyna",
+        "brush-ribbon": "Pociągnięcie pędzla"
       }
     },
     "Plus": {
@@ -2090,7 +2127,7 @@
       },
       "colors": {
         "title": "Kolory",
-        "note": "Na czarnym, białym lub stickerless plastiku."
+        "note": "Na sześciu rodzajach plastiku."
       },
       "names": {
         "title": "Efekty",

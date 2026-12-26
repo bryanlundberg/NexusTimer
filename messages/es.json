@@ -1719,7 +1719,10 @@
       "plastics": {
         "black": "Negro",
         "white": "Blanco",
-        "stickerless": "Stickerless"
+        "stickerless": "Stickerless",
+        "tinted": "Tintado",
+        "pastel": "Pastel",
+        "ivory": "Marfil"
       },
       "colorway": "Color",
       "none": "Ninguno",
@@ -1729,7 +1732,17 @@
         "layers": "Capas",
         "foil": "Foil",
         "glow": "Neón",
-        "sticker": "Sticker"
+        "sticker": "Sticker",
+        "split": "Partido",
+        "horizon": "Horizonte",
+        "stripes": "Rayas",
+        "facets": "Facetas",
+        "halftone": "Puntos",
+        "block": "Bloque",
+        "echo": "Eco",
+        "glitch": "Interferencia",
+        "marker": "Marcador",
+        "tag": "Etiqueta"
       },
       "finishes": {
         "matte": "Mate",
@@ -1739,7 +1752,15 @@
         "led": "LED",
         "glitter": "Purpurina",
         "brushed": "Metal cepillado",
-        "crystal": "Cristal"
+        "crystal": "Cristal",
+        "dew": "Rocío",
+        "crackle": "Craquelado",
+        "crumpled": "Papel arrugado",
+        "linen": "Lino",
+        "engraved": "Grabado",
+        "comic": "Cómic",
+        "scanlines": "Pantalla antigua",
+        "leak": "Fuga de luz"
       },
       "emblem-growth": "Tu insignia se resuelve con el tiempo",
       "emblem-growth-description": "Cada etapa se enciende cuanto más tiempo lleves con Plus. Toca una para verla.",
@@ -1753,7 +1774,23 @@
         "burst": "Estallido",
         "chase": "Luces en el borde",
         "spin": "Giro del marco",
-        "snap": "Imanes"
+        "snap": "Imanes",
+        "rain": "Lluvia",
+        "thunder": "Rayo",
+        "petals": "Pétalos",
+        "tide": "Marea",
+        "fireworks": "Fuegos artificiales",
+        "glitch": "Señal perdida",
+        "fireflies": "Luciérnagas",
+        "vortex": "Vórtice",
+        "ink-splash": "Tinta",
+        "shatter": "Cristal roto",
+        "comet": "Cometa",
+        "paper-flock": "Aves de papel",
+        "bloom": "Enredadera",
+        "portal": "Portal",
+        "curtain": "Telón",
+        "brush-ribbon": "Brochazo"
       }
     },
     "Plus": {
@@ -2090,7 +2127,7 @@
       },
       "colors": {
         "title": "Colores",
-        "note": "En plástico negro, blanco o stickerless."
+        "note": "En seis tipos de plástico."
       },
       "names": {
         "title": "Efectos",

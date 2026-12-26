@@ -1743,7 +1743,10 @@
       "plastics": {
         "black": "블랙",
         "white": "화이트",
-        "stickerless": "스티커리스"
+        "stickerless": "스티커리스",
+        "tinted": "틴트",
+        "pastel": "파스텔",
+        "ivory": "아이보리"
       },
       "colorway": "색상",
       "none": "없음",
@@ -1753,7 +1756,17 @@
         "layers": "레이어",
         "foil": "포일",
         "glow": "네온",
-        "sticker": "스티커"
+        "sticker": "스티커",
+        "split": "분할",
+        "horizon": "수평선",
+        "stripes": "줄무늬",
+        "facets": "패싯",
+        "halftone": "망점",
+        "block": "블록",
+        "echo": "에코",
+        "glitch": "글리치",
+        "marker": "형광펜",
+        "tag": "라벨"
       },
       "finishes": {
         "matte": "무광",
@@ -1763,7 +1776,15 @@
         "led": "LED",
         "glitter": "글리터",
         "brushed": "헤어라인",
-        "crystal": "크리스털"
+        "crystal": "크리스털",
+        "dew": "이슬",
+        "crackle": "크랙",
+        "crumpled": "구겨진 종이",
+        "linen": "리넨",
+        "engraved": "각인",
+        "comic": "만화",
+        "scanlines": "옛날 화면",
+        "leak": "빛샘"
       },
       "emblem-growth": "엠블럼은 시간이 지나며 맞춰집니다",
       "emblem-growth-description": "Plus를 이용한 기간이 길어질수록 단계가 하나씩 켜집니다. 눌러서 미리 보세요.",
@@ -1777,7 +1798,23 @@
         "burst": "터지는 스티커",
         "chase": "테두리 불빛",
         "spin": "프레임 회전",
-        "snap": "자석"
+        "snap": "자석",
+        "rain": "비",
+        "thunder": "번개",
+        "petals": "꽃잎",
+        "tide": "밀물",
+        "fireworks": "불꽃놀이",
+        "glitch": "신호 끊김",
+        "fireflies": "반딧불이",
+        "vortex": "소용돌이",
+        "ink-splash": "잉크",
+        "shatter": "깨진 유리",
+        "comet": "혜성",
+        "paper-flock": "종이 새",
+        "bloom": "꽃피는 덩굴",
+        "portal": "포털",
+        "curtain": "무대 커튼",
+        "brush-ribbon": "붓질"
       }
     },
     "Plus": {
@@ -2050,7 +2087,7 @@
       },
       "colors": {
         "title": "색상",
-        "note": "블랙, 화이트, 스티커리스 플라스틱에."
+        "note": "여섯 가지 플라스틱에."
       },
       "names": {
         "title": "효과",

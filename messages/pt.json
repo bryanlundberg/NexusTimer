@@ -1743,7 +1743,10 @@
       "plastics": {
         "black": "Preto",
         "white": "Branco",
-        "stickerless": "Stickerless"
+        "stickerless": "Stickerless",
+        "tinted": "Tingido",
+        "pastel": "Pastel",
+        "ivory": "Marfim"
       },
       "colorway": "Cor",
       "none": "Nenhum",
@@ -1753,7 +1756,17 @@
         "layers": "Camadas",
         "foil": "Foil",
         "glow": "Neon",
-        "sticker": "Adesivo"
+        "sticker": "Adesivo",
+        "split": "Dividido",
+        "horizon": "Horizonte",
+        "stripes": "Listras",
+        "facets": "Facetas",
+        "halftone": "Retícula",
+        "block": "Bloco",
+        "echo": "Eco",
+        "glitch": "Interferência",
+        "marker": "Marca-texto",
+        "tag": "Etiqueta"
       },
       "finishes": {
         "matte": "Fosco",
@@ -1763,7 +1776,15 @@
         "led": "LED",
         "glitter": "Glitter",
         "brushed": "Metal escovado",
-        "crystal": "Cristal"
+        "crystal": "Cristal",
+        "dew": "Orvalho",
+        "crackle": "Craquelado",
+        "crumpled": "Papel amassado",
+        "linen": "Linho",
+        "engraved": "Gravado",
+        "comic": "Quadrinhos",
+        "scanlines": "Tela antiga",
+        "leak": "Vazamento de luz"
       },
       "emblem-growth": "Seu emblema se resolve com o tempo",
       "emblem-growth-description": "Cada etapa acende quanto mais tempo você tem o Plus. Toque em uma para ver.",
@@ -1777,7 +1798,23 @@
         "burst": "Explosão",
         "chase": "Luzes na borda",
         "spin": "Giro da moldura",
-        "snap": "Ímãs"
+        "snap": "Ímãs",
+        "rain": "Chuva",
+        "thunder": "Raio",
+        "petals": "Pétalas",
+        "tide": "Maré",
+        "fireworks": "Fogos de artifício",
+        "glitch": "Sinal perdido",
+        "fireflies": "Vaga-lumes",
+        "vortex": "Vórtice",
+        "ink-splash": "Tinta",
+        "shatter": "Vidro quebrado",
+        "comet": "Cometa",
+        "paper-flock": "Pássaros de papel",
+        "bloom": "Trepadeira em flor",
+        "portal": "Portal",
+        "curtain": "Cortina",
+        "brush-ribbon": "Pincelada"
       }
     },
     "Plus": {
@@ -2050,7 +2087,7 @@
       },
       "colors": {
         "title": "Cores",
-        "note": "Em plástico preto, branco ou stickerless."
+        "note": "Em seis tipos de plástico."
       },
       "names": {
         "title": "Efeitos",

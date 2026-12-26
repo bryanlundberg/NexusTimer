@@ -1719,7 +1719,10 @@
       "plastics": {
         "black": "Nero",
         "white": "Bianco",
-        "stickerless": "Stickerless"
+        "stickerless": "Stickerless",
+        "tinted": "Colorato",
+        "pastel": "Pastello",
+        "ivory": "Avorio"
       },
       "colorway": "Colore",
       "none": "Nessuno",
@@ -1729,7 +1732,17 @@
         "layers": "Strati",
         "foil": "Foil",
         "glow": "Neon",
-        "sticker": "Adesivo"
+        "sticker": "Adesivo",
+        "split": "Diviso",
+        "horizon": "Orizzonte",
+        "stripes": "Righe",
+        "facets": "Sfaccettato",
+        "halftone": "Retino",
+        "block": "Blocco",
+        "echo": "Eco",
+        "glitch": "Glitch",
+        "marker": "Evidenziatore",
+        "tag": "Etichetta"
       },
       "finishes": {
         "matte": "Opaco",
@@ -1739,7 +1752,15 @@
         "led": "LED",
         "glitter": "Glitterato",
         "brushed": "Metallo spazzolato",
-        "crystal": "Cristallo"
+        "crystal": "Cristallo",
+        "dew": "Rugiada",
+        "crackle": "Craquelé",
+        "crumpled": "Carta stropicciata",
+        "linen": "Lino",
+        "engraved": "Inciso",
+        "comic": "Fumetto",
+        "scanlines": "Vecchio schermo",
+        "leak": "Fuga di luce"
       },
       "emblem-growth": "Il tuo emblema si risolve col tempo",
       "emblem-growth-description": "Ogni fase si accende man mano che passa il tempo con Plus. Tocca una fase per vederla.",
@@ -1753,7 +1774,23 @@
         "burst": "Esplosione",
         "chase": "Luci sul bordo",
         "spin": "Giro della cornice",
-        "snap": "Magneti"
+        "snap": "Magneti",
+        "rain": "Pioggia",
+        "thunder": "Fulmine",
+        "petals": "Petali",
+        "tide": "Marea",
+        "fireworks": "Fuochi d’artificio",
+        "glitch": "Segnale perso",
+        "fireflies": "Lucciole",
+        "vortex": "Vortice",
+        "ink-splash": "Inchiostro",
+        "shatter": "Vetro infranto",
+        "comet": "Cometa",
+        "paper-flock": "Uccelli di carta",
+        "bloom": "Rampicante in fiore",
+        "portal": "Portale",
+        "curtain": "Sipario",
+        "brush-ribbon": "Pennellata"
       }
     },
     "Plus": {
@@ -2090,7 +2127,7 @@
       },
       "colors": {
         "title": "Colori",
-        "note": "Su plastica nera, bianca o stickerless."
+        "note": "Su sei tipi di plastica."
       },
       "names": {
         "title": "Effetti",

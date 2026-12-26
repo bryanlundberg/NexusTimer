@@ -1743,7 +1743,10 @@
       "plastics": {
         "black": "Noir",
         "white": "Blanc",
-        "stickerless": "Stickerless"
+        "stickerless": "Stickerless",
+        "tinted": "Teinté",
+        "pastel": "Pastel",
+        "ivory": "Ivoire"
       },
       "colorway": "Couleur",
       "none": "Aucun",
@@ -1753,7 +1756,17 @@
         "layers": "Couches",
         "foil": "Métallisé",
         "glow": "Néon",
-        "sticker": "Sticker"
+        "sticker": "Sticker",
+        "split": "Coupé",
+        "horizon": "Horizon",
+        "stripes": "Rayures",
+        "facets": "Facettes",
+        "halftone": "Trame",
+        "block": "Bloc",
+        "echo": "Écho",
+        "glitch": "Glitch",
+        "marker": "Surligneur",
+        "tag": "Étiquette"
       },
       "finishes": {
         "matte": "Mat",
@@ -1763,7 +1776,15 @@
         "led": "LED",
         "glitter": "Pailleté",
         "brushed": "Métal brossé",
-        "crystal": "Cristal"
+        "crystal": "Cristal",
+        "dew": "Rosée",
+        "crackle": "Craquelé",
+        "crumpled": "Papier froissé",
+        "linen": "Lin",
+        "engraved": "Gravé",
+        "comic": "BD",
+        "scanlines": "Vieil écran",
+        "leak": "Fuite de lumière"
       },
       "emblem-growth": "Ton emblème se résout avec le temps",
       "emblem-growth-description": "Chaque étape s'allume avec le temps passé avec Plus. Touche-en une pour la voir.",
@@ -1777,7 +1798,23 @@
         "burst": "Explosion",
         "chase": "Lumières du bord",
         "spin": "Rotation du cadre",
-        "snap": "Aimants"
+        "snap": "Aimants",
+        "rain": "Pluie",
+        "thunder": "Éclair",
+        "petals": "Pétales",
+        "tide": "Marée",
+        "fireworks": "Feux d’artifice",
+        "glitch": "Signal perdu",
+        "fireflies": "Lucioles",
+        "vortex": "Vortex",
+        "ink-splash": "Encre",
+        "shatter": "Verre brisé",
+        "comet": "Comète",
+        "paper-flock": "Oiseaux en papier",
+        "bloom": "Liane en fleurs",
+        "portal": "Portail",
+        "curtain": "Rideau",
+        "brush-ribbon": "Coup de pinceau"
       }
     },
     "Plus": {
@@ -2050,7 +2087,7 @@
       },
       "colors": {
         "title": "Couleurs",
-        "note": "Sur plastique noir, blanc ou stickerless."
+        "note": "Sur six types de plastique."
       },
       "names": {
         "title": "Effets",

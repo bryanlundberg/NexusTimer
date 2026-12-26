@@ -1743,7 +1743,10 @@
       "plastics": {
         "black": "ブラック",
         "white": "ホワイト",
-        "stickerless": "ステッカーレス"
+        "stickerless": "ステッカーレス",
+        "tinted": "ティント",
+        "pastel": "パステル",
+        "ivory": "アイボリー"
       },
       "colorway": "色",
       "none": "なし",
@@ -1753,7 +1756,17 @@
         "layers": "レイヤー",
         "foil": "ホイル",
         "glow": "ネオン",
-        "sticker": "ステッカー"
+        "sticker": "ステッカー",
+        "split": "スプリット",
+        "horizon": "ホライズン",
+        "stripes": "ストライプ",
+        "facets": "ファセット",
+        "halftone": "網点",
+        "block": "ブロック",
+        "echo": "エコー",
+        "glitch": "グリッチ",
+        "marker": "マーカー",
+        "tag": "ラベル"
       },
       "finishes": {
         "matte": "マット",
@@ -1763,7 +1776,15 @@
         "led": "LED",
         "glitter": "ラメ",
         "brushed": "ヘアライン",
-        "crystal": "クリスタル"
+        "crystal": "クリスタル",
+        "dew": "しずく",
+        "crackle": "ひび割れ",
+        "crumpled": "しわ紙",
+        "linen": "リネン",
+        "engraved": "彫刻",
+        "comic": "コミック",
+        "scanlines": "古い画面",
+        "leak": "光漏れ"
       },
       "emblem-growth": "エンブレムは時間とともに揃っていきます",
       "emblem-growth-description": "Plusの期間が長いほど、段階が順に光ります。タップするとプレビューできます。",
@@ -1777,7 +1798,23 @@
         "burst": "はじけるステッカー",
         "chase": "縁を走る光",
         "spin": "フレーム回転",
-        "snap": "マグネット"
+        "snap": "マグネット",
+        "rain": "雨",
+        "thunder": "稲妻",
+        "petals": "花びら",
+        "tide": "満ち潮",
+        "fireworks": "花火",
+        "glitch": "信号ロスト",
+        "fireflies": "ホタル",
+        "vortex": "渦",
+        "ink-splash": "インク",
+        "shatter": "砕けるガラス",
+        "comet": "彗星",
+        "paper-flock": "折り紙の鳥",
+        "bloom": "花咲くつる",
+        "portal": "ポータル",
+        "curtain": "幕",
+        "brush-ribbon": "筆の一振り"
       }
     },
     "Plus": {
@@ -2050,7 +2087,7 @@
       },
       "colors": {
         "title": "色",
-        "note": "ブラック、ホワイト、ステッカーレスのプラスチックで。"
+        "note": "6種類のプラスチックで。"
       },
       "names": {
         "title": "エフェクト",
