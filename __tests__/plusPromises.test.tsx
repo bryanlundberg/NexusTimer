@@ -50,6 +50,7 @@ describe('what the site says about Plus', () => {
 
     expect(container).toHaveTextContent(PADDLE_TERMS)
     expect(container).toHaveTextContent(`within ${REFUND_DAYS} days of your purchase`)
+    expect(container).not.toHaveTextContent(/all your money/i)
     expect(container).not.toHaveTextContent(/does not offer purchases|because the service is free/i)
   })
 
