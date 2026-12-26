@@ -36,7 +36,19 @@ export const STYLE_PLATES = [
   'field',
   'prism',
   'tps',
-  'stickers'
+  'stickers',
+  'nets',
+  'loops',
+  'gears',
+  'clocks',
+  'penta',
+  'circuit',
+  'pop',
+  'rush',
+  'kaleido',
+  'tape',
+  'silk',
+  'glass'
 ] as const
 export type StylePlate = (typeof STYLE_PLATES)[number]
 
@@ -66,8 +78,21 @@ export type StyleName = (typeof STYLE_NAMES)[number]
 export const STYLE_EMBLEMS = ['none', 'cube', 'pyraminx', 'megaminx', 'skewb', 'square1', 'clock'] as const
 export type StyleEmblem = (typeof STYLE_EMBLEMS)[number]
 
-export const STYLE_FINISHES = ['matte', 'frosted', 'gloss', 'uv', 'led'] as const
+export const STYLE_FINISHES = [
+  'matte',
+  'frosted',
+  'gloss',
+  'uv',
+  'led',
+  'glitter',
+  'brushed',
+  'holo',
+  'crystal'
+] as const
 export type StyleFinish = (typeof STYLE_FINISHES)[number]
+
+export const STYLE_EFFECTS = ['none', 'shine', 'turn', 'wave', 'burst', 'chase', 'spin', 'snap'] as const
+export type StyleEffect = (typeof STYLE_EFFECTS)[number]
 
 export const profileStyleSchema = z
   .object({
@@ -77,7 +102,8 @@ export const profileStyleSchema = z
     frame: z.enum(STYLE_FRAMES),
     name: z.enum(STYLE_NAMES),
     emblem: z.enum(STYLE_EMBLEMS),
-    finish: z.enum(STYLE_FINISHES)
+    finish: z.enum(STYLE_FINISHES),
+    effect: z.enum(STYLE_EFFECTS).default('shine')
   })
   .strict()
 
