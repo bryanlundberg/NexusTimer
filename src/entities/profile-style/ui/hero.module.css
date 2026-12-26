@@ -1,6 +1,0 @@
-@media (width < 48rem) {
-  .hero.hero {
-    --surface-cut: 0px;
-    --surface-border: 0px;
-  }
-}
