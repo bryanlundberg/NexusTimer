@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import messages from '../messages/en.json'
 import { DEFAULT_STYLE } from '@/entities/profile-style/lib/normalizeStyle'
 import type { ProfileStyle } from '@/entities/profile-style/model/types'
@@ -61,13 +61,7 @@ describe('header of a profile', () => {
 })
 
 describe('movement in the header of a profile', () => {
-  const getAnimations = vi.fn<() => Animation[]>(() => [])
   const playing = () => document.querySelector<HTMLElement>('[data-style-play]')!
-
-  beforeEach(() => {
-    getAnimations.mockReturnValue([])
-    Object.assign(Element.prototype, { getAnimations })
-  })
 
   it('moves the frame of the avatar and nothing else', () => {
     const heading = hero({ frame: 'shards', emblem: 'cube', name: 'foil' })
@@ -77,26 +71,15 @@ describe('movement in the header of a profile', () => {
     expect(document.querySelector('[data-style-scope]')).toBeNull()
   })
 
-  it('starts the frame again each time someone points at the avatar', () => {
+  it('plays the frame when the page opens and never starts it again', () => {
     hero({ frame: 'shards' })
     const avatar = playing()
     const restart = vi.spyOn(avatar, 'removeAttribute')
 
     fireEvent.pointerEnter(avatar)
-    fireEvent.pointerEnter(avatar)
-
-    expect(restart).toHaveBeenCalledTimes(2)
-    expect(avatar.hasAttribute('data-style-play')).toBe(true)
-  })
-
-  it('lets the frame finish before starting it again', () => {
-    hero({ frame: 'shards' })
-    const avatar = playing()
-    const restart = vi.spyOn(avatar, 'removeAttribute')
-    getAnimations.mockReturnValue([{} as Animation])
-
-    fireEvent.pointerEnter(avatar)
+    fireEvent.click(avatar)
 
     expect(restart).not.toHaveBeenCalled()
+    expect(playing()).toBe(avatar)
   })
 })
