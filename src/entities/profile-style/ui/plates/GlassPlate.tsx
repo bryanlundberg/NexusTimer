@@ -60,7 +60,7 @@ const buildPanes = (seed: string, width: number) => {
       .reduce((kept, other) => nearer(kept, site, other), frame)
     const flow = Math.sin(site[0] / 74 + site[1] / 58 + sway) + Math.cos(site[1] / 47 - site[0] / 120)
     const pane = Math.floor(((flow + 2) / 4) * PANES.length + random() * 1.6 - 0.8)
-    paths[Math.min(PANES.length - 1, Math.max(0, pane))] += polygon(cell)
+    if (cell.length) paths[Math.min(PANES.length - 1, Math.max(0, pane))] += polygon(cell)
   }
 
   return paths
