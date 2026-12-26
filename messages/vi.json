@@ -1759,7 +1759,7 @@
     },
     "Plus": {
       "get": "Nhận Plus với giá {price}",
-      "offer": "Trả một lần, dùng mãi mãi. Mọi người đều thấy phong cách của bạn và bạn giúp duy trì NexusTimer.",
+      "offer": "Trả một lần, cộng thuế tùy theo quốc gia, dùng mãi mãi. Mọi người đều thấy phong cách của bạn và bạn giúp duy trì NexusTimer.",
       "legal": "Khi mua Plus, bạn đồng ý với <terms>Điều khoản dịch vụ</terms> và <refund>Chính sách hoàn tiền</refund> của chúng tôi.",
       "activating": "Đang kích hoạt Plus…",
       "thanks": "Cảm ơn bạn đã ủng hộ NexusTimer!",
@@ -2123,7 +2123,7 @@
     "facts": {
       "payment": {
         "title": "Chỉ trả một lần",
-        "text": "{price}, đã gồm thuế. Thanh toán bằng thẻ hoặc PayPal. Chúng tôi không bao giờ nhận được số thẻ đầy đủ của bạn."
+        "text": "{price} cộng thuế, tùy theo quốc gia của bạn. Bạn thấy tổng số tiền trước khi xác nhận. Thanh toán bằng thẻ hoặc PayPal. Chúng tôi không bao giờ nhận được số thẻ đầy đủ của bạn."
       },
       "seller": {
         "title": "Paddle là bên bán",
