@@ -164,7 +164,7 @@ export default function TosPage() {
           <a className="underline" href="/pricing">
             Pricing
           </a>{' '}
-          page includes taxes, and you see the total again before you pay.
+          page does not include taxes. Paddle adds them depending on your country, and you see the total before you pay.
         </Para>
         <Para>
           Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all
