@@ -134,7 +134,7 @@ export function buildTestApp(overrides: Partial<AppDeps> = {}) {
     friends: { list: unused, relationship: unused, request: unused, remove: unused },
     blocks: { list: unused, block: unused, unblock: unused },
     privacy: { privacy: unused, updatePrivacy: unused },
-    profileStyle: { saveStyle: unused },
+    profileStyle: { saveStyle: unused, publicProfiles: unused },
     purchases: { handle: unused },
     presence: { setStatus: unused, clear: unused },
     chats: {
