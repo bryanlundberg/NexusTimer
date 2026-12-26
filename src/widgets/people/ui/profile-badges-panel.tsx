@@ -32,9 +32,9 @@ export function ProfileBadgesPanel({ badges }: { badges: UserBadgesResult }) {
             type="button"
             onClick={() => set(PeopleTabs.ACHIEVEMENTS)}
             data-medal-scope=""
-            className="flex cursor-pointer justify-center outline-none transition-transform focus-visible:ring-2 focus-visible:ring-ring active:scale-95"
+            className="cursor-pointer outline-none transition-transform focus-visible:ring-2 focus-visible:ring-ring active:scale-95"
           >
-            <AchievementItem family={family} className="w-15" />
+            <AchievementItem family={family} className="w-full" />
           </button>
         ))}
       </div>
