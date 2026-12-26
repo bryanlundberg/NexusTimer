@@ -21,7 +21,7 @@ const FRAME_REACH = 60 / 42
 export function findScene(surface: Element): EffectScene | null {
   const stage = surface.querySelector<HTMLElement>('[data-style-stage]')
   const plate = surface.querySelector<HTMLElement>('[data-style-plate]')
-  if (!stage || !plate) return null
+  if (!stage?.offsetWidth || !plate) return null
 
   const framed = surface.querySelector<HTMLElement>('[data-style-avatar]')
   const avatar = framed ?? surface.querySelector<HTMLElement>('[data-slot="avatar"]')
