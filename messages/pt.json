@@ -1712,7 +1712,7 @@
     },
     "ProfileStyle": {
       "title": "Estilo do perfil",
-      "description": "Vista seu cartão, seu perfil e sua linha nos rankings. São {count} combinações.",
+      "description": "Vista seu cartão, sua linha nos rankings e o app inteiro no seu perfil. São {count} combinações.",
       "edit": "Editar estilo",
       "scramble": "Misturar",
       "cancel": "Cancelar",
@@ -1736,7 +1736,8 @@
         "frame": "Moldura",
         "name": "Nome",
         "emblem": "Emblema",
-        "finish": "Acabamento"
+        "finish": "Acabamento",
+        "effect": "Animação"
       },
       "plastic": "Plástico",
       "plastics": {
@@ -1759,14 +1760,26 @@
         "frosted": "Jateado",
         "gloss": "Brilhante",
         "uv": "Revestimento UV",
-        "led": "LED"
+        "led": "LED",
+        "glitter": "Glitter",
+        "brushed": "Metal escovado",
+        "holo": "Holográfico",
+        "crystal": "Cristal"
       },
       "emblem-growth": "Seu emblema se resolve com o tempo",
       "emblem-growth-description": "Cada etapa acende quanto mais tempo você tem o Plus. Toque em uma para ver.",
       "emblem-label": "{count, plural, =0 {Plus há menos de um mês} one {Plus há # mês} other {Plus há # meses}}: {tier}",
       "months": "{count, plural, =0 {Desde o dia 1} one {# mês} other {# meses}}",
-      "community": "Ver todos com estilo",
-      "community-description": "Dá um estilo de exemplo a cada pessoa na comunidade e nos rankings. Só você vê, neste dispositivo."
+      "effects": {
+        "none": "Sem animação",
+        "shine": "Brilho",
+        "turn": "Giro de camadas",
+        "wave": "Onda de adesivos",
+        "burst": "Explosão",
+        "chase": "Luzes na borda",
+        "spin": "Giro da moldura",
+        "snap": "Ímãs"
+      }
     },
     "Plus": {
       "get": "Obter o Plus por {price}",
@@ -2027,7 +2040,7 @@
   },
   "PricingPage": {
     "title": "Plus: {price},\numa vez e para sempre",
-    "intro": "O Plus veste seu cartão, seu perfil e sua linha nos rankings. Você paga uma única vez, sem assinatura, e ajuda a manter o NexusTimer.",
+    "intro": "O Plus veste seu cartão e sua linha nos rankings, e quem abre seu perfil vê o app inteiro com o seu estilo. Você paga uma única vez, sem assinatura, e ajuda a manter o NexusTimer.",
     "cta": "Criar meu estilo",
     "hint": "Testar é grátis. Você só paga quando quiser que todos vejam.",
     "try": "Teste outro estilo",
@@ -2056,6 +2069,10 @@
       "emblems": {
         "title": "Emblemas",
         "note": "Um por puzzle, ao lado do seu nome."
+      },
+      "effects": {
+        "title": "Animações",
+        "note": "Aparece uma vez ao passar o cursor pelo seu cartão."
       }
     },
     "emblem-note": "Começa na cross e cada etapa acende quanto mais tempo você tem o Plus, até completar três anos.",
@@ -2070,15 +2087,11 @@
       },
       "seller": {
         "title": "Quem vende é a Paddle",
-        "text": "A Paddle faz a cobrança, envia o recibo e é o nome que você vai ver na fatura. Se você é menor de idade, peça permissão em casa antes de comprar."
+        "text": "A Paddle faz a cobrança, envia o recibo e é o nome que você vai ver na fatura. Ela também cuida dos reembolsos, conforme a <policy>política de reembolso</policy>. Se você é menor de idade, peça permissão em casa antes de comprar."
       },
       "keep": {
         "title": "Fica na sua conta",
         "text": "Ativa em segundos e é seu enquanto o NexusTimer existir. Mude de estilo quando quiser, quantas vezes quiser."
-      },
-      "refund": {
-        "title": "{days} dias para mudar de ideia",
-        "text": "Se você não gostar, devolvemos todo o seu dinheiro, sem perguntas. Leia a <policy>política de reembolso</policy>."
       }
     },
     "closing": "Como vai ficar o seu perfil?"
