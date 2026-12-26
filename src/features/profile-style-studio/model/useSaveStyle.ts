@@ -70,12 +70,16 @@ export function useSaveStyle(user: UserDocument) {
   }
 
   const remove = async () => {
-    if ((await store(null)) === 'failed') {
+    const outcome = await store(null)
+    if (outcome === 'failed') {
       toast.error(t('ProfileStyle.save-error'))
-      return
+      return false
     }
     forgetDraft(user._id)
-    toast.success(t('ProfileStyle.removed'))
+    toast.success(t('ProfileStyle.removed'), {
+      description: outcome === 'saved' ? t('ProfileStyle.saved-rankings') : undefined
+    })
+    return true
   }
 
   return { save, keep, remove, isSaving, canRemove: !!user.profileStyle || hasDraft }
