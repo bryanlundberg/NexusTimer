@@ -1,23 +1,21 @@
 import type { Metadata } from 'next'
 import { englishPageMetadata } from '@/shared/config/i18n/pageMetadata'
-import { REFUND_DAYS } from '@/shared/config/plus'
 import { H2, LegalBody, Li, Para } from '@/shared/ui/typography/Typography'
 import LegalHero from '@/app/[locale]/(legal)/_components/LegalHero'
+import { SUPPORT_EMAIL } from '@/shared/config/support'
 
 export const metadata: Metadata = englishPageMetadata(
   '/refund-policy',
   'Refund Policy - Nexus Timer',
-  `How refunds work for NexusTimer Plus: ${REFUND_DAYS} days from your purchase to ask Paddle, what happens after a refund and who to contact.`
+  'NexusTimer Plus is a final sale: try every style for free first. See the few cases where a payment is returned and who to contact.'
 )
 
-const SUPPORT_EMAIL = 'contact.nexustimer@gmail.com'
-
 export default function RefundPolicyPage() {
-  const mailto = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Plus refund request')}`
+  const mailto = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('Plus purchase help')}`
 
   return (
     <>
-      <LegalHero title="Refund Policy" intro="Last updated: December 25, 2026" />
+      <LegalHero title="Refund Policy" intro="Last updated: December 26, 2026" />
 
       <LegalBody>
         <Para>
@@ -25,45 +23,35 @@ export default function RefundPolicyPage() {
             Plus
           </a>{' '}
           is a one-time purchase that changes how your NexusTimer profile looks. You can design and try every style for
-          free, so please do that before you buy. If you still change your mind, you can ask for a refund within{' '}
-          {REFUND_DAYS} days of your purchase.
+          free, so please do that before you buy: all sales are final, and we do not offer refunds if you change your
+          mind.
         </Para>
 
-        <H2>How to ask for a refund</H2>
+        <H2>When we do return a payment</H2>
+        <ul className="list-disc pl-6">
+          <Li>You were charged twice or the wrong amount.</Li>
+          <Li>Someone paid without the permission of the owner of the card.</Li>
+          <Li>Plus does not work as described and we cannot fix it.</Li>
+          <Li>The law where you live gives you the right to a refund.</Li>
+        </ul>
         <Para>
-          Ask Paddle, the company that sells Plus, at{' '}
-          <a className="underline" href="https://paddle.net" target="_blank" rel="noreferrer">
-            paddle.net
-          </a>{' '}
-          or through the support link in your receipt. If you cannot find your purchase, email us at{' '}
+          If this is your case, email us at{' '}
           <a className="underline" href={mailto}>
             {SUPPORT_EMAIL}
           </a>{' '}
-          with the order number or the address you used to pay, and we will help you find it.
-        </Para>
-        <Para>
-          Paddle reviews each request under its{' '}
-          <a className="underline" href="https://www.paddle.com/legal/refund-policy" target="_blank" rel="noreferrer">
-            Refund Policy
-          </a>{' '}
-          and the law where you live. Asking for a refund does not guarantee that you will get one.
+          with the order number from your receipt or the address you used to pay. Polar, the company that sells Plus,
+          returns the money, and it can also decide to refund a purchase itself.
         </Para>
 
         <H2>What happens after a refund</H2>
         <ul className="list-disc pl-6">
           <Li>
-            The money goes back to the same payment method whenever possible. It can take up to 14 days after the refund
-            is approved.
+            The money goes back to the same payment method whenever possible. Your bank can take several days to show
+            it.
           </Li>
           <Li>Plus is removed from your account and other people stop seeing your style.</Li>
           <Li>Your account, solves, statistics, friends and backups stay as they are.</Li>
         </ul>
-
-        <H2>{`After ${REFUND_DAYS} days`}</H2>
-        <Para>
-          After {REFUND_DAYS} days you can only get a refund if Plus does not work as described and we cannot fix it, or
-          if the law where you live gives you the right to one.
-        </Para>
 
         <H2>Your legal rights</H2>
         <Para>
@@ -74,19 +62,15 @@ export default function RefundPolicyPage() {
 
         <H2>Charges you do not recognize</H2>
         <Para>
-          Purchases show up on your card or bank statement under the name PADDLE.NET. If you see a charge you do not
-          recognize, look it up at{' '}
-          <a className="underline" href="https://paddle.net" target="_blank" rel="noreferrer">
-            paddle.net
-          </a>{' '}
-          or email us before you dispute it with your bank, and we will help you find out what it is.
+          Polar charges your card, so its name may show up on your card or bank statement. If you see a charge you do
+          not recognize, email us before you dispute it with your bank, and we will help you find out what it is.
         </Para>
 
         <H2>Who sells Plus</H2>
         <Para>
-          Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all
-          our orders: it charges you, sends your receipt and issues refunds. Its{' '}
-          <a className="underline" href="https://www.paddle.com/legal/buyer-terms" target="_blank" rel="noreferrer">
+          Plus is sold by Polar Software, Inc., the authorized reseller and Merchant of Record for all our orders: it
+          charges you, collects the taxes and sends your receipt. Its{' '}
+          <a className="underline" href="https://polar.sh/legal/checkout-buyer-terms" target="_blank" rel="noreferrer">
             Buyer Terms
           </a>{' '}
           also apply to your purchase.
