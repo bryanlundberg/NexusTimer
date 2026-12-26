@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { englishPageMetadata } from '@/shared/config/i18n/pageMetadata'
 import { H2, LegalBody, Li, Para } from '@/shared/ui/typography/Typography'
 import LegalHero from '@/app/[locale]/(legal)/_components/LegalHero'
+import { SUPPORT_EMAIL } from '@/shared/config/support'
 
 export const metadata: Metadata = englishPageMetadata(
   '/account-deletion',
@@ -9,7 +10,6 @@ export const metadata: Metadata = englishPageMetadata(
   'Request the permanent deletion of your NexusTimer account and all associated data.'
 )
 
-const SUPPORT_EMAIL = 'contact.nexustimer@gmail.com'
 const DEFAULT_MESSAGE = 'I request the permanent deletion of my NexusTimer account and all associated data.'
 
 export default function AccountDeletionPage() {
@@ -86,7 +86,7 @@ export default function AccountDeletionPage() {
             <a className="underline" href="/refund-policy">
               Refund Policy
             </a>
-            . Paddle, which sells Plus, keeps its own records of the sale.
+            . Polar, which sells Plus, keeps its own records of the sale.
           </Li>
           <Li>Algorithm suggestions already published on GitHub never included your account, so they stay public.</Li>
           <Li>If you sign in again with the same provider after deletion, a new empty account will be created.</Li>
