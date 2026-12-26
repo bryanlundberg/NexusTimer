@@ -79,7 +79,7 @@ export default function ProfileHero({
           {t('go-to-profile')}
           <ExternalGlyph className="size-4" />
         </Link>
-        <EditStyleLink userId={session.user.id} />
+        <EditStyleLink />
         {isPreview && (
           <span className="inline-flex shrink-0 items-center gap-1.5 text-sm font-medium">
             <EyeGlyph className="size-4" aria-hidden />
