@@ -1784,8 +1784,10 @@
     "Plus": {
       "get": "Plus für {price} holen",
       "offer": "Einmal zahlen, zuzüglich Steuern je nach Land, und für immer behalten. Alle sehen deinen Stil, und du hilfst, NexusTimer am Laufen zu halten.",
-      "legal": "Mit dem Kauf von Plus akzeptierst du unsere <terms>Nutzungsbedingungen</terms> und die <refund>Rückerstattungsrichtlinie</refund>.",
+      "legal": "Der Kauf ist endgültig, probiere deinen Stil also vorher aus. Mit dem Kauf von Plus akzeptierst du unsere <terms>Nutzungsbedingungen</terms> und die <refund>Rückerstattungsrichtlinie</refund>.",
       "activating": "Plus wird aktiviert…",
+      "last-turn": "Nur noch ein Zug",
+      "last-turn-hint": "Tippe auf den Würfel, um dein Plus einzuweihen.",
       "thanks": "Danke, dass du NexusTimer unterstützt!",
       "thanks-description": "Plus gehört dir für immer und dein Stil ist gespeichert. In den Ranglisten kann es bis zu einer Stunde dauern.",
       "pending": "Deine Zahlung ist abgeschlossen",
@@ -2083,11 +2085,11 @@
     "facts": {
       "payment": {
         "title": "Eine einzige Zahlung",
-        "text": "{price} zuzüglich Steuern, je nach Land. Den Gesamtbetrag siehst du, bevor du bestätigst. Du zahlst mit Karte oder PayPal, und deine vollständige Kartennummer erreicht uns nie."
+        "text": "{price} zuzüglich Steuern, je nach Land. Den Gesamtbetrag siehst du, bevor du bestätigst. Du zahlst mit Karte, und deine vollständige Kartennummer erreicht uns nie."
       },
       "seller": {
-        "title": "Verkauft von Paddle",
-        "text": "Paddle wickelt die Zahlung ab, schickt dir die Quittung und steht auf deinem Kontoauszug. Auch Rückerstattungen laufen über Paddle, gemäß der <policy>Rückerstattungsrichtlinie</policy>. Wenn du minderjährig bist, frag vor dem Kauf deine Eltern."
+        "title": "Verkauft von Polar",
+        "text": "Polar wickelt die Zahlung ab und schickt dir die Quittung. Der Kauf ist endgültig, siehe <policy>Rückerstattungsrichtlinie</policy>. Wenn du minderjährig bist, frag vor dem Kauf deine Eltern."
       },
       "keep": {
         "title": "Es bleibt in deinem Konto",
