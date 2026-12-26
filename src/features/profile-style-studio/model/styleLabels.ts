@@ -14,7 +14,19 @@ export const PLATE_LABELS: Record<StylePlate, string> = {
   field: 'Magnetic field',
   prism: 'Prism',
   tps: 'TPS',
-  stickers: 'Loose stickers'
+  stickers: 'Loose stickers',
+  nets: 'Nets',
+  loops: 'Loops',
+  gears: 'Gears',
+  clocks: 'Clocks',
+  penta: 'Penta',
+  circuit: 'Circuit',
+  pop: 'Pop',
+  rush: 'Rush',
+  kaleido: 'Kaleido',
+  tape: 'Tape',
+  silk: 'Silk',
+  glass: 'Stained glass'
 }
 
 export const FRAME_LABELS: Record<Exclude<StyleFrame, 'none'>, string> = {
