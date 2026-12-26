@@ -32,7 +32,13 @@ export function PricingHero({ selected, onPick }: PricingHeroProps) {
         wide
         className="inset-0 max-lg:top-auto max-lg:h-1/2 max-lg:[mask-image:linear-gradient(to_top,black_40%,transparent)] lg:left-1/3 lg:[mask-image:linear-gradient(to_left,black_30%,transparent_92%)]"
       />
-      <FinishLayer finish={style.finish} />
+      {style.finish === 'led' ? (
+        <FinishLayer finish="led" />
+      ) : (
+        <div className="pointer-events-none absolute inset-0 max-lg:[mask-image:linear-gradient(to_top,black_30%,transparent_55%)] lg:[mask-image:linear-gradient(to_left,black_25%,transparent_62%)]">
+          <FinishLayer finish={style.finish} />
+        </div>
+      )}
 
       <div className="relative z-10 grid gap-x-10 gap-y-10 px-5 py-9 sm:px-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:px-14 lg:py-20">
         <div className="max-w-2xl">
