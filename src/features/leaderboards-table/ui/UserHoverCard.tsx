@@ -1,8 +1,8 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useCallback } from 'react'
 import type { PublicUser } from '@nexustimer/contracts'
 import { useLocale } from 'next-intl'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { sweepLight } from '@/entities/profile-style/lib/sweepLight'
+import { playEffect } from '@/entities/profile-style/lib/playEffect'
 import type { StyledProfile } from '@/entities/profile-style/model/types'
 import { ProfileCardIdentity } from '@/entities/profile-style/ui/ProfileCardIdentity'
 import { ProfileCardSurface } from '@/entities/profile-style/ui/ProfileCardSurface'
@@ -17,6 +17,8 @@ interface UserHoverCardProps {
 
 export function UserHoverCard({ user, styled, children }: UserHoverCardProps) {
   const locale = useLocale()
+  const effect = styled?.style.effect ?? 'none'
+  const playOnOpen = useCallback((card: HTMLElement | null) => playEffect(card, effect), [effect])
   const about = [user.country && getCountryName(user.country, locale), user.pronoun].filter(Boolean).join(', ')
 
   return (
@@ -30,7 +32,7 @@ export function UserHoverCard({ user, styled, children }: UserHoverCardProps) {
         className="w-60 bg-transparent p-0 text-foreground"
       >
         <ProfileCardSurface
-          ref={sweepLight}
+          ref={playOnOpen}
           inert
           data-style-play=""
           profileStyle={styled?.style ?? null}
