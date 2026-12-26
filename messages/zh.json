@@ -1712,7 +1712,7 @@
     },
     "ProfileStyle": {
       "title": "个人资料风格",
-      "description": "装扮你的卡片、个人资料和排行榜中的那一行。共有 {count} 种组合。",
+      "description": "装扮你的卡片、排行榜中的那一行，以及你个人资料页上的整个应用。共有 {count} 种组合。",
       "edit": "编辑风格",
       "scramble": "打乱",
       "cancel": "取消",
@@ -1736,7 +1736,8 @@
         "frame": "边框",
         "name": "名字",
         "emblem": "徽记",
-        "finish": "表面"
+        "finish": "表面",
+        "effect": "动画"
       },
       "plastic": "塑料",
       "plastics": {
@@ -1759,14 +1760,26 @@
         "frosted": "磨砂",
         "gloss": "亮面",
         "uv": "UV 涂层",
-        "led": "LED"
+        "led": "LED",
+        "glitter": "闪粉",
+        "brushed": "拉丝金属",
+        "holo": "全息",
+        "crystal": "水晶"
       },
       "emblem-growth": "你的徽记会随时间逐步还原",
       "emblem-growth-description": "拥有 Plus 越久，点亮的阶段越多。点按任一阶段即可预览。",
       "emblem-label": "{count, plural, =0 {拥有 Plus 不足一个月} other {拥有 Plus # 个月}}：{tier}",
       "months": "{count, plural, =0 {从第一天起} other {# 个月}}",
-      "community": "让所有人都显示风格",
-      "community-description": "为社区和排行榜中的每个人配上示例风格。仅你可见，仅限此设备。"
+      "effects": {
+        "none": "无动画",
+        "shine": "闪光",
+        "turn": "层转",
+        "wave": "贴纸波浪",
+        "burst": "迸发",
+        "chase": "边缘流光",
+        "spin": "边框旋转",
+        "snap": "磁铁"
+      }
     },
     "Plus": {
       "get": "以 {price} 获取 Plus",
@@ -2027,7 +2040,7 @@
   },
   "PricingPage": {
     "title": "Plus：{price}，\n一次付款，\n永久拥有",
-    "intro": "Plus 为你的卡片、个人资料和排行榜中的那一行换上新装。只需付款一次，没有订阅，同时帮助 NexusTimer 持续运行。",
+    "intro": "Plus 为你的卡片和排行榜中的那一行换上新装，任何人打开你的个人资料，整个应用都会变成你的风格。只需付款一次，没有订阅，同时帮助 NexusTimer 持续运行。",
     "cta": "设计我的风格",
     "hint": "试用免费。想让所有人看到时再付款。",
     "try": "试试其他风格",
@@ -2056,6 +2069,10 @@
       "emblems": {
         "title": "徽记",
         "note": "每种魔方一个，显示在名字旁边。"
+      },
+      "effects": {
+        "title": "动画",
+        "note": "鼠标悬停在你的卡片上时播放一次。"
       }
     },
     "emblem-note": "从十字开始，拥有 Plus 越久，点亮的阶段越多，最后一个阶段需要三年。",
@@ -2070,15 +2087,11 @@
       },
       "seller": {
         "title": "由 Paddle 销售",
-        "text": "Paddle 负责收款和发送收据，账单上也会显示它的名称。如果你未成年，购买前请先征得家长同意。"
+        "text": "Paddle 负责收款和发送收据，账单上也会显示它的名称。退款同样由 Paddle 按照<policy>退款政策</policy>处理。如果你未成年，购买前请先征得家长同意。"
       },
       "keep": {
         "title": "一直保留在你的账号中",
         "text": "几秒内即可启用，只要 NexusTimer 还在，它就是你的。风格随时可换，次数不限。"
-      },
-      "refund": {
-        "title": "{days} 天内可以反悔",
-        "text": "如果不满意，我们全额退款，不问理由。请阅读<policy>退款政策</policy>。"
       }
     },
     "closing": "你的个人资料会是什么样子？"
