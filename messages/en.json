@@ -2049,14 +2049,7 @@
       "forever": "forever",
       "backups": "Cloud backups",
       "open-name": "Open source",
-      "no-ads": "No ads",
-      "sponsor-name": "Sponsor",
-      "sponsor-sub": "for those who want to support it",
-      "sponsor-value": "You choose",
-      "chip-badge": "Project Patron badge",
-      "chip-servers": "Keeps servers running",
-      "chip-features": "Funds new features",
-      "sponsor-cta": "Email us"
+      "no-ads": "No ads"
     },
     "faq": {
       "title": "Frequently asked questions",

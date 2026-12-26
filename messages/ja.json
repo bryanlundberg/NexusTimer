@@ -2009,14 +2009,7 @@
       "forever": "ずっと",
       "backups": "クラウドバックアップ",
       "open-name": "オープンソース",
-      "no-ads": "広告なし",
-      "sponsor-name": "スポンサー",
-      "sponsor-sub": "プロジェクトを支援したい方へ",
-      "sponsor-value": "金額は自由",
-      "chip-badge": "Project Patron バッジ",
-      "chip-servers": "サーバーの維持",
-      "chip-features": "新機能の開発",
-      "sponsor-cta": "メールで連絡"
+      "no-ads": "広告なし"
     },
     "faq": {
       "title": "よくある質問",

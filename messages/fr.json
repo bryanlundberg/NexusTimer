@@ -2009,14 +2009,7 @@
       "forever": "pour toujours",
       "backups": "Sauvegardes dans le cloud",
       "open-name": "Open source",
-      "no-ads": "Sans publicité",
-      "sponsor-name": "Sponsor",
-      "sponsor-sub": "si vous voulez soutenir le projet",
-      "sponsor-value": "À vous de choisir",
-      "chip-badge": "Badge Project Patron",
-      "chip-servers": "Fait tourner les serveurs",
-      "chip-features": "Finance de nouvelles fonctions",
-      "sponsor-cta": "Écrivez-nous"
+      "no-ads": "Sans publicité"
     },
     "faq": {
       "title": "Questions fréquentes",

@@ -2009,14 +2009,7 @@
       "forever": "永久",
       "backups": "云端备份",
       "open-name": "开源",
-      "no-ads": "无广告",
-      "sponsor-name": "赞助",
-      "sponsor-sub": "如果你想支持这个项目",
-      "sponsor-value": "由你决定",
-      "chip-badge": "Project Patron 徽章",
-      "chip-servers": "维持服务器运行",
-      "chip-features": "资助新功能",
-      "sponsor-cta": "发邮件给我们"
+      "no-ads": "无广告"
     },
     "faq": {
       "title": "常见问题",

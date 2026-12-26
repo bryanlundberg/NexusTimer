@@ -2009,14 +2009,7 @@
       "forever": "영원히",
       "backups": "클라우드 백업",
       "open-name": "오픈 소스",
-      "no-ads": "광고 없음",
-      "sponsor-name": "스폰서",
-      "sponsor-sub": "프로젝트를 후원하고 싶다면",
-      "sponsor-value": "직접 정하세요",
-      "chip-badge": "Project Patron 배지",
-      "chip-servers": "서버 운영 지원",
-      "chip-features": "새 기능 개발 지원",
-      "sponsor-cta": "이메일 보내기"
+      "no-ads": "광고 없음"
     },
     "faq": {
       "title": "자주 묻는 질문",

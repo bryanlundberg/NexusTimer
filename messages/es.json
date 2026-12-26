@@ -2049,14 +2049,7 @@
       "forever": "para siempre",
       "backups": "Copias en la nube",
       "open-name": "Código abierto",
-      "no-ads": "Sin anuncios",
-      "sponsor-name": "Sponsor",
-      "sponsor-sub": "si quieres apoyar el proyecto",
-      "sponsor-value": "Tú eliges",
-      "chip-badge": "Insignia Project Patron",
-      "chip-servers": "Mantiene los servidores",
-      "chip-features": "Financia nuevas funciones",
-      "sponsor-cta": "Escríbenos"
+      "no-ads": "Sin anuncios"
     },
     "faq": {
       "title": "Preguntas frecuentes",

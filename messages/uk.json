@@ -2049,14 +2049,7 @@
       "forever": "назавжди",
       "backups": "Резервні копії в хмарі",
       "open-name": "Відкритий код",
-      "no-ads": "Без реклами",
-      "sponsor-name": "Спонсор",
-      "sponsor-sub": "якщо хочете підтримати проєкт",
-      "sponsor-value": "Вирішувати вам",
-      "chip-badge": "Значок Project Patron",
-      "chip-servers": "Підтримує сервери",
-      "chip-features": "Фінансує нові функції",
-      "sponsor-cta": "Напишіть нам"
+      "no-ads": "Без реклами"
     },
     "faq": {
       "title": "Поширені запитання",

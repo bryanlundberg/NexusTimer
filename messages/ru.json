@@ -2009,14 +2009,7 @@
       "forever": "навсегда",
       "backups": "Резервные копии в облаке",
       "open-name": "Открытый код",
-      "no-ads": "Без рекламы",
-      "sponsor-name": "Спонсор",
-      "sponsor-sub": "если хотите поддержать проект",
-      "sponsor-value": "Решать вам",
-      "chip-badge": "Значок Project Patron",
-      "chip-servers": "Поддерживает серверы",
-      "chip-features": "Финансирует новые функции",
-      "sponsor-cta": "Напишите нам"
+      "no-ads": "Без рекламы"
     },
     "faq": {
       "title": "Частые вопросы",

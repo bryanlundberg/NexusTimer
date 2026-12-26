@@ -2049,14 +2049,7 @@
       "forever": "selamanya",
       "backups": "Cadangan cloud",
       "open-name": "Open source",
-      "no-ads": "Tanpa iklan",
-      "sponsor-name": "Sponsor",
-      "sponsor-sub": "jika kamu ingin mendukung proyek ini",
-      "sponsor-value": "Kamu yang tentukan",
-      "chip-badge": "Lencana Project Patron",
-      "chip-servers": "Menjaga server tetap berjalan",
-      "chip-features": "Mendanai fitur baru",
-      "sponsor-cta": "Kirim email ke kami"
+      "no-ads": "Tanpa iklan"
     },
     "faq": {
       "title": "Pertanyaan yang sering diajukan",
