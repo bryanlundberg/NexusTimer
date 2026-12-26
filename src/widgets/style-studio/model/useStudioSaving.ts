@@ -10,7 +10,7 @@ import { paddleConfig } from '@/shared/config/paddle'
 export function useStudioSaving(user: UserDocument, draft: StyledProfile) {
   const router = useRouter()
   const isOpen = useRef(true)
-  const { save, keep, remove, isSaving, canRemove } = useSaveStyle(user)
+  const { save, keep, remove: removeStyle, isSaving, canRemove } = useSaveStyle(user)
   const { buy, stage } = useBuyPlus(user)
 
   useEffect(() => {
@@ -26,6 +26,10 @@ export function useStudioSaving(user: UserDocument, draft: StyledProfile) {
 
   const saveDraft = async () => {
     if (await save(draft)) showProfile()
+  }
+
+  const remove = async () => {
+    if (await removeStyle()) showProfile()
   }
 
   const buyPlus = async () => {
