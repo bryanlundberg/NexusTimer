@@ -5,28 +5,24 @@ import type { StyledProfile } from './types'
 
 interface ProfileStyleState {
   saved: Record<string, StyledProfile>
-  community: boolean
   save: (userId: string, styled: StyledProfile) => void
   remove: (userId: string) => void
-  setCommunity: (community: boolean) => void
 }
 
 export const useProfileStyleStore = create<ProfileStyleState>()(
   persist(
     (set) => ({
       saved: {},
-      community: false,
       save: (userId, styled) => set((state) => ({ saved: { ...state.saved, [userId]: styled } })),
       remove: (userId) =>
-        set((state) => ({ saved: Object.fromEntries(Object.entries(state.saved).filter(([id]) => id !== userId)) })),
-      setCommunity: (community) => set({ community })
+        set((state) => ({ saved: Object.fromEntries(Object.entries(state.saved).filter(([id]) => id !== userId)) }))
     }),
     {
       name: 'profile-style',
-      merge: (persisted, current) => {
-        const stored = (persisted ?? {}) as Partial<ProfileStyleState>
-        return { ...current, community: stored.community === true, saved: normalizeSaved(stored.saved) }
-      }
+      merge: (persisted, current) => ({
+        ...current,
+        saved: normalizeSaved((persisted as Partial<ProfileStyleState> | undefined)?.saved)
+      })
     }
   )
 )
