@@ -1,5 +1,6 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import { useFormatter, useTranslations } from 'next-intl'
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
 import { Tabs, TabsContent } from '@/components/ui/tabs'
@@ -17,13 +18,16 @@ import { PageHeader } from '@/shared/ui/page-header/PageHeader'
 import { useStudioSaving } from '../model/useStudioSaving'
 import { StylePreview } from './StylePreview'
 
+const PlusCelebration = dynamic(() => import('./celebration/PlusCelebration').then((mod) => mod.PlusCelebration))
+
 const isStudioTab = (value: string): value is StudioTab => (STUDIO_TABS as readonly string[]).includes(value)
 
 export function StyleStudio({ user }: { user: UserDocument }) {
   const t = useTranslations('Index.ProfileStyle')
   const format = useFormatter()
   const { draft, tab, setTab, setStyle, change, setMonths, scramble } = useStyleStudio(user)
-  const { saveDraft, buyPlus, remove, stage, isSaving, canRemove, canSave, canBuy } = useStudioSaving(user, draft)
+  const { saveDraft, buyPlus, remove, showProfile, celebrated, stage, isSaving, canRemove, canSave, canBuy } =
+    useStudioSaving(user, draft)
 
   const tryNote = !canSave && <p className="text-sm text-pretty text-muted-foreground">{t('try-only')}</p>
   const note = canBuy ? <PlusOffer /> : tryNote
@@ -93,6 +97,8 @@ export function StyleStudio({ user }: { user: UserDocument }) {
           </TabsContent>
         </Tabs>
       </div>
+
+      {celebrated && <PlusCelebration user={user} styled={celebrated} onClose={showProfile} />}
     </>
   )
 }
