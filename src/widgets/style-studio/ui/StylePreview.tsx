@@ -6,8 +6,8 @@ import { ProfileStylePreview } from '@/entities/profile-style/model/profileStyle
 import type { StyledProfile } from '@/entities/profile-style/model/types'
 import type { UserDocument } from '@/entities/user/model/user'
 import Segmented from '@/shared/ui/segmented/Segmented'
-import { ProfileHeroBanner } from '@/widgets/people/ui/profile-hero-banner'
 import { CardPreview } from './CardPreview'
+import { ProfilePreview } from './ProfilePreview'
 import { RankingPreview } from './RankingPreview'
 
 const VIEWS = ['card', 'profile', 'ranking'] as const
@@ -35,11 +35,7 @@ export function StylePreview({ user, styled, layoutId }: StylePreviewProps) {
         />
         <div className="flex min-h-80 w-full flex-col justify-center">
           {view === 'card' && <CardPreview user={user} styled={styled} />}
-          {view === 'profile' && (
-            <div className="@container/profile w-full">
-              <ProfileHeroBanner user={user} />
-            </div>
-          )}
+          {view === 'profile' && <ProfilePreview user={user} styled={styled} />}
           {view === 'ranking' && <RankingPreview user={user} />}
         </div>
       </div>
