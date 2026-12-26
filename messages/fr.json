@@ -1784,8 +1784,10 @@
     "Plus": {
       "get": "Obtenir Plus pour {price}",
       "offer": "Un seul paiement, plus les taxes selon ton pays, et il est à toi pour toujours. Tout le monde voit ton style et tu aides NexusTimer à continuer.",
-      "legal": "En achetant Plus, tu acceptes nos <terms>Conditions d'utilisation</terms> et notre <refund>Politique de remboursement</refund>.",
+      "legal": "L'achat est définitif, alors essaie ton style avant. En achetant Plus, tu acceptes nos <terms>Conditions d'utilisation</terms> et notre <refund>Politique de remboursement</refund>.",
       "activating": "Activation de Plus…",
+      "last-turn": "Plus qu'un mouvement",
+      "last-turn-hint": "Touche le cube pour découvrir ton Plus.",
       "thanks": "Merci de soutenir NexusTimer !",
       "thanks-description": "Plus est à toi pour toujours et ton style est enregistré. Dans les classements, cela peut prendre jusqu'à une heure.",
       "pending": "Paiement effectué",
@@ -2083,11 +2085,11 @@
     "facts": {
       "payment": {
         "title": "Un seul paiement",
-        "text": "{price} plus les taxes, selon ton pays. Tu vois le total avant de confirmer. Tu paies par carte ou PayPal, et nous ne recevons jamais le numéro complet de ta carte."
+        "text": "{price} plus les taxes, selon ton pays. Tu vois le total avant de confirmer. Tu paies par carte, et nous ne recevons jamais le numéro complet de ta carte."
       },
       "seller": {
-        "title": "Vendu par Paddle",
-        "text": "Paddle encaisse le paiement, t'envoie le reçu, et c'est son nom que tu verras sur ton relevé. Paddle gère aussi les remboursements, selon la <policy>politique de remboursement</policy>. Si tu as moins de 18 ans, demande à tes parents avant d'acheter."
+        "title": "Vendu par Polar",
+        "text": "Polar encaisse le paiement et t'envoie le reçu. L'achat est définitif, voir la <policy>politique de remboursement</policy>. Si tu as moins de 18 ans, demande à tes parents avant d'acheter."
       },
       "keep": {
         "title": "Il reste sur ton compte",
