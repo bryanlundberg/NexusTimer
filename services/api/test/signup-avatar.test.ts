@@ -9,7 +9,7 @@ const OBJECT_ID = /^[0-9a-f]{24}$/
 const chooseUsername = async (name: string) => `${name.toLowerCase()}_user`
 
 describe('signup avatar hook', () => {
-  it('gives the new user an id and the Nexi uploaded for it', async () => {
+  it('gives the new user an id and the avatar uploaded for it', async () => {
     const createForNewUser = vi.fn(async (userId: string) => `https://files.test/avatars/${userId}?v=1`)
 
     const { data } = await signupUserHook({ createForNewUser }, chooseUsername)({ name: 'Ana', email: 'ana@test.dev' })
@@ -21,10 +21,10 @@ describe('signup avatar hook', () => {
   })
 
   it('replaces the provider photo', async () => {
-    const hook = signupUserHook({ createForNewUser: async () => 'https://files.test/nexi' }, chooseUsername)
+    const hook = signupUserHook({ createForNewUser: async () => 'https://files.test/avatar' }, chooseUsername)
 
     expect((await hook({ image: 'https://lh3.googleusercontent.com/photo' })).data.image).toBe(
-      'https://files.test/nexi'
+      'https://files.test/avatar'
     )
   })
 
