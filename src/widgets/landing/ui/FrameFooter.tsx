@@ -11,7 +11,7 @@ import FooterAnchor, { type FooterLink } from './FooterAnchor'
 
 const REPO_URL = 'https://github.com/bryanlundberg/NexusTimer'
 const FORUM_URL = 'https://www.speedsolving.com/threads/nexus-timer-all-in-one-cubing-platform.92975/'
-const FEATURED_SETS = ['f2l', 'oll', 'pll', 'coll', 'zbls', 'oll-oh', 'cll', 'eg-1', 'pbl', 'parity-4x4']
+const FEATURED_SETS = ['f2l', 'oll', 'pll', 'coll', 'zbls', 'oll-oh', 'cll', 'eg-1', 'pbl', 'parity-4x4', 'parity-5x5']
 
 export default async function FrameFooter() {
   const locale = await getLocale()
@@ -24,7 +24,7 @@ export default async function FrameFooter() {
     {
       title: t('product'),
       links: [
-        { href: '/app', label: tPages('timer.title') },
+        { href: '/app', label: t('timer') },
         { href: '/stats', label: t('statistics') },
         { href: '/cubes', label: t('cubes') },
         { href: '/free-play', label: t('multiplayer') },

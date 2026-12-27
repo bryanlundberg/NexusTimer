@@ -25,7 +25,7 @@ export default async function LandingFooter() {
       title: t('product'),
       accent: 'var(--cube-blue)',
       links: [
-        { href: '/app', label: tPages('timer.title') },
+        { href: '/app', label: t('timer') },
         { href: '/stats', label: t('statistics') },
         { href: '/cubes', label: t('cubes') },
         { href: '/free-play', label: t('multiplayer') },
