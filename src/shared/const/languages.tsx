@@ -1,4 +1,4 @@
-import { US, ES, FR, DE, JP, CN, RU, IN, PT, KR, UA, IT, PL, ID, VN, TH, PH } from 'country-flag-icons/string/3x2'
+import { US, ES, FR, DE, JP, CN, RU, IN, BR, KR, UA, IT, PL, ID, VN, TH, PH } from 'country-flag-icons/string/3x2'
 import { locales } from '@/shared/config/i18n/locales'
 
 interface LanguageProp {
@@ -18,7 +18,7 @@ export const languages: LanguageProp[] = [
   { code: 'zh', name: '中文', flag: flag(CN) },
   { code: 'ru', name: 'Русский', flag: flag(RU) },
   { code: 'hi', name: 'हिन्दी', flag: flag(IN) },
-  { code: 'pt', name: 'Português', flag: flag(PT) },
+  { code: 'pt', name: 'Português', flag: flag(BR) },
   { code: 'ko', name: '한국어', flag: flag(KR) },
   { code: 'uk', name: 'Українська', flag: flag(UA) },
   { code: 'it', name: 'Italiano', flag: flag(IT) },
