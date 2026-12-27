@@ -2100,7 +2100,9 @@
       "q6": "Stackmat zamanlayıcı kullanabilir miyim?",
       "a6": "Evet. Stackmat'i bir kabloyla cihazının ses girişine bağla, NexusTimer süreyi doğrudan ondan okur.",
       "q7": "Hangi branşlar ve karıştırmalar var?",
-      "a7": "Tüm WCA küpleri: 2x2'den 7x7'ye, tek elle ve gözü kapalı 3x3, gözü kapalı 4x4, Pyraminx, Megaminx, Skewb, Square-1 ve Clock; ayrıca FTO. Karıştırmalar, WCA'nın resmî karıştırıcısı TNoodle'ın bir uyarlamasından gelir."
+      "a7": "Tüm WCA küpleri: 2x2'den 7x7'ye, tek elle ve gözü kapalı 3x3, gözü kapalı 4x4, Pyraminx, Megaminx, Skewb, Square-1 ve Clock; ayrıca FTO. Karıştırmalar, WCA'nın resmî karıştırıcısı TNoodle'ın bir uyarlamasından gelir.",
+      "q8": "Zamanlayıcıyı iki elle kullanabilir miyim?",
+      "a8": "Evet, bilgisayarda. Klavye Stackmat modunu seç, sol ve sağ Ctrl tuşlarını iki elinle basılı tut ve başlamak için bırak. Durdurmak için herhangi bir tuşa bas. Telefonda zamanlayıcı dokunarak başlar ve durur."
     },
     "announcement": {
       "new": "Yeni",

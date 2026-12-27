@@ -2100,7 +2100,9 @@
       "q6": "Can I use a Stackmat timer?",
       "a6": "Yes. Connect the Stackmat to your device's audio input with a cable and NexusTimer reads the time straight from it.",
       "q7": "Which events and scrambles does it have?",
-      "a7": "All the WCA puzzles: 2x2 to 7x7, 3x3 one-handed and blindfolded, 4x4 blindfolded, Pyraminx, Megaminx, Skewb, Square-1 and Clock, plus FTO. Scrambles come from a port of TNoodle, the WCA's official scrambler."
+      "a7": "All the WCA puzzles: 2x2 to 7x7, 3x3 one-handed and blindfolded, 4x4 blindfolded, Pyraminx, Megaminx, Skewb, Square-1 and Clock, plus FTO. Scrambles come from a port of TNoodle, the WCA's official scrambler.",
+      "q8": "Can I use the timer with two hands?",
+      "a8": "Yes, on a computer. Choose the Keyboard Stackmat mode, hold the left and right Ctrl keys with both hands and let go to start. Press any key to stop, just like a two-hand cube timer. On a phone, the timer starts and stops with a tap."
     },
     "announcement": {
       "new": "New",

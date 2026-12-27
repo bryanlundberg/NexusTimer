@@ -2100,7 +2100,9 @@
       "q6": "Czy mogę używać timera Stackmat?",
       "a6": "Tak. Podłącz Stackmat kablem do wejścia audio swojego urządzenia, a NexusTimer odczyta czas bezpośrednio z niego.",
       "q7": "Jakie konkurencje i scramble są dostępne?",
-      "a7": "Wszystkie łamigłówki WCA: od 2x2 do 7x7, 3x3 jedną ręką i na ślepo, 4x4 na ślepo, Pyraminx, Megaminx, Skewb, Square-1 i Clock, a do tego FTO. Scramble pochodzą z portu TNoodle, oficjalnego generatora WCA."
+      "a7": "Wszystkie łamigłówki WCA: od 2x2 do 7x7, 3x3 jedną ręką i na ślepo, 4x4 na ślepo, Pyraminx, Megaminx, Skewb, Square-1 i Clock, a do tego FTO. Scramble pochodzą z portu TNoodle, oficjalnego generatora WCA.",
+      "q8": "Czy mogę używać timera obiema rękami?",
+      "a8": "Tak, na komputerze. Wybierz tryb Stackmat klawiaturowy, przytrzymaj obiema rękami lewy i prawy Ctrl, a potem puść, aby zacząć. Naciśnij dowolny klawisz, aby zatrzymać. Na telefonie timer uruchamia się i zatrzymuje dotknięciem."
     },
     "announcement": {
       "new": "Nowość",

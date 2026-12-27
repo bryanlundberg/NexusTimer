@@ -1,1 +1,1 @@
-export const FAQ_COUNT = 7
+export const FAQ_COUNT = 8

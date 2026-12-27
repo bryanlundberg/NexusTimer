@@ -2100,7 +2100,9 @@
       "q6": "Tôi có dùng được bộ bấm giờ Stackmat không?",
       "a6": "Có. Nối Stackmat vào cổng âm thanh vào của thiết bị bằng dây cáp và NexusTimer sẽ đọc thời gian trực tiếp.",
       "q7": "Có những nội dung và scramble nào?",
-      "a7": "Tất cả puzzle của WCA: từ 2x2 đến 7x7, 3x3 một tay và bịt mắt, 4x4 bịt mắt, Pyraminx, Megaminx, Skewb, Square-1 và Clock, thêm cả FTO. Scramble được tạo từ bản port của TNoodle, trình tạo scramble chính thức của WCA."
+      "a7": "Tất cả puzzle của WCA: từ 2x2 đến 7x7, 3x3 một tay và bịt mắt, 4x4 bịt mắt, Pyraminx, Megaminx, Skewb, Square-1 và Clock, thêm cả FTO. Scramble được tạo từ bản port của TNoodle, trình tạo scramble chính thức của WCA.",
+      "q8": "Có bấm giờ Rubik bằng 2 tay được không?",
+      "a8": "Có, trên máy tính. Chọn chế độ Stackmat bàn phím, đặt 2 tay giữ phím Ctrl trái và phải rồi thả ra để bắt đầu. Nhấn phím bất kỳ để dừng, giống như đồng hồ bấm giờ Rubik đặt 2 tay. Trên điện thoại, bạn chạm vào màn hình để bắt đầu và dừng."
     },
     "announcement": {
       "new": "Mới",

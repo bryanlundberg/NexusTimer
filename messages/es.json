@@ -2100,7 +2100,9 @@
       "q6": "¿Puedo usar un timer Stackmat?",
       "a6": "Sí. Conecta el Stackmat a la entrada de audio de tu dispositivo con un cable y NexusTimer lee el tiempo directamente.",
       "q7": "¿Qué categorías y scrambles tiene?",
-      "a7": "Todos los puzzles de la WCA: de 2x2 a 7x7, 3x3 a una mano y a ciegas, 4x4 a ciegas, Pyraminx, Megaminx, Skewb, Square-1 y Clock, además de FTO. Los scrambles salen de un port de TNoodle, el generador oficial de la WCA."
+      "a7": "Todos los puzzles de la WCA: de 2x2 a 7x7, 3x3 a una mano y a ciegas, 4x4 a ciegas, Pyraminx, Megaminx, Skewb, Square-1 y Clock, además de FTO. Los scrambles salen de un port de TNoodle, el generador oficial de la WCA.",
+      "q8": "¿Puedo usar el cronómetro con las dos manos?",
+      "a8": "Sí, en una computadora. Elige el modo Stackmat de teclado, mantén presionadas las teclas Ctrl izquierda y derecha con las dos manos y suéltalas para empezar. Presiona cualquier tecla para detenerlo. En el teléfono, el cronómetro empieza y se detiene con un toque."
     },
     "announcement": {
       "new": "Nuevo",

@@ -2100,7 +2100,9 @@
       "q6": "可以使用 Stackmat 計時器嗎？",
       "a6": "可以。用傳輸線把 Stackmat 接到裝置的音訊輸入，NexusTimer 就會直接讀取時間。",
       "q7": "有哪些項目和打亂公式？",
-      "a7": "包含所有 WCA 方塊：2x2 到 7x7、3x3 單手和盲解、4x4 盲解、Pyraminx、Megaminx、Skewb、Square-1 和 Clock，另外還有 FTO。打亂公式來自 WCA 官方打亂程式 TNoodle 的移植版本。"
+      "a7": "包含所有 WCA 方塊：2x2 到 7x7、3x3 單手和盲解、4x4 盲解、Pyraminx、Megaminx、Skewb、Square-1 和 Clock，另外還有 FTO。打亂公式來自 WCA 官方打亂程式 TNoodle 的移植版本。",
+      "q8": "可以用雙手計時嗎？",
+      "a8": "可以，在電腦上使用。選擇「鍵盤 Stackmat」模式，雙手按住左右 Ctrl 鍵，放開即開始計時，按任意鍵停止。在手機上，點一下螢幕即可開始和停止。"
     },
     "announcement": {
       "new": "新功能",
