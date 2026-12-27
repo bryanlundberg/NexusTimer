@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import ScrollableUnderlineTabs from '@/shared/ui/animated-tabs/ScrollableUnderlineTabs'
-import { BUILDER_TABS, type BuilderTab } from '../model/nexiOptions'
+import { BUILDER_TABS, type BuilderTab } from '../model/avatarOptions'
 
 interface BuilderTabsProps {
   activeTab: BuilderTab
