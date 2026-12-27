@@ -7,20 +7,19 @@ import { Tabs, TabsContent } from '@/components/ui/tabs'
 import { Link, useRouter } from '@/shared/config/i18n/navigation'
 import { cn } from '@/shared/lib/utils'
 import { PageHeader } from '@/shared/ui/page-header/PageHeader'
-import { BUILDER_TABS, type BuilderTab } from '../model/nexiOptions'
+import { BUILDER_TABS, type BuilderTab } from '../model/avatarOptions'
 import { useAvatarBuilder } from '../model/useAvatarBuilder'
 import { useSaveAvatar } from '../model/useSaveAvatar'
 import { AvatarPreview } from './AvatarPreview'
 import { BuilderTabPanel } from './BuilderTabPanel'
 import { BuilderTabs } from './BuilderTabs'
-import { RemoveButtons } from './RemoveButtons'
 
 const isBuilderTab = (value: string): value is BuilderTab => (BUILDER_TABS as readonly string[]).includes(value)
 
 export function AvatarBuilder() {
   const t = useTranslations('Index.AvatarBuilder')
   const router = useRouter()
-  const { recipe, tab, setTab, change, remove, randomize } = useAvatarBuilder()
+  const { recipe, tab, setTab, change, randomize } = useAvatarBuilder()
   const { save, isSaving } = useSaveAvatar()
 
   const handleSave = async () => {
@@ -61,7 +60,6 @@ export function AvatarBuilder() {
               </Button>
             </div>
           </div>
-          <RemoveButtons recipe={recipe} onRemove={remove} />
         </aside>
 
         <Tabs
