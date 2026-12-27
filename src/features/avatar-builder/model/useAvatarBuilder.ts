@@ -1,18 +1,17 @@
 import { useState } from 'react'
-import { DEFAULT_NEXI_RECIPE, randomNexiRecipe } from '@nexustimer/avatars'
-import type { NexiRecipe } from '@nexustimer/contracts'
-import type { BuilderTab, RemovableSlot } from './nexiOptions'
+import { DEFAULT_SCENE_AVATAR, randomSceneAvatar } from '@nexustimer/avatars'
+import type { SceneAvatarRecipe } from '@nexustimer/contracts'
+import type { BuilderTab } from './avatarOptions'
+import { withOption } from './withOption'
 
 export function useAvatarBuilder() {
-  const [recipe, setRecipe] = useState<NexiRecipe>(DEFAULT_NEXI_RECIPE)
-  const [tab, setTab] = useState<BuilderTab>('shape')
+  const [recipe, setRecipe] = useState<SceneAvatarRecipe>(DEFAULT_SCENE_AVATAR)
+  const [tab, setTab] = useState<BuilderTab>('scene')
 
-  const change = <K extends keyof NexiRecipe>(slot: K, value: NexiRecipe[K]) =>
-    setRecipe((current) => ({ ...current, [slot]: value }))
+  const change = <K extends keyof SceneAvatarRecipe>(slot: K, value: SceneAvatarRecipe[K]) =>
+    setRecipe((current) => withOption(current, slot, value))
 
-  const remove = (slot: RemovableSlot) => setRecipe((current) => ({ ...current, [slot]: 'none' }))
+  const randomize = () => setRecipe(randomSceneAvatar(crypto.randomUUID()))
 
-  const randomize = () => setRecipe(randomNexiRecipe(crypto.randomUUID()))
-
-  return { recipe, tab, setTab, change, remove, randomize }
+  return { recipe, tab, setTab, change, randomize }
 }
