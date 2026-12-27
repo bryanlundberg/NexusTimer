@@ -1,4 +1,24 @@
-import { US, ES, FR, DE, JP, CN, RU, IN, BR, KR, UA, IT, PL, ID, VN, TH, PH } from 'country-flag-icons/string/3x2'
+import {
+  US,
+  ES,
+  FR,
+  DE,
+  JP,
+  CN,
+  RU,
+  IN,
+  BR,
+  KR,
+  UA,
+  IT,
+  PL,
+  ID,
+  VN,
+  TH,
+  PH,
+  TR,
+  TW
+} from 'country-flag-icons/string/3x2'
 import { locales } from '@/shared/config/i18n/locales'
 
 interface LanguageProp {
@@ -15,7 +35,8 @@ export const languages: LanguageProp[] = [
   { code: 'fr', name: 'Français', flag: flag(FR) },
   { code: 'de', name: 'Deutsch', flag: flag(DE) },
   { code: 'ja', name: '日本語', flag: flag(JP) },
-  { code: 'zh', name: '中文', flag: flag(CN) },
+  { code: 'zh', name: '简体中文', flag: flag(CN) },
+  { code: 'zh-hant', name: '繁體中文', flag: flag(TW) },
   { code: 'ru', name: 'Русский', flag: flag(RU) },
   { code: 'hi', name: 'हिन्दी', flag: flag(IN) },
   { code: 'pt', name: 'Português', flag: flag(BR) },
@@ -26,5 +47,6 @@ export const languages: LanguageProp[] = [
   { code: 'id', name: 'Bahasa Indonesia', flag: flag(ID) },
   { code: 'vi', name: 'Tiếng Việt', flag: flag(VN) },
   { code: 'th', name: 'ไทย', flag: flag(TH) },
-  { code: 'fil', name: 'Filipino', flag: flag(PH) }
+  { code: 'fil', name: 'Filipino', flag: flag(PH) },
+  { code: 'tr', name: 'Türkçe', flag: flag(TR) }
 ]

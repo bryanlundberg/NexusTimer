@@ -46,7 +46,10 @@ const preferredLocale = async (pathname: string) => {
   const prefixed = pathLocale(pathname)
   if (prefixed) return prefixed
   const cookie = await self.cookieStore?.get(LOCALE_COOKIE).catch(() => null)
-  const candidates = [cookie?.value, ...navigator.languages.flatMap((tag) => [tag, tag.split('-')[0]])]
+  const browserLocales = navigator.languages
+    .map((tag) => tag.toLowerCase())
+    .flatMap((tag) => (/^zh-(hant|tw|hk|mo)/.test(tag) ? ['zh-hant'] : [tag, tag.split('-')[0]]))
+  const candidates = [cookie?.value, ...browserLocales]
   return candidates.find((tag) => tag && locales.includes(tag)) ?? defaultLocale
 }
 

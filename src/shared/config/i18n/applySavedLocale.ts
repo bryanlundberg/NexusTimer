@@ -21,7 +21,8 @@ export function applySavedLocale(
     ?.slice(cookie.name.length + 1)
   const savedLocale = saved && locales.includes(saved) ? saved : null
   const browserLocale = languages
-    .flatMap((tag) => [tag.toLowerCase(), tag.toLowerCase().split('-')[0]])
+    .map((tag) => tag.toLowerCase())
+    .flatMap((tag) => (/^zh-(hant|tw|hk|mo)/.test(tag) ? ['zh-hant'] : [tag, tag.split('-')[0]]))
     .find((tag) => locales.includes(tag))
 
   const locale = urlLocale ?? savedLocale ?? browserLocale ?? defaultLocale

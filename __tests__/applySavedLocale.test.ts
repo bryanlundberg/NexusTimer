@@ -49,6 +49,15 @@ describe('applySavedLocale', () => {
     expect(visit('/cubes', '', ['nl'])).toEqual({ redirect: undefined, saved: ['NEXT_LOCALE=en'] })
   })
 
+  it('sends traditional chinese browsers to zh-hant and the rest to zh', () => {
+    for (const tag of ['zh-TW', 'zh-HK', 'zh-MO', 'zh-Hant', 'zh-Hant-HK']) {
+      expect(visit('/cubes', '', [tag, 'zh', 'en']).redirect, tag).toBe('/zh-hant/cubes')
+    }
+    for (const tag of ['zh', 'zh-CN', 'zh-SG', 'zh-Hans-HK']) {
+      expect(visit('/cubes', '', [tag, 'en']).redirect, tag).toBe('/zh/cubes')
+    }
+  })
+
   it('runs on its own as an inline script', () => {
     const inline = new Function(
       'location',
@@ -59,5 +68,6 @@ describe('applySavedLocale', () => {
     ) as typeof applySavedLocale
 
     expect(visit('/app', 'NEXT_LOCALE=ru', [], inline)).toEqual({ redirect: '/ru/app', saved: [] })
+    expect(visit('/app', '', ['zh-TW'], inline).redirect).toBe('/zh-hant/app')
   })
 })

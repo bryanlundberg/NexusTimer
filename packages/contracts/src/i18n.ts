@@ -15,7 +15,9 @@ export const LOCALES: readonly string[] = [
   'id',
   'vi',
   'th',
-  'fil'
+  'fil',
+  'tr',
+  'zh-hant'
 ]
 
 export const DEFAULT_LOCALE = 'en'
