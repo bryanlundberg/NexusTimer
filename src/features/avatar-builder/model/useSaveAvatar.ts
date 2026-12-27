@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
-import type { NexiRecipe } from '@nexustimer/contracts'
+import type { SceneAvatarRecipe } from '@nexustimer/contracts'
 import { useSession } from '@/shared/model/useSession'
 import loader from '@/shared/lib/loader'
 import { refreshRealtime } from '@/features/realtime/model/realtime-bus'
@@ -11,11 +11,11 @@ export function useSaveAvatar() {
   const { update } = useSession()
   const [isSaving, setIsSaving] = useState(false)
 
-  const save = async (recipe: NexiRecipe) => {
+  const save = async (recipe: SceneAvatarRecipe) => {
     try {
       setIsSaving(true)
       loader.start()
-      const response = await fetch('/api/v1/users/avatar/nexi', {
+      const response = await fetch('/api/v1/users/avatar/scene', {
         method: 'PUT',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(recipe)
