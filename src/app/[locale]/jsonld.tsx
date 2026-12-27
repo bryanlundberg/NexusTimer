@@ -78,7 +78,7 @@ export default function JsonLd({ locale, description, url }: JsonLdProps) {
         'Offline-first with local storage',
         '3D interactive cube visualization',
         'Support for all WCA puzzle categories',
-        'Available in 17 languages'
+        `Available in ${locales.length} languages`
       ],
       potentialAction: {
         '@type': 'UseAction',
