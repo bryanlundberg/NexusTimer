@@ -10,7 +10,7 @@ import type { Mailers } from '../../infra/mail'
 import { connectMongo } from '../../infra/mongo'
 import { logger, serializeError } from '../../lib/logger'
 import { runInBackground } from '../../platform/background'
-import type { NexiAvatarsService } from '../avatars/nexi.service'
+import type { SceneAvatarsService } from '../avatars/scene-avatars.service'
 import { recordLog } from '../logs/logs.service'
 import { pickUsername } from '../users/username'
 import { welcomeEmail } from './auth.emails'
@@ -22,7 +22,7 @@ const SESSION_REFRESH_AGE_SECONDS = 24 * 60 * 60
 const SESSION_COOKIE_CACHE_SECONDS = 5 * 60
 const MAX_PASSWORD_LENGTH = 72
 
-export type SignupAvatars = Pick<NexiAvatarsService, 'createForNewUser'>
+export type SignupAvatars = Pick<SceneAvatarsService, 'createForNewUser'>
 type AuthDeps = { env: Env; client: MongoClient; mail: Mailers; avatars: SignupAvatars }
 
 function hashIp(ip: string | null | undefined) {
