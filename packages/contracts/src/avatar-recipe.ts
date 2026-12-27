@@ -1,121 +1,42 @@
 import * as z from 'zod'
 
-export const NEXI_RECIPE_VERSION = 1
+export const SCENE_AVATAR_VERSION = 1
 
-export const NEXI_SHAPES = ['cube', 'skewb', 'square1', 'megaminx', 'pyraminx'] as const
-export type NexiShape = (typeof NEXI_SHAPES)[number]
-
-export const NEXI_FACES = [
-  'idle',
-  'confident',
-  'hello',
-  'wink',
-  'cool',
-  'focus',
-  'xd',
-  'tongue',
-  'surprised',
-  'starry',
-  'pb',
-  'think',
-  'solving',
-  'angry',
-  'rage',
-  'sad',
-  'oops',
-  'dizzy',
-  'empty',
-  'sleep'
+export const AVATAR_SCENES = [
+  'alpine',
+  'planet',
+  'wave',
+  'desert',
+  'aurora',
+  'volcano',
+  'island',
+  'city',
+  'lighthouse',
+  'fuji',
+  'moon',
+  'waterfall'
 ] as const
-export type NexiFace = (typeof NEXI_FACES)[number]
+export type AvatarScene = (typeof AVATAR_SCENES)[number]
 
-export const NEXI_HEADS = [
-  'none',
-  'headset',
-  'cap',
-  'capback',
-  'beanie',
-  'headband',
-  'crown',
-  'tophat',
-  'gradcap',
-  'hardhat',
-  'viking',
-  'astronaut',
-  'wizard',
-  'chef',
-  'party',
-  'propeller',
-  'halo',
-  'horns',
-  'cat',
-  'antenna',
-  'minicube'
-] as const
-export type NexiHead = (typeof NEXI_HEADS)[number]
+export const AVATAR_TIMES = ['dawn', 'day', 'sunset', 'night'] as const
+export type AvatarTime = (typeof AVATAR_TIMES)[number]
 
-export const NEXI_HELD_ITEMS = [
-  'none',
-  'cube',
-  'pocket',
-  'pyraminx',
-  'megaminx',
-  'stackmat',
-  'stopwatch',
-  'trophy',
-  'medal',
-  'lube',
-  'bottle',
-  'mic',
-  'cup',
-  'coffee',
-  'gamepad'
-] as const
-export type NexiHeldItem = (typeof NEXI_HELD_ITEMS)[number]
+export const AVATAR_ORBS = ['sun', 'moon', 'none'] as const
+export type AvatarOrb = (typeof AVATAR_ORBS)[number]
 
-export const NEXI_EXTRAS = [
-  'none',
-  'glasses',
-  'shades',
-  'blindfold',
-  'patch',
-  'mustache',
-  'bandaid',
-  'freckles',
-  'sparkles',
-  'sweat',
-  'tears',
-  'speed',
-  'steam'
-] as const
-export type NexiExtra = (typeof NEXI_EXTRAS)[number]
+export const AVATAR_EFFECTS = ['none', 'clouds', 'stars', 'meteor', 'snow'] as const
+export type AvatarEffect = (typeof AVATAR_EFFECTS)[number]
 
-export const NEXI_PATTERNS = [
-  'none',
-  'hex',
-  'lines',
-  'gridlines',
-  'rays',
-  'grid',
-  'stripes',
-  'checker',
-  'cubes',
-  'gradient'
-] as const
-export type NexiPattern = (typeof NEXI_PATTERNS)[number]
+export const AVATAR_TURNS = ['left', 'right'] as const
+export type AvatarTurn = (typeof AVATAR_TURNS)[number]
 
-const HEX_COLOR_PATTERN = /^#[0-9a-f]{6}$/i
-
-export const nexiRecipeSchema = z.object({
-  v: z.literal(NEXI_RECIPE_VERSION),
-  shape: z.enum(NEXI_SHAPES),
-  color: z.string().regex(HEX_COLOR_PATTERN, 'Invalid color'),
-  state: z.enum(NEXI_FACES),
-  head: z.enum(NEXI_HEADS),
-  hand: z.enum(NEXI_HELD_ITEMS),
-  extra: z.enum(NEXI_EXTRAS),
-  bg: z.string().regex(HEX_COLOR_PATTERN, 'Invalid color'),
-  pattern: z.enum(NEXI_PATTERNS)
+export const sceneAvatarRecipeSchema = z.object({
+  v: z.literal(SCENE_AVATAR_VERSION),
+  scene: z.enum(AVATAR_SCENES),
+  time: z.enum(AVATAR_TIMES),
+  orb: z.enum(AVATAR_ORBS),
+  effect: z.enum(AVATAR_EFFECTS),
+  turn: z.enum(AVATAR_TURNS)
 })
 
-export type NexiRecipe = z.infer<typeof nexiRecipeSchema>
+export type SceneAvatarRecipe = z.infer<typeof sceneAvatarRecipeSchema>
