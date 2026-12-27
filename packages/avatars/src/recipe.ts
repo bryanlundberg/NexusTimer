@@ -1,47 +1,35 @@
 import {
-  NEXI_EXTRAS,
-  NEXI_FACES,
-  NEXI_HEADS,
-  NEXI_HELD_ITEMS,
-  NEXI_PATTERNS,
-  NEXI_RECIPE_VERSION,
-  NEXI_SHAPES,
-  type NexiRecipe
+  AVATAR_EFFECTS,
+  AVATAR_ORBS,
+  AVATAR_SCENES,
+  AVATAR_TIMES,
+  AVATAR_TURNS,
+  SCENE_AVATAR_VERSION,
+  type SceneAvatarRecipe
 } from '@nexustimer/contracts'
 
-export const DEFAULT_NEXI_RECIPE: NexiRecipe = {
-  v: NEXI_RECIPE_VERSION,
-  shape: 'cube',
-  color: '#5b63f5',
-  state: 'idle',
-  head: 'none',
-  hand: 'none',
-  extra: 'none',
-  bg: '#2e4a7a',
-  pattern: 'hex'
+export const DEFAULT_SCENE_AVATAR: SceneAvatarRecipe = {
+  v: SCENE_AVATAR_VERSION,
+  scene: 'alpine',
+  time: 'sunset',
+  orb: 'sun',
+  effect: 'clouds',
+  turn: 'right'
 }
-
-const HEX_COLOR = /^#[0-9a-f]{6}$/i
-
-const color = (value: unknown, fallback: string) =>
-  typeof value === 'string' && HEX_COLOR.test(value) ? value.toLowerCase() : fallback
 
 function oneOf<T extends string>(options: readonly T[], value: unknown, fallback: T): T {
   return options.find((option) => option === value) ?? fallback
 }
 
-export function normalizeNexiRecipe(input: unknown): NexiRecipe {
+export function normalizeSceneAvatar(input: unknown): SceneAvatarRecipe {
   const raw: Record<string, unknown> = input && typeof input === 'object' ? { ...input } : {}
-  const d = DEFAULT_NEXI_RECIPE
+  const d = DEFAULT_SCENE_AVATAR
   return {
-    v: NEXI_RECIPE_VERSION,
-    shape: oneOf(NEXI_SHAPES, raw.shape, d.shape),
-    color: color(raw.color, d.color),
-    state: oneOf(NEXI_FACES, raw.state, d.state),
-    head: oneOf(NEXI_HEADS, raw.head, d.head),
-    hand: oneOf(NEXI_HELD_ITEMS, raw.hand, d.hand),
-    extra: oneOf(NEXI_EXTRAS, raw.extra, d.extra),
-    bg: color(raw.bg, d.bg),
-    pattern: oneOf(NEXI_PATTERNS, raw.pattern, d.pattern)
+    v: SCENE_AVATAR_VERSION,
+    scene: oneOf(AVATAR_SCENES, raw.scene, d.scene),
+    time: oneOf(AVATAR_TIMES, raw.time, d.time),
+    orb: oneOf(AVATAR_ORBS, raw.orb, d.orb),
+    effect: oneOf(AVATAR_EFFECTS, raw.effect, d.effect),
+    turn: oneOf(AVATAR_TURNS, raw.turn, d.turn)
   }
 }

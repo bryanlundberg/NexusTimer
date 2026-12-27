@@ -156,7 +156,7 @@ export function buildTestApp(overrides: Partial<AppDeps> = {}) {
     },
     backups: { upload: unused, queueUpload: unused, current: unused, list: unused, remove: unused },
     avatars: { upload: unused },
-    nexi: { save: unused, createForNewUser: unused },
+    sceneAvatars: { save: unused, createForNewUser: unused },
     usernames: { availability: unused, change: unused },
     feedback: { submit: unused },
     events: { status: unused, claim: unused },

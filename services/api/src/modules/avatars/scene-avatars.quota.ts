@@ -4,11 +4,11 @@ import { logger, serializeError } from '../../lib/logger'
 const HOURLY_LIMIT = 20
 const HOUR_SECONDS = 60 * 60
 
-const hourlyKey = (userId: string) => `nexi-avatars:hourly:${userId}`
+const hourlyKey = (userId: string) => `scene-avatars:hourly:${userId}`
 
-export type NexiQuota = { consume(userId: string): Promise<boolean> }
+export type SceneAvatarsQuota = { consume(userId: string): Promise<boolean> }
 
-export function createNexiQuota(redis: () => Promise<RedisClientType>): NexiQuota {
+export function createSceneAvatarsQuota(redis: () => Promise<RedisClientType>): SceneAvatarsQuota {
   return {
     async consume(userId) {
       try {
@@ -16,7 +16,7 @@ export function createNexiQuota(redis: () => Promise<RedisClientType>): NexiQuot
         const [count] = await (await redis()).multi().incr(key).expire(key, HOUR_SECONDS, 'NX').exec()
         return Number(count) <= HOURLY_LIMIT
       } catch (error) {
-        logger.warn('nexi quota check failed, allowing the save', { error: serializeError(error) })
+        logger.warn('scene avatar quota check failed, allowing the save', { error: serializeError(error) })
         return true
       }
     }

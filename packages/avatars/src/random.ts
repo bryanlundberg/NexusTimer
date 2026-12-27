@@ -1,19 +1,17 @@
 import {
-  NEXI_EXTRAS,
-  NEXI_FACES,
-  NEXI_HEADS,
-  NEXI_HELD_ITEMS,
-  NEXI_PATTERNS,
-  NEXI_RECIPE_VERSION,
-  NEXI_SHAPES,
-  type NexiRecipe
+  AVATAR_EFFECTS,
+  AVATAR_ORBS,
+  AVATAR_SCENES,
+  AVATAR_TIMES,
+  AVATAR_TURNS,
+  SCENE_AVATAR_VERSION,
+  type AvatarEffect,
+  type AvatarOrb,
+  type AvatarTime,
+  type SceneAvatarRecipe
 } from '@nexustimer/contracts'
-import { NEXI_BACKGROUND_COLORS, NEXI_BODY_COLORS } from './palettes'
-import { DEFAULT_NEXI_RECIPE } from './recipe'
 
 type Random = () => number
-
-const MAX_ACCESSORIES = 2
 
 function hashSeed(text: string) {
   let h = 2166136261
@@ -50,49 +48,29 @@ function pick<T extends string>(
   return options[0]
 }
 
-function pickItem<T>(rand: Random, items: readonly T[], fallback: T): T {
-  return items[Math.floor(rand() * items.length)] ?? fallback
+const ORB_WEIGHTS: Record<AvatarTime, Record<AvatarOrb, number>> = {
+  dawn: { sun: 4, moon: 0, none: 1 },
+  day: { sun: 4, moon: 0, none: 1 },
+  sunset: { sun: 6, moon: 0, none: 1 },
+  night: { sun: 0, moon: 5, none: 1 }
 }
 
-export function randomNexiRecipe(seed: string): NexiRecipe {
+const EFFECT_WEIGHTS: Record<AvatarTime, Partial<Record<AvatarEffect, number>>> = {
+  dawn: { clouds: 3, stars: 0, meteor: 0, snow: 0 },
+  day: { clouds: 3, stars: 0, meteor: 0, snow: 0 },
+  sunset: { clouds: 3, meteor: 0, snow: 0 },
+  night: { none: 0, clouds: 1, stars: 3, meteor: 2, snow: 0 }
+}
+
+export function randomSceneAvatar(seed: string): SceneAvatarRecipe {
   const rand = rng(hashSeed(seed))
-  const recipe: NexiRecipe = {
-    v: NEXI_RECIPE_VERSION,
-    shape: pick(rand, NEXI_SHAPES, { cube: 4 }),
-    color:
-      rand() < 0.3
-        ? DEFAULT_NEXI_RECIPE.color
-        : pickItem(
-            rand,
-            NEXI_BODY_COLORS.map((c) => c.hex),
-            DEFAULT_NEXI_RECIPE.color
-          ),
-    state: pick(rand, NEXI_FACES, {
-      idle: 5,
-      confident: 2,
-      hello: 3,
-      wink: 2,
-      cool: 2,
-      focus: 2,
-      angry: 0.4,
-      rage: 0.4,
-      sad: 0.3,
-      oops: 0.3,
-      dizzy: 0.3,
-      empty: 0.4,
-      sleep: 0.4
-    }),
-    head: pick(rand, NEXI_HEADS, { none: 7, headset: 2, cap: 1.5, capback: 1.5, beanie: 1.2, headband: 1.2 }),
-    hand: pick(rand, NEXI_HELD_ITEMS, { none: 4, cube: 4, stackmat: 2, pocket: 1.2, stopwatch: 1.2, bottle: 1 }),
-    extra: pick(rand, NEXI_EXTRAS, { none: 12, blindfold: 0.5, tears: 0.2, steam: 0.3 }),
-    bg: pickItem(
-      rand,
-      NEXI_BACKGROUND_COLORS.map((c) => c.hex),
-      DEFAULT_NEXI_RECIPE.bg
-    ),
-    pattern: pick(rand, NEXI_PATTERNS, { none: 4, hex: 3, lines: 3, gridlines: 2, gradient: 2 })
+  const time = pick(rand, AVATAR_TIMES)
+  return {
+    v: SCENE_AVATAR_VERSION,
+    scene: pick(rand, AVATAR_SCENES),
+    time,
+    orb: pick(rand, AVATAR_ORBS, ORB_WEIGHTS[time]),
+    effect: pick(rand, AVATAR_EFFECTS, EFFECT_WEIGHTS[time]),
+    turn: pick(rand, AVATAR_TURNS)
   }
-  if ([recipe.head, recipe.hand, recipe.extra].filter((key) => key !== 'none').length > MAX_ACCESSORIES)
-    recipe.extra = 'none'
-  return recipe
 }

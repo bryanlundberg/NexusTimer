@@ -24,8 +24,8 @@ import {
 } from './modules/auth/auth.repository'
 import { hashPassword } from './modules/auth/password'
 import { createAvatarsService } from './modules/avatars/avatars.service'
-import { createNexiQuota } from './modules/avatars/nexi.quota'
-import { createNexiAvatarsService } from './modules/avatars/nexi.service'
+import { createSceneAvatarsQuota } from './modules/avatars/scene-avatars.quota'
+import { createSceneAvatarsService } from './modules/avatars/scene-avatars.service'
 import { createBackupsService } from './modules/backups/backups.service'
 import { chatsRepository, conversationsUserData } from './modules/chats/chats.repository'
 import { createChatsService } from './modules/chats/chats.service'
@@ -117,8 +117,8 @@ export function buildApp() {
     handleCache: createHandleCache(redis),
     achievements
   })
-  const nexi = createNexiAvatarsService({ storage, users, quota: createNexiQuota(redis) })
-  const getAuth = createAuthProvider(env, mail, nexi)
+  const sceneAvatars = createSceneAvatarsService({ storage, users, quota: createSceneAvatarsQuota(redis) })
+  const getAuth = createAuthProvider(env, mail, sceneAvatars)
   const accounts = createAccountStore(getAuth)
   const friendsCache = createFriendsCache(redis)
   const bestsCache = createBestsCache(redis)
@@ -200,7 +200,7 @@ export function buildApp() {
     chats: createChatsService({ repository: chatsRepository, social, users, realtime }),
     backups: createBackupsService({ storage, users, bests: bestsCache, realtime, background: runInBackground }),
     avatars: createAvatarsService({ storage, users }),
-    nexi,
+    sceneAvatars,
     usernames: createUsernamesService({ repository: usernamesRepository, limits: createUsernameLimits(redis), users }),
     feedback: createFeedbackService({
       repository: feedbackRepository,
