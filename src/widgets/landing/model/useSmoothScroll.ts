@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import type { RefObject } from 'react'
 
 const LERP = 0.075
@@ -31,6 +31,12 @@ const nestedCanScroll = (target: EventTarget | null, wrapper: HTMLElement, delta
 }
 
 export function useSmoothScroll(wrapperRef: RefObject<HTMLElement | null>, reduce: boolean) {
+  const cancelInertia = useRef<(() => void) | null>(null)
+  const scrollToTop = useCallback(() => {
+    cancelInertia.current?.()
+    wrapperRef.current?.scrollTo({ top: 0, behavior: 'instant' })
+  }, [wrapperRef])
+
   useEffect(() => {
     const wrapper = wrapperRef.current
     if (!wrapper || reduce) return
@@ -67,11 +73,19 @@ export function useSmoothScroll(wrapperRef: RefObject<HTMLElement | null>, reduc
       if (!frame) frame = requestAnimationFrame(step)
     }
 
+    cancelInertia.current = () => {
+      cancelAnimationFrame(frame)
+      frame = 0
+      position = target = 0
+    }
     wrapper.addEventListener('wheel', onWheel, { passive: false })
 
     return () => {
       cancelAnimationFrame(frame)
+      cancelInertia.current = null
       wrapper.removeEventListener('wheel', onWheel)
     }
   }, [wrapperRef, reduce])
+
+  return scrollToTop
 }

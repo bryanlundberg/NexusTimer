@@ -17,7 +17,7 @@ import ClosingPanel from './ClosingPanel'
 import RailFrame from './RailFrame'
 import SectionBand from './SectionBand'
 import { frame } from '../lib/rails'
-import { LandingScrollContext } from '../model/landingScroll'
+import { LandingScrollContext, LandingScrollToTopContext } from '../model/landingScroll'
 import ScrollProgress from './ScrollProgress'
 import VelocityMarquee from './VelocityMarquee'
 import AssemblyScene from './AssemblyScene'
@@ -29,46 +29,48 @@ export default function LandingShell({ footer }: { footer: ReactNode }) {
   const skyRef = useSky()
   const containerRef = useRef<HTMLDivElement>(null)
 
-  useSmoothScroll(containerRef, reduce)
+  const scrollToTop = useSmoothScroll(containerRef, reduce)
 
   return (
     <LazyMotion features={loadMotionFeatures} strict>
       <ReducedMotionContext value={reduce}>
         <LandingScrollContext value={containerRef}>
-          <div ref={skyRef} className="lp-root lp-landing relative h-dvh w-dvw overflow-hidden text-foreground">
-            <ScrollProgress />
-            <div ref={containerRef} className="relative h-full overflow-y-auto overflow-x-hidden scroll-pt-16">
-              <div className="flex min-h-full flex-col">
-                <div className={frame}>
-                  <LandingHeader />
+          <LandingScrollToTopContext value={scrollToTop}>
+            <div ref={skyRef} className="lp-root lp-landing relative h-dvh w-dvw overflow-hidden text-foreground">
+              <ScrollProgress />
+              <div ref={containerRef} className="relative h-full overflow-y-auto overflow-x-hidden scroll-pt-16">
+                <div className="flex min-h-full flex-col">
+                  <div className={frame}>
+                    <LandingHeader />
 
-                  <main>
-                    <HeroPanel key={reduce ? 'static' : 'animated'} />
-                    <RailFrame>
-                      <AssemblyScene key={reduce ? 'static' : 'animated'} />
-                      <SectionBand />
-                      <PlatformSection />
-                      <SectionBand variant="hatch" />
-                      <UnifiedSection />
-                      <SectionBand />
-                      <VelocityMarquee />
-                      <FeatureGrid />
-                      <SectionBand variant="hatch" />
-                      <OpenSourceSection />
-                      <SectionBand />
-                      <TestimonialRotator />
-                      <SectionBand variant="hatch" />
-                      <FaqSection />
-                      <SectionBand />
-                      <ClosingPanel />
-                    </RailFrame>
-                  </main>
+                    <main>
+                      <HeroPanel key={reduce ? 'static' : 'animated'} />
+                      <RailFrame>
+                        <AssemblyScene key={reduce ? 'static' : 'animated'} />
+                        <SectionBand />
+                        <PlatformSection />
+                        <SectionBand variant="hatch" />
+                        <UnifiedSection />
+                        <SectionBand />
+                        <VelocityMarquee />
+                        <FeatureGrid />
+                        <SectionBand variant="hatch" />
+                        <OpenSourceSection />
+                        <SectionBand />
+                        <TestimonialRotator />
+                        <SectionBand variant="hatch" />
+                        <FaqSection />
+                        <SectionBand />
+                        <ClosingPanel />
+                      </RailFrame>
+                    </main>
 
-                  {footer}
+                    {footer}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          </LandingScrollToTopContext>
         </LandingScrollContext>
       </ReducedMotionContext>
     </LazyMotion>
