@@ -30,7 +30,10 @@ export function importAcubemyData(content: string): Cube[] | undefined {
   } else {
     const options = { header: true, delimiter: ',', skipEmptyLines: 'greedy' as const }
     const { meta } = parse(content, { ...options, preview: 1 })
-    if (!['solve_id', 'total_time', 'session_name'].every((name) => meta.fields?.includes(name))) return undefined
+    if (!['solve_id', 'total_time'].every((name) => meta.fields?.includes(name))) return undefined
+    if (!Object.keys(solveSchema.shape).every((name) => meta.fields?.includes(name))) {
+      throw new Error('Incomplete Acubemy CSV headers')
+    }
 
     const csv = parse<Record<string, string>>(content, options)
     if (csv.errors.length) throw new Error('Invalid Acubemy CSV')

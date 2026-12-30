@@ -73,4 +73,17 @@ describe('Acubemy backup import', () => {
       error.mockRestore()
     }
   })
+
+  it.each([
+    'solve_id,session,total_time,date,scramble,penalty\n7,Practice,12000,1750161600000,R U,0',
+    'solve_id,total_time,session_name,scramble\n7,12000,Practice,R U',
+    'solve_id,total_time,session_name,date\n7,12000,Practice,2025-06-16T16:30:00Z'
+  ])('rejects incomplete Acubemy headers instead of falling back: %s', async (csv) => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+    try {
+      expect(await importBackup(csv)).toBe(false)
+    } finally {
+      error.mockRestore()
+    }
+  })
 })
