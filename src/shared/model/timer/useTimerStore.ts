@@ -101,7 +101,7 @@ export const useTimerStore = create<UseTimerStore>((set, get) => ({
       return {
         event: selectedEvent?.event,
         selectedCube: filteredCube,
-        cubes: state.cubes?.map((item) => (item.id === cube.id ? filteredCube : item)),
+        cubes: state.cubes?.map((item) => (item.id === cube.id ? filteredCube : item)) ?? null,
         lastSolve: state.selectedCube?.id === cube.id ? state.lastSolve : null
       }
     })
