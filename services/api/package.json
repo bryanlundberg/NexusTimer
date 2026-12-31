@@ -15,8 +15,8 @@
     "recompute-stats": "tsx --env-file-if-exists=.env scripts/recompute-user-stats.ts"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1156.0",
-    "@hono/node-server": "^2.1.8",
+    "@aws-sdk/client-s3": "^3.1199.0",
+    "@hono/node-server": "^2.2.0",
     "@nexustimer/algorithms": "workspace:*",
     "@nexustimer/avatars": "workspace:*",
     "@nexustimer/contracts": "workspace:*",
@@ -24,20 +24,20 @@
     "@nexustimer/tnoodle-lib-rs": "workspace:*",
     "bcryptjs": "^3.0.3",
     "better-auth": "^1.7.32",
-    "country-flag-icons": "^1.6.20",
+    "country-flag-icons": "^1.6.22",
     "cube-state-engine": "^1.10.0",
     "hono": "^4.13.28",
     "meilisearch": "^0.62.0",
     "mongodb": "~7.10.1",
     "mongoose": "^9.14.1",
-    "redis": "^6.3.0",
+    "redis": "^6.4.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
     "esbuild": "^0.28.2",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.18",
     "typescript": "7.0.2",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   }
 }
