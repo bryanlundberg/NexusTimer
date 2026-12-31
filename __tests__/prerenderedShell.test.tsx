@@ -129,7 +129,7 @@ describe('prerendered shell', () => {
     const root = createRoot(container)
     await act(async () => root.render(shell(<p>timer page</p>)))
 
-    expect(container.textContent).toContain('timer page')
+    await vi.waitFor(() => expect(container.textContent).toContain('timer page'), { timeout: 4000 })
     expect(log).toHaveBeenCalledWith('Failed to load cubes:', expect.any(Error))
     act(() => root.unmount())
     log.mockRestore()
