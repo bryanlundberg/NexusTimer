@@ -4,7 +4,8 @@ import { Cube } from '@/entities/cube/model/types'
 import { Solve } from '@/entities/solve/model/types'
 import { UserProfile } from '@/entities/user/model/user'
 import { CUBE_CATEGORIES, CubeCategory } from '@/shared/const/cube-categories'
-import { computeSolveStats } from '@/entities/achievement/model/achievements'
+import { ACHIEVEMENTS_CONFIG, computeSolveStats } from '@/entities/achievement/model/achievements'
+import { isTiered } from '@/entities/achievement/model/types'
 import { resolveBadges } from '@/entities/achievement/model/resolve-badges'
 import { makeCube } from './fixtures/cube'
 import { makeSolve } from './fixtures/solve'
@@ -275,6 +276,15 @@ describe('achievements — unlock rules', () => {
     it('unlocks on the first solve carrying a replay', () => {
       const replay = { version: 1 as const, puzzle: '3x3', scramble: '', durationMs: 1_000, moves: [] }
       expect(levels([cubeWith([solve({ replay })])])['smart-cube']).toBe(1)
+    })
+
+    it('describes replays without limiting them to smart cubes', () => {
+      const family = ACHIEVEMENTS_CONFIG.find((achievement) => achievement.id === 'smart-cube')
+      if (!family || !isTiered(family)) throw new Error('smart-cube family missing')
+      for (const tier of family.tiers) {
+        expect(tier.description).toContain('replay')
+        expect(tier.description).not.toContain('smart cube')
+      }
     })
   })
 

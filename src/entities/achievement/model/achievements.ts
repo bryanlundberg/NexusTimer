@@ -776,28 +776,28 @@ export const ACHIEVEMENTS_CONFIG: Achievement[] = [
         id: 'smart-1',
         level: 1,
         title: 'Smart Mover',
-        description: 'Recorded a solve replay with a smart cube.',
+        description: 'Recorded a solve replay.',
         threshold: 1
       },
       {
         id: 'smart-25',
         level: 2,
         title: 'Data Driven',
-        description: 'Recorded 25 solve replays with a smart cube.',
+        description: 'Recorded 25 solve replays.',
         threshold: 25
       },
       {
         id: 'smart-100',
         level: 3,
         title: 'Fully Wired',
-        description: 'Recorded 100 solve replays with a smart cube.',
+        description: 'Recorded 100 solve replays.',
         threshold: 100
       },
       {
         id: 'smart-500',
         level: 4,
         title: 'Telemetry Addict',
-        description: 'Recorded 500 solve replays with a smart cube.',
+        description: 'Recorded 500 solve replays.',
         threshold: 500
       }
     ]
