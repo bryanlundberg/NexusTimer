@@ -20,7 +20,8 @@ const SUPPORTED_TIMERS = [
   { alt: 'NexusTimer', name: 'NexusTimer' },
   { src: '/timer-logos/cstimer.jpg', alt: 'csTimer', name: 'csTimer' },
   { src: '/timer-logos/twistytimer.jpg', alt: 'TwistyTimer', name: 'TwistyTimer' },
-  { src: '/timer-logos/cubedesk.jpg', alt: 'CubeDesk', name: 'CubeDesk', imageClassName: 'scale-125' }
+  { src: '/timer-logos/cubedesk.jpg', alt: 'CubeDesk', name: 'CubeDesk', imageClassName: 'scale-125' },
+  { alt: 'Acubemy', name: 'Acubemy' }
 ]
 
 export default function ImportBackupInline() {
@@ -37,13 +38,11 @@ export default function ImportBackupInline() {
       try {
         setIsImporting(true)
         const response = await importDataFromFile(file[0])
-        if (response && !response?.length) return toast.error('No valid data found in the backup file.')
-        if (response) {
-          open({
-            id: 'import-review',
-            component: <ImportReview cubes={response} onCancel={close} onConfirm={handleConfirmReview} />
-          })
-        }
+        if (!response || !response.length) return toast.error('No valid data found in the backup file.')
+        open({
+          id: 'import-review',
+          component: <ImportReview cubes={response} onCancel={close} onConfirm={handleConfirmReview} />
+        })
       } catch (error) {
         toast.error('Backup import failed. Please try again.')
         console.error(error)
@@ -78,7 +77,7 @@ export default function ImportBackupInline() {
         <Dropzone
           onDrop={handleImportBackup}
           onError={console.error}
-          accept={{ 'application/json': ['.json'], 'text/plain': ['.txt'] }}
+          accept={{ 'application/json': ['.json'], 'text/plain': ['.txt'], 'text/csv': ['.csv'] }}
           className="min-h-35"
           data-testid="import-backup-dropzone"
         >
@@ -96,9 +95,7 @@ export default function ImportBackupInline() {
       <div className="flex flex-wrap items-center gap-3">
         {SUPPORTED_TIMERS.map((timer) => (
           <div key={timer.name} className="flex flex-col items-center gap-1">
-            {!timer.src ? (
-              <BrandMark />
-            ) : (
+            {timer.src ? (
               <div className="size-8 overflow-hidden notch-bl-tr [--notch-cut:8px]">
                 <Image
                   src={timer.src}
@@ -109,6 +106,12 @@ export default function ImportBackupInline() {
                   className={`size-full object-cover ${timer.imageClassName ?? ''}`}
                 />
               </div>
+            ) : timer.name === 'NexusTimer' ? (
+              <BrandMark />
+            ) : (
+              <span aria-hidden className="flex size-8 items-center justify-center border text-sm font-semibold">
+                A
+              </span>
             )}
             <span className="text-[10px] text-muted-foreground">{timer.name}</span>
           </div>
