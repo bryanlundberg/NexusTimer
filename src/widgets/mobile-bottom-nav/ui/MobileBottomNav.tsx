@@ -31,6 +31,7 @@ export function MobileBottomNav() {
       {!isHidden && (
         <motion.nav
           key="mobile-bottom-nav"
+          data-app-bar
           aria-label={t('platform')}
           initial={{ height: 0, opacity: 0 }}
           animate={{ height: 'auto', opacity: 1 }}

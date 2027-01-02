@@ -1187,6 +1187,12 @@ html[data-timer-active] [data-timer-chrome] {
   transition: opacity 150ms ease-out;
 }
 
+/* Lets the timer's custom image show through the bars. Unlayered to beat bg-background and glass-*. */
+html[data-background-image] [data-app-bar] {
+  background: none;
+  backdrop-filter: none;
+}
+
 /* Translucent bars in neutral themes; in vivid --glass-opacity makes them the body itself, shade and all. */
 @utility glass-* {
   background-color: color-mix(in oklab, var(--background) var(--glass-opacity, calc(--value(integer) * 1%)), transparent);

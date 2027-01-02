@@ -161,7 +161,10 @@ export default function TimerSolvesRail() {
       onAnimationComplete={() => setIsCollapsed(!isOpen)}
       className="hidden md:flex shrink-0 min-h-0 overflow-hidden"
     >
-      <div className="flex h-full w-52 lg:w-64 min-h-0 flex-col overflow-hidden border-s border-border bg-background">
+      <div
+        data-app-bar
+        className="flex h-full w-52 lg:w-64 min-h-0 flex-col overflow-hidden border-s border-border bg-background"
+      >
         <div className="p-2">
           <Segmented
             value={tab}
